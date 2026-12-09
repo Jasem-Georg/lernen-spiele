@@ -1,5 +1,8 @@
 (function () {
   var CODES = ["uk", "ru", "de", "ar"];
+  var look = document.createElement("style");
+  look.textContent = ".langbar{position:sticky;top:0;z-index:40;display:flex;justify-content:flex-end;gap:6px;padding:8px 14px;background:rgba(20,18,16,.94);border-bottom:1px solid var(--line,#3c362f)}.langbtn{font:inherit;font-size:.82rem;letter-spacing:.04em;color:var(--muted,#b7aea3);background:transparent;border:1px solid var(--line,#3c362f);border-radius:999px;padding:4px 10px;cursor:pointer}.langbtn[aria-pressed=true]{color:var(--ink,#f4efe6);border-color:var(--link,#9ec5ef);background:rgba(126,176,230,.16)}html[dir=rtl] .de,html[dir=rtl] .formula,html[dir=rtl] [lang=de]{direction:ltr;text-align:start}html[dir=rtl] .crumb{flex-direction:row-reverse}html[lang=de] .ex{grid-template-columns:1fr}";
+  document.head.appendChild(look);
 
   function pack() {
     var lang = document.documentElement.lang;
