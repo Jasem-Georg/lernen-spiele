@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../css/portal.css">
+	<title data-i18n="gym.div.t">Правила делимости</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+	<main class="wrap sheet">
+		<p class="crumb"><a href="../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.gym">5-й класс</a><span aria-hidden="true">/</span><span data-i18n="crumb.div">Делимость</span></p>
+		<h1 data-i18n="gym.div.t">Правила делимости для 2, 3, 4, 5</h1>
+
+		<div class="langpack" data-lang="ru">
+			<div class="poem">
+				<p>Проверь число, как детектив:</p>
+				<p>На 2 — чётный в конце — актив!</p>
+				<p>На 3 — сложи все цифры в ряд,<br>Если 3, 6, 9 — делиться хотят!</p>
+				<p>На 4 — две цифры с конца возьми,<br>Дели на 4, победу возьми!</p>
+				<p>На 5 — 0 или 5 в конце стоят,<br>Значит, на 5 делиться хотят!</p>
+			</div>
+			<section class="rule">
+				<h2>1. Делимость на 2</h2>
+				<p><strong>Правило:</strong> число делится на 2, если его <strong>последняя цифра</strong> чётная: 0, 2, 4, 6 или 8.</p>
+				<p><strong>Пример:</strong> 1234 делится (на конце 4). 567 не делится (на конце 7).</p>
+				<p class="note"><strong>Для ребёнка:</strong> смотри на последнюю цифру. Если это 0, 2, 4, 6 или 8, число можно поровну разделить между двумя друзьями.</p>
+			</section>
+			<section class="rule">
+				<h2>2. Делимость на 3</h2>
+				<p><strong>Правило:</strong> число делится на 3, если <strong>сумма его цифр</strong> делится на 3. Большую сумму складывай снова, пока не останется одна цифра. Если это 0, 3, 6 или 9, число делится на 3.</p>
+				<p><strong>Пример:</strong> 123: 1+2+3=6, делится. 124: 1+2+4=7, не делится. 54321: 5+4+3+2+1=15, затем 1+5=6, делится.</p>
+				<p class="note"><strong>Для ребёнка:</strong> сложи цифры, как кубики. Если сумма делится на 3, то и всё число делится на 3, как пирог на три части.</p>
+			</section>
+			<section class="rule">
+				<h2>3. Делимость на 4</h2>
+				<p><strong>Правило:</strong> число делится на 4, если <strong>последние две цифры</strong> образуют число, которое делится на 4. 100 делится на 4, поэтому начало числа можно не смотреть. 00 тоже подходит.</p>
+				<p><strong>Пример:</strong> 532: последние цифры 32, 32÷4=8, делится. 1234: 34 на 4 не делится. 123456: 56÷4=14, делится.</p>
+				<p class="note"><strong>Для ребёнка:</strong> смотри на последние две цифры, как на номер машинки. Если этот номер делится на 4, делится и всё число.</p>
+			</section>
+			<section class="rule">
+				<h2>4. Делимость на 5</h2>
+				<p><strong>Правило:</strong> число делится на 5, если его <strong>последняя цифра</strong> — 0 или 5.</p>
+				<p><strong>Пример:</strong> 125 делится. 123 не делится. 12340 делится.</p>
+				<p class="note"><strong>Для ребёнка:</strong> если число кончается на 0 или 5, оно делится на 5. Это как раскладывать конфеты по пять.</p>
+			</section>
+		</div>
+
+		<div class="langpack" data-lang="uk" hidden>
+			<div class="poem">
+				<p>Перевір число, наче детектив:</p>
+				<p>На 2 — парна в кінці, і ти пильний!</p>
+				<p>На 3 — склади цифри в ряд,<br>якщо 3, 6, 9 — ділитись раді!</p>
+				<p>На 4 — дві цифри з кінця візьми,<br>поділи на 4 і перемогу візьми!</p>
+				<p>На 5 — 0 або 5 стоять у кінці,<br>отже, на 5 діляться ці!</p>
+			</div>
+			<section class="rule">
+				<h2>1. Подільність на 2</h2>
+				<p><strong>Правило:</strong> число ділиться на 2, якщо його <strong>остання цифра</strong> парна: 0, 2, 4, 6 або 8.</p>
+				<p><strong>Приклад:</strong> 1234 ділиться (у кінці 4). 567 не ділиться (у кінці 7).</p>
+				<p class="note"><strong>Для дитини:</strong> дивись на останню цифру. Якщо це 0, 2, 4, 6 або 8, число можна порівну поділити між двома друзями.</p>
+			</section>
+			<section class="rule">
+				<h2>2. Подільність на 3</h2>
+				<p><strong>Правило:</strong> число ділиться на 3, якщо <strong>сума його цифр</strong> ділиться на 3. Велику суму складай знову, поки не лишиться одна цифра. Якщо це 0, 3, 6 або 9, число ділиться на 3.</p>
+				<p><strong>Приклад:</strong> 123: 1+2+3=6, ділиться. 124: 1+2+4=7, не ділиться. 54321: 5+4+3+2+1=15, потім 1+5=6, ділиться.</p>
+				<p class="note"><strong>Для дитини:</strong> склади цифри, як кубики. Якщо сума ділиться на 3, то й усе число ділиться на 3, як пиріг на три частини.</p>
+			</section>
+			<section class="rule">
+				<h2>3. Подільність на 4</h2>
+				<p><strong>Правило:</strong> число ділиться на 4, якщо <strong>останні дві цифри</strong> утворюють число, яке ділиться на 4. 100 ділиться на 4, тому початок числа можна не дивитися. 00 теж підходить.</p>
+				<p><strong>Приклад:</strong> 532: останні цифри 32, 32÷4=8, ділиться. 1234: 34 на 4 не ділиться. 123456: 56÷4=14, ділиться.</p>
+				<p class="note"><strong>Для дитини:</strong> дивись на останні дві цифри, як на номер машинки. Якщо цей номер ділиться на 4, ділиться й усе число.</p>
+			</section>
+			<section class="rule">
+				<h2>4. Подільність на 5</h2>
+				<p><strong>Правило:</strong> число ділиться на 5, якщо його <strong>остання цифра</strong> — 0 або 5.</p>
+				<p><strong>Приклад:</strong> 125 ділиться. 123 не ділиться. 12340 ділиться.</p>
+				<p class="note"><strong>Для дитини:</strong> якщо число закінчується на 0 або 5, воно ділиться на 5. Це як розкладати цукерки по п’ять.</p>
+			</section>
+		</div>
+
+		<div class="langpack" data-lang="de" hidden>
+			<div class="poem">
+				<p>Prüfe die Zahl, wie ein Detektiv:</p>
+				<p>Durch 2: am Ende gerade, dann geht sie auf!</p>
+				<p>Durch 3: zähl die Ziffern zusammen,<br>3, 6 oder 9, dann klappt das Teilen!</p>
+				<p>Durch 4: nimm die letzten zwei,<br>teilt 4 sie, teilt 4 die ganze Reih!</p>
+				<p>Durch 5: am Ende 0 oder 5,<br>dann geht die Zahl durch 5.</p>
+			</div>
+			<section class="rule">
+				<h2>1. Teilbarkeit durch 2</h2>
+				<p><strong>Regel:</strong> Eine Zahl ist durch 2 teilbar, wenn ihre <strong>letzte Ziffer</strong> gerade ist: 0, 2, 4, 6 oder 8.</p>
+				<p><strong>Beispiel:</strong> 1234 geht auf (am Ende 4). 567 geht nicht auf (am Ende 7).</p>
+				<p class="note"><strong>Für das Kind:</strong> Schau auf die letzte Ziffer. Ist sie 0, 2, 4, 6 oder 8, kannst du die Zahl gerecht zwischen zwei Freunden teilen.</p>
+			</section>
+			<section class="rule">
+				<h2>2. Teilbarkeit durch 3</h2>
+				<p><strong>Regel:</strong> Eine Zahl ist durch 3 teilbar, wenn die <strong>Summe ihrer Ziffern</strong> durch 3 teilbar ist. Eine große Summe rechnest du wieder zusammen, bis eine Ziffer bleibt. Ist das 0, 3, 6 oder 9, ist die Zahl durch 3 teilbar.</p>
+				<p><strong>Beispiel:</strong> 123: 1+2+3=6, teilbar. 124: 1+2+4=7, nicht teilbar. 54321: 5+4+3+2+1=15, dann 1+5=6, teilbar.</p>
+				<p class="note"><strong>Für das Kind:</strong> Zähl die Ziffern zusammen wie Bausteine. Geht die Summe durch 3, geht auch die ganze Zahl durch 3, wie ein Kuchen in drei Stücke.</p>
+			</section>
+			<section class="rule">
+				<h2>3. Teilbarkeit durch 4</h2>
+				<p><strong>Regel:</strong> Eine Zahl ist durch 4 teilbar, wenn die <strong>letzten zwei Ziffern</strong> eine Zahl bilden, die durch 4 teilbar ist. 100 ist durch 4 teilbar, den Anfang musst du nicht ansehen. 00 passt auch.</p>
+				<p><strong>Beispiel:</strong> 532: die letzten Ziffern sind 32, 32÷4=8, teilbar. 1234: 34 geht nicht durch 4. 123456: 56÷4=14, teilbar.</p>
+				<p class="note"><strong>Für das Kind:</strong> Schau auf die letzten zwei Ziffern wie auf ein Autokennzeichen. Geht diese Zahl durch 4, geht die ganze Zahl durch 4.</p>
+			</section>
+			<section class="rule">
+				<h2>4. Teilbarkeit durch 5</h2>
+				<p><strong>Regel:</strong> Eine Zahl ist durch 5 teilbar, wenn ihre <strong>letzte Ziffer</strong> 0 oder 5 ist.</p>
+				<p><strong>Beispiel:</strong> 125 geht auf. 123 geht nicht auf. 12340 geht auf.</p>
+				<p class="note"><strong>Für das Kind:</strong> Endet die Zahl auf 0 oder 5, ist sie durch 5 teilbar. Wie Bonbons in Fünfergruppen.</p>
+			</section>
+		</div>
+
+		<div class="langpack" data-lang="ar" hidden>
+			<div class="poem">
+				<p>افحص العدد كأنك محقق:</p>
+				<p>على 2: آخر رقم زوجي، إذًا يقبل القسمة.</p>
+				<p>على 3: اجمع الأرقام،<br>إذا بقي 3 أو 6 أو 9 فهو يقبل القسمة.</p>
+				<p>على 4: خذ آخر رقمين،<br>إن قَبِلا القسمة على 4 قَبِل العدد كله.</p>
+				<p>على 5: آخر رقم 0 أو 5،<br>فالعدد يقبل القسمة على 5.</p>
+			</div>
+			<section class="rule">
+				<h2>1. القسمة على 2</h2>
+				<p><strong>القاعدة:</strong> يقبل العدد القسمة على 2 إذا كان <strong>آخر رقم</strong> زوجيًا: 0 أو 2 أو 4 أو 6 أو 8.</p>
+				<p><strong>مثال:</strong> 1234 يقبل القسمة (آخره 4). 567 لا يقبل (آخره 7).</p>
+				<p class="note"><strong>للطفل:</strong> انظر إلى آخر رقم. إذا كان 0 أو 2 أو 4 أو 6 أو 8، يمكن قسمة العدد بالتساوي بين صديقين.</p>
+			</section>
+			<section class="rule">
+				<h2>2. القسمة على 3</h2>
+				<p><strong>القاعدة:</strong> يقبل العدد القسمة على 3 إذا كان <strong>مجموع أرقامه</strong> يقبل القسمة على 3. إذا كان المجموع كبيرًا فاجمع أرقامه مرة أخرى حتى يبقى رقم واحد. إذا كان 0 أو 3 أو 6 أو 9 فالعدد يقبل القسمة على 3.</p>
+				<p><strong>مثال:</strong> 123: 1+2+3=6، يقبل. 124: 1+2+4=7، لا يقبل. 54321: 5+4+3+2+1=15 ثم 1+5=6، يقبل.</p>
+				<p class="note"><strong>للطفل:</strong> اجمع الأرقام كالمكعبات. إذا قَبِل المجموع القسمة على 3 قَبِلها العدد كله، مثل قالب حلوى يُقسم ثلاثة أقسام.</p>
+			</section>
+			<section class="rule">
+				<h2>3. القسمة على 4</h2>
+				<p><strong>القاعدة:</strong> يقبل العدد القسمة على 4 إذا كوّن <strong>آخر رقمين</strong> عددًا يقبل القسمة على 4. العدد 100 يقبل القسمة على 4، لذلك لا حاجة للنظر إلى البداية. و00 مناسب أيضًا.</p>
+				<p><strong>مثال:</strong> 532: آخر رقمين 32، و32÷4=8، يقبل. 1234: 34 لا يقبل القسمة على 4. 123456: 56÷4=14، يقبل.</p>
+				<p class="note"><strong>للطفل:</strong> انظر إلى آخر رقمين كأنهما رقم سيارة. إذا قَبِل هذا الرقم القسمة على 4 قَبِلها العدد كله.</p>
+			</section>
+			<section class="rule">
+				<h2>4. القسمة على 5</h2>
+				<p><strong>القاعدة:</strong> يقبل العدد القسمة على 5 إذا كان <strong>آخر رقم</strong> 0 أو 5.</p>
+				<p><strong>مثال:</strong> 125 يقبل. 123 لا يقبل. 12340 يقبل.</p>
+				<p class="note"><strong>للطفل:</strong> إذا انتهى العدد بـ 0 أو 5 فهو يقبل القسمة على 5. مثل توزيع الحلوى خمسًا خمسًا.</p>
+			</section>
+		</div>
+	</main>
+</body>
+</html>

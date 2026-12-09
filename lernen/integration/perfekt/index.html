@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css">
+	<title data-i18n="pf.h">Perfekt</title>
+	<style>
+.formula{margin:12px 0 4px;padding:12px 14px;background:#2c261c;border-radius:12px}
+.formula p{margin:0 0 6px}.formula p:last-child{margin-bottom:0}
+.exs{margin:8px 0 28px}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:start;margin:0 0 8px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ex p{margin:0}
+.ex .gloss{color:var(--muted);padding-left:14px;border-left:1px solid rgba(183,174,163,.35)}
+.ex b{color:var(--link);font-weight:650}
+.inf{display:block;margin-bottom:2px;color:var(--muted);font-size:.78rem;letter-spacing:.03em}
+@media (max-width:640px){.ex{grid-template-columns:1fr}.ex .gloss{padding-left:0;padding-top:8px;border-left:0;border-top:1px solid rgba(183,174,163,.35)}}
+html[lang="de"] .ex{grid-template-columns:1fr}
+</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+
+	<main class="wrap sheet">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><span data-i18n="crumb.perfekt">Perfekt</span></p>
+		<h1 data-i18n="pf.h">Perfekt</h1>
+		<p class="lead" data-i18n="pf.lead">Прошедшее время.</p>
+		<section class="rule">
+			<h2 data-i18n="pf.short">Коротко</h2>
+			<p data-i18n="pf.p1" data-i18n-html>Бери haben или sein.</p>
+			<div class="formula" lang="de"><p>Ich <b>habe</b> Pizza <b>gegessen</b>.</p><p>Ich <b>bin</b> nach Hause <b>gegangen</b>.</p></div>
+			<p data-i18n="pf.p2" data-i18n-html>haben почти всегда.</p>
+			<p data-i18n="pf.p3" data-i18n-html>ge…t</p>
+			<p data-i18n="pf.p4" data-i18n-html>Спал.</p>
+		</section>
+		<h2 data-i18n="pf.h1">С haben</h2>
+		<div class="exs">
+			<article class="ex"><p class="de" lang="de">Ich <b>habe</b> gestern Pizza <b>gegessen</b>.</p><p class="gloss" data-g="pe1"></p></article>
+			<article class="ex"><p class="de" lang="de">Wir <b>haben</b> einen Film <b>gesehen</b>.</p><p class="gloss" data-g="pe2"></p></article>
+			<article class="ex"><p class="de" lang="de">Ich <b>habe</b> Deutsch <b>gelernt</b>.</p><p class="gloss" data-g="pe3"></p></article>
+			<article class="ex"><p class="de" lang="de">Sie <b>hat</b> einen Brief <b>geschrieben</b>.</p><p class="gloss" data-g="pe4"></p></article>
+			<article class="ex"><p class="de" lang="de">Er <b>hat</b> Kaffee <b>getrunken</b>.</p><p class="gloss" data-g="pe5"></p></article>
+			<article class="ex"><p class="de" lang="de">Ich <b>habe</b> meine Mutter <b>angerufen</b>.</p><p class="gloss" data-g="pe6"></p></article>
+			<article class="ex"><p class="de" lang="de">Ich <b>habe</b> das Buch <b>gelesen</b>.</p><p class="gloss" data-g="pe7"></p></article>
+			<article class="ex"><p class="de" lang="de">Sie <b>hat</b> lange <b>geschlafen</b>.</p><p class="gloss" data-g="pe8"></p></article>
+			<article class="ex"><p class="de" lang="de">Ich <b>habe</b> das Fenster <b>geschlossen</b>.</p><p class="gloss" data-g="pe9"></p></article>
+			<article class="ex"><p class="de" lang="de">Er <b>hat</b> die Tür <b>aufgemacht</b>.</p><p class="gloss" data-g="pe10"></p></article>
+			<article class="ex"><p class="de" lang="de">Ich <b>habe</b> <b>eingekauft</b>.</p><p class="gloss" data-g="pe11"></p></article>
+		</div>
+		<h2 data-i18n="pf.h2">С sein</h2>
+		<div class="exs">
+			<article class="ex"><p class="de" lang="de">Ich <b>bin</b> nach Hause <b>gegangen</b>.</p><p class="gloss" data-g="pe12"></p></article>
+			<article class="ex"><p class="de" lang="de">Wir <b>sind</b> mit dem Bus <b>gefahren</b>.</p><p class="gloss" data-g="pe13"></p></article>
+			<article class="ex"><p class="de" lang="de">Er <b>ist</b> spät <b>gekommen</b>.</p><p class="gloss" data-g="pe14"></p></article>
+			<article class="ex"><p class="de" lang="de">Ich <b>bin</b> zu Hause <b>geblieben</b>.</p><p class="gloss" data-g="pe15"></p></article>
+			<article class="ex"><p class="de" lang="de">Sie <b>ist</b> um sieben <b>aufgestanden</b>.</p><p class="gloss" data-g="pe16"></p></article>
+			<article class="ex"><p class="de" lang="de">Das Kind <b>ist</b> schnell <b>eingeschlafen</b>.</p><p class="gloss" data-g="pe17"></p></article>
+			<article class="ex"><p class="de" lang="de">Ich <b>bin</b> krank <b>geworden</b>.</p><p class="gloss" data-g="pe18"></p></article>
+			<article class="ex"><p class="de" lang="de">Was <b>ist</b> <b>passiert</b>?</p><p class="gloss" data-g="pe19"></p></article>
+		</div>
+		<h2 data-i18n="pf.h3">Без ge</h2>
+		<div class="exs">
+			<article class="ex"><p class="de" lang="de">Ich <b>habe</b> mit dem Chef <b>telefoniert</b>.</p><p class="gloss" data-g="pe20"></p></article>
+			<article class="ex"><p class="de" lang="de">Wir <b>haben</b> unsere Freunde <b>besucht</b>.</p><p class="gloss" data-g="pe21"></p></article>
+			<article class="ex"><p class="de" lang="de">Der Lehrer <b>hat</b> die Regel <b>erklärt</b>.</p><p class="gloss" data-g="pe22"></p></article>
+		</div>
+	</main>
+
+</body>
+</html>

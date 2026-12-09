@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../css/portal.css">
+	<title data-i18n="learn.h">Обучение</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+
+	<main class="wrap">
+		<p class="crumb"><a href="../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><span data-i18n="crumb.learn">Обучение</span></p>
+		<h1 data-i18n="learn.h">Обучение</h1>
+		<p class="lead" data-i18n="learn.lead">Бавария.</p>
+		<nav class="cards">
+			<a class="card learn" href="grundschule/index.html"><span class="kicker" data-i18n="learn.gs.k">Грундшуле</span><span class="title" data-i18n="learn.gs.t">2-й класс</span><span class="text" data-i18n="learn.gs.d">Задания про фрукты и овощи</span></a>
+			<a class="card learn" href="gymnasium/index.html"><span class="kicker" data-i18n="learn.gym.k">Гимназия</span><span class="title" data-i18n="learn.gym.t">5-й класс</span><span class="text" data-i18n="learn.gym.d">Тренажёр</span></a>
+			<a class="card learn" href="integration/index.html"><span class="kicker" data-i18n="learn.int.k">Немецкий</span><span class="title" data-i18n="learn.int.t">Интеграционный курс</span><span class="text" data-i18n="learn.int.d">Письма</span></a>
+		</nav>
+	</main>
+
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../../css/portal.css">
+	<title data-i18n="samples.h">Образцы писем</title>
+	<style>
+		.letter {
+			margin: 0 0 16px;
+			padding: 16px 16px 18px;
+			background: var(--card);
+			border: 1px solid var(--line);
+			border-radius: 16px;
+			box-shadow: var(--shadow);
+		}
+		.letter h2 {
+			margin: 0 0 4px;
+			font-family: var(--serif);
+			font-size: 1.35rem;
+			font-weight: 600;
+		}
+		.task {
+			margin: 0 0 12px;
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+		.letter button {
+			font: inherit;
+			font-size: 0.95rem;
+			margin: 0 0 14px;
+			padding: 6px 14px;
+			color: var(--ink);
+			background: transparent;
+			border: 1px solid var(--line);
+			border-radius: 999px;
+			cursor: pointer;
+		}
+		.letter button:hover { background: #2c2823; }
+		.letter button:focus-visible {
+			outline: 3px solid var(--link);
+			outline-offset: 3px;
+		}
+		.letter button[aria-expanded="true"] {
+			color: var(--link);
+			border-color: var(--link);
+		}
+		.letter.open .pair {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 18px;
+			align-items: start;
+		}
+		.lang {
+			display: none;
+			margin: 0 0 8px;
+			color: var(--link);
+			font-size: 0.78rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+		}
+		.letter.open .lang { display: block; }
+		.de p, .ru p { margin: 0 0 0.7em; }
+		.de p:last-child, .ru p:last-child { margin-bottom: 0; }
+		.ru {
+			padding: 12px 14px;
+			background: #2c261c;
+			border-radius: 12px;
+		}
+		@media (max-width: 640px) {
+			.letter.open .pair { grid-template-columns: 1fr; }
+		}
+	</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+	<main class="wrap wide">
+		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.letters">Написание писем</a><span aria-hidden="true">/</span><span data-i18n="crumb.samples">Образцы</span></p>
+		<h1 data-i18n="samples.h">Образцы</h1>
+		<p class="lead" data-i18n="samples.lead">Двадцать писем уровня A2. Переписывай немецкое от руки. Кнопка «Перевод» ставит письмо слева, а русский текст справа. На телефоне перевод идёт под письмом.</p>
+
+		<article class="letter" id="b1">
+			<h2 data-i18n="b1.h">1. Приглашение на день рождения</h2>
+			<p class="task">Einladung an eine Freundin.</p>
+			<button type="button" aria-expanded="false" aria-controls="b1-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Anna,</p>
+					<p>wie geht es dir? Am Samstag habe ich Geburtstag und ich mache eine kleine Party. Sie beginnt um 18 Uhr bei mir zu Hause. Ich koche etwas und es gibt Kuchen. Kannst du kommen? Bitte sag mir bis Donnerstag Bescheid. Du kannst auch jemanden mitbringen.</p>
+					<p>Liebe Grüße<br>Deine Maria</p>
+				</div>
+				<div class="ru" id="b1-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая Анна,</p>
+					<p>как у тебя дела? В субботу у меня день рождения, и я устраиваю небольшую вечеринку. Она начнётся в 18 часов у меня дома. Я что-нибудь приготовлю, и будет торт. Ты сможешь прийти? Пожалуйста, скажи мне до четверга. Можешь также кого-нибудь привести.</p>
+					<p>С приветом<br>твоя Мария</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b2">
+			<h2 data-i18n="b2.h">2. Не могу прийти: я болею</h2>
+			<p class="task">Absage und ein neuer Termin.</p>
+			<button type="button" aria-expanded="false" aria-controls="b2-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Lieber Tim,</p>
+					<p>es tut mir leid. Ich kann morgen nicht zu unserem Treffen kommen, weil ich krank bin. Ich bleibe zu Hause und schlafe viel. Können wir uns am Donnerstag um 17 Uhr im Café am Markt treffen? Bitte schreib mir, ob das für dich passt.</p>
+					<p>Liebe Grüße<br>Dein Omar</p>
+				</div>
+				<div class="ru" id="b2-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогой Тим,</p>
+					<p>мне очень жаль. Завтра я не смогу прийти на нашу встречу, потому что я болею. Я останусь дома и буду много спать. Можем встретиться в четверг в 17 часов в кафе на рынке? Напиши, пожалуйста, подходит ли тебе это.</p>
+					<p>С приветом<br>твой Омар</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b3">
+			<h2 data-i18n="b3.h">3. Я приду</h2>
+			<p class="task">Zusage auf eine Einladung.</p>
+			<button type="button" aria-expanded="false" aria-controls="b3-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Sara,</p>
+					<p>danke für deine Einladung. Ich komme sehr gern zu deiner Party am Samstag. Um 19 Uhr bin ich bei dir. Soll ich etwas mitbringen, zum Beispiel einen Salat oder einen Kuchen? Ich freue mich schon.</p>
+					<p>Bis Samstag<br>Deine Lina</p>
+				</div>
+				<div class="ru" id="b3-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая Сара,</p>
+					<p>спасибо за приглашение. Я с радостью приду на твою вечеринку в субботу. В 19 часов я буду у тебя. Мне что-нибудь принести, например салат или торт? Я уже радуюсь.</p>
+					<p>До субботы<br>твоя Лина</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b4">
+			<h2 data-i18n="b4.h">4. Спасибо, но в этот день не могу</h2>
+			<p class="task">Absage auf eine Einladung.</p>
+			<button type="button" aria-expanded="false" aria-controls="b4-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Lieber Markus,</p>
+					<p>vielen Dank für deine Einladung zum Grillen. Leider kann ich am Sonntag nicht kommen, weil ich einen Deutschkurs habe. Der Kurs geht bis 18 Uhr. Hast du am nächsten Wochenende Zeit? Dann können wir uns sehen.</p>
+					<p>Liebe Grüße<br>Dein Ivan</p>
+				</div>
+				<div class="ru" id="b4-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогой Маркус,</p>
+					<p>большое спасибо за приглашение на гриль. К сожалению, в воскресенье я не смогу прийти, потому что у меня курс немецкого. Курс идёт до 18 часов. У тебя есть время на следующих выходных? Тогда мы сможем увидеться.</p>
+					<p>С приветом<br>твой Иван</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b5">
+			<h2 data-i18n="b5.h">5. Спасибо за подарок</h2>
+			<p class="task">Dank für ein Geschenk.</p>
+			<button type="button" aria-expanded="false" aria-controls="b5-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Julia,</p>
+					<p>vielen Dank für das schöne Buch. Ich habe mich sehr gefreut. Gestern habe ich schon die ersten Seiten gelesen. Die Geschichten sind leicht und interessant. Wann sehen wir uns wieder? Ich möchte dich gern zum Kaffee einladen.</p>
+					<p>Herzliche Grüße<br>Deine Elena</p>
+				</div>
+				<div class="ru" id="b5-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая Юлия,</p>
+					<p>большое спасибо за прекрасную книгу. Я очень обрадовалась. Вчера я уже прочитала первые страницы. Рассказы лёгкие и интересные. Когда мы снова увидимся? Я хочу пригласить тебя на кофе.</p>
+					<p>Сердечный привет<br>твоя Елена</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b6">
+			<h2 data-i18n="b6.h">6. Поздравляю с новой работой</h2>
+			<p class="task">Glückwunsch zur neuen Stelle.</p>
+			<button type="button" aria-expanded="false" aria-controls="b6-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Lieber Paul,</p>
+					<p>ich habe gehört, dass du eine neue Arbeit hast. Herzlichen Glückwunsch! Das ist eine tolle Nachricht. Was machst du dort genau? Hast du am Freitagabend Zeit? Dann können wir zusammen essen und feiern.</p>
+					<p>Liebe Grüße<br>Dein Hasan</p>
+				</div>
+				<div class="ru" id="b6-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогой Пауль,</p>
+					<p>я слышал, что у тебя новая работа. Сердечно поздравляю! Это замечательная новость. Что именно ты там делаешь? У тебя есть время в пятницу вечером? Тогда мы сможем вместе поужинать и отпраздновать.</p>
+					<p>С приветом<br>твой Хасан</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b7">
+			<h2 data-i18n="b7.h">7. Ты сдал экзамен</h2>
+			<p class="task">Glückwunsch zur bestandenen Prüfung.</p>
+			<button type="button" aria-expanded="false" aria-controls="b7-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Mila,</p>
+					<p>super, du hast die Prüfung geschafft! Ich freue mich sehr für dich. Du hast so viel gelernt. Möchtest du am Sonntag mit mir essen gehen? Ich lade dich ein. Sag mir bitte, ob du Zeit hast.</p>
+					<p>Alles Gute<br>Deine Nora</p>
+				</div>
+				<div class="ru" id="b7-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая Мила,</p>
+					<p>здорово, ты сдала экзамен! Я очень за тебя рада. Ты так много училась. Хочешь в воскресенье пойти со мной поесть? Я тебя приглашаю. Напиши, пожалуйста, есть ли у тебя время.</p>
+					<p>Всего хорошего<br>твоя Нора</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b8">
+			<h2 data-i18n="b8.h">8. Куда поедем в воскресенье</h2>
+			<p class="task">Vorschlag für einen Ausflug.</p>
+			<button type="button" aria-expanded="false" aria-controls="b8-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Hallo Sven,</p>
+					<p>hast du am Sonntag Zeit? Ich möchte einen Ausflug machen. Wir können an den See fahren oder in den Zoo gehen. Ich kann mit dem Auto fahren. Was machst du lieber? Wir können um 10 Uhr starten.</p>
+					<p>Liebe Grüße<br>Dein Kerim</p>
+				</div>
+				<div class="ru" id="b8-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Привет, Свен,</p>
+					<p>у тебя есть время в воскресенье? Я хочу съездить куда-нибудь. Мы можем поехать на озеро или в зоопарк. Я могу отвезти нас на машине. Что тебе больше нравится? Можем выехать в 10 часов.</p>
+					<p>С приветом<br>твой Керим</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b9">
+			<h2 data-i18n="b9.h">9. Помоги с переездом</h2>
+			<p class="task">Bitte um Hilfe beim Umzug.</p>
+			<button type="button" aria-expanded="false" aria-controls="b9-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Petra,</p>
+					<p>am Samstag ziehe ich um. Meine neue Wohnung ist in der Gartenstraße 12. Kannst du mir ein bisschen helfen? Ich habe viele Kisten. Um 9 Uhr fangen wir an. Danach gibt es Pizza. Bitte sag mir, ob du kommen kannst.</p>
+					<p>Danke und liebe Grüße<br>Deine Aylin</p>
+				</div>
+				<div class="ru" id="b9-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая Петра,</p>
+					<p>в субботу я переезжаю. Моя новая квартира на Гартенштрассе, 12. Ты можешь мне немного помочь? У меня много коробок. Начнём в 9 часов. Потом будет пицца. Напиши, пожалуйста, сможешь ли ты прийти.</p>
+					<p>Спасибо и привет<br>твоя Айлин</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b10">
+			<h2 data-i18n="b10.h">10. Приглашение на гриль</h2>
+			<p class="task">Einladung in den Garten.</p>
+			<button type="button" aria-expanded="false" aria-controls="b10-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Lieber Felix,</p>
+					<p>am Sonntag grille ich im Garten. Es beginnt um 15 Uhr. Du musst nichts mitbringen. Ich habe Fleisch, Brot und Getränke. Deine Kinder können auch kommen. Es gibt Saft und einen Ball. Kannst du kommen?</p>
+					<p>Bis Sonntag<br>Dein Thomas</p>
+				</div>
+				<div class="ru" id="b10-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогой Феликс,</p>
+					<p>в воскресенье я жарю гриль в саду. Начало в 15 часов. Тебе ничего не нужно приносить. У меня есть мясо, хлеб и напитки. Твои дети тоже могут прийти. Будет сок и мяч. Ты сможешь прийти?</p>
+					<p>До воскресенья<br>твой Томас</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b11">
+			<h2 data-i18n="b11.h">11. Я опоздаю на курс</h2>
+			<p class="task">Nachricht an die Kursleiterin, mit „Sie“.</p>
+			<button type="button" aria-expanded="false" aria-controls="b11-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Frau Keller,</p>
+					<p>entschuldigen Sie bitte. Heute hat mein Bus Verspätung, weil es einen Unfall gegeben hat. Ich bin in etwa 20 Minuten im Kurs. Können Sie das bitte der Lehrerin sagen? Vielen Dank.</p>
+					<p>Mit freundlichen Grüßen<br>Fatima Berg</p>
+				</div>
+				<div class="ru" id="b11-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Уважаемая госпожа Келлер,</p>
+					<p>извините, пожалуйста. Сегодня мой автобус опаздывает, потому что случилась авария. Я буду на курсе примерно через 20 минут. Вы можете, пожалуйста, сказать это преподавательнице? Большое спасибо.</p>
+					<p>С дружеским приветом<br>Фатима Берг</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b12">
+			<h2 data-i18n="b12.h">12. Я приняла вашу посылку</h2>
+			<p class="task">Nachricht an die Nachbarin, mit „Sie“.</p>
+			<button type="button" aria-expanded="false" aria-controls="b12-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Frau Novak,</p>
+					<p>heute kam ein Paket für Sie. Ich habe es angenommen, weil Sie nicht zu Hause waren. Sie können es heute nach 18 Uhr bei mir abholen. Ich wohne in Wohnung 5. Passt das für Sie?</p>
+					<p>Freundliche Grüße<br>Ihre Nachbarin Claudia</p>
+				</div>
+				<div class="ru" id="b12-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Уважаемая госпожа Новак,</p>
+					<p>сегодня для вас пришла посылка. Я её приняла, потому что вас не было дома. Сегодня после 18 часов вы можете забрать её у меня. Я живу в квартире 5. Вам это подходит?</p>
+					<p>Дружеский привет<br>ваша соседка Клаудия</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b13">
+			<h2 data-i18n="b13.h">13. Я забыл ключ у вас</h2>
+			<p class="task">Bitte an den Nachbarn, mit „Sie“.</p>
+			<button type="button" aria-expanded="false" aria-controls="b13-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Lieber Herr Yilmaz,</p>
+					<p>gestern war ich bei Ihnen. Ich habe meinen Schlüssel vergessen. Er liegt vielleicht auf dem Tisch in der Küche. Sind Sie heute Abend zu Hause? Ich kann nach 19 Uhr kommen und den Schlüssel holen. Vielen Dank für Ihre Hilfe.</p>
+					<p>Mit freundlichen Grüßen<br>Alex Meier</p>
+				</div>
+				<div class="ru" id="b13-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Уважаемый господин Йилмаз,</p>
+					<p>вчера я был у вас. Я забыл свой ключ. Возможно, он лежит на столе на кухне. Вы сегодня вечером дома? Я могу прийти после 19 часов и забрать ключ. Большое спасибо за помощь.</p>
+					<p>С дружеским приветом<br>Алекс Майер</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b14">
+			<h2 data-i18n="b14.h">14. Хочу записаться на курс</h2>
+			<p class="task">E-Mail an eine Sprachschule, mit „Sie“.</p>
+			<button type="button" aria-expanded="false" aria-controls="b14-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sehr geehrte Damen und Herren,</p>
+					<p>ich möchte mich für einen Deutschkurs am Abend anmelden. Ich arbeite tagsüber und habe ab 18 Uhr Zeit. Wann beginnt der nächste Kurs? Wie viel kostet er im Monat? Bitte schreiben Sie mir die Informationen.</p>
+					<p>Mit freundlichen Grüßen<br>Samira Haddad</p>
+				</div>
+				<div class="ru" id="b14-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Уважаемые дамы и господа,</p>
+					<p>я хочу записаться на вечерний курс немецкого. Днём я работаю, и время у меня есть с 18 часов. Когда начинается следующий курс? Сколько он стоит в месяц? Пожалуйста, напишите мне эту информацию.</p>
+					<p>С дружеским приветом<br>Самира Хаддад</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b15">
+			<h2 data-i18n="b15.h">15. Не работает отопление</h2>
+			<p class="task">Nachricht an die Vermieterin, mit „Sie“.</p>
+			<button type="button" aria-expanded="false" aria-controls="b15-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sehr geehrte Frau Lehmann,</p>
+					<p>seit gestern Abend funktioniert die Heizung in meiner Wohnung nicht. In der Wohnung ist es sehr kalt. Können Sie bitte jemanden schicken? Ich bin morgen Vormittag bis 12 Uhr zu Hause. Vielen Dank.</p>
+					<p>Mit freundlichen Grüßen<br>Denis Kowalski<br>Wohnung 3, Bergstraße 8</p>
+				</div>
+				<div class="ru" id="b15-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Уважаемая госпожа Леман,</p>
+					<p>со вчерашнего вечера отопление в моей квартире не работает. В квартире очень холодно. Вы можете, пожалуйста, кого-нибудь прислать? Завтра до 12 часов я буду дома. Большое спасибо.</p>
+					<p>С дружеским приветом<br>Денис Ковальски<br>квартира 3, Бергштрассе, 8</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b16">
+			<h2 data-i18n="b16.h">16. Привет из отпуска</h2>
+			<p class="task">Grüße und ein Treffen danach.</p>
+			<button type="button" aria-expanded="false" aria-controls="b16-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Ines,</p>
+					<p>viele Grüße aus dem Urlaub! Das Wetter ist schön und das Meer ist warm. Ich schwimme jeden Tag. Am Sonntag komme ich zurück. Hast du am Montag Zeit für einen Kaffee? Ich möchte dir Fotos zeigen.</p>
+					<p>Bis bald<br>Deine Rita</p>
+				</div>
+				<div class="ru" id="b16-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая Инес,</p>
+					<p>большой привет из отпуска! Погода хорошая, и море тёплое. Я плаваю каждый день. В воскресенье я возвращаюсь. У тебя есть время на кофе в понедельник? Я хочу показать тебе фотографии.</p>
+					<p>До скорого<br>твоя Рита</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b17">
+			<h2 data-i18n="b17.h">17. Давай приготовим ужин</h2>
+			<p class="task">Vorschlag für einen gemeinsamen Abend.</p>
+			<button type="button" aria-expanded="false" aria-controls="b17-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Hallo Ben,</p>
+					<p>hast du am Freitagabend Zeit? Ich möchte kochen. Ich mache Nudeln mit Gemüse. Kannst du einen Salat mitbringen? Komm bitte um 19 Uhr zu mir. Meine Adresse kennst du ja. Ich freue mich.</p>
+					<p>Liebe Grüße<br>Dein Paolo</p>
+				</div>
+				<div class="ru" id="b17-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Привет, Бен,</p>
+					<p>у тебя есть время в пятницу вечером? Я хочу готовить. Я сделаю лапшу с овощами. Ты можешь принести салат? Приходи, пожалуйста, ко мне в 19 часов. Мой адрес ты знаешь. Я буду рад.</p>
+					<p>С приветом<br>твой Паоло</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b18">
+			<h2 data-i18n="b18.h">18. Можно взять твою книгу</h2>
+			<p class="task">Bitte, etwas auszuleihen.</p>
+			<button type="button" aria-expanded="false" aria-controls="b18-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Hanna,</p>
+					<p>kann ich bitte dein Deutschbuch ausleihen? Am nächsten Dienstag schreiben wir einen Test und ich möchte üben. Ich gebe dir das Buch am Montag zurück. Ist das in Ordnung für dich? Danke schön.</p>
+					<p>Liebe Grüße<br>Deine Sophie</p>
+				</div>
+				<div class="ru" id="b18-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая Ханна,</p>
+					<p>можно мне, пожалуйста, взять твою книгу по немецкому? В следующий вторник мы пишем тест, и я хочу позаниматься. В понедельник я верну тебе книгу. Тебе это подходит? Большое спасибо.</p>
+					<p>С приветом<br>твоя Софи</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b19">
+			<h2 data-i18n="b19.h">19. Пойди со мной к врачу</h2>
+			<p class="task">Bitte um Hilfe beim Arzttermin.</p>
+			<button type="button" aria-expanded="false" aria-controls="b19-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Lieber Yusuf,</p>
+					<p>am Donnerstag um 10 Uhr habe ich einen Termin beim Arzt. Mein Deutsch ist noch nicht so gut. Kannst du bitte mitkommen und mir helfen? Der Arzt ist in der Hauptstraße 5. Wir können uns um 9:40 Uhr vor der Praxis treffen.</p>
+					<p>Danke dir<br>Dein Farid</p>
+				</div>
+				<div class="ru" id="b19-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогой Юсуф,</p>
+					<p>в четверг в 10 часов у меня приём у врача. Мой немецкий ещё не очень хороший. Ты можешь, пожалуйста, пойти со мной и помочь мне? Врач на Хауптштрассе, 5. Мы можем встретиться в 9:40 перед кабинетом.</p>
+					<p>Спасибо тебе<br>твой Фарид</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="b20">
+			<h2 data-i18n="b20.h">20. Поздравляю с новой квартирой</h2>
+			<p class="task">Glückwunsch und Besuch.</p>
+			<button type="button" aria-expanded="false" aria-controls="b20-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Christina,</p>
+					<p>herzlichen Glückwunsch zu deiner neuen Wohnung! Ich habe das Foto gesehen. Sie ist hell und schön. Wann kann ich dich besuchen? Ich bringe Blumen mit. Am Samstagnachmittag habe ich Zeit.</p>
+					<p>Liebe Grüße<br>Deine Nadja</p>
+				</div>
+				<div class="ru" id="b20-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая Кристина,</p>
+					<p>сердечно поздравляю с новой квартирой! Я видела фотографию. Она светлая и красивая. Когда я могу прийти к тебе в гости? Я принесу цветы. В субботу после обеда у меня есть время.</p>
+					<p>С приветом<br>твоя Надя</p>
+				</div>
+			</div>
+		</article>
+	</main>
+	<script>
+		document.querySelectorAll('.letter button').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var card = btn.closest('.letter');
+				var open = card.classList.toggle('open');
+				card.querySelector('.ru').hidden = !open;
+				btn.textContent = open ? tr('hide') : tr('show');
+				btn.setAttribute('aria-expanded', String(open));
+			});
+		});
+	</script>
+</body>
+</html>

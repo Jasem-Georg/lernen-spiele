@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../css/portal.css">
+	<title data-i18n="gym.h">5-й класс</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+
+	<main class="wrap">
+		<p class="crumb"><a href="../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><span data-i18n="crumb.gym">5-й класс</span></p>
+		<h1 data-i18n="gym.h">5-й класс</h1>
+		<p class="lead" data-i18n="gym.lead">Гимназия, Бавария.</p>
+		<nav class="cards">
+			<a class="card learn" href="mathe/index.html"><span class="kicker" data-i18n="gym.math.k">На немецком</span><span class="title" data-i18n="gym.math.t">Mathe-Trainer</span><span class="text" data-i18n="gym.math.d">Модуль и степени</span></a>
+			<a class="card learn" href="teilbarkeit.html"><span class="kicker" data-i18n="gym.div.k">Правила</span><span class="title" data-i18n="gym.div.t">Правила делимости</span><span class="text" data-i18n="gym.div.d">На 2, 3, 4 и 5</span></a>
+		</nav>
+	</main>
+
+</body>
+</html>

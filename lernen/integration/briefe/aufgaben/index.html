@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../../css/portal.css">
+	<title data-i18n="tasks.h">Задания к письмам</title>
+	<style>
+		.letter {
+			margin: 0 0 16px;
+			padding: 16px 16px 18px;
+			background: var(--card);
+			border: 1px solid var(--line);
+			border-radius: 16px;
+			box-shadow: var(--shadow);
+		}
+		.letter h2 {
+			margin: 0 0 4px;
+			font-family: var(--serif);
+			font-size: 1.35rem;
+			font-weight: 600;
+		}
+		.task {
+			margin: 0 0 12px;
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+		.letter button {
+			font: inherit;
+			font-size: 0.95rem;
+			margin: 0 0 14px;
+			padding: 6px 14px;
+			color: var(--ink);
+			background: transparent;
+			border: 1px solid var(--line);
+			border-radius: 999px;
+			cursor: pointer;
+		}
+		.letter button:hover { background: #2c2823; }
+		.letter button:focus-visible {
+			outline: 3px solid var(--link);
+			outline-offset: 3px;
+		}
+		.letter button[aria-expanded="true"] {
+			color: var(--link);
+			border-color: var(--link);
+		}
+		.letter.open .pair {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 18px;
+			align-items: start;
+		}
+		.lang {
+			display: none;
+			margin: 0 0 8px;
+			color: var(--link);
+			font-size: 0.78rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+		}
+		.letter.open .lang { display: block; }
+		.de p, .ru p { margin: 0 0 0.7em; }
+		.de ul, .ru ul { margin: 0.2em 0 0.8em; padding-left: 1.2rem; }
+		.de li, .ru li { margin: 0.28em 0; }
+		.de p:last-child, .ru p:last-child,
+		.de ul:last-child, .ru ul:last-child { margin-bottom: 0; }
+		.ru {
+			padding: 12px 14px;
+			background: #2c261c;
+			border-radius: 12px;
+		}
+		@media (max-width: 640px) {
+			.letter.open .pair { grid-template-columns: 1fr; }
+		}
+	</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+	<main class="wrap wide">
+		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.letters">Написание писем</a><span aria-hidden="true">/</span><span data-i18n="crumb.tasks">Задания</span></p>
+		<h1 data-i18n="tasks.h">Задания</h1>
+		<p class="lead" data-i18n="tasks.lead">Здесь только условие: кому писать и что обязательно сказать. Письмо пишешь сам, около 40–60 слов. Кнопка «Перевод» ставит задание слева, а русский текст справа. На телефоне перевод идёт под заданием.</p>
+
+		<article class="letter" id="z1">
+			<h2 data-i18n="z1.h">1. Кино в пятницу</h2>
+			<p class="task">E-Mail an einen Freund. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z1-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihren Freund Karim. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie möchten am Freitag ins Kino gehen.</li>
+						<li>Der Film beginnt um 19:30 Uhr.</li>
+						<li>Sie treffen sich um 19 Uhr vor dem Kino.</li>
+						<li>Fragen Sie, ob Karim Zeit hat.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z1-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо другу Кариму. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Вы хотите пойти в кино в пятницу.</li>
+						<li>Фильм начинается в 19:30.</li>
+						<li>Вы встречаетесь в 19 часов перед кинотеатром.</li>
+						<li>Спросите, есть ли у Карима время.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z2">
+			<h2 data-i18n="z2.h">2. Кто присмотрит за кошкой</h2>
+			<p class="task">E-Mail an eine Freundin. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z2-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihre Freundin Nora. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie fahren am Wochenende zu Ihrer Schwester.</li>
+						<li>Ihre Katze Mimi bleibt allein zu Hause.</li>
+						<li>Nora hat den Schlüssel schon. Sie soll Futter geben.</li>
+						<li>Fragen Sie, ob Nora am Samstagmorgen kommen kann.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z2-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо подруге Норе. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>На выходных вы едете к сестре.</li>
+						<li>Ваша кошка Мими остаётся дома одна.</li>
+						<li>Ключ у Норы уже есть. Она должна дать корм.</li>
+						<li>Спросите, сможет ли Нора прийти в субботу утром.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z3">
+			<h2 data-i18n="z3.h">3. Спасибо за ужин</h2>
+			<p class="task">E-Mail an eine Freundin. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z3-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihre Freundin Ines. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie waren gestern bei Ines zum Essen.</li>
+						<li>Das Essen war sehr lecker. Sie sagen danke.</li>
+						<li>Sie möchten Ines auch einladen.</li>
+						<li>Fragen Sie, ob Ines am Sonntag Zeit hat.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z3-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо подруге Инес. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Вчера вы были у Инес на ужине.</li>
+						<li>Еда была очень вкусной. Поблагодарите.</li>
+						<li>Вы тоже хотите пригласить Инес.</li>
+						<li>Спросите, есть ли у Инес время в воскресенье.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z4">
+			<h2 data-i18n="z4.h">4. Поезд опаздывает</h2>
+			<p class="task">Nachricht an einen Freund am Bahnhof. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z4-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine Nachricht an Ihren Freund Sven. Er wartet am Bahnhof. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie kommen später.</li>
+						<li>Der Zug hat 30 Minuten Verspätung.</li>
+						<li>Sie sind gegen 16:30 Uhr da.</li>
+						<li>Fragen Sie, wo Sven auf Sie wartet.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z4-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете сообщение другу Свену. Он ждёт на вокзале. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Вы приедете позже.</li>
+						<li>Поезд опаздывает на 30 минут.</li>
+						<li>Вы будете примерно в 16:30.</li>
+						<li>Спросите, где Свен вас ждёт.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z5">
+			<h2 data-i18n="z5.h">5. Запись в спортклуб</h2>
+			<p class="task">E-Mail an einen Verein. Sie.</p>
+			<button type="button" aria-expanded="false" aria-controls="z5-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an den Sportverein Aktiv. Benutzen Sie „Sie“. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie möchten schwimmen lernen.</li>
+						<li>Sie arbeiten tagsüber und haben erst nach 18 Uhr Zeit.</li>
+						<li>Fragen Sie, wann der nächste Kurs beginnt.</li>
+						<li>Fragen Sie, wie viel der Kurs im Monat kostet.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z5-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо в спортклуб «Актив». Обращайтесь на «вы». Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Вы хотите научиться плавать.</li>
+						<li>Днём вы работаете, время есть только после 18 часов.</li>
+						<li>Спросите, когда начинается следующий курс.</li>
+						<li>Спросите, сколько курс стоит в месяц.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z6">
+			<h2 data-i18n="z6.h">6. Просьба сделать тише</h2>
+			<p class="task">Nachricht an den Nachbarn. Sie.</p>
+			<button type="button" aria-expanded="false" aria-controls="z6-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine Nachricht an Ihren Nachbarn Herrn Berger. Benutzen Sie „Sie“. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Gestern Abend war die Musik sehr laut.</li>
+						<li>Ihr Kind konnte nicht schlafen.</li>
+						<li>Bitten Sie, nach 22 Uhr leiser zu sein.</li>
+						<li>Sagen Sie trotzdem danke und bleiben Sie höflich.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z6-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете записку соседу, господину Бергеру. Обращайтесь на «вы». Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Вчера вечером музыка была очень громкой.</li>
+						<li>Ваш ребёнок не мог уснуть.</li>
+						<li>Попросите после 22 часов делать тише.</li>
+						<li>Всё равно поблагодарите и останьтесь вежливы.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z7">
+			<h2 data-i18n="z7.h">7. У подруги болеет сын</h2>
+			<p class="task">E-Mail an eine Freundin. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z7-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihre Freundin Aylin. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie haben gehört, dass ihr Sohn krank ist.</li>
+						<li>Sie wünschen gute Besserung.</li>
+						<li>Sie können heute Medizin aus der Apotheke bringen.</li>
+						<li>Fragen Sie, was das Kind braucht.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z7-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо подруге Айлин. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Вы слышали, что её сын болеет.</li>
+						<li>Пожелайте скорейшего выздоровления.</li>
+						<li>Сегодня вы можете принести лекарство из аптеки.</li>
+						<li>Спросите, что нужно ребёнку.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z8">
+			<h2 data-i18n="z8.h">8. Пикник у озера</h2>
+			<p class="task">E-Mail an einen Freund. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z8-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihren Freund Luca. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Am Samstag möchten Sie picknicken.</li>
+						<li>Der Park am See ist schön. Beginn ist um 12 Uhr.</li>
+						<li>Sie bringen Brot und Saft mit.</li>
+						<li>Fragen Sie, was Luca mitbringen kann.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z8-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо другу Луке. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>В субботу вы хотите устроить пикник.</li>
+						<li>Парк у озера красивый. Начало в 12 часов.</li>
+						<li>Вы принесёте хлеб и сок.</li>
+						<li>Спросите, что может принести Лука.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z9">
+			<h2 data-i18n="z9.h">9. Попросить рецепт</h2>
+			<p class="task">E-Mail an eine Freundin. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z9-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihre Freundin Julia. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Der Kuchen gestern war sehr gut.</li>
+						<li>Sie möchten das Rezept haben.</li>
+						<li>Am Sonntag backen Sie für Ihre Familie.</li>
+						<li>Fragen Sie, ob Julia kurz anrufen kann.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z9-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо подруге Юлии. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Вчерашний торт был очень вкусным.</li>
+						<li>Вы хотите получить рецепт.</li>
+						<li>В воскресенье вы печёте для семьи.</li>
+						<li>Спросите, может ли Юлия ненадолго позвонить.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z10">
+			<h2 data-i18n="z10.h">10. Завтра не выйду на работу</h2>
+			<p class="task">E-Mail an die Chefin. Sie.</p>
+			<button type="button" aria-expanded="false" aria-controls="z10-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihre Chefin Frau Hartmann. Benutzen Sie „Sie“. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie können morgen nicht arbeiten.</li>
+						<li>Sie sind krank und gehen zum Arzt.</li>
+						<li>Am Mittwoch kommen Sie wieder.</li>
+						<li>Sie entschuldigen sich.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z10-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо начальнице, госпоже Хартман. Обращайтесь на «вы». Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Завтра вы не можете работать.</li>
+						<li>Вы болеете и идёте к врачу.</li>
+						<li>В среду вы снова выйдете.</li>
+						<li>Извинитесь.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z11">
+			<h2 data-i18n="z11.h">11. Стиральная машина стоит</h2>
+			<p class="task">E-Mail an die Vermieterin. Sie.</p>
+			<button type="button" aria-expanded="false" aria-controls="z11-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihre Vermieterin Frau König. Benutzen Sie „Sie“. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Die Waschmaschine funktioniert nicht.</li>
+						<li>Seit Montag dreht sie sich nicht mehr.</li>
+						<li>Die nasse Wäsche liegt noch in der Maschine.</li>
+						<li>Fragen Sie, wann jemand kommen kann. Sie sind vormittags zu Hause.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z11-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо хозяйке квартиры, госпоже Кёниг. Обращайтесь на «вы». Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Стиральная машина не работает.</li>
+						<li>С понедельника она больше не крутится.</li>
+						<li>Мокрое бельё всё ещё лежит в машине.</li>
+						<li>Спросите, когда кто-нибудь может прийти. До обеда вы дома.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z12">
+			<h2 data-i18n="z12.h">12. Отдам диван</h2>
+			<p class="task">E-Mail an einen Freund. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z12-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihren Freund Hasan. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie haben ein altes Sofa und brauchen es nicht mehr.</li>
+						<li>Das Sofa ist grau und noch gut.</li>
+						<li>Hasan kann es am Samstag abholen.</li>
+						<li>Fragen Sie, ob er ein großes Auto hat.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z12-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо другу Хасану. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>У вас есть старый диван, и он вам больше не нужен.</li>
+						<li>Диван серый и ещё хороший.</li>
+						<li>Хасан может забрать его в субботу.</li>
+						<li>Спросите, есть ли у него большая машина.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z13">
+			<h2 data-i18n="z13.h">13. Учить немецкий вместе</h2>
+			<p class="task">E-Mail an eine Freundin. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z13-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihre Freundin Mila. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie möchten zusammen Deutsch üben.</li>
+						<li>Mittwochabend ist gut für Sie.</li>
+						<li>Sie können in die Bibliothek gehen.</li>
+						<li>Fragen Sie, welches Buch Mila benutzt.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z13-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо подруге Миле. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Вы хотите вместе заниматься немецким.</li>
+						<li>Вам удобен вечер среды.</li>
+						<li>Можно пойти в библиотеку.</li>
+						<li>Спросите, какой книгой пользуется Мила.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z14">
+			<h2 data-i18n="z14.h">14. Спасибо за курс</h2>
+			<p class="task">E-Mail an die Lehrerin. Sie.</p>
+			<button type="button" aria-expanded="false" aria-controls="z14-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihre Lehrerin Frau Berg. Benutzen Sie „Sie“. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Der Deutschkurs ist zu Ende.</li>
+						<li>Sie haben viel gelernt, zum Beispiel Briefe schreiben.</li>
+						<li>Die Stunden waren interessant.</li>
+						<li>Sie wünschen Frau Berg alles Gute.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z14-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо преподавательнице, госпоже Берг. Обращайтесь на «вы». Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Курс немецкого закончился.</li>
+						<li>Вы многому научились, например писать письма.</li>
+						<li>Занятия были интересными.</li>
+						<li>Пожелайте госпоже Берг всего хорошего.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z15">
+			<h2 data-i18n="z15.h">15. Чей велосипед во дворе</h2>
+			<p class="task">Nachricht an die Nachbarin. Sie.</p>
+			<button type="button" aria-expanded="false" aria-controls="z15-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine Nachricht an Ihre Nachbarin Frau Novak. Benutzen Sie „Sie“. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Im Hof steht ein blaues Fahrrad.</li>
+						<li>Es steht seit zwei Tagen dort.</li>
+						<li>Fragen Sie, ob das Fahrrad ihr gehört.</li>
+						<li>Sie wohnen in Wohnung 5 und sind abends zu Hause.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z15-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете записку соседке, госпоже Новак. Обращайтесь на «вы». Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Во дворе стоит синий велосипед.</li>
+						<li>Он стоит там уже два дня.</li>
+						<li>Спросите, её ли это велосипед.</li>
+						<li>Вы живёте в квартире 5 и по вечерам бываете дома.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z16">
+			<h2 data-i18n="z16.h">16. Билеты на футбол</h2>
+			<p class="task">E-Mail an einen Freund. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z16-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihren Freund Tim. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Am Samstag ist ein Fußballspiel.</li>
+						<li>Sie haben schon zwei Karten.</li>
+						<li>Das Spiel beginnt um 15:30 Uhr. Treffpunkt ist am Eingang.</li>
+						<li>Fragen Sie, ob Tim mit dem Bus kommt.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z16-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо другу Тиму. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>В субботу футбольный матч.</li>
+						<li>У вас уже есть два билета.</li>
+						<li>Игра начинается в 15:30. Встреча у входа.</li>
+						<li>Спросите, приедет ли Тим на автобусе.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z17">
+			<h2 data-i18n="z17.h">17. Тандем переносится</h2>
+			<p class="task">E-Mail an den Tandempartner. Du.</p>
+			<button type="button" aria-expanded="false" aria-controls="z17-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an Ihren Tandempartner Paul. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie können am Dienstag nicht zum Tandem kommen.</li>
+						<li>Sie müssen länger arbeiten.</li>
+						<li>Sie schlagen Donnerstag um 18 Uhr vor.</li>
+						<li>Fragen Sie, ob das für Paul passt.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z17-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо партнёру по тандему Паулю. Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Во вторник вы не можете прийти на тандем.</li>
+						<li>Вам нужно дольше работать.</li>
+						<li>Вы предлагаете четверг в 18 часов.</li>
+						<li>Спросите, подходит ли это Паулю.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="z18">
+			<h2 data-i18n="z18.h">18. В кафе потерян кошелёк</h2>
+			<p class="task">E-Mail an das Café. Sie.</p>
+			<button type="button" aria-expanded="false" aria-controls="z18-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sie schreiben eine E-Mail an das Café Sonne. Benutzen Sie „Sie“. Schreiben Sie etwas zu jedem Punkt.</p>
+					<ul>
+						<li>Sie waren gestern Nachmittag im Café.</li>
+						<li>Sie haben eine schwarze Geldbörse verloren.</li>
+						<li>Darin sind Ihre Karte und ein Foto Ihrer Familie.</li>
+						<li>Bitten Sie um eine Antwort auf diese E-Mail.</li>
+					</ul>
+				</div>
+				<div class="ru" id="z18-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Вы пишете письмо в кафе «Зонне». Обращайтесь на «вы». Напишите что-нибудь по каждому пункту.</p>
+					<ul>
+						<li>Вчера после обеда вы были в кафе.</li>
+						<li>Вы потеряли чёрный кошелёк.</li>
+						<li>В нём ваша карта и фотография семьи.</li>
+						<li>Попросите ответить на это письмо.</li>
+					</ul>
+				</div>
+			</div>
+		</article>
+	</main>
+	<script>
+		document.querySelectorAll('.letter button').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var card = btn.closest('.letter');
+				var open = card.classList.toggle('open');
+				card.querySelector('.ru').hidden = !open;
+				btn.textContent = open ? tr('hide') : tr('show');
+				btn.setAttribute('aria-expanded', String(open));
+			});
+		});
+	</script>
+</body>
+</html>

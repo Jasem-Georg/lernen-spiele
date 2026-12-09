@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css">
+	<title data-i18n="tr.h">Разделяемые глаголы</title>
+	<style>
+.formula{margin:12px 0 4px;padding:12px 14px;background:#2c261c;border-radius:12px}
+.formula p{margin:0 0 6px}.formula p:last-child{margin-bottom:0}
+.exs{margin:8px 0 28px}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:start;margin:0 0 8px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ex p{margin:0}
+.ex .gloss{color:var(--muted);padding-left:14px;border-left:1px solid rgba(183,174,163,.35)}
+.ex b{color:var(--link);font-weight:650}
+.inf{display:block;margin-bottom:2px;color:var(--muted);font-size:.78rem;letter-spacing:.03em}
+@media (max-width:640px){.ex{grid-template-columns:1fr}.ex .gloss{padding-left:0;padding-top:8px;border-left:0;border-top:1px solid rgba(183,174,163,.35)}}
+html[lang="de"] .ex{grid-template-columns:1fr}
+</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+
+	<main class="wrap sheet">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><span data-i18n="crumb.split">Разделяемые глаголы</span></p>
+		<h1 data-i18n="tr.h">Разделяемые глаголы</h1>
+		<p class="lead" data-i18n="tr.lead">Trennbare Verben.</p>
+		<section class="rule">
+			<h2 data-i18n="tr.short">Коротко</h2>
+			<p data-i18n="tr.p1" data-i18n-html>В словаре приставка приклеена.</p>
+			<div class="formula" lang="de"><p>Ich <b>stehe</b> um sieben <b>auf</b>.</p><p><b>Kommst</b> du <b>mit</b>?</p></div>
+			<p data-i18n="tr.p2" data-i18n-html>Вопрос и приказ.</p>
+			<p data-i18n="tr.p3" data-i18n-html>В Perfekt.</p>
+			<p data-i18n="tr.p4" data-i18n-html>Восемь приставок.</p>
+		</section>
+		<h2 data-i18n="tr.h1">Приставка в конце</h2>
+		<div class="exs">
+			<article class="ex"><p class="de" lang="de"><span class="inf">aufstehen</span>Ich <b>stehe</b> um sieben <b>auf</b>.</p><p class="gloss" data-g="sv1"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">anfangen</span>Der Film <b>fängt</b> um acht <b>an</b>.</p><p class="gloss" data-g="sv2"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">anrufen</span>Ich <b>rufe</b> meine Mutter <b>an</b>.</p><p class="gloss" data-g="sv3"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ankommen</span>Wir <b>kommen</b> um zehn <b>an</b>.</p><p class="gloss" data-g="sv4"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">anziehen</span>Ich <b>ziehe</b> die Jacke <b>an</b>.</p><p class="gloss" data-g="sv5"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">aufmachen</span>Er <b>macht</b> die Tür <b>auf</b>.</p><p class="gloss" data-g="sv6"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">aufhören</span>Der Kurs <b>hört</b> um acht <b>auf</b>.</p><p class="gloss" data-g="sv7"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">aufschreiben</span><b>Schreib</b> bitte die Nummer <b>auf</b>.</p><p class="gloss" data-g="sv8"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">aussehen</span>Du <b>siehst</b> müde <b>aus</b>.</p><p class="gloss" data-g="sv9"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ausfüllen</span>Sie <b>füllt</b> das Formular <b>aus</b>.</p><p class="gloss" data-g="sv10"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">aussteigen</span>Ich <b>steige</b> hier <b>aus</b>.</p><p class="gloss" data-g="sv11"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ausziehen</span>Er <b>zieht</b> die Schuhe <b>aus</b>.</p><p class="gloss" data-g="sv12"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">einkaufen</span>Ich <b>kaufe</b> nach der Arbeit <b>ein</b>.</p><p class="gloss" data-g="sv13"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">einladen</span>Ich <b>lade</b> dich zum Kaffee <b>ein</b>.</p><p class="gloss" data-g="sv14"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">einsteigen</span>Wir <b>steigen</b> in den Bus <b>ein</b>.</p><p class="gloss" data-g="sv15"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">mitkommen</span><b>Kommst</b> du <b>mit</b>?</p><p class="gloss" data-g="sv16"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">mitbringen</span><b>Bringst</b> du den Kuchen <b>mit</b>?</p><p class="gloss" data-g="sv17"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">zumachen</span>Sie <b>macht</b> das Fenster <b>zu</b>.</p><p class="gloss" data-g="sv18"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">zurückkommen</span>Er <b>kommt</b> um sechs <b>zurück</b>.</p><p class="gloss" data-g="sv19"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">fernsehen</span>Wir <b>sehen</b> abends <b>fern</b>.</p><p class="gloss" data-g="sv20"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">weggehen</span>Sie <b>geht</b> jetzt <b>weg</b>.</p><p class="gloss" data-g="sv21"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">abholen</span>Ich <b>hole</b> dich um fünf <b>ab</b>.</p><p class="gloss" data-g="sv22"></p></article>
+		</div>
+		<h2 data-i18n="tr.h2">В Perfekt не отрывается</h2>
+		<div class="exs">
+			<article class="ex"><p class="de" lang="de"><span class="inf">aufstehen</span>Ich <b>bin</b> um sieben <b>aufgestanden</b>.</p><p class="gloss" data-g="sp1"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">anrufen</span>Ich <b>habe</b> meine Mutter <b>angerufen</b>.</p><p class="gloss" data-g="sp2"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">einsteigen</span>Wir <b>sind</b> in den Bus <b>eingestiegen</b>.</p><p class="gloss" data-g="sp3"></p></article>
+		</div>
+		<h2 data-i18n="tr.h3">Не отрываются</h2>
+		<section class="rule">
+			<p data-i18n="tr.p5">Запомни восемь приставок.</p>
+			<div class="formula" lang="de"><p><b>be-</b> · <b>ge-</b> · <b>er-</b> · <b>ver-</b> · <b>zer-</b> · <b>ent-</b> · <b>emp-</b> · <b>miss-</b></p></div>
+			<p data-i18n="tr.p6" data-i18n-html>Проверка голосом.</p>
+			<p data-i18n="tr.p7" data-i18n-html>ge- в начале.</p>
+		</section>
+		<div class="exs">
+			<article class="ex"><p class="de" lang="de"><span class="inf">be-</span>Ich <b>be</b>suche meine Freunde.</p><p class="gloss" data-g="ix1"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">be-</span>Ich <b>be</b>zahle die Rechnung.</p><p class="gloss" data-g="ix2"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">be-</span>Ich <b>be</b>komme einen Brief.</p><p class="gloss" data-g="ix3"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ge-</span>Das Buch <b>ge</b>hört mir.</p><p class="gloss" data-g="ix4"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ge-</span>Das Spiel <b>ge</b>fällt mir.</p><p class="gloss" data-g="ix5"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">er-</span>Sie <b>er</b>zählt eine Geschichte.</p><p class="gloss" data-g="ix6"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">er-</span>Der Lehrer <b>er</b>klärt die Regel.</p><p class="gloss" data-g="ix7"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">er-</span>Ich <b>er</b>reiche den Bus.</p><p class="gloss" data-g="ix8"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ver-</span>Ich <b>ver</b>stehe die Frage.</p><p class="gloss" data-g="ix9"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ver-</span>Er <b>ver</b>kauft sein Auto.</p><p class="gloss" data-g="ix10"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ver-</span>Ich <b>ver</b>gesse den Namen.</p><p class="gloss" data-g="ix11"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">zer-</span>Das Glas <b>zer</b>bricht.</p><p class="gloss" data-g="ix12"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ent-</span>Ich <b>ent</b>schuldige mich.</p><p class="gloss" data-g="ix13"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">ent-</span>Sie <b>ent</b>scheidet sich für den Kurs.</p><p class="gloss" data-g="ix14"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">emp-</span>Ich <b>emp</b>fehle das Restaurant.</p><p class="gloss" data-g="ix15"></p></article>
+			<article class="ex"><p class="de" lang="de"><span class="inf">miss-</span>Ich <b>miss</b>verstehe die Frage.</p><p class="gloss" data-g="ix16"></p></article>
+		</div>
+	</main>
+
+</body>
+</html>

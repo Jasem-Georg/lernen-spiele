@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Trainer 5. Klasse: Betrag, Potenzen, Runden, Verschieben</title>
+<style>
+:root{
+  color-scheme:dark;
+  --surface-0:#141210;--surface-2:#221f1b;
+  --text-primary:#f4efe6;--text-secondary:#b7aea3;--text-muted:#8a8175;
+  --text-accent:#9ec5ef;--bg-accent:rgba(126,176,230,.16);--border-accent:#7eb0e6;
+  --text-success:#b6d98a;--bg-success:rgba(125,206,160,.16);--border-success:#7dcea0;
+  --text-danger:#f0b4b0;--bg-danger:rgba(224,160,122,.16);--border-danger:#e0a07a;
+  --border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.2);
+  --radius:8px;
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:var(--font-sans);font-size:16px;line-height:1.7}
+main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 5.5rem}
+h1{font-size:22px;font-weight:500;margin:0 0 1rem;padding-right:48px}
+button{font:inherit;font-size:15px;color:var(--text-primary);background:transparent;border:0.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 14px;cursor:pointer}
+button:hover{background:rgba(127,127,127,.08)}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:2px solid var(--border-accent);outline-offset:2px}
+input{font:inherit;font-size:16px;height:36px;padding:0 10px;color:var(--text-primary);background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:var(--radius)}
+input:focus{outline:none;border-color:var(--border-accent);box-shadow:0 0 0 2px var(--bg-accent)}
+sup{font-size:.7em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ask{position:fixed;top:12px;right:12px;z-index:5;width:36px;height:36px;padding:0;border-radius:50%;font-weight:650}
+#opts{position:fixed;left:10px;bottom:10px;z-index:5;display:flex;flex-direction:column;gap:5px;max-width:15rem;padding:7px 9px;background:rgba(34,31,27,.94);border:0.5px solid var(--border-strong);border-radius:10px;font-size:12px;line-height:1.3;color:var(--text-secondary)}
+#opts label{display:flex;align-items:flex-start;gap:6px;cursor:pointer}
+#opts input{width:14px;height:14px;margin:1px 0 0;padding:0;flex:none;box-shadow:none;accent-color:#7eb0e6}
+#shade,#stats{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.62)}
+#shade[hidden],#stats[hidden]{display:none}
+#sheet,#stats-sheet{position:relative;width:min(640px,100%);max-height:min(82vh,680px);overflow:auto;background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:12px;padding:16px 16px 20px}
+#sheet h2,#stats-sheet h2{font-size:18px;font-weight:500;margin:0 40px 4px 0}
+#sheet .grade,#stats-sheet .grade{margin:0 0 8px;color:var(--text-muted);font-size:13px}
+#sheet h3{font-size:13px;margin:14px 0 6px;color:var(--text-accent);font-weight:500}
+#sheet h3:last-of-type{margin-top:18px;padding-top:14px;border-top:1px solid rgba(183,174,163,.35)}
+#sheet p{margin:0 0 8px;font-size:15px;line-height:1.55}
+#ask-x,#stats-x{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0}
+#stat{position:fixed;right:10px;bottom:10px;z-index:5;font-size:13px;padding:6px 12px}
+#stats-body{font-size:14px;line-height:1.45}
+#stats-body .who{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#stats-body .sum{margin:0 0 10px;color:var(--text-secondary)}
+#stats-body .lvl{display:flex;align-items:center;gap:8px;margin:3px 0}
+#stats-body .lvl b{width:9.2rem;font-weight:500;flex:none}
+#stats-body .lvl em{font-style:normal;color:var(--text-secondary);width:4.2rem;text-align:right;flex:none}
+#stats-body .meter{flex:1;height:10px;min-width:4rem;border-radius:99px;background:#5a3a36;overflow:hidden}
+#stats-body .meter span{display:block;height:100%;background:var(--text-success)}
+#stats-body .sess{margin:12px 0 4px;color:var(--text-muted);font-size:12px}
+#stats-body .task{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;margin:0 0 6px}
+#stats-body .task .q{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stats-body .ok{color:var(--text-success)}
+#stats-body .bad{color:var(--text-danger)}
+#stats-body .proto p{margin:0 0 8px}
+#stats-body .proto b{display:block;color:var(--text-muted);font-size:12px;font-weight:500}
+</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+<main>
+<h1>Mathe-Trainer</h1>
+<h2 class="sr-only">Übungstrainer für die 5. Klasse: Betrag, Potenzen, Zehnerpotenzen, Runden-Grenzen und Verschiebung im Koordinatensystem, mit Stufen.</h2>
+<div id="app"></div>
+</main>
+<button type="button" id="ask" tabindex="-1" aria-label="Regel anzeigen">?</button>
+<div id="shade" hidden>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="rule-title">
+<button type="button" id="ask-x" aria-label="Schließen">×</button>
+<h2 id="rule-title"></h2>
+<p class="grade">5. Klasse</p>
+<h3>Deutsch</h3>
+<div id="rule-de"></div>
+<h3 id="rule-h-tr">Русский</h3>
+<div id="rule-ru"></div>
+</div>
+</div>
+<button type="button" id="stat" hidden tabindex="-1">Статистика</button>
+<div id="stats" hidden>
+<div id="stats-sheet" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+<button type="button" id="stats-x" aria-label="Закрыть">×</button>
+<h2 id="stats-title">Статистика</h2>
+<p class="grade">Успехи по журналу ответов</p>
+<div id="stats-body"></div>
+</div>
+</div>
+<div id="opts">
+<label><input type="checkbox" id="opt-free" tabindex="-1"> <span data-i18n="m.free">Все уровни</span></label>
+<label><input type="checkbox" id="opt-ex" tabindex="-1"> <span data-i18n="m.ex">Показывать объяснение правильного решения</span></label>
+</div>
+<script>
+
+const MT={
+ru:{who:'Wie heißt du?',name:'Как тебя зовут? Имя остаётся только в этом браузере.',start:'Начать',quick:'Уже были здесь',free:'Все уровни',ex:'Показывать объяснение правильного решения',exam:'Экзамен',task:'задание',stop:'Завершить',check:'Проверить',next:'Дальше',done:'Итог',stage:'Уровень',of:'задание',from:'из',need:'Сначала впиши целое число.',both:'Заполни оба поля числами.',pick:'Сначала выбери ответ.',lock:'Этот уровень откроется, когда предыдущий пройден без ошибок.',ok:'Верно.',bad:'Неверно. Правильно: ',mixed:'Вперемешку',rule:'По-русски',lv:['Модуль','Степени','Степени десяти','Границы округления','Сдвиг','Смесь']},
+uk:{who:'Як тебе звати?',name:'Як тебе звати? Ім’я лишається лише в цьому браузері.',start:'Почати',quick:'Уже були тут',free:'Усі рівні',ex:'Показувати пояснення правильної відповіді',exam:'Іспит',task:'завдання',stop:'Завершити',check:'Перевірити',next:'Далі',done:'Підсумок',stage:'Рівень',of:'завдання',from:'з',need:'Спочатку впиши ціле число.',both:'Заповни обидва поля числами.',pick:'Спочатку вибери відповідь.',lock:'Цей рівень відкриється, коли попередній пройдено без помилок.',ok:'Правильно.',bad:'Неправильно. Правильно: ',mixed:'Упереміш',rule:'Українською',lv:['Модуль','Степені','Степені десяти','Межі округлення','Зсув','Суміш']},
+de:{who:'Wie heißt du?',name:'Der Name bleibt nur in diesem Browser. Die Aufgaben sind auf Deutsch, wie in der Schule.',start:'Start',quick:'Schon dagewesen',free:'Alle Stufen',ex:'Erklärung der richtigen Lösung zeigen',exam:'Prüfung',task:'Aufgabe',stop:'Beenden',check:'Prüfen',next:'Weiter',done:'Auswertung',stage:'Stufe',of:'Aufgabe',from:'von',need:'Gib zuerst eine ganze Zahl ein.',both:'Fülle beide Felder mit Zahlen aus.',pick:'Wähle zuerst eine Antwort.',lock:'Diese Stufe wird frei, wenn die Stufe davor ohne Fehler geschafft ist.',ok:'Richtig.',bad:'Falsch. Richtig ist: ',mixed:'Gemischt',rule:'Deutsch',lv:['Betrag','Potenzen','Zehnerpotenzen','Runden: Grenzen','Verschieben','Gemischt']},
+ar:{who:'ما اسمك؟',name:'ما اسمك؟ الاسم يبقى في هذا المتصفح فقط. التمارين بالألمانية كما في الصف.',start:'ابدأ',quick:'كنت هنا من قبل',free:'كل المستويات',ex:'أظهر شرح الحل الصحيح',exam:'امتحان',task:'تمرين',stop:'إنهاء',check:'تحقق',next:'التالي',done:'النتيجة',stage:'مستوى',of:'تمرين',from:'من',need:'اكتب أولًا عددًا صحيحًا.',both:'املأ الخانتين بأعداد.',pick:'اختر جوابًا أولًا.',lock:'يُفتح هذا المستوى عندما يُنجز السابق بلا أخطاء.',ok:'صحيح.',bad:'خطأ. الصحيح: ',mixed:'مخلوط',rule:'بالعربية',lv:['القيمة المطلقة','الأسس','قوى العشرة','حدود التقريب','الإزاحة','خليط']}
+};
+function mt(k){const l=document.documentElement.lang;const row=MT[l]||MT.ru;return row[k]!=null?row[k]:MT.ru[k];}
+UI.ru['m.free']=MT.ru.free;UI.ru['m.ex']=MT.ru.ex;
+UI.uk['m.free']=MT.uk.free;UI.uk['m.ex']=MT.uk.ex;
+UI.de['m.free']=MT.de.free;UI.de['m.ex']=MT.de.ex;
+UI.ar['m.free']=MT.ar.free;UI.ar['m.ex']=MT.ar.ex;
+const LOCK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{for(let k=a.length-1;k>0;k--){const j=R(0,k);[a[k],a[j]]=[a[j],a[k]]}return a};
+const fm=n=>{const s=Math.abs(n)<10000?String(Math.abs(n)):Math.abs(n).toLocaleString('de-DE').replace(/\./g,' ');return(n<0?'−':'')+s};
+const P=(b,n)=>`${b}<sup>${n}</sup>`;
+const xy=p=>`(${fm(p[0])}|${fm(p[1])})`;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const inR=p=>Math.abs(p[0])<=7&&Math.abs(p[1])<=7;
+const sym=(a,b)=>a<b?'<':a>b?'>':'=';
+const prod=(b,n)=>Array(n).fill(b).join(' · ');
+const RF=['richtig','falsch'],CMP=['<','>','='];
+function dirTxt(v){const p=[];if(v[0])p.push(`${Math.abs(v[0])} nach ${v[0]>0?'rechts':'links'}`);if(v[1])p.push(`${Math.abs(v[1])} nach ${v[1]>0?'oben':'unten'}`);return p.join(' und ')}
+function grid(pts){const u=20,N=7,o=N*u+20,S=2*o;let s=`<svg viewBox="0 0 ${S} ${S}" width="${S}" style="max-width:100%;display:block;margin:4px 0 14px" role="img" aria-label="Koordinatensystem">`;
+for(let i=-N;i<=N;i++){const p=o+i*u;if(i){s+=`<line x1="${p}" y1="${o-N*u}" x2="${p}" y2="${o+N*u}" style="stroke:var(--border-strong);stroke-width:0.5"/><line x1="${o-N*u}" y1="${p}" x2="${o+N*u}" y2="${p}" style="stroke:var(--border-strong);stroke-width:0.5"/>`;s+=`<text x="${p}" y="${o+14}" text-anchor="middle" style="font-size:11px;fill:var(--text-secondary)">${fm(i)}</text><text x="${o-5}" y="${o-i*u+4}" text-anchor="end" style="font-size:11px;fill:var(--text-secondary)">${fm(i)}</text>`}}
+s+=`<line x1="${o-N*u}" y1="${o}" x2="${o+N*u}" y2="${o}" style="stroke:var(--text-secondary);stroke-width:1.2"/><line x1="${o}" y1="${o-N*u}" x2="${o}" y2="${o+N*u}" style="stroke:var(--text-secondary);stroke-width:1.2"/><text x="${o-5}" y="${o+14}" text-anchor="end" style="font-size:11px;fill:var(--text-secondary)">0</text>`;
+pts.forEach(([n,p])=>{const cx=o+p[0]*u,cy=o-p[1]*u;s+=`<circle cx="${cx}" cy="${cy}" r="4" style="fill:var(--text-accent)"/><text x="${cx+6}" y="${cy-6}" style="font-size:13px;font-weight:500;fill:var(--text-primary)">${n}</text>`});return s+'</svg>'}
+function cfg(){let A,B,C,v;do{A=[R(-3,3),R(-3,3)];B=[R(-3,3),R(-3,3)];C=[R(-3,3),R(-3,3)];v=[C[0]-A[0],C[1]-A[1]]}while(eq(A,B)||eq(B,C)||eq(A,C)||!inR(add(B,v))||!inR(add(C,v)));return{A,B,C,v}}
+
+const L=[
+{n:'Betrag',g:[
+()=>{const a=R(11,99),b=R(2,60);return{q:`Berechne: |−${a}| + |−${b}|`,t:'num',ans:a+b,ex:`|−${a}| = ${a} und |−${b}| = ${b}. Also ${a} + ${b} = ${a+b}.`}},
+()=>{const a=R(5,40),b=R(a+3,90);return{q:`Berechne: |−${a}| − |−${b}|`,t:'num',ans:a-b,ex:`|−${a}| = ${a}, |−${b}| = ${b}. ${a} − ${b} = ${fm(a-b)}. Das Ergebnis darf negativ sein.`}},
+()=>{const a=R(20,99),c=R(1,9),ok=Math.random()<.5,x=a-c+(ok?0:pick([1,-1,2])),s=x+c;return{q:`Richtig oder falsch? |−${a}| = ${x} + |−${c}|`,t:'ch',o:RF,keep:1,ans:ok?'richtig':'falsch',ex:`Links: |−${a}| = ${a}. Rechts: ${x} + ${c} = ${s}. ${a===s?'Beide Seiten sind gleich.':a+' ≠ '+s+'.'}`}},
+()=>{const K=[['|−#|',v=>v],['−#',v=>-v],['|#|',v=>v],['#',v=>v]];const m=R(5,60),m2=pick([m,m+R(1,9),Math.max(1,m-R(1,4))]);const k1=pick(K);let k2=pick(K);if(k1===k2)k2=K[(K.indexOf(k1)+1)%4];const v1=k1[1](m),v2=k2[1](m2),s=sym(v1,v2),t1=k1[0].replace('#',m),t2=k2[0].replace('#',m2);return{q:`Setze das richtige Zeichen ein: ${t1} ☐ ${t2}`,t:'ch',o:CMP,keep:1,ans:s,ex:`${t1} = ${fm(v1)} und ${t2} = ${fm(v2)}. Also ${fm(v1)} ${s} ${fm(v2)}.`}},
+()=>{const a=R(2,40);return{q:`Welche Zahlen haben den Betrag ${a}?`,t:'ch',o:[`${a} und −${a}`,`nur ${a}`,`nur −${a}`,'keine Zahl'],ans:`${a} und −${a}`,ex:`Der Betrag ist der Abstand von der 0. ${a} und −${a} sind beide ${a} Einheiten von der 0 entfernt.`}},
+()=>{let a,b;do{a=R(1000,1999);const s=String(a);b=+(s.slice(0,2)+s[3]+s[2])}while(b===a);const ok=-a>-b,mn=Math.min(a,b),mx=Math.max(a,b);return{q:`Richtig oder falsch? −${a} > −${b}`,t:'ch',o:RF,keep:1,ans:ok?'richtig':'falsch',ex:`−${mn} liegt auf der Zahlengeraden weiter rechts als −${mx}. Also ist −${mn} die größere Zahl.`}}
+]},
+{n:'Potenzen',g:[
+()=>{const[b,n]=pick([[2,R(3,10)],[3,R(2,4)],[4,R(2,3)],[5,R(2,3)],[10,R(2,6)],[R(6,9),2],[R(11,15),2]]);return{q:`Berechne: ${P(b,n)}`,t:'num',ans:b**n,ex:`${prod(b,n)} = ${fm(b**n)}`}},
+()=>{let b=R(2,6),n=R(3,5);if(b===n)n++;return{q:`Wie schreibt man ${prod(b,n)} als Potenz?`,t:'ch',o:[P(b,n),P(n,b),`${b} · ${n}`],ans:P(b,n),ex:`Die ${b} wird ${n}-mal mit sich selbst multipliziert: Basis ${b}, Exponent ${n}.`}},
+()=>{let b=R(2,9),n=R(2,5);if(b===n)n=b+1;const w=pick(['b','n','v']),val=w==='b'?b:w==='n'?n:b**n;return{q:`Bei ${P(b,n)} = ${fm(b**n)}: Wie heißt die Zahl ${fm(val)}?`,t:'ch',o:['Basis','Exponent','Potenzwert'],keep:1,ans:{b:'Basis',n:'Exponent',v:'Potenzwert'}[w],ex:`${b} ist die Basis, ${n} der Exponent, ${fm(b**n)} der Potenzwert.`}},
+()=>{let[a,m,b,n]=pick([[2,5,5,2],[2,3,3,2],[2,4,4,2],[3,4,4,3],[2,6,6,2],[10,2,2,10],[3,5,5,3],[2,10,10,2]]);if(Math.random()<.5)[a,m,b,n]=[b,n,a,m];const v1=a**m,v2=b**n;return{q:`Setze das richtige Zeichen ein: ${P(a,m)} ☐ ${P(b,n)}`,t:'ch',o:CMP,keep:1,ans:sym(v1,v2),ex:`${P(a,m)} = ${fm(v1)} und ${P(b,n)} = ${fm(v2)}.`}},
+()=>{const b=pick([2,3,10]),n=b===2?R(3,10):b===3?R(2,5):R(2,7);return{q:`${b}<sup>n</sup> = ${fm(b**n)}. Wie groß ist n?`,t:'num',ans:n,ex:`${prod(b,n)} = ${fm(b**n)}, also n = ${n}.`}},
+()=>{const b=R(2,6),n=R(2,4),ok=Math.random()<.4,v=ok?b**n:b*n;const truth=v===b**n;return{q:`Richtig oder falsch? ${P(b,n)} = ${v}`,t:'ch',o:RF,keep:1,ans:truth?'richtig':'falsch',ex:`${P(b,n)} = ${prod(b,n)} = ${b**n}. Achtung: nicht ${b} · ${n}!`}}
+]},
+{n:'Zehnerpotenzen',g:[
+()=>{const n=R(3,12);return{q:`Wie viele Nullen hat ${P(10,n)}, wenn man die Zahl ausschreibt?`,t:'num',ans:n,ex:`${P(10,n)} ist eine 1 mit ${n} Nullen${n<=9?': '+fm(10**n):''}.`}},
+()=>{const a=R(2,9),n=R(4,9);return{q:`${fm(a*10**n)} = ${a} · 10<sup>?</sup>`,t:'num',ans:n,ex:`Hinter der ${a} stehen ${n} Nullen, also ${a} · ${P(10,n)}.`}},
+()=>{const x=R(2,9),n=R(6,10),f=pick([10,100]),e=f===10?1:2,y=pick([x,x,x-1,x+1].filter(v=>v>=1&&v<=9));let L1=`${x*f} · ${P(10,n-e)}`,L2=`${y} · ${P(10,n)}`,v1=x,v2=y;if(Math.random()<.5){[L1,L2]=[L2,L1];[v1,v2]=[v2,v1]}return{q:`Setze das richtige Zeichen ein: ${L1} ☐ ${L2}`,t:'ch',o:CMP,keep:1,ans:sym(v1,v2),ex:`${x*f} · ${P(10,n-e)} = ${x} · ${P(10,n)}. Jetzt nur noch ${x} mit ${y} vergleichen.`}},
+()=>{const k=R(0,2);let ex,ans,ex2;if(k===0){const c=R(1,9)*10;ex=`${c} · ${P(10,99)}`;ans=c/10;ex2=`${c} · ${P(10,99)} = ${c/10} · 10 · ${P(10,99)} = ${c/10} · ${P(10,100)}`}else if(k===1){const e=R(1,3);ex=P(10,100+e);ans=10**e;ex2=`${P(10,100+e)} = ${P(10,e)} · ${P(10,100)} = ${10**e} · ${P(10,100)}`}else{const d=R(2,9);ex=`${d} · ${P(10,101)}`;ans=d*10;ex2=`${d} · ${P(10,101)} = ${d} · 10 · ${P(10,100)} = ${d*10} · ${P(10,100)}`}return{q:`1 Googol = ${P(10,100)}. Wie viele Googol sind ${ex}?`,t:'num',ans,ex:ex2+'.'}},
+()=>{const[nm,e]=pick([['Tausend',3],['eine Million',6],['eine Milliarde',9],['eine Billion',12],['Hunderttausend',5],['Zehn Millionen',7]]);return{q:`${nm} = 10<sup>?</sup>`,t:'num',ans:e,ex:`${nm} hat ${e} Nullen.`}},
+()=>{const z=[1,2,3,4],za=pick(z),zb=pick(z);return{q:`${fm(10**za)} · ${fm(10**zb)} = 10<sup>?</sup>`,t:'num',ans:za+zb,ex:`Nullen zählen: ${za} + ${zb} = ${za+zb}.`}}
+]},
+{n:'Runden: Grenzen',g:[
+()=>{const[big,sub,f]=pick([['kg','g',1000],['km','m',1000],['m','cm',100],['€','ct',100]]),K=R(2,90),sm=Math.random()<.5,h=f/2;return{q:`Gib den ${sm?'kleinsten':'größten'} Wert in ${sub} an, der auf ganze ${big} gerundet ${K} ${big} ergibt.`,t:'num',ans:sm?K*f-h:K*f+h-1,ex:`Ab ${fm(K*f-h)} ${sub} wird auf ${K} ${big} aufgerundet. Ab ${fm(K*f+h)} ${sub} wird schon auf ${K+1} ${big} aufgerundet.`}},
+()=>{const p=pick([2,3,4]),nm={2:'Hunderter',3:'Tausender',4:'Zehntausender'}[p],X=R(2,99)*10**p,h=5*10**(p-1),sm=Math.random()<.5;return{q:`Gib die ${sm?'kleinste':'größte'} natürliche Zahl an, die auf ${nm} gerundet ${fm(X)} ergibt.`,t:'num',ans:sm?X-h:X+h-1,ex:`Ab ${fm(X-h)} wird auf ${fm(X)} aufgerundet. Ab ${fm(X+h)} wird schon auf ${fm(X+10**p)} gerundet.`}},
+()=>{const H=R(2,23),e=Math.random()<.5;return{q:`Gib die ${e?'früheste':'späteste'} Uhrzeit an, die auf Stunden gerundet ${H} Uhr ergibt.`,t:'pair',tpl:'{0} : {1} Uhr',ans:e?[H-1,30]:[H,29],ex:`Ab ${H-1}:30 wird auf ${H} Uhr aufgerundet. Ab ${H}:30 wird schon auf ${H+1} Uhr gerundet.`}},
+()=>{const d=R(1,8),rest=String(R(0,999)).padStart(3,'0'),sm=Math.random()<.6,t=sm?R(1,10):R(0,9),T=d*1e5+t*1e4,ans=sm?[t-1,5]:[t,4];return{q:`Füge in ${d} _ _ ${rest} zwei möglichst ${sm?'kleine':'große'} Ziffern ein, sodass die Zahl auf Zehntausender gerundet ${fm(T)} ergibt.`,t:'pair',tpl:`${d} {0}{1} ${rest}`,ans,ex:sm?`Die Zahl muss mindestens ${fm(T-5000)} sein. Also ${t-1} und 5.`:`Die Zahl darf höchstens ${fm(T+4999)} sein. Also ${t} und 4.`}}
+]},
+{n:'Verschieben',g:[
+()=>{const{A,B,C,v}=cfg(),Bs=add(B,v);return{q:`A${xy(A)}, B${xy(B)}, C${xy(C)}. Das Dreieck wird so verschoben, dass A auf C liegt. Gib B′ an.`,svg:grid([['A',A],['B',B],['C',C]]),t:'pair',neg:1,tpl:'B′( {0} | {1} )',ans:Bs,ex:`Von A nach C geht es ${dirTxt(v)}. Genauso B${xy(B)} verschieben: B′${xy(Bs)}.`}},
+()=>{const{A,B,C,v}=cfg(),Cs=add(C,v);return{q:`A${xy(A)}, B${xy(B)}, C${xy(C)}. Das Dreieck wird so verschoben, dass A auf C liegt. Gib C′ an.`,svg:grid([['A',A],['B',B],['C',C]]),t:'pair',neg:1,tpl:'C′( {0} | {1} )',ans:Cs,ex:`Von A nach C geht es ${dirTxt(v)}. Genauso C${xy(C)} verschieben: C′${xy(Cs)}.`}},
+()=>{const{A,C,v}=cfg();return{q:`Eine Figur wird so verschoben, dass A${xy(A)} auf C${xy(C)} liegt. Um wie viel wird verschoben? (rechts und oben = +, links und unten = −)`,svg:grid([['A',A],['C',C]]),t:'pair',neg:1,tpl:'x: {0} &nbsp; y: {1}',ans:v,ex:`Von A nach C: ${dirTxt(v)}.`}},
+()=>{let p,v;do{p=[R(-5,5),R(-5,5)];v=[R(-5,5),R(-5,5)]}while((!v[0]&&!v[1])||!inR(add(p,v)));const ps=add(p,v);return{q:`P${xy(p)} wird ${dirTxt(v)} verschoben. Gib P′ an.`,svg:grid([['P',p]]),t:'pair',neg:1,tpl:'P′( {0} | {1} )',ans:ps,ex:`x: ${fm(p[0])} → ${fm(ps[0])}, y: ${fm(p[1])} → ${fm(ps[1])}. P′${xy(ps)}.`}},
+()=>{let A,B;do{A=[R(-4,4),R(-4,4)];B=[R(-4,4),R(-4,4)]}while(eq(A,B)||(!B[0]&&!B[1])||!inR(add(A,[-B[0],-B[1]])));const v=[-B[0],-B[1]],As=add(A,v);return{q:`A${xy(A)} und B${xy(B)}. Die Strecke wird so verschoben, dass B im Ursprung (0|0) liegt. Gib A′ an.`,svg:grid([['A',A],['B',B]]),t:'pair',neg:1,tpl:'A′( {0} | {1} )',ans:As,ex:`Von B zum Ursprung geht es ${dirTxt(v)}. Genauso A verschieben: A′${xy(As)}.`}}
+]},
+{n:'Gemischt',g:[]}
+];
+L[5].g=L.slice(0,5).flatMap((x,ti)=>x.g.map(fn=>()=>Object.assign(fn(),{topic:ti})));
+
+let lvl=0,unl=0,round=[],i=0,err=0,res=[],sel=null,done=false,free=false,showEx=false;
+let examName='',examStart='',examBegun=0,shownAt=0,endSent=false,starting=false,clockTimer=0;
+const used=new Set();
+const root=document.getElementById('app');
+function plain(html){const sup={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹','+':'⁺','-':'⁻','−':'⁻'};return String(html).replace(/<sup>(.*?)<\/sup>/g,(_,d)=>d.replace(/./g,ch=>sup[ch]||ch)).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&')}
+function reserve(text){const key=plain(text);if(used.has(key))return;used.add(key);try{const id='mathe-used:'+examName;const arr=JSON.parse(localStorage.getItem(id)||'[]');arr.push(key);localStorage.setItem(id,JSON.stringify(arr.slice(-4000)))}catch(e){}}
+function makeRound(l){const cnt=l===5?8:6;let ord=shuf(L[l].g.slice()),k=0;const out=[],seen=new Set();while(out.length<cnt){let q,fresh=false;for(let t=0;t<40;t++){q=ord[k%ord.length]();const key=plain(q.q);if(!seen.has(key)&&!used.has(key)){fresh=true;break}}if(!fresh){for(let t=0;t<40;t++){q=ord[k%ord.length]();if(!seen.has(plain(q.q)))break}}seen.add(plain(q.q));reserve(q.q);if(q.o)q.oo=q.keep?q.o:shuf(q.o.slice());out.push(q);k++;if(k%ord.length===0)ord=shuf(ord)}return out}
+const shut=j=>j>unl&&!free;
+function levelBar(){return `<div id="lvlbar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${L.map((x,j)=>`<button data-l="${j}" style="font-size:13px;padding:4px 10px;${j===lvl?'border-color:var(--border-accent);color:var(--text-accent);background:var(--bg-accent)':shut(j)?'color:var(--text-muted)':''}">${shut(j)?LOCK+' ':''}${j+1}. ${mt('lv')[j]}</button>`).join('')}</div>`}
+function head(){return levelBar()+`<div id="lk" style="font-size:13px;color:var(--text-danger);min-height:18px;margin-bottom:6px"></div>`}
+function fmtDur(ms){const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;const p=n=>String(n).padStart(2,'0');return (h?h+':':'')+p(m)+':'+p(sec)}
+function clockLine(withTask){return `<span id="clocks" style="color:var(--text-muted);font-variant-numeric:tabular-nums">${mt('exam')} <b id="clock-all">00:00</b>${withTask?' · '+mt('task')+' <b id="clock-one">00:00</b>':''}</span>`}
+function statusRow(text,withTask){return `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px;font-size:13px;color:var(--text-secondary)"><span>${text}</span>${clockLine(withTask)}<button type="button" id="stop" style="margin-left:auto;font-size:13px;padding:4px 10px">${mt('stop')}</button></div>`}
+function tickClocks(){const all=document.getElementById('clock-all'),one=document.getElementById('clock-one');if(all)all.textContent=fmtDur(Date.now()-examBegun);if(one)one.textContent=fmtDur(Date.now()-(shownAt||examBegun))}
+function startClock(){if(!clockTimer)clockTimer=setInterval(tickClocks,250);tickClocks()}
+function stopClock(){if(clockTimer){clearInterval(clockTimer);clockTimer=0}}
+function dots(){return round.map((_,k)=>`<span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle;background:${res[k]===true?'var(--text-success)':res[k]===false?'#ff4d3a':'var(--border-strong)'}"></span>`).join('')}
+const inp=(k,q)=>`<input id="a${k}" type="text" autocomplete="off" ${q.neg?'':'inputmode="numeric"'} style="width:64px;text-align:center">`;
+function show(){const q=round[i];sel=null;done=false;let a;
+if(q.t==='num')a=`<input id="a0" type="text" autocomplete="off" ${q.ans>=0?'inputmode="numeric"':''} style="width:200px">`;
+else if(q.t==='pair')a=`<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:18px">${q.tpl.replace('{0}',inp(0,q)).replace('{1}',inp(1,q))}</div>`;
+else a=`<div style="display:flex;gap:8px;flex-wrap:wrap">${q.oo.map((o,k)=>`<button type="button" data-o="${k}" style="min-width:64px;font-size:16px">${o}</button>`).join('')}</div>`;
+root.innerHTML=head()+statusRow(`${mt('stage')} ${lvl+1}: ${mt('lv')[lvl]} · ${mt('of')} ${i+1} ${mt('from')} ${round.length} &nbsp;<span id="dt">${dots()}</span>`,true)+`<form id="ans" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem"><div style="font-size:17px;line-height:1.6;margin-bottom:12px">${q.q}</div>${q.svg||''}${a}<div id="er" style="font-size:13px;color:var(--text-danger);min-height:18px;margin-top:6px"></div><div id="fb"></div><div style="margin-top:12px"><button id="go" type="submit">${mt('check')}</button></div></form>`;
+const f=root.querySelector('#a0')||root.querySelector('[data-o]');if(f)f.focus();shownAt=Date.now();tickClocks()}
+const num=s=>{s=(s||'').trim().replace(/[\s.   ]/g,'').replace(/[−–]/g,'-');return /^-?\d+$/.test(s)?parseInt(s,10):null};
+const val=id=>{const e=root.querySelector('#'+id);return e?e.value:''};
+function check(){if(done){i++;if(i<round.length)show();else end();return}
+const q=round[i],er=root.querySelector('#er');let ok;
+if(q.t==='num'){const v=num(val('a0'));if(v===null){er.textContent=mt('need');return}ok=v===q.ans}
+else if(q.t==='pair'){const v0=num(val('a0')),v1=num(val('a1'));if(v0===null||v1===null){er.textContent=mt('both');return}ok=v0===q.ans[0]&&v1===q.ans[1]}
+else{if(sel===null){er.textContent=mt('pick');return}ok=q.oo[sel]===q.ans}
+done=true;res[i]=ok;if(!ok)err++;logAnswer(q,ok);
+root.querySelectorAll('#a0,#a1').forEach(e=>e.readOnly=true);
+if(q.t==='ch')root.querySelectorAll('[data-o]').forEach(x=>{const k=+x.dataset.o,c=q.oo[k]===q.ans;if(c){x.style.borderColor='var(--border-success)';x.style.background='var(--bg-success)';x.style.color='var(--text-success)'}else if(k===sel){x.style.borderColor='var(--border-danger)';x.style.background='var(--bg-danger)';x.style.color='var(--text-danger)'}});
+paintFb();
+root.querySelector('#dt').innerHTML=dots();
+root.querySelector('#go').textContent=i<round.length-1?mt('next'):mt('done');root.querySelector('#go').focus()}
+function end(){const pass=err===0;if(pass&&lvl<L.length-1)unl=Math.max(unl,lvl+1);
+let msg,btn;
+if(pass&&lvl<L.length-1){msg=`Stufe geschafft: alle ${round.length} Aufgaben richtig. Stufe ${lvl+2} ist freigeschaltet.`;btn=`<button data-act="${lvl+1}">Weiter zu Stufe ${lvl+2}</button>`}
+else if(pass){msg='Alle Stufen geschafft, auch die gemischte Runde.';btn=`<button data-act="5">Gemischte Runde noch einmal</button>`}
+else{msg=`${round.length-err} von ${round.length} richtig. Für die nächste Stufe braucht man eine Runde ohne Fehler. Es geht mit neuen Aufgaben weiter.`;btn=`<button data-act="${lvl}">Neue Runde</button>`}
+root.innerHTML=head()+statusRow(`${mt('stage')} ${lvl+1}: ${mt('lv')[lvl]} &nbsp;${dots()}`,false)+`<div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem"><div style="font-size:17px;line-height:1.6;margin-bottom:12px;color:var(--text-${pass?'success':'primary'})">${msg}</div>${btn}</div>`;
+const b=root.querySelector('[data-act]');if(b)b.focus();tickClocks()}
+function start(l){lvl=l;round=makeRound(l);i=0;err=0;res=[];show()}
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='stop'){finishExam();return}
+if(b.dataset.name){beginExam(b.dataset.name);return}
+if(b.dataset.l!==undefined){const j=+b.dataset.l;if(shut(j)){root.querySelector('#lk').textContent=mt('lock');return}start(j);return}
+if(b.dataset.o!==undefined){if(done)return;sel=+b.dataset.o;root.querySelectorAll('[data-o]').forEach(x=>{const s=+x.dataset.o===sel;x.style.borderColor=s?'var(--border-accent)':'';x.style.background=s?'var(--bg-accent)':'';x.style.color=s?'var(--text-accent)':''});root.querySelector('#er').textContent='';return}
+if(b.dataset.act!==undefined)start(+b.dataset.act)});
+root.addEventListener('submit',e=>{if(e.target.id!=='ans')return;e.preventDefault();check()});
+root.addEventListener('input',()=>{const er=root.querySelector('#er');if(er)er.textContent=''});
+let examFocus=null;
+root.addEventListener('focusin',e=>{examFocus=e.target});
+function stops(){return [...root.querySelectorAll('button, input')].filter(el=>!el.disabled)}
+function moveCycle(back){const list=stops();if(!list.length)return;const idx=list.indexOf(document.activeElement);if(idx<0){list[back?list.length-1:0].focus();return}list[(idx+(back?-1:1)+list.length)%list.length].focus()}
+function moveArrow(key){const list=stops();const cur=document.activeElement;if(!list.includes(cur)){if(list[0])list[0].focus();return true}if(cur.matches('input')&&(key==='ArrowLeft'||key==='ArrowRight')){const a=cur.selectionStart,b=cur.selectionEnd;if(a==null||a!==b)return false;if(key==='ArrowLeft'&&a>0)return false;if(key==='ArrowRight'&&a<cur.value.length)return false}const rows=[];list.forEach(el=>{const t=el.getBoundingClientRect().top;let row=rows.find(r=>Math.abs(r.top-t)<16);if(!row){row={top:t,items:[]};rows.push(row)}row.items.push(el)});rows.sort((a,b)=>a.top-b.top);rows.forEach(r=>r.items.sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left));const ri=rows.findIndex(r=>r.items.includes(cur));if(key==='ArrowLeft'||key==='ArrowRight'){const row=rows[ri].items,i=row.indexOf(cur);row[(i+(key==='ArrowRight'?1:-1)+row.length)%row.length].focus();return true}const nxt=rows[(ri+(key==='ArrowDown'?1:-1)+rows.length)%rows.length];const cx=cur.getBoundingClientRect().left+cur.getBoundingClientRect().width/2;nxt.items.slice().sort((a,b)=>{const da=a.getBoundingClientRect(),db=b.getBoundingClientRect();return Math.abs(da.left+da.width/2-cx)-Math.abs(db.left+db.width/2-cx)})[0].focus();return true}
+function paintFb(){const q=round[i];if(!q||res[i]==null)return;const ok=res[i]===true;const sol=q.t==='num'?fm(q.ans):q.t==='pair'?q.tpl.replace('{0}',fm(q.ans[0])).replace('{1}',String(q.ans[1]).length===1&&q.tpl.includes('Uhr')?'0'+q.ans[1]:fm(q.ans[1])):q.ans;const fb=root.querySelector('#fb');if(!fb)return;const line=showEx?(ok?mt('ok'):mt('bad')+sol)+'<br>'+q.ex:(ok?mt('ok'):mt('bad').replace(/:?\s*$/,'.'));fb.innerHTML=`<div style="margin-top:10px;padding:10px 12px;border-radius:var(--radius);background:var(--bg-${ok?'success':'danger'});color:var(--text-${ok?'success':'danger'});font-size:15px;line-height:1.6"><span style="font-weight:500">${line}</span></div>`}
+const RULES=[
+{name:'Betrag',de:'<p>Der Betrag |a| ist der Abstand der Zahl a von 0. Er ist nie negativ.</p><p>|−7| = 7, weil −7 genau 7 Schritte von 0 entfernt ist. |−3| + |−5| = 3 + 5 = 8.</p><p>Von zwei negativen Zahlen ist die näher an 0 die größere: −5 &gt; −12.</p><p>Den Betrag 4 haben die Zahlen 4 und −4.</p>',ru:'<p>Модуль |a| — это расстояние от числа до нуля. Он не бывает отрицательным.</p><p>|−7| = 7, потому что −7 стоит в 7 шагах от нуля. |−3| + |−5| = 3 + 5 = 8.</p><p>Из двух отрицательных больше то, что ближе к нулю: −5 &gt; −12.</p><p>Модуль 4 имеют числа 4 и −4.</p>',uk:'<p>Модуль |a| — це відстань від числа до нуля. Він не буває від’ємним.</p><p>|−7| = 7, бо −7 стоїть за 7 кроків від нуля. |−3| + |−5| = 3 + 5 = 8.</p><p>З двох від’ємних більше те, що ближче до нуля: −5 &gt; −12.</p><p>Модуль 4 мають числа 4 і −4.</p>',ar:'<p>القيمة المطلقة |a| هي المسافة من العدد إلى الصفر. لا تكون سالبة.</p><p>|−7| = 7 لأن −7 يبعد 7 خطوات عن الصفر. |−3| + |−5| = 3 + 5 = 8.</p><p>من عددين سالبين الأكبر هو الأقرب إلى الصفر: −5 &gt; −12.</p><p>العددان 4 و−4 قيمتهما المطلقة 4.</p>'},
+{name:'Potenzen',de:'<p>bⁿ heißt: die Basis b wird n-mal mit sich selbst malgenommen. n ist der Exponent, das Ergebnis der Potenzwert.</p><p>2³ = 2 · 2 · 2 = 8. Das ist nicht 2 · 3 = 6.</p><p>Steht 2ⁿ = 32, sucht man n: fünf Zweien, also n = 5.</p><p>Zum Vergleich beide Seiten ausrechnen: 2⁴ = 16 und 4² = 16, also 2⁴ = 4².</p>',ru:'<p>bⁿ значит: основание b умножают само на себя n раз. n — показатель, результат — значение степени.</p><p>2³ = 2 · 2 · 2 = 8. Это не 2 · 3 = 6.</p><p>Если 2ⁿ = 32, ищут показатель: пять двоек, значит n = 5.</p><p>Чтобы сравнить, обе стороны считают: 2⁴ = 16 и 4² = 16, поэтому 2⁴ = 4².</p>',uk:'<p>bⁿ значить: основу b множать саму на себе n разів. n — показник, результат — значення степеня.</p><p>2³ = 2 · 2 · 2 = 8. Це не 2 · 3 = 6.</p><p>Якщо 2ⁿ = 32, шукають показник: п’ять двійок, отже n = 5.</p><p>Щоб порівняти, рахують обидві сторони: 2⁴ = 16 і 4² = 16, тому 2⁴ = 4².</p>',ar:'<p>bⁿ يعني: الأساس b يُضرب في نفسه n مرة. n هو الأس، والنتيجة قيمة القوة.</p><p>2³ = 2 · 2 · 2 = 8. هذا ليس 2 · 3 = 6.</p><p>إذا كان 2ⁿ = 32 نبحث عن الأس: خمسة من الرقم 2، إذن n = 5.</p><p>للمقارنة نحسب الطرفين: 2⁴ = 16 و4² = 16، لذلك 2⁴ = 4².</p>'},
+{name:'Zehnerpotenzen',de:'<p>10ⁿ ist eine 1 mit n Nullen. 10³ = 1000.</p><p>4&nbsp;000&nbsp;000 = 4 · 10⁶, weil hinter der 4 sechs Nullen stehen.</p><p>Tausend = 10³, eine Million = 10⁶, eine Milliarde = 10⁹, eine Billion = 10¹². Ein Googol = 10¹⁰⁰.</p><p>Beim Vergleich zuerst gleiche Exponenten machen: 70 · 10⁸ = 7 · 10⁹. Bei 1000 · 100 werden die Exponenten addiert: 10³ · 10² = 10⁵.</p>',ru:'<p>10ⁿ — это единица и n нулей. 10³ = 1000.</p><p>4&nbsp;000&nbsp;000 = 4 · 10⁶: после 4 стоит шесть нулей.</p><p>Тысяча = 10³, миллион = 10⁶, миллиард = 10⁹. Немецкое eine Billion = 10¹², по-русски это триллион. Гугол = 10¹⁰⁰.</p><p>При сравнении сначала уравнивают показатели: 70 · 10⁸ = 7 · 10⁹. В произведении 1000 · 100 показатели складывают: 10³ · 10² = 10⁵.</p>',uk:'<p>10ⁿ — це одиниця і n нулів. 10³ = 1000.</p><p>4&nbsp;000&nbsp;000 = 4 · 10⁶: після 4 стоїть шість нулів.</p><p>Тисяча = 10³, мільйон = 10⁶, мільярд = 10⁹. Німецьке eine Billion = 10¹², українською це трильйон. Гугол = 10¹⁰⁰.</p><p>Для порівняння спочатку вирівнюють показники: 70 · 10⁸ = 7 · 10⁹. У добутку 1000 · 100 показники додають: 10³ · 10² = 10⁵.</p>',ar:'<p>10ⁿ هو واحد وبعده n أصفار. 10³ = 1000.</p><p>4&nbsp;000&nbsp;000 = 4 · 10⁶: بعد 4 ستة أصفار.</p><p>ألف = 10³، مليون = 10⁶، مليار = 10⁹. الكلمة الألمانية eine Billion = 10¹²، وبالعربية هذا تريليون. غوغول = 10¹⁰⁰.</p><p>للمقارنة نوحّد الأسس أولًا: 70 · 10⁸ = 7 · 10⁹. في الضرب 1000 · 100 تُجمع الأسس: 10³ · 10² = 10⁵.</p>'},
+{name:'Runden: Grenzen',de:'<p>Ab 5 wird aufgerundet.</p><p>50 kg kommt aus 49&nbsp;500 g bis 50&nbsp;499 g. Ab 50&nbsp;500 g sind es schon 51 kg.</p><p>Auf Hunderter: 1200 kommt aus 1150 bis 1249.</p><p>10 Uhr kommt von 9:30 bis 10:29. Um 10:30 wird schon auf 11 Uhr gerundet.</p><p>„Möglichst kleine Ziffern“: zuerst die linke Lücke so klein wie möglich machen.</p>',ru:'<p>Округляют от 5 вверх.</p><p>50 кг получается из 49&nbsp;500 г до 50&nbsp;499 г. С 50&nbsp;500 г это уже 51 кг.</p><p>До сотен: 1200 получается из 1150 до 1249.</p><p>10 часов получается с 9:30 до 10:29. В 10:30 уже округляют до 11 часов.</p><p>«Как можно меньшие цифры»: сначала уменьшают левую пропущенную цифру.</p>',uk:'<p>Округлюють від 5 вгору.</p><p>50 кг виходить із 49&nbsp;500 г до 50&nbsp;499 г. Із 50&nbsp;500 г це вже 51 кг.</p><p>До сотень: 1200 виходить із 1150 до 1249.</p><p>10 годин виходить із 9:30 до 10:29. О 10:30 уже округлюють до 11 годин.</p><p>«Якнайменші цифри»: спочатку зменшують ліву пропущену цифру.</p>',ar:'<p>يُقرَّب من 5 فصاعدًا إلى الأعلى.</p><p>50 كغ تأتي من 49&nbsp;500 غ حتى 50&nbsp;499 غ. من 50&nbsp;500 غ يصبح 51 كغ.</p><p>إلى المئات: 1200 تأتي من 1150 حتى 1249.</p><p>الساعة 10 تأتي من 9:30 حتى 10:29. عند 10:30 يُقرَّب إلى 11.</p><p>«أصغر أرقام ممكنة»: صغّر الخانة اليسرى الناقصة أولًا.</p>'},
+{name:'Verschieben',de:'<p>Alle Punkte rutschen um denselben Pfeil (x | y). Nach rechts und nach oben ist plus, nach links und nach unten ist minus.</p><p>Liegt A auf C, gilt x = x von C minus x von A, und genauso für y.</p><p>Den neuen Punkt findet man so: B′ = B plus derselbe Pfeil.</p><p>Soll B in den Ursprung (0 | 0), ist der Pfeil (−x von B | −y von B).</p>',ru:'<p>Все точки сдвигаются на один и тот же вектор (x | y). Вправо и вверх — плюс, влево и вниз — минус.</p><p>Если A попадает на C, то x = x точки C минус x точки A, и так же для y.</p><p>Новая точка: B′ = B плюс тот же сдвиг.</p><p>Если B должна попасть в начало (0 | 0), сдвиг равен (−x точки B | −y точки B).</p>',uk:'<p>Усі точки зсуваються на один і той самий вектор (x | y). Вправо і вгору — плюс, вліво і вниз — мінус.</p><p>Якщо A потрапляє на C, то x = x точки C мінус x точки A, і так само для y.</p><p>Нова точка: B′ = B плюс той самий зсув.</p><p>Якщо B має потрапити в початок (0 | 0), зсув дорівнює (−x точки B | −y точки B).</p>',ar:'<p>كل النقاط تتحرك بالمتجه نفسه (x | y). إلى اليمين وإلى الأعلى موجب، وإلى اليسار وإلى الأسفل سالب.</p><p>إذا وقعت A على C فإن x = x للنقطة C ناقص x للنقطة A، وكذلك لـ y.</p><p>النقطة الجديدة: B′ = B زائد الإزاحة نفسها.</p><p>إذا كان على B أن تصل إلى الأصل (0 | 0) فالإزاحة هي (−x للنقطة B | −y للنقطة B).</p>'}
+];
+function openHelp(){const q=round[i];const topic=(q&&q.topic!=null)?q.topic:(lvl<5?lvl:null);const title=document.getElementById('rule-title');if(topic==null){title.textContent=mt('mixed');var deMix='<p>Hier sind Aufgaben aus allen fünf Stufen gemischt. Tippe während einer Aufgabe auf ?, dann kommt die passende Regel.</p>';var trMix={ru:'<p>Здесь задания из всех пяти уровней вперемешку. Нажми ? во время задания — откроется правило этой темы.</p>',uk:'<p>Тут завдання з усіх п’яти рівнів упереміш. Натисни ? під час завдання — відкриється правило цієї теми.</p>',ar:'<p>هنا تمارين من المستويات الخمسة مخلوطة. اضغط ? أثناء التمرين فتظهر قاعدة الموضوع.</p>'};document.getElementById('rule-de').innerHTML=deMix;var lang0=document.documentElement.lang;document.getElementById('rule-ru').innerHTML=lang0==='de'?'':(trMix[lang0]||trMix.ru);var rh0=document.getElementById('rule-h-tr');if(rh0){rh0.hidden=lang0==='de';rh0.textContent=mt('rule');}}else{const r=RULES[topic];title.textContent=(lvl===5?'Gemischt · ':'')+r.name;document.getElementById('rule-de').innerHTML=r.de;var lang=document.documentElement.lang;var extra=lang==='de'?'':(r[lang]||r.ru);document.getElementById('rule-ru').innerHTML=extra;var rh=document.getElementById('rule-h-tr');if(rh){rh.hidden=!extra;rh.textContent=mt('rule');}}document.getElementById('shade').hidden=false;document.getElementById('ask-x').focus()}
+function closeHelp(){document.getElementById('shade').hidden=true;if(examFocus&&root.contains(examFocus))examFocus.focus();else{const s=stops();if(s[0])s[0].focus()}}
+document.getElementById('ask').addEventListener('click',openHelp);
+document.getElementById('ask-x').addEventListener('click',closeHelp);
+document.getElementById('shade').addEventListener('click',e=>{if(e.target.id==='shade')closeHelp()});
+let statsPeople=[],statsWho='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function clock(s){const m=/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(s||'');return m?m[3]+'.'+m[2]+'.'+m[1]+' '+m[4]+':'+m[5]:(s||'')}
+function answersOf(people){const out=[];people.forEach(p=>p.sessions.forEach(s=>s.answers.forEach(a=>out.push(a))));return out}
+function renderStats(){const body=document.getElementById('stats-body');const pool=statsWho?statsPeople.filter(p=>p.name===statsWho):statsPeople;const all=answersOf(pool);const ok=all.filter(a=>a.result==='верно').length;const secs=all.map(a=>parseInt(a.seconds,10)).filter(n=>!Number.isNaN(n));const avg=secs.length?Math.round(secs.reduce((x,y)=>x+y,0)/secs.length):0;const names=statsPeople.map(p=>p.name);let html='';if(names.length>1)html+=`<div class="who"><button type="button" data-who="" style="${statsWho?'':'border-color:var(--border-accent);color:var(--text-accent)'}">Все</button>${names.map(n=>`<button type="button" data-who="${esc(n)}" style="${statsWho===n?'border-color:var(--border-accent);color:var(--text-accent)':''}">${esc(n)}</button>`).join('')}</div>`;if(!all.length){body.innerHTML=html+'<p class="sum">Пока в журнале нет ответов.</p>';return}const levels=[];all.forEach(a=>{let row=levels.find(x=>x.level===a.level);if(!row){row={level:a.level||'—',ok:0,n:0};levels.push(row)}row.n++;if(a.result==='верно')row.ok++});html+=`<p class="sum">${ok} из ${all.length} верно, ${Math.round(100*ok/all.length)}%. В среднем ${avg} с на задание.</p>`;html+=levels.map(row=>{const w=Math.round(100*row.ok/row.n);return `<div class="lvl"><b>${esc(row.level)}</b><span class="meter" aria-hidden="true"><span style="width:${w}%"></span></span><em>${row.ok}/${row.n}</em></div>`}).join('');html+='<p class="sess">Нажми задание, чтобы открыть протокол.</p>';statsPeople.forEach((p,pi)=>{if(statsWho&&p.name!==statsWho)return;p.sessions.map((s,si)=>({s,si})).reverse().forEach(({s,si})=>{if(!s.answers.length)return;const good=s.answers.filter(a=>a.result==='верно').length;const till=s.end?clock(s.end).slice(-5):'';html+=`<div class="sess">${esc(p.name)} · ${esc(clock(s.start))}${till?'–'+esc(till):''} · ${good} из ${s.answers.length}</div>`;s.answers.forEach((a,ai)=>{html+=`<button type="button" class="task" data-stat="${pi}:${si}:${ai}"><span class="${a.result==='верно'?'ok':'bad'}">${a.result==='верно'?'верно':'неверно'}</span><span class="q">${esc(a.level)} · ${esc(a.n)}. ${esc(a.question)}</span></button>`})})});body.innerHTML=html}
+function renderProtocol(pi,si,ai){const p=statsPeople[pi],s=p&&p.sessions[si],a=s&&s.answers[ai];const body=document.getElementById('stats-body');if(!a){renderStats();return}const good=a.result==='верно';body.innerHTML=`<div class="proto"><button type="button" id="stats-back">К сводке</button><p style="margin-top:12px"><b>Кто</b>${esc(p.name)}</p><p><b>Сессия</b>${esc(clock(s.start))}${s.end?' – '+esc(clock(s.end)):''}</p><p><b>Задание</b>${esc(a.level)} · ${esc(a.n)} · ${esc(clock(a.time))} · ${esc(a.seconds)} с</p><p><b>Вопрос</b>${esc(a.question)}</p><p><b>Ответ</b>${esc(a.answer)}</p><p><b>Верный ответ</b>${esc(a.correct)}</p><p class="${good?'ok':'bad'}"><b>Результат</b>${good?'верно':'неверно'}</p></div>`;document.getElementById('stats-back').focus()}
+function openStats(){}
+function closeStats(){document.getElementById('stats').hidden=true;if(examFocus&&root.contains(examFocus))examFocus.focus();else{const s=stops();if(s[0])s[0].focus()}}
+document.getElementById('stat').addEventListener('mousedown',()=>{if(root.contains(document.activeElement))examFocus=document.activeElement});
+document.getElementById('stat').addEventListener('click',openStats);
+document.getElementById('stats-x').addEventListener('click',closeStats);
+document.getElementById('stats').addEventListener('click',e=>{if(e.target.id==='stats')closeStats()});
+document.getElementById('stats-body').addEventListener('click',e=>{const who=e.target.closest('[data-who]');if(who){statsWho=who.dataset.who||'';renderStats();return}const task=e.target.closest('[data-stat]');if(task){const [pi,si,ai]=task.dataset.stat.split(':').map(Number);renderProtocol(pi,si,ai);return}if(e.target.id==='stats-back')renderStats()});
+document.addEventListener('keydown',e=>{const shade=document.getElementById('shade');const statsBox=document.getElementById('stats');if(statsBox&&!statsBox.hidden){if(e.key==='F1'){e.preventDefault();closeStats();return}if(e.key==='Escape'){closeStats();return}if(e.key==='Tab'){const list=[...statsBox.querySelectorAll('button')];if(list.length){e.preventDefault();let i=list.indexOf(document.activeElement);if(i<0)i=e.shiftKey?0:-1;list[(i+(e.shiftKey?-1:1)+list.length)%list.length].focus()}return}return}if(e.key==='F1'){e.preventDefault();if(shade.hidden){if(root.contains(document.activeElement))examFocus=document.activeElement;openHelp()}else closeHelp();return}if(!shade.hidden){if(e.key==='Escape'||e.key==='F1')closeHelp();if(e.key==='Tab'){e.preventDefault();document.getElementById('ask-x').focus()}return}if(e.target.closest&&e.target.closest('#opts')){if(e.key===' '||e.key==='Enter')e.preventDefault();if(e.key==='Tab'){e.preventDefault();moveCycle(e.shiftKey)}return}if(e.key==='Tab'){if(e.target.id==='ask'||e.target.id==='stat'||root.contains(e.target)||e.target===document.body){e.preventDefault();moveCycle(e.shiftKey)}return}if(e.key.startsWith('Arrow')&&root.contains(e.target)){if(moveArrow(e.key))e.preventDefault();return}if(e.key===' '){const btn=e.target.closest&&e.target.closest('button');if(btn&&root.contains(btn)&&btn.id!=='go'){e.preventDefault();btn.click()}return}if(e.key==='Enter'){const who=root.querySelector('#who');if(who&&who.contains(e.target)){e.preventDefault();who.requestSubmit();return}const form=root.querySelector('#ans');if(form&&form.contains(e.target)){e.preventDefault();form.requestSubmit()}}});
+document.getElementById('opt-free').addEventListener('change',e=>{free=e.target.checked;const bar=root.querySelector('#lvlbar');if(bar)bar.outerHTML=levelBar()});
+document.getElementById('opt-ex').addEventListener('change',e=>{showEx=e.target.checked;if(done)paintFb()});
+function solution(q){return q.t==='num'?fm(q.ans):q.t==='pair'?q.tpl.replace('{0}',fm(q.ans[0])).replace('{1}',String(q.ans[1]).length===1&&q.tpl.includes('Uhr')?'0'+q.ans[1]:fm(q.ans[1])):String(q.ans)}
+function stamp(d=new Date()){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+function postLog(){}
+function logAnswer(q,ok){const given=q.t==='num'?val('a0'):q.t==='pair'?val('a0')+' | '+val('a1'):String(q.oo[sel]||'');postLog({type:'ответ',name:examName,start:examStart,time:stamp(),level:L[lvl].n,n:String(i+1),question:plain(q.q),answer:plain(given),correct:plain(solution(q)),result:ok?'верно':'неверно',seconds:String(Math.max(0,Math.round((Date.now()-shownAt)/1000)))})}
+function sendEnd(){if(endSent||!examName)return;endSent=true;postLog({type:'конец',name:examName,start:examStart,time:stamp()})}
+function savedNames(){try{const a=JSON.parse(localStorage.getItem('mathe-names')||'[]');return Array.isArray(a)?a.map(x=>String(x).trim()).filter(Boolean):[]}catch(e){return []}}
+function rememberName(name){const list=[name,...savedNames().filter(n=>n!==name)].slice(0,30);try{localStorage.setItem('mathe-names',JSON.stringify(list))}catch(e){}}
+function paintNames(names){const box=root.querySelector('#names');if(!box)return;const uniq=[];names.forEach(n=>{const t=String(n).trim();if(t&&!uniq.includes(t))uniq.push(t)});box.innerHTML=uniq.length?`<p style="margin:14px 0 8px;color:var(--text-secondary);font-size:13px">${mt('quick')}</p><div style="display:flex;flex-wrap:wrap;gap:6px">${uniq.map(n=>`<button type="button" data-name="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
+async function beginExam(name){name=String(name||'').trim();if(!name||starting)return;starting=true;examName=name;examStart=stamp();examBegun=Date.now();endSent=false;rememberName(name);used.clear();try{JSON.parse(localStorage.getItem('mathe-used:'+examName)||'[]').forEach(q=>used.add(q))}catch(err){}startClock();start(0);starting=false}
+function finishExam(){sendEnd();stopClock();examName='';examStart='';examBegun=0;round=[];askName()}
+function askName(){stopClock();root.innerHTML=`<form id="who" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem"><h2 style="font-size:18px;font-weight:500;margin:0 0 6px">${mt('who')}</h2><p style="margin:0 0 12px;color:var(--text-secondary)">${mt('name')}</p><input id="nm" required autocomplete="name" maxlength="80" style="width:min(100%,280px)"><div style="margin-top:12px"><button type="submit">${mt('start')}</button></div></form><div id="names"></div>`;paintNames(savedNames());const input=root.querySelector('#nm');input.focus();root.querySelector('#who').addEventListener('submit',e=>{e.preventDefault();beginExam(input.value)});}
+window.addEventListener('pagehide',sendEnd);
+askName();
+</script>
+</body>
+</html>

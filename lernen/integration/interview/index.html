@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css">
+	<title data-i18n="iv.h">Интервью о себе</title>
+	<style>
+		.letter {
+			margin: 0 0 16px;
+			padding: 16px 16px 18px;
+			background: var(--card);
+			border: 1px solid var(--line);
+			border-radius: 16px;
+			box-shadow: var(--shadow);
+		}
+		.letter h2 {
+			margin: 0 0 4px;
+			font-family: var(--serif);
+			font-size: 1.35rem;
+			font-weight: 600;
+		}
+		.task {
+			margin: 0 0 12px;
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+		.letter button {
+			font: inherit;
+			font-size: 0.95rem;
+			margin: 0 0 14px;
+			padding: 6px 14px;
+			color: var(--ink);
+			background: transparent;
+			border: 1px solid var(--line);
+			border-radius: 999px;
+			cursor: pointer;
+		}
+		.letter button:hover { background: #2c2823; }
+		.letter button:focus-visible {
+			outline: 3px solid var(--link);
+			outline-offset: 3px;
+		}
+		.letter button[aria-expanded="true"] {
+			color: var(--link);
+			border-color: var(--link);
+		}
+		.letter.open .pair {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 18px;
+			align-items: start;
+		}
+		.lang {
+			display: none;
+			margin: 0 0 8px;
+			color: var(--link);
+			font-size: 0.78rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+		}
+		.letter.open .lang { display: block; }
+		.turn { margin: 0 0 1.05em; }
+		.turn:last-child { margin-bottom: 0; }
+		.tag {
+			display: block;
+			margin-bottom: 2px;
+			color: var(--link);
+			font-size: 0.78rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+		}
+		.q { color: var(--muted); }
+		.de p, .ru p { margin: 0; }
+		.ru {
+			padding: 12px 14px;
+			background: #2c261c;
+			border-radius: 12px;
+		}
+		.mono p { margin: 0 0 0.7em; }
+		.mono p:last-child { margin-bottom: 0; }
+		@media (max-width: 640px) {
+			.letter.open .pair { grid-template-columns: 1fr; }
+		}
+	</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+	<main class="wrap wide">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><span data-i18n="crumb.interview">Интервью о себе</span></p>
+		<h1 data-i18n="iv.h">Интервью о себе</h1>
+		<p class="lead" data-i18n="iv.lead">Yuriy Simakovych. Устная часть экзамена A2. Вопросы говорит экзаменатор, ответы учи наизусть. Кнопка «Перевод» ставит немецкий слева, русский справа. На телефоне перевод идёт под текстом.</p>
+
+		<article class="letter" id="qa">
+			<h2 data-i18n="iv.qa">Вопросы и ответы</h2>
+			<p class="task">Sich vorstellen. A2.</p>
+			<button type="button" aria-expanded="false" aria-controls="qa-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<div class="turn">
+						<p class="q"><span class="tag">Frage</span>Wie heißen Sie? Wie alt sind Sie?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Antwort</span>Ich heiße Yuriy Simakovych. Ich bin 55 Jahre alt.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Frage</span>Woher kommen Sie?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Antwort</span>Ich komme aus der Ukraine. Im Jahr 2022 hat der Krieg begonnen. Dann bin ich mit meiner Familie aus der Ukraine weggegangen.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Frage</span>Wo wohnen Sie jetzt?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Antwort</span>Ich wohne in Mittelfranken, nicht weit von Scheinfeld.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Frage</span>Haben Sie Familie?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Antwort</span>Ja. Ich habe eine Frau und vier Kinder. In Deutschland wohne ich mit meiner Frau und zwei Töchtern. Mein älterer Sohn und eine Tochter wohnen in Wien, in Österreich. Mein Sohn hat einen Sohn. Das ist mein Enkel. Meine Tochter in Wien hat eine Tochter. Das ist meine Enkelin.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Frage</span>Was sind Sie von Beruf?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Antwort</span>Ich habe mein ganzes Leben in der IT gearbeitet. Ich habe angefangen, als es die ersten Personalcomputer gab. Ohne Deutsch ist es in Deutschland schwer, Arbeit in der IT zu finden. Eine Zeit lang habe ich als Elektriker gearbeitet und Solaranlagen installiert.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Frage</span>Welche Sprachen sprechen Sie?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Antwort</span>Ich spreche Ukrainisch und Russisch. Das sind meine Muttersprachen. Deutsch lerne ich.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Frage</span>Was machen Sie in der Freizeit?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Antwort</span>Ich habe viele Hobbys. Ich mag Motorsport, Fotografieren, Aquarien, Tauchen und Modelleisenbahn. Ich interessiere mich für Medizin, und ich koche gern.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Frage</span>Warum lernen Sie Deutsch?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Antwort</span>Ich möchte wieder in der IT arbeiten. Dafür brauche ich Deutsch.</p>
+					</div>
+				</div>
+				<div class="ru" id="qa-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<div class="turn">
+						<p class="q"><span class="tag">Вопрос</span>Как вас зовут? Сколько вам лет?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Ответ</span>Меня зовут Юрий Симакович. Мне 55 лет.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Вопрос</span>Откуда вы?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Ответ</span>Я из Украины. В 2022 году началась война. Тогда я уехал из Украины вместе с семьёй.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Вопрос</span>Где вы сейчас живёте?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Ответ</span>Я живу в Средней Франконии, недалеко от Шайнфельда.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Вопрос</span>У вас есть семья?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Ответ</span>Да. У меня жена и четверо детей. В Германии я живу с женой и двумя дочерьми. Старший сын и одна дочь живут в Вене, в Австрии. У сына есть сын. Это мой внук. У дочери в Вене есть дочь. Это моя внучка.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Вопрос</span>Кем вы работаете?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Ответ</span>Я всю жизнь работал в IT. Я начал, когда появились первые персональные компьютеры. Без немецкого в Германии трудно найти работу в IT. Какое-то время я работал электриком и устанавливал солнечные установки.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Вопрос</span>Какие языки вы говорите?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Ответ</span>Я говорю по-украински и по-русски. Это мои родные языки. Немецкий я учу.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Вопрос</span>Что вы делаете в свободное время?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Ответ</span>У меня много хобби. Мне нравятся автоспорт, фотография, аквариумы, подводное плавание и модели железных дорог. Я интересуюсь медициной и люблю готовить.</p>
+					</div>
+					<div class="turn">
+						<p class="q"><span class="tag">Вопрос</span>Почему вы учите немецкий?</p>
+					</div>
+					<div class="turn">
+						<p><span class="tag">Ответ</span>Я хочу снова работать в IT. Для этого мне нужен немецкий.</p>
+					</div>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="mono">
+			<h2 data-i18n="iv.mono">Связный рассказ</h2>
+			<p class="task">Erzählen Sie etwas über sich.</p>
+			<button type="button" aria-expanded="false" aria-controls="mono-ru">Перевод</button>
+			<div class="pair">
+				<div class="de mono" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Guten Tag. Ich heiße Yuriy Simakovych. Ich bin 55 Jahre alt. Ich komme aus der Ukraine. Im Jahr 2022 hat der Krieg begonnen, und ich bin mit meiner Familie aus der Ukraine weggegangen. Jetzt wohne ich in Mittelfranken, nicht weit von Scheinfeld.</p>
+					<p>Ich habe eine Frau und vier Kinder. Mit meiner Frau und zwei Töchtern wohne ich in Deutschland. Mein älterer Sohn und eine Tochter wohnen in Wien, in Österreich. Mein Sohn hat einen Sohn, meinen Enkel. Meine Tochter in Wien hat eine Tochter, meine Enkelin.</p>
+					<p>Ich habe mein ganzes Leben in der IT gearbeitet, schon bei den ersten Personalcomputern. Ohne Deutsch ist es schwer, wieder Arbeit in der IT zu finden. Eine Zeit lang habe ich als Elektriker gearbeitet und Solaranlagen installiert. Ich spreche Ukrainisch und Russisch und lerne Deutsch.</p>
+					<p>In der Freizeit mag ich Motorsport, Fotografieren, Aquarien, Tauchen und Modelleisenbahn. Ich koche gern und interessiere mich für Medizin. Ich lerne Deutsch, weil ich wieder in der IT arbeiten möchte.</p>
+				</div>
+				<div class="ru mono" id="mono-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Добрый день. Меня зовут Юрий Симакович. Мне 55 лет. Я из Украины. В 2022 году началась война, и я уехал из Украины вместе с семьёй. Сейчас я живу в Средней Франконии, недалеко от Шайнфельда.</p>
+					<p>У меня жена и четверо детей. С женой и двумя дочерьми я живу в Германии. Старший сын и одна дочь живут в Вене, в Австрии. У сына есть сын, мой внук. У дочери в Вене есть дочь, моя внучка.</p>
+					<p>Я всю жизнь работал в IT, ещё с первых персональных компьютеров. Без немецкого трудно снова найти работу в IT. Какое-то время я работал электриком и устанавливал солнечные установки. Я говорю по-украински и по-русски и учу немецкий.</p>
+					<p>В свободное время мне нравятся автоспорт, фотография, аквариумы, подводное плавание и модели железных дорог. Я люблю готовить и интересуюсь медициной. Я учу немецкий, потому что хочу снова работать в IT.</p>
+				</div>
+			</div>
+		</article>
+	</main>
+	<script>
+		document.querySelectorAll('.letter button').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var card = btn.closest('.letter');
+				var open = card.classList.toggle('open');
+				card.querySelector('.ru').hidden = !open;
+				btn.textContent = open ? tr('hide') : tr('show');
+				btn.setAttribute('aria-expanded', String(open));
+			});
+		});
+	</script>
+</body>
+</html>

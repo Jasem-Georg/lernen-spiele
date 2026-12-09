@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="g.title">Быки и Коровы — Стратегический Советник</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #020c06;
+  --bg2: #041009;
+  --panel: #071810;
+  --border: #0d4a1c;
+  --green: #00ff41;
+  --green2: #00c832;
+  --green3: #007a1f;
+  --amber: #ffb300;
+  --red: #ff3d3d;
+  --dim: #1a3a22;
+  --text: #c8ffda;
+  --muted: #4a7a56;
+  --glow: 0 0 10px #00ff4155, 0 0 30px #00ff4122;
+  --glow-strong: 0 0 20px #00ff41aa, 0 0 60px #00ff4133;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Share Tech Mono', monospace;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scanlines effect */
+body::before {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Grid bg */
+body::after {
+  content: '';
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 20px 16px; position: relative; z-index: 1; }
+
+/* Header */
+.header { text-align: center; margin-bottom: 32px; padding: 24px 0; }
+.header-badge { font-size: 0.7em; letter-spacing: 4px; color: var(--green3); margin-bottom: 8px; text-transform: uppercase; }
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.4em, 5vw, 2.2em);
+  font-weight: 900;
+  color: var(--green);
+  text-shadow: var(--glow-strong);
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+.header-sub { font-size: 0.8em; color: var(--muted); margin-top: 8px; letter-spacing: 2px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; margin-bottom: 24px; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.tab {
+  flex: 1; padding: 12px; text-align: center;
+  cursor: pointer; font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85em; letter-spacing: 1px; transition: all 0.2s;
+  background: var(--panel); color: var(--muted); border: none;
+  text-transform: uppercase;
+}
+.tab:not(:last-child) { border-right: 1px solid var(--border); }
+.tab.active { background: var(--green3); color: var(--green); text-shadow: var(--glow); }
+.tab:hover:not(.active) { color: var(--text); background: var(--dim); }
+
+/* Panel */
+.panel { border: 1px solid var(--border); border-radius: 4px; background: var(--panel); margin-bottom: 16px; overflow: hidden; }
+.panel-header {
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--dim); display: flex; align-items: center; gap: 10px;
+  font-family: 'Orbitron', sans-serif; font-size: 0.7em; letter-spacing: 2px; color: var(--green2);
+}
+.panel-header::before { content: '//'; color: var(--green3); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: var(--glow); animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.panel-body { padding: 16px; }
+
+/* Settings bar */
+.settings-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.setting-group { display: flex; align-items: center; gap: 8px; }
+.setting-group label { color: var(--muted); font-size: 0.8em; letter-spacing: 1px; }
+select, input[type=number] {
+  background: var(--bg2); border: 1px solid var(--border); color: var(--green);
+  padding: 6px 10px; font-family: 'Share Tech Mono', monospace; font-size: 0.9em;
+  border-radius: 2px; outline: none; cursor: pointer;
+}
+select:focus, input:focus { border-color: var(--green); box-shadow: 0 0 0 1px var(--green3); }
+
+/* Buttons */
+.btn {
+  font-family: 'Share Tech Mono', monospace; letter-spacing: 1px;
+  border: 1px solid; border-radius: 2px; cursor: pointer;
+  padding: 8px 18px; font-size: 0.85em; transition: all 0.15s; text-transform: uppercase;
+}
+.btn-primary { border-color: var(--green); color: var(--bg); background: var(--green); }
+.btn-primary:hover { background: var(--green2); box-shadow: var(--glow); }
+.btn-ghost { border-color: var(--border); color: var(--muted); background: transparent; }
+.btn-ghost:hover { border-color: var(--green3); color: var(--text); }
+.btn-amber { border-color: var(--amber); color: var(--amber); background: transparent; }
+.btn-amber:hover { background: rgba(255,179,0,0.1); }
+
+/* Digit input */
+.digit-row { display: flex; gap: 10px; justify-content: center; margin: 16px 0; }
+.digit-box {
+  width: 56px; height: 68px;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 2px;
+  font-family: 'Orbitron', sans-serif; font-size: 2em; font-weight: 700;
+  text-align: center; color: var(--green); outline: none;
+  transition: all 0.15s; caret-color: var(--green);
+}
+.digit-box:focus { border-color: var(--green); box-shadow: var(--glow); }
+.digit-box.filled { border-color: var(--green3); }
+
+/* Result inputs */
+.result-row { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+.result-group { display: flex; align-items: center; gap: 8px; }
+.result-label { font-size: 0.85em; color: var(--muted); }
+.bull-input { width: 52px; text-align: center; }
+
+/* Big guess display */
+.ai-guess {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2em, 8vw, 3.5em);
+  font-weight: 900; color: var(--green); letter-spacing: 16px;
+  text-align: center; text-shadow: var(--glow-strong);
+  padding: 20px; margin: 8px 0;
+  border: 1px solid var(--green3); background: var(--bg2);
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+
+/* Strategy box — THE KEY FEATURE */
+.strategy-box {
+  border: 1px solid var(--amber); background: rgba(255,179,0,0.04);
+  border-radius: 2px; padding: 14px 16px; margin: 12px 0;
+  animation: fadeIn 0.5s ease;
+}
+.strategy-title {
+  font-family: 'Orbitron', sans-serif; font-size: 0.65em; letter-spacing: 2px;
+  color: var(--amber); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.strategy-title::before { content: '⚡'; }
+.strategy-text { font-size: 0.82em; color: var(--text); line-height: 1.7; }
+.strategy-text .highlight { color: var(--amber); }
+.strategy-text .good { color: var(--green); }
+.strategy-text .bad { color: var(--red); }
+.strategy-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag {
+  font-size: 0.7em; padding: 2px 8px; border-radius: 1px; letter-spacing: 1px;
+  border: 1px solid; text-transform: uppercase;
+}
+.tag-info { border-color: var(--muted); color: var(--muted); }
+.tag-psych { border-color: #a78bfa; color: #a78bfa; }
+.tag-math { border-color: var(--green3); color: var(--green2); }
+.tag-danger { border-color: var(--red); color: var(--red); }
+
+/* History */
+.history { max-height: 360px; overflow-y: auto; }
+.h-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-bottom: 1px solid var(--dim);
+  animation: fadeIn 0.3s ease;
+}
+.h-item:last-child { border-bottom: none; }
+.h-num { font-family: 'Orbitron', sans-serif; font-size: 1.2em; letter-spacing: 6px; color: var(--green); min-width: 100px; }
+.h-badges { display: flex; gap: 6px; align-items: center; }
+.badge { font-size: 0.75em; padding: 3px 8px; border: 1px solid; border-radius: 1px; }
+.badge-bull { border-color: var(--green3); color: var(--green); background: rgba(0,255,65,0.08); }
+.badge-cow { border-color: #7a5a00; color: var(--amber); background: rgba(255,179,0,0.08); }
+.badge-zero { border-color: var(--red); color: var(--red); background: rgba(255,61,61,0.08); }
+.h-note { font-size: 0.72em; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.step-n { color: var(--green3); font-size: 0.75em; min-width: 24px; padding-top: 2px; }
+
+/* Candidates */
+.candidates-panel { }
+.cand-grid { display: flex; flex-wrap: wrap; gap: 5px; max-height: 120px; overflow-y: auto; }
+.cand {
+  font-family: 'Orbitron', sans-serif; font-size: 0.72em;
+  padding: 3px 8px; border: 1px solid var(--green3); color: var(--green2);
+  background: var(--bg2); border-radius: 1px; letter-spacing: 2px;
+  transition: all 0.2s;
+}
+.cand-count { font-family: 'Orbitron', sans-serif; font-size: 1.5em; color: var(--green); text-shadow: var(--glow); }
+.cand-label { font-size: 0.7em; color: var(--muted); letter-spacing: 2px; margin-bottom: 8px; }
+
+/* Progress bar */
+.progress-bar { height: 4px; background: var(--dim); border-radius: 2px; overflow: hidden; margin: 8px 0; }
+.progress-fill { height: 100%; background: var(--green); box-shadow: var(--glow); transition: width 0.4s ease; }
+
+/* Win screen */
+.win-screen {
+  text-align: center; padding: 32px; border: 1px solid var(--green);
+  background: linear-gradient(135deg, rgba(0,255,65,0.05), rgba(0,200,50,0.02));
+  box-shadow: inset 0 0 40px rgba(0,255,65,0.05);
+}
+.win-title { font-family: 'Orbitron', sans-serif; font-size: 2em; color: var(--green); text-shadow: var(--glow-strong); margin-bottom: 8px; }
+.win-sub { color: var(--muted); font-size: 0.85em; margin-bottom: 20px; }
+.win-stat { font-size: 1.5em; color: var(--amber); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--green3); }
+
+/* Two cols */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media(max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+.hidden { display: none !important; }
+.flex-center { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+/* Divider */
+.divider { border: none; border-top: 1px solid var(--dim); margin: 14px 0; }
+
+/* Mode indicator strip */
+.mode-strip {
+  font-size: 0.65em; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--green3); padding: 4px 16px; border-bottom: 1px solid var(--dim);
+  background: var(--bg2);
+}
+
+/* ---- DUEL MODE ---- */
+.duel-secret-display {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.5em, 10vw, 4em);
+  font-weight: 900; letter-spacing: 18px;
+  text-align: center; padding: 24px;
+  text-shadow: var(--glow-strong);
+}
+.duel-secret-display.hidden-secret {
+  color: var(--green3);
+  text-shadow: none;
+  filter: blur(6px);
+  user-select: none;
+}
+.duel-secret-display.revealed { color: var(--green); text-shadow: var(--glow-strong); }
+
+.handover-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 24px; text-align: center; padding: 32px;
+}
+.handover-overlay.hidden { display: none !important; }
+.handover-icon { font-size: 4em; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+.handover-title { font-family: 'Orbitron', sans-serif; font-size: 1.3em; color: var(--green); text-shadow: var(--glow); }
+.handover-sub { color: var(--muted); font-size: 0.85em; line-height: 1.8; max-width: 400px; }
+
+.scoreboard { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 16px; }
+.score-cell { flex: 1; padding: 14px; text-align: center; background: var(--panel); }
+.score-cell:not(:last-child) { border-right: 1px solid var(--border); }
+.score-val { font-family: 'Orbitron', sans-serif; font-size: 1.8em; color: var(--green); text-shadow: var(--glow); }
+.score-lbl { font-size: 0.65em; color: var(--muted); letter-spacing: 2px; margin-top: 4px; }
+
+.match-record { border: 1px solid var(--border); border-radius: 4px; margin-bottom: 12px; overflow: hidden; }
+.match-header { padding: 10px 14px; background: var(--dim); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.match-title { font-family: 'Orbitron', sans-serif; font-size: 0.7em; color: var(--green2); letter-spacing: 2px; }
+.match-secret-reveal { font-family: 'Orbitron', sans-serif; font-size: 1em; color: var(--amber); letter-spacing: 6px; text-shadow: 0 0 10px #ffb30066; }
+.match-body { padding: 8px 0; }
+
+.phase-bar { display: flex; gap: 0; margin-bottom: 16px; }
+.phase-step { flex: 1; padding: 8px; text-align: center; font-size: 0.7em; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--dim); transition: all 0.3s; }
+.phase-step.active { color: var(--green); border-bottom-color: var(--green); }
+.phase-step.done { color: var(--green3); border-bottom-color: var(--green3); }
+
+.digit-box-secret {
+  width: 56px; height: 68px;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 2px;
+  font-family: 'Orbitron', sans-serif; font-size: 2em; font-weight: 700;
+  text-align: center; color: var(--green); outline: none;
+  transition: all 0.15s; caret-color: var(--green);
+}
+.digit-box-secret:focus { border-color: var(--green); box-shadow: var(--glow); }
+.digit-box-secret.masked { -webkit-text-security: disc; color: transparent; text-shadow: 0 0 8px var(--green3); }
+
+</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js"></script>
+<script src="/js/ui-lang.js"></script>
+<script src="/js/gloss.js"></script>
+<script src="/js/letters.js"></script>
+<script src="/js/i18n.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-badge">// CODEBREAKER v3.0 //</div>
+    <h1 data-i18n="g.title">БЫКИ И КОРОВЫ</h1>
+    <div class="header-sub" data-i18n="g.sub">Стратегический советник · Теория информации · Психология</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchMode('ai')" data-i18n="g.tab.ai">🤖 ИИ угадывает</button>
+    <button class="tab" onclick="switchMode('you')" data-i18n="g.tab.you">🎯 Вы угадываете</button>
+    <button class="tab" onclick="switchMode('duel')" data-i18n="g.tab.duel">⚔️ Дуэль</button>
+  </div>
+
+  <!-- ========== MODE: AI GUESSES ========== -->
+  <div id="mode-ai">
+
+    <div class="panel">
+      <div class="panel-header"><div class="dot"></div> <span data-i18n="g.session">ПАРАМЕТРЫ СЕССИИ</span></div>
+      <div class="panel-body">
+        <div class="settings-bar">
+          <div class="setting-group">
+            <label data-i18n="g.digits">ЦИФР:</label>
+            <select id="ai-digits" onchange="resetAI()">
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost" onclick="resetAI()">↺ RESET</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="ai-main">
+      <div class="panel-header"><div class="dot"></div> <span data-i18n="g.try">ТЕКУЩАЯ ПОПЫТКА</span></div>
+      <div class="panel-body">
+        <div id="ai-guess-display" class="ai-guess">—</div>
+        <div id="ai-strategy" class="strategy-box hidden"></div>
+        <hr class="divider">
+        <div class="result-row">
+          <div class="result-group">
+            <span class="result-label" data-i18n="g.bulls">🐂 БЫКИ</span>
+            <input type="number" class="bull-input" id="ai-bulls" min="0" max="5" value="0">
+          </div>
+          <div class="result-group">
+            <span class="result-label" data-i18n="g.cows">🐄 КОРОВЫ</span>
+            <input type="number" class="bull-input" id="ai-cows" min="0" max="5" value="0">
+          </div>
+        </div>
+        <div class="flex-center" style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="submitAI()" data-i18n="g.accept">ПРИНЯТЬ →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-header"><div class="dot"></div> <span data-i18n="g.cands">КАНДИДАТЫ</span></div>
+        <div class="panel-body">
+          <div class="cand-count" id="ai-count">—</div>
+          <div class="cand-label" data-i18n="g.possible">возможных чисел</div>
+          <div class="progress-bar"><div class="progress-fill" id="ai-progress" style="width:100%"></div></div>
+          <div class="cand-grid" id="ai-cands"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="dot"></div> <span data-i18n="g.history">ИСТОРИЯ</span></div>
+        <div class="panel-body" style="padding:0;">
+          <div class="history" id="ai-history"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="ai-win">
+      <div class="panel-body">
+        <div class="win-screen">
+          <div class="win-title" data-i18n="g.solved">✓ РАЗГАДАНО</div>
+          <div class="win-sub" data-i18n="g.opened">Код вскрыт за</div>
+          <div class="win-stat"><span id="ai-steps">—</span> <span data-i18n="g.tries">попыток</span></div>
+          <div id="ai-win-rating" style="margin:12px 0; font-size:0.8em; color:var(--muted);"></div>
+          <button class="btn btn-ghost" style="margin-top:16px;" onclick="resetAI()" data-i18n="g.again">↺ НОВАЯ ИГРА</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========== MODE: YOU GUESS ========== -->
+  <div id="mode-you" class="hidden">
+
+    <div class="panel">
+      <div class="panel-header"><div class="dot"></div> <span data-i18n="g.session">ПАРАМЕТРЫ СЕССИИ</span></div>
+      <div class="panel-body">
+        <div class="settings-bar">
+          <div class="setting-group">
+            <label data-i18n="g.digits">ЦИФР:</label>
+            <select id="you-digits" onchange="resetYou()">
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost" onclick="resetYou()">↺ RESET</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div class="dot"></div> <span data-i18n="g.enter">ВВЕДИТЕ ВАШУ ПОПЫТКУ</span></div>
+      <div class="panel-body">
+        <div class="digit-row" id="you-inputs"></div>
+        <div class="result-row">
+          <div class="result-group">
+            <span class="result-label" data-i18n="g.bulls">🐂 БЫКИ</span>
+            <input type="number" class="bull-input" id="you-bulls" min="0" max="5" value="0">
+          </div>
+          <div class="result-group">
+            <span class="result-label" data-i18n="g.cows">🐄 КОРОВЫ</span>
+            <input type="number" class="bull-input" id="you-cows" min="0" max="5" value="0">
+          </div>
+        </div>
+        <div class="flex-center" style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="submitYou()" data-i18n="g.add">ДОБАВИТЬ ХОД →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strategy suggestion for next move -->
+    <div class="panel" id="you-advice-panel">
+      <div class="panel-header"><div class="dot"></div> <span data-i18n="g.advice">СОВЕТНИК</span></div>
+      <div class="panel-body">
+        <div id="you-advice"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div class="dot"></div> <span data-i18n="g.moves">ИСТОРИЯ ХОДОВ</span></div>
+      <div class="panel-body" style="padding:0;">
+        <div class="history" id="you-history"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========== MODE: DUEL ========== -->
+  <div id="mode-duel" class="hidden">
+
+    <!-- Handover overlay (shown between phases) -->
+    <div class="handover-overlay hidden" id="duel-handover">
+      <div class="handover-icon">📱</div>
+      <div class="handover-title" data-i18n="g.hand">ПЕРЕДАЙТЕ УСТРОЙСТВО</div>
+      <div class="handover-sub" data-i18n="g.hand.text" data-i18n-html>
+        Игрок А загадал число.<br>
+        Передайте устройство Игроку Б — он должен его угадать.<br><br>
+        <span style="color: var(--green3);">Не подсматривайте!</span>
+      </div>
+      <button class="btn btn-primary" onclick="startGuessing()" data-i18n="g.ready">▶ Игрок Б готов</button>
+    </div>
+
+    <!-- Reveal handover (after game ends, before showing secret) -->
+    <div class="handover-overlay hidden" id="duel-reveal-handover">
+      <div class="handover-icon">🔐</div>
+      <div class="handover-title" data-i18n="g.over">ИГРА ОКОНЧЕНА!</div>
+      <div class="handover-sub" data-i18n="g.over.text" data-i18n-html>
+        Передайте устройство Игроку А.<br>
+        Сейчас будет раскрыто загаданное число.
+      </div>
+      <button class="btn btn-primary" onclick="revealSecret()" data-i18n="g.reveal">🔓 Раскрыть число</button>
+    </div>
+
+    <!-- Settings -->
+    <div class="panel">
+      <div class="panel-header"><div class="dot"></div> <span data-i18n="g.duel.set">ПАРАМЕТРЫ ДУЭЛИ</span></div>
+      <div class="panel-body">
+        <div class="settings-bar">
+          <div class="setting-group">
+            <label data-i18n="g.digits">ЦИФР:</label>
+            <select id="duel-digits" onchange="resetDuel()">
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label data-i18n="g.nameA">ИМЯ А:</label>
+            <input type="text" id="duel-name-a" data-i18n-value="g.playerA" value="Игрок А" style="width:100px; padding:6px 8px;">
+          </div>
+          <div class="setting-group">
+            <label data-i18n="g.nameB">ИМЯ Б:</label>
+            <input type="text" id="duel-name-b" data-i18n-value="g.playerB" value="Игрок Б" style="width:100px; padding:6px 8px;">
+          </div>
+          <button class="btn btn-ghost" onclick="resetDuel()" data-i18n="g.series">↺ НОВАЯ СЕРИЯ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard" id="duel-scoreboard">
+      <div class="score-cell">
+        <div class="score-val" id="d-score-a">0</div>
+        <div class="score-lbl" id="d-label-a" data-i18n="g.playerA.up">ИГРОК А</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-val" id="d-rounds">0</div>
+        <div class="score-lbl" data-i18n="g.rounds">ПАРТИЙ</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-val" id="d-best">—</div>
+        <div class="score-lbl" data-i18n="g.best">ЛУЧШИЙ СЧЁТ</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-val" id="d-score-b">0</div>
+        <div class="score-lbl" id="d-label-b" data-i18n="g.playerB.up">ИГРОК Б</div>
+      </div>
+    </div>
+
+    <!-- Phase indicators -->
+    <div class="phase-bar" id="duel-phases">
+      <div class="phase-step active" id="phase-1" data-i18n="g.phase1">① Загадать</div>
+      <div class="phase-step" id="phase-2" data-i18n="g.phase2">② Угадать</div>
+      <div class="phase-step" id="phase-3" data-i18n="g.phase3">③ Результат</div>
+    </div>
+
+    <!-- PHASE 1: Player A enters secret -->
+    <div class="panel" id="duel-phase-set">
+      <div class="panel-header"><div class="dot"></div> <span id="d-name-a-hdr">ИГРОК А</span> — <span data-i18n="g.set.title">ЗАГАДАЙТЕ ЧИСЛО</span></div>
+      <div class="panel-body">
+        <div style="text-align:center; color:var(--muted); font-size:0.8em; margin-bottom:12px; letter-spacing:1px;" data-i18n="g.set.hint">
+          Введите секретное число. Цифры скрыты — никто не подсмотрит.
+        </div>
+        <div class="digit-row" id="duel-secret-inputs"></div>
+        <div style="text-align:center; margin-top:6px;">
+          <label style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--muted);font-size:0.8em;">
+            <input type="checkbox" id="duel-show-secret" onchange="toggleSecretVisibility()"> <span data-i18n="g.show">показать цифры</span>
+          </label>
+        </div>
+        <div class="flex-center" style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="confirmSecret()" data-i18n="g.pass">ЗАГАДАЛ → ПЕРЕДАТЬ УСТРОЙСТВО</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2: Player B guesses -->
+    <div class="panel hidden" id="duel-phase-guess">
+      <div class="panel-header"><div class="dot"></div> <span id="d-name-b-hdr">ИГРОК Б</span> — <span data-i18n="g.guess.title">УГАДЫВАЙТЕ</span></div>
+      <div class="panel-body">
+        <div class="digit-row" id="duel-guess-inputs"></div>
+        <div style="text-align:center; margin-top:6px; font-size:0.75em; color:var(--muted);">
+          <span data-i18n="g.auto">Результат будет рассчитан автоматически</span>
+        </div>
+        <div class="flex-center" style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="submitDuelGuess()" data-i18n="g.shot">ПОПЫТКА →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current game history -->
+    <div class="panel hidden" id="duel-current-panel">
+      <div class="panel-header"><div class="dot"></div> <span data-i18n="g.current">ТЕКУЩАЯ ПАРТИЯ</span></div>
+      <div class="panel-body" style="padding:0;">
+        <div class="history" id="duel-current-history"></div>
+      </div>
+    </div>
+
+    <!-- PHASE 3: Result + secret revealed -->
+    <div class="panel hidden" id="duel-phase-result">
+      <div class="panel-body">
+        <div class="win-screen">
+          <div class="win-title" id="duel-result-title" data-i18n="g.got">✓ УГАДАНО!</div>
+          <div class="win-sub" data-i18n="g.was">Загаданное число было</div>
+          <div id="duel-secret-show" class="duel-secret-display revealed">—</div>
+          <div class="win-sub" id="duel-result-sub"></div>
+          <div id="duel-winner-badge" style="margin:12px 0; font-family:'Orbitron',sans-serif; font-size:0.8em; color: var(--amber);"></div>
+          <div class="flex-center" style="margin-top:20px;">
+            <button class="btn btn-primary" onclick="nextRound()" data-i18n="g.next">▶ СЛЕДУЮЩАЯ ПАРТИЯ</button>
+            <button class="btn btn-ghost" onclick="resetDuel()" data-i18n="g.series">↺ НОВАЯ СЕРИЯ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Match history -->
+    <div class="panel" id="duel-history-panel" style="display:none;">
+      <div class="panel-header"><div class="dot"></div> <span data-i18n="g.matchlog">ИСТОРИЯ ПАРТИЙ</span></div>
+      <div class="panel-body" style="padding: 12px;">
+        <div id="duel-match-history"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ============================================================
+// CORE ENGINE
+// ============================================================
+function allPerms(n) {
+  const r = [];
+  function g(s, rem) {
+    if (!rem) { r.push(s); return; }
+    for (let d = 0; d <= 9; d++) {
+      if (!s.includes(d+'')) g(s+d, rem-1);
+    }
+  }
+  g('', n); return r;
+}
+
+function score(guess, secret) {
+  let b=0, c=0;
+  for (let i=0;i<guess.length;i++) {
+    if (guess[i]===secret[i]) b++;
+    else if (secret.includes(guess[i])) c++;
+  }
+  return {bulls:b, cows:c};
+}
+
+function filter(cands, guess, bulls, cows) {
+  return cands.filter(c => { const s=score(guess,c); return s.bulls===bulls && s.cows===cows; });
+}
+
+function pickBest(cands, allN, n) {
+  if (cands.length <= 2) return {guess: cands[0], reason: 'last'};
+  // minimax on reduced set
+  const pool = cands.length > 15 ? allN.slice(0,800) : allN;
+  let bestGuess = cands[0], bestWorst = Infinity, bestIsCandidate = false;
+  for (const g of pool) {
+    const buckets = {};
+    for (const c of cands) {
+      const s = score(g,c);
+      const k = s.bulls+','+s.cows;
+      buckets[k] = (buckets[k]||0)+1;
+    }
+    const worst = Math.max(...Object.values(buckets));
+    const isCandidate = cands.includes(g);
+    if (worst < bestWorst || (worst===bestWorst && isCandidate && !bestIsCandidate)) {
+      bestWorst = worst; bestGuess = g; bestIsCandidate = isCandidate;
+    }
+  }
+  return {guess: bestGuess, reason: 'minimax', worstCase: bestWorst};
+}
+
+// ============================================================
+// STRATEGY EXPLANATIONS
+// ============================================================
+
+const FIRST_MOVES = {
+  3: '012', 4: '0123', 5: '01234'
+};
+
+// Returns HTML explanation for a given guess + context
+function explainAIGuess(guess, step, cands, total, prevGuess, prevBulls, prevCows, n) {
+  let title = '';
+  let body = '';
+  let tags = [];
+
+  const remaining = cands.length;
+  const reduction = total - remaining;
+  const pct = Math.round((1 - remaining/total)*100);
+
+  if (step === 1) {
+    // First move
+    title = tr('g.first');
+    body = tr('g.first.body', {guess});
+    if (n === 4) {
+      body += tr('g.first.4');
+    } else if (n === 3) {
+      body += tr('g.first.3');
+    } else {
+      body += tr('g.first.5');
+    }
+    tags = [{t:tr('g.tag.info'), c:'math'}, {t:tr('g.tag.start'), c:'math'}];
+  }
+  else if (step === 2 && prevGuess) {
+    title = tr('g.second');
+    const prevDigits = prevGuess.split('');
+    const newDigits = guess.split('');
+    const overlap = newDigits.filter(d => prevDigits.includes(d));
+
+    body = tr('g.second.body', {cut: reduction, left: remaining, total});
+
+    if (overlap.length === 0) {
+      body += tr('g.second.orth', {n: n*2});
+      tags = [{t:tr('g.tag.orth'), c:'math'}, {t:tr('g.tag.cover'), c:'math'}];
+    } else {
+      body += tr('g.second.pos');
+      tags = [{t:tr('g.tag.pos'), c:'math'}];
+    }
+
+    if (prevBulls === 0 && prevCows === 0) {
+      body += tr('g.gold', {n});
+      tags.push({t:tr('g.tag.gold'), c:'math'});
+    }
+  }
+  else {
+    // Later moves
+    title = tr('g.mm');
+
+    body = tr('g.mm.left', {left: remaining});
+
+    if (remaining <= 6) {
+      body += tr('g.mm.end', {guess, where: cands.includes(guess) ? tr('g.where.in') : tr('g.where.out')});
+      tags = [{t:tr('g.tag.mm'), c:'math'}, {t:tr('g.tag.final'), c:'info'}];
+    } else {
+      body += tr('g.mm.mid', {guess});
+      tags = [{t:tr('g.tag.mm'), c:'math'}, {t:tr('g.tag.theory'), c:'math'}];
+    }
+
+    if (prevBulls !== undefined && prevCows !== undefined) {
+      if (prevBulls === 0 && prevCows === 0) {
+        body += tr('g.zero', {n});
+        tags.push({t:tr('g.tag.zero'), c:'math'});
+      } else if (prevBulls > 0) {
+        body += tr('g.bulls.keep', {n: prevBulls, word: trn('g.bull.1', prevBulls)});
+      }
+    }
+  }
+
+  // Psychological note based on remaining candidates
+  if (remaining <= 20 && remaining > 1) {
+    const psychNote = getPsychNote(cands);
+    if (psychNote) body += ` <br><br>🧠 <span style="color:var(--muted)">${psychNote}</span>`;
+    tags.push({t:tr('g.tag.psych'), c:'psych'});
+  }
+
+  const tagHTML = tags.map(t => `<span class="tag tag-${t.c}">${t.t}</span>`).join('');
+  return `
+    <div class="strategy-title">${title}</div>
+    <div class="strategy-text">${body}</div>
+    <div class="strategy-tags" style="margin-top:10px;">${tagHTML}</div>
+  `;
+}
+
+function getPsychNote(cands) {
+  // Check if any candidates have "lucky" digits
+  const lucky = cands.filter(c => c.includes('7')).length;
+  const withZero = cands.filter(c => c.includes('0')).length;
+  if (lucky > cands.length * 0.5) return tr('g.psych.7');
+  if (withZero < cands.length * 0.3) return tr('g.psych.0');
+  return null;
+}
+
+// Advice for "you guess" mode
+function getAdviceForYou(history, n) {
+  if (history.length === 0) {
+    const first = {3:'012', 4:'1234', 5:'12345'}[n];
+    return `
+      <div class="strategy-box">
+        <div class="strategy-title">${tr('g.you.title')}</div>
+        <div class="strategy-text">
+          ${tr('g.you.first', {guess: first, n})}
+        </div>
+        <div class="strategy-tags"><span class="tag tag-math">${tr('g.tag.go')}</span><span class="tag tag-psych">${tr('g.tag.psych')}</span></div>
+      </div>`;
+  }
+
+  const last = history[history.length-1];
+
+  // Check what digits have been tested
+  const tested = new Set();
+  const confirmed = new Set(); // digits that gave bulls or cows
+  const excluded = new Set(); // digits with 0+0
+
+  for (const h of history) {
+    const digits = h.num.split('');
+    if (h.bulls === 0 && h.cows === 0) {
+      digits.forEach(d => excluded.add(d));
+    } else {
+      digits.forEach(d => tested.add(d));
+      if (h.bulls + h.cows > 0) digits.forEach(d => confirmed.add(d)); // soft confirm
+    }
+    digits.forEach(d => tested.add(d));
+  }
+
+  const untested = [];
+  for (let d=0; d<=9; d++) {
+    if (!tested.has(''+d)) untested.push(d);
+  }
+
+  let tips = [];
+
+  if (last.bulls === 0 && last.cows === 0) {
+    tips.push(tr('g.tip.zero', {n}));
+  }
+
+  if (untested.length > 0 && history.length <= 2) {
+    tips.push(tr('g.tip.new', {list: untested.join(', ')}));
+  }
+
+  if (last.bulls > 0 && last.cows === 0) {
+    tips.push(tr('g.tip.bull', {n: last.bulls, word: trn('g.bull.1', last.bulls)}));
+  }
+
+  if (last.bulls === 0 && last.cows > 0) {
+    tips.push(tr('g.tip.cow', {n: last.cows}));
+  }
+
+  if (excluded.size >= n*2) {
+    tips.push(tr('g.tip.known', {list: [...confirmed].join(', ')}));
+  }
+
+  // Psychological tips based on history length
+  if (history.length === 1) {
+    tips.push(tr('g.tip.people'));
+  }
+
+  if (history.length >= 4) {
+    tips.push(tr('g.tip.late'));
+  }
+
+  if (tips.length === 0) tips.push(tr('g.tip.go'));
+
+  return `
+    <div class="strategy-box">
+      <div class="strategy-title">${tr('g.analysis')}</div>
+      <div class="strategy-text">${tips.join('<br><br>')}</div>
+    </div>`;
+}
+
+// ============================================================
+// MODE: AI GUESSES
+// ============================================================
+let aiState = {};
+
+function resetAI() {
+  const n = parseInt(document.getElementById('ai-digits').value);
+  const all = allPerms(n);
+  aiState = { n, all, cands: [...all], history: [], step: 0, currentGuess: '', done: false };
+  document.getElementById('ai-history').innerHTML = '';
+  document.getElementById('ai-win').classList.add('hidden');
+  document.getElementById('ai-main').classList.remove('hidden');
+  document.getElementById('ai-bulls').value = 0;
+  document.getElementById('ai-cows').value = 0;
+  nextAIGuess();
+}
+
+function nextAIGuess() {
+  const {n, all, cands, step} = aiState;
+  updateAICands();
+  if (cands.length === 0) {
+    document.getElementById('ai-guess-display').textContent = tr('g.err.q');
+    document.getElementById('ai-strategy').innerHTML = '<div class="strategy-text"><span class="bad">' + tr('g.err.empty') + '</span></div>';
+    document.getElementById('ai-strategy').classList.remove('hidden');
+    return;
+  }
+
+  let guess;
+  if (step === 0) {
+    guess = FIRST_MOVES[n] || cands[0];
+  } else {
+    const r = pickBest(cands, all, n);
+    guess = r.guess;
+  }
+  aiState.currentGuess = guess;
+
+  // Display
+  document.getElementById('ai-guess-display').textContent = guess.split('').join(' ');
+
+  // Strategy explanation
+  const prev = aiState.history.length > 0 ? aiState.history[aiState.history.length-1] : null;
+  const html = explainAIGuess(guess, step+1, cands, all.length, prev?.num, prev?.bulls, prev?.cows, n);
+  const box = document.getElementById('ai-strategy');
+  box.innerHTML = html;
+  box.classList.remove('hidden');
+}
+
+function submitAI() {
+  const bulls = parseInt(document.getElementById('ai-bulls').value)||0;
+  const cows = parseInt(document.getElementById('ai-cows').value)||0;
+  const {n, currentGuess} = aiState;
+  if (bulls+cows > n) { alert(tr('g.err.sum')); return; }
+
+  aiState.history.push({num: currentGuess, bulls, cows, cands: aiState.cands.length});
+  renderAIHistory();
+
+  if (bulls === n) {
+    document.getElementById('ai-main').classList.add('hidden');
+    const steps = aiState.history.length;
+    document.getElementById('ai-steps').textContent = steps;
+    const ratings = ['', '', tr('g.rate2'), tr('g.rate2'), tr('g.rate4'), tr('g.rate5'), tr('g.rate6'), tr('g.rate7')];
+    document.getElementById('ai-win-rating').textContent = ratings[steps] || tr('g.rate8');
+    document.getElementById('ai-win').classList.remove('hidden');
+    return;
+  }
+
+  aiState.cands = filter(aiState.cands, currentGuess, bulls, cows);
+  aiState.step++;
+  document.getElementById('ai-bulls').value = 0;
+  document.getElementById('ai-cows').value = 0;
+  nextAIGuess();
+}
+
+function updateAICands() {
+  const {cands, all} = aiState;
+  document.getElementById('ai-count').textContent = cands.length;
+  const pct = Math.round((1 - cands.length / all.length) * 100);
+  document.getElementById('ai-progress').style.width = pct + '%';
+  const grid = document.getElementById('ai-cands');
+  grid.innerHTML = '';
+  cands.slice(0, 50).forEach(c => {
+    const s = document.createElement('span');
+    s.className = 'cand'; s.textContent = c;
+    grid.appendChild(s);
+  });
+  if (cands.length > 50) {
+    const m = document.createElement('span');
+    m.className = 'cand'; m.style.color = 'var(--muted)';
+    m.textContent = '+' + (cands.length - 50);
+    grid.appendChild(m);
+  }
+}
+
+function renderAIHistory() {
+  const hist = document.getElementById('ai-history');
+  hist.innerHTML = '';
+  aiState.history.forEach((h, i) => {
+    const d = document.createElement('div');
+    d.className = 'h-item';
+    const zeroBadge = (h.bulls===0 && h.cows===0) ? 'badge-zero' : '';
+    const note = h.bulls===0 && h.cows===0 ? `→ исключено ${aiState.n} цифр` : 
+                 h.bulls>0 ? `→ ${h.bulls} позиц. угаданы` : `→ перестановка`;
+    d.innerHTML = `
+      <span class="step-n">${i+1}.</span>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="h-num">${h.num.split('').join(' ')}</span>
+          <div class="h-badges">
+            <span class="badge ${h.bulls===aiState.n ? 'badge-bull' : 'badge-bull'}">🐂 ${h.bulls}</span>
+            <span class="badge badge-cow">🐄 ${h.cows}</span>
+          </div>
+        </div>
+        <div class="h-note">${note} · было ${h.cands} кандидатов</div>
+      </div>`;
+    hist.appendChild(d);
+  });
+}
+
+// ============================================================
+// MODE: YOU GUESS
+// ============================================================
+let youHistory = [];
+
+function resetYou() {
+  youHistory = [];
+  document.getElementById('you-history').innerHTML = '';
+  buildYouInputs();
+  document.getElementById('you-advice').innerHTML = getAdviceForYou([], parseInt(document.getElementById('you-digits').value));
+}
+
+function buildYouInputs() {
+  const n = parseInt(document.getElementById('you-digits').value);
+  const c = document.getElementById('you-inputs');
+  c.innerHTML = '';
+  for (let i=0; i<n; i++) {
+    const inp = document.createElement('input');
+    inp.type = 'tel'; inp.maxLength = 1; inp.className = 'digit-box'; inp.id = 'yd'+i;
+    inp.addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/[^0-9]/g,'').slice(-1);
+      e.target.classList.toggle('filled', !!e.target.value);
+      if (e.target.value && i<n-1) document.getElementById('yd'+(i+1)).focus();
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key==='Backspace' && !e.target.value && i>0) document.getElementById('yd'+(i-1)).focus();
+    });
+    c.appendChild(inp);
+  }
+}
+
+function submitYou() {
+  const n = parseInt(document.getElementById('you-digits').value);
+  let num = '';
+  for (let i=0;i<n;i++) {
+    const v = document.getElementById('yd'+i).value;
+    if (!v) { alert(tr('g.err.digits')); return; }
+    num += v;
+  }
+  if (new Set(num).size !== n) { alert(tr('g.err.unique')); return; }
+  const bulls = parseInt(document.getElementById('you-bulls').value)||0;
+  const cows = parseInt(document.getElementById('you-cows').value)||0;
+  if (bulls+cows>n) { alert(tr('g.err.sum')); return; }
+
+  youHistory.push({num, bulls, cows});
+  renderYouHistory(n);
+
+  // Update advice
+  document.getElementById('you-advice').innerHTML = getAdviceForYou(youHistory, n);
+
+  if (bulls === n) {
+    document.getElementById('you-advice').innerHTML = `
+      <div class="win-screen">
+        <div class="win-title">${tr('g.win')}</div>
+        <div class="win-sub">${tr('g.win.sub')}</div>
+        <div class="win-stat">${youHistory.length} ${tr('g.moves.n')}</div>
+        <button class="btn btn-ghost" style="margin-top:16px;" onclick="resetYou()">${tr('g.again')}</button>
+      </div>`;
+    return;
+  }
+
+  for (let i=0;i<n;i++) document.getElementById('yd'+i).value='';
+  document.getElementById('yd0').focus();
+  document.getElementById('you-bulls').value=0;
+  document.getElementById('you-cows').value=0;
+}
+
+function renderYouHistory(n) {
+  const hist = document.getElementById('you-history');
+  hist.innerHTML = '';
+  youHistory.forEach((h,i) => {
+    const d = document.createElement('div');
+    d.className = 'h-item';
+    const note = h.bulls===0&&h.cows===0 ? tr('g.note.out', {n}) :
+                 h.bulls>0 ? tr('g.note.pos', {n: h.bulls}) : tr('g.note.move');
+    d.innerHTML = `
+      <span class="step-n">${i+1}.</span>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="h-num">${h.num.split('').join(' ')}</span>
+          <div class="h-badges">
+            <span class="badge badge-bull">🐂 ${h.bulls}</span>
+            <span class="badge badge-cow">🐄 ${h.cows}</span>
+          </div>
+        </div>
+        <div class="h-note">${note}</div>
+      </div>`;
+    hist.appendChild(d);
+  });
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchMode(m) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.classList.toggle('active', (m==='ai'&&i===0)||(m==='you'&&i===1)||(m==='duel'&&i===2));
+  });
+  document.getElementById('mode-ai').classList.toggle('hidden', m!=='ai');
+  document.getElementById('mode-you').classList.toggle('hidden', m!=='you');
+  document.getElementById('mode-duel').classList.toggle('hidden', m!=='duel');
+}
+
+// ============================================================
+// MODE: DUEL
+// ============================================================
+let duelState = {};
+
+function resetDuel() {
+  const n = parseInt(document.getElementById('duel-digits').value);
+  duelState = {
+    n, secret: '', step: 0,
+    history: [],      // current round guesses
+    matches: [],      // completed rounds
+    scores: {a: 0, b: 0},
+    phase: 'set'
+  };
+  // Show phase 1
+  setDuelPhase('set');
+  document.getElementById('duel-match-history').innerHTML = '';
+  document.getElementById('duel-history-panel').style.display = 'none';
+  document.getElementById('duel-phase-result').classList.add('hidden');
+  document.getElementById('duel-current-panel').classList.add('hidden');
+  document.getElementById('duel-current-history').innerHTML = '';
+  document.getElementById('duel-handover').classList.add('hidden');
+  document.getElementById('duel-reveal-handover').classList.add('hidden');
+  updateScoreboard();
+  buildSecretInputs();
+  buildDuelGuessInputs();
+}
+
+function setDuelPhase(phase) {
+  duelState.phase = phase;
+  document.getElementById('duel-phase-set').classList.toggle('hidden', phase !== 'set');
+  document.getElementById('duel-phase-guess').classList.toggle('hidden', phase !== 'guess');
+  document.getElementById('duel-phase-result').classList.toggle('hidden', phase !== 'result');
+  // Phase bar
+  document.getElementById('phase-1').className = 'phase-step' + (phase==='set'?' active':' done');
+  document.getElementById('phase-2').className = 'phase-step' + (phase==='guess'?' active':(phase==='result'?' done':''));
+  document.getElementById('phase-3').className = 'phase-step' + (phase==='result'?' active':'');
+  // Update player names in headers
+  const na = document.getElementById('duel-name-a').value || tr('g.playerA');
+  const nb = document.getElementById('duel-name-b').value || tr('g.playerB');
+  document.getElementById('d-name-a-hdr').textContent = na;
+  document.getElementById('d-name-b-hdr').textContent = nb;
+}
+
+function buildSecretInputs() {
+  const n = duelState.n;
+  const c = document.getElementById('duel-secret-inputs');
+  c.innerHTML = '';
+  document.getElementById('duel-show-secret').checked = false;
+  for (let i=0; i<n; i++) {
+    const inp = document.createElement('input');
+    inp.type = 'tel'; inp.maxLength = 1;
+    inp.className = 'digit-box digit-box-secret masked'; inp.id = 'ds'+i;
+    inp.inputMode = 'numeric';
+    inp.addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/[^0-9]/g,'').slice(-1);
+      if (e.target.value && i<n-1) document.getElementById('ds'+(i+1)).focus();
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key==='Backspace' && !e.target.value && i>0) document.getElementById('ds'+(i-1)).focus();
+    });
+    c.appendChild(inp);
+  }
+}
+
+function toggleSecretVisibility() {
+  const show = document.getElementById('duel-show-secret').checked;
+  const n = duelState.n;
+  for (let i=0; i<n; i++) {
+    const inp = document.getElementById('ds'+i);
+    if (inp) inp.classList.toggle('masked', !show);
+  }
+}
+
+function buildDuelGuessInputs() {
+  const n = duelState.n;
+  const c = document.getElementById('duel-guess-inputs');
+  c.innerHTML = '';
+  for (let i=0; i<n; i++) {
+    const inp = document.createElement('input');
+    inp.type = 'tel'; inp.maxLength = 1;
+    inp.className = 'digit-box'; inp.id = 'dg'+i;
+    inp.addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/[^0-9]/g,'').slice(-1);
+      e.target.classList.toggle('filled', !!e.target.value);
+      if (e.target.value && i<n-1) document.getElementById('dg'+(i+1)).focus();
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key==='Backspace' && !e.target.value && i>0) document.getElementById('dg'+(i-1)).focus();
+    });
+    c.appendChild(inp);
+  }
+}
+
+function confirmSecret() {
+  const n = duelState.n;
+  let secret = '';
+  for (let i=0; i<n; i++) {
+    const v = (document.getElementById('ds'+i).value||'').trim();
+    if (!v) { alert(tr('g.err.digitsN', {n})); return; }
+    secret += v;
+  }
+  if (new Set(secret).size !== n) { alert(tr('g.err.unique')); return; }
+  duelState.secret = secret;
+  // Show handover screen
+  document.getElementById('duel-handover').classList.remove('hidden');
+}
+
+function startGuessing() {
+  document.getElementById('duel-handover').classList.add('hidden');
+  setDuelPhase('guess');
+  duelState.history = [];
+  document.getElementById('duel-current-panel').classList.remove('hidden');
+  document.getElementById('duel-current-history').innerHTML = '';
+  document.getElementById('dg0').focus();
+}
+
+function submitDuelGuess() {
+  const n = duelState.n;
+  let guess = '';
+  for (let i=0; i<n; i++) {
+    const v = document.getElementById('dg'+i).value;
+    if (!v) { alert(tr('g.err.digits')); return; }
+    guess += v;
+  }
+  if (new Set(guess).size !== n) { alert(tr('g.err.unique')); return; }
+
+  const s = score(guess, duelState.secret);
+  duelState.history.push({guess, bulls: s.bulls, cows: s.cows});
+  renderDuelCurrentHistory();
+
+  // Clear inputs
+  for (let i=0; i<n; i++) { document.getElementById('dg'+i).value=''; document.getElementById('dg'+i).classList.remove('filled'); }
+  document.getElementById('dg0').focus();
+
+  if (s.bulls === n) {
+    // Won — show reveal handover
+    document.getElementById('duel-reveal-handover').classList.remove('hidden');
+  }
+}
+
+function revealSecret() {
+  document.getElementById('duel-reveal-handover').classList.add('hidden');
+  const steps = duelState.history.length;
+  const na = document.getElementById('duel-name-a').value || tr('g.playerA');
+  const nb = document.getElementById('duel-name-b').value || tr('g.playerB');
+
+  // Save match
+  const match = {
+    round: duelState.matches.length + 1,
+    secret: duelState.secret,
+    history: [...duelState.history],
+    steps, nameA: na, nameB: nb,
+    won: true
+  };
+  duelState.matches.push(match);
+
+  // Score: lower is better — give point to player with fewer rounds
+  // Here player B is guessing, fewer steps = better
+  // We track B's total steps; A scores by making a hard number
+  duelState.scores.b += steps;
+
+  // Show result
+  document.getElementById('duel-secret-show').textContent = duelState.secret.split('').join(' ');
+  document.getElementById('duel-result-title').textContent = tr('g.got');
+  document.getElementById('duel-result-sub').innerHTML = tr('g.guessed', {name: '<span style="color:var(--green2)">'+nb+'</span>', n: '<span style="color:var(--amber)">'+steps+'</span>', word: trn('g.try.word', steps)});
+
+  const rating = steps <= 3 ? tr('g.rate2') : steps <= 5 ? tr('g.rate4') : steps <= 7 ? tr('g.rate6') : tr('g.rate8');
+  document.getElementById('duel-winner-badge').textContent = rating;
+
+  setDuelPhase('result');
+  updateScoreboard();
+  renderMatchHistory();
+  document.getElementById('duel-current-panel').classList.add('hidden');
+}
+
+function nextRound() {
+  setDuelPhase('set');
+  document.getElementById('duel-phase-result').classList.add('hidden');
+  document.getElementById('duel-current-panel').classList.add('hidden');
+  document.getElementById('duel-current-history').innerHTML = '';
+  buildSecretInputs();
+  buildDuelGuessInputs();
+}
+
+function renderDuelCurrentHistory() {
+  const hist = document.getElementById('duel-current-history');
+  hist.innerHTML = '';
+  const n = duelState.n;
+  duelState.history.forEach((h, i) => {
+    const d = document.createElement('div');
+    d.className = 'h-item';
+    const note = h.bulls===n ? '→ 🎉 УГАДАНО!' :
+                 h.bulls===0&&h.cows===0 ? `→ мимо, исключено ${n} цифр` :
+                 h.bulls>0 ? `→ ${h.bulls} позиц. угаданы` : `→ есть, не там`;
+    d.innerHTML = `
+      <span class="step-n">${i+1}.</span>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="h-num">${h.guess.split('').join(' ')}</span>
+          <div class="h-badges">
+            <span class="badge badge-bull">🐂 ${h.bulls}</span>
+            <span class="badge badge-cow">🐄 ${h.cows}</span>
+          </div>
+        </div>
+        <div class="h-note">${note}</div>
+      </div>`;
+    hist.appendChild(d);
+  });
+  hist.scrollTop = hist.scrollHeight;
+}
+
+function renderMatchHistory() {
+  if (duelState.matches.length === 0) return;
+  document.getElementById('duel-history-panel').style.display = '';
+  const cont = document.getElementById('duel-match-history');
+  cont.innerHTML = '';
+  // Show newest first
+  [...duelState.matches].reverse().forEach(m => {
+    const rec = document.createElement('div');
+    rec.className = 'match-record';
+    const guessRows = m.history.map((h, i) => `
+      <div class="h-item">
+        <span class="step-n">${i+1}.</span>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="h-num">${h.guess.split('').join(' ')}</span>
+            <div class="h-badges">
+              <span class="badge badge-bull">🐂 ${h.bulls}</span>
+              <span class="badge badge-cow">🐄 ${h.cows}</span>
+            </div>
+          </div>
+        </div>
+      </div>`).join('');
+    rec.innerHTML = `
+      <div class="match-header">
+        <span class="match-title">${tr('g.match', {round: m.round, name: m.nameB, n: m.steps, word: trn('g.move.word', m.steps)})}</span>
+        <span class="match-secret-reveal">${m.secret.split('').join(' ')}</span>
+      </div>
+      <div class="match-body">${guessRows}</div>`;
+    cont.appendChild(rec);
+  });
+}
+
+function updateScoreboard() {
+  const na = document.getElementById('duel-name-a').value || tr('g.playerA');
+  const nb = document.getElementById('duel-name-b').value || tr('g.playerB');
+  document.getElementById('d-label-a').textContent = na;
+  document.getElementById('d-label-b').textContent = nb;
+  document.getElementById('d-rounds').textContent = duelState.matches?.length || 0;
+  // A score = number of rounds played (A is the hider, harder = better for A)
+  // B score = total steps (lower = better)
+  const bSteps = duelState.scores?.b || 0;
+  const rounds = duelState.matches?.length || 0;
+  document.getElementById('d-score-a').textContent = rounds;
+  document.getElementById('d-score-b').textContent = bSteps > 0 ? '∅ ' + (bSteps/Math.max(1,rounds)).toFixed(1) : '—';
+
+  const bests = duelState.matches?.map(m => m.steps) || [];
+  document.getElementById('d-best').textContent = bests.length ? Math.min(...bests) : '—';
+
+  document.getElementById('d-label-a').title = tr('g.played');
+  document.getElementById('d-label-b').title = tr('g.avg');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+resetAI();
+buildYouInputs();
+document.getElementById('you-advice').innerHTML = getAdviceForYou([], 4);
+resetDuel();
+</script>
+</body>
+</html>
