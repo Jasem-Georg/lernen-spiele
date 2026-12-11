@@ -12,8 +12,22 @@
     "@media (min-width:550px){.menu-btn{display:none}}",
     ".top-find{position:relative;flex:1 1 auto;min-width:0}",
     "@media (min-width:550px){.topbar{justify-content:flex-end}.top-find{flex:0 1 22rem}}",
-    ".top-q{width:100%;font:inherit;font-size:.95rem;color:var(--ink,#f4efe6);background:var(--card,#221f1b);border:1px solid var(--line,#3c362f);border-radius:10px;padding:8px 12px}",
-    ".top-q:focus-visible,.menu-btn:focus-visible,.langpick-btn:focus-visible,.langpick-list button:focus-visible,.nav-row a:focus-visible,.nav-go:focus-visible,.nav-back:focus-visible,.nav-x:focus-visible{outline:2px solid var(--link,#9ec5ef);outline-offset:2px}",
+    ".top-q{width:100%;box-sizing:border-box;appearance:none;-webkit-appearance:none;font:inherit;font-size:.95rem;color:var(--ink,#f4efe6);background:var(--card,#221f1b);border:1px solid var(--line,#3c362f);border-radius:10px;padding-block:8px;padding-inline:30px}",
+    ".top-q::-webkit-search-cancel-button{-webkit-appearance:none !important;appearance:none !important;display:none !important;width:0 !important;height:0 !important;margin:0 !important;pointer-events:none !important}",
+    ".top-q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}",
+    ".top-q::-moz-search-clear-button{display:none}",
+    ".top-gear,.top-x{position:absolute;z-index:1;top:0;bottom:0;width:20px;display:flex;align-items:center;margin:0;padding:0;border:0;background:transparent;color:var(--muted,#b7aea3);cursor:pointer}",
+    ".top-x[hidden]{display:none !important}",
+    ".top-gear{inset-inline-start:4px;justify-content:flex-start}",
+    ".top-x{inset-inline-end:4px;justify-content:flex-end;font:inherit;font-size:1.2rem;line-height:1}",
+    ".top-gear svg{display:block;width:16px;height:16px}",
+    ".top-gear:hover,.top-x:hover,.top-gear[aria-expanded=true]{color:var(--ink,#f4efe6)}",
+    ".top-set{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:6;min-width:12.5rem;margin:0;padding:6px 10px;background:var(--card,#221f1b);border:1px solid var(--line,#3c362f);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}",
+    ".top-set label{display:flex;align-items:center;gap:8px;padding:6px 2px;cursor:pointer}",
+    ".top-hist{display:block;width:100%;padding:8px 10px;font:inherit;font-size:.95rem;text-align:start;color:var(--ink,#f4efe6);background:transparent;border:0;border-radius:8px;cursor:pointer}",
+    ".top-hits a.on,.top-hist:hover,.top-hist.on{background:rgba(126,176,230,.12)}",
+    ".top-hits .top-lab{display:block;padding:4px 10px 2px;color:var(--muted,#b7aea3);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}",
+    ".top-q:focus-visible,.top-gear:focus-visible,.top-x:focus-visible,.top-hist:focus-visible,.menu-btn:focus-visible,.langpick-btn:focus-visible,.langpick-list button:focus-visible,.nav-row a:focus-visible,.nav-go:focus-visible,.nav-back:focus-visible,.nav-x:focus-visible{outline:2px solid var(--link,#9ec5ef);outline-offset:2px}",
     ".top-hits{position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:5;max-height:min(70vh,26rem);overflow:auto;margin:0;padding:6px;list-style:none;background:var(--card,#221f1b);border:1px solid var(--line,#3c362f);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}",
     ".top-hits a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none}",
     ".top-hits a:hover{background:rgba(126,176,230,.12)}",
@@ -281,6 +295,13 @@
     var form = document.createElement("form");
     form.className = "top-find";
     form.setAttribute("role", "search");
+    var gear = document.createElement("button");
+    gear.type = "button";
+    gear.className = "top-gear";
+    gear.setAttribute("aria-label", tr("su.set"));
+    gear.setAttribute("aria-expanded", "false");
+    gear.setAttribute("aria-controls", "top-set");
+    gear.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z\"/></svg>";
     var input = document.createElement("input");
     input.className = "top-q";
     input.type = "search";
@@ -288,10 +309,23 @@
     input.enterKeyHint = "search";
     input.placeholder = tr("find");
     input.setAttribute("aria-label", tr("find"));
+    var clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "top-x";
+    clearBtn.hidden = true;
+    clearBtn.setAttribute("aria-label", tr("su.clear"));
+    clearBtn.textContent = "×";
+    var set = document.createElement("div");
+    set.className = "top-set";
+    set.id = "top-set";
+    set.hidden = true;
     var hits = document.createElement("div");
     hits.className = "top-hits";
     hits.hidden = true;
+    form.appendChild(gear);
     form.appendChild(input);
+    form.appendChild(clearBtn);
+    form.appendChild(set);
     form.appendChild(hits);
     var pick = document.createElement("div");
     pick.className = "langpick";
@@ -428,6 +462,7 @@
       list.hidden = true;
       pickBtn.setAttribute("aria-expanded", "false");
       hits.hidden = true;
+      closeSet();
       stack = menuFrames();
       paint();
       drawer.hidden = false;
@@ -470,78 +505,223 @@
 
     var searchWait = null;
     var searchTimer = 0;
+    var pickAt = -1;
+    function knownFile(file) {
+      return (file === "gloss.js" && window.GLOSS) ||
+        (file === "gloss-sheets.js" && window.GLOSS && GLOSS["ks.nom"]) ||
+        (file === "lex.js" && window.LEX) ||
+        (file === "rede.js" && window.REDE) ||
+        (file === "verben.js" && window.VERBEN) ||
+        (file === "karten.js" && window.KARTEN) ||
+        (file === "dialekt.js" && window.DIALEKT) ||
+        (file === "suche.js" && window.SUCHE);
+    }
+    function loadOne(file) {
+      if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
+      return new Promise(function (ok) {
+        var tag = document.createElement("script");
+        tag.src = "/js/" + file + "?v=20261212a";
+        tag.onload = function () { ok(); };
+        tag.onerror = function () { ok(); };
+        document.head.appendChild(tag);
+      });
+    }
     function loadSearch() {
-      if (window.SUCHE) return Promise.resolve();
       if (searchWait) return searchWait;
-      var files = ["gloss.js", "lex.js", "rede.js", "verben.js", "karten.js", "suche.js"];
-      searchWait = Promise.all(files.map(function (file) {
-        var known = (file === "gloss.js" && window.GLOSS) || (file === "lex.js" && window.LEX) || (file === "rede.js" && window.REDE) || (file === "verben.js" && window.VERBEN) || (file === "karten.js" && window.KARTEN) || (file === "suche.js" && window.SUCHE);
-        if (known || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
-        return new Promise(function (ok) {
-          var tag = document.createElement("script");
-          tag.src = "/js/" + file + "?v=20261211b";
-          tag.onload = function () { ok(); };
-          tag.onerror = function () { ok(); };
-          document.head.appendChild(tag);
-        });
-      }));
+      searchWait = loadOne("gloss.js").then(function () {
+        return loadOne("gloss-sheets.js");
+      }).then(function () {
+        return Promise.all(["lex.js", "rede.js", "verben.js", "karten.js", "dialekt.js", "suche.js"].map(loadOne));
+      });
       return searchWait;
     }
     function esc(text) {
-      return String(text || "").replace(/[&<>]/g, function (ch) {
-        return ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : "&gt;";
+      return String(text || "").replace(/[&<>"']/g, function (ch) {
+        return ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : ch === ">" ? "&gt;" : ch === "\"" ? "&quot;" : "&#39;";
       });
     }
-    function drawHits(raw) {
-      var found = (window.SUCHE && SUCHE.search(raw)) || [];
-      if (!found.length) {
-        hits.hidden = false;
-        hits.innerHTML = "<small>" + esc(tr("su.empty")) + "</small>";
+    function foldQ(text) {
+      return String(text || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+    }
+    function loadHist() {
+      try {
+        var list = JSON.parse(localStorage.getItem("jasem-find-hist") || "[]");
+        if (!Array.isArray(list)) return [];
+        return list.filter(function (item) { return typeof item === "string" && item.trim(); }).slice(0, 20);
+      } catch (e) { return []; }
+    }
+    function remember(raw) {
+      raw = String(raw || "").trim();
+      if (!raw) return;
+      var key = foldQ(raw);
+      var list = loadHist().filter(function (item) { return foldQ(item) !== key; });
+      list.unshift(raw);
+      if (list.length > 20) list.length = 20;
+      try { localStorage.setItem("jasem-find-hist", JSON.stringify(list)); } catch (e) {}
+    }
+    function suggest(raw) {
+      var list = loadHist();
+      var q = foldQ(String(raw || "").trim());
+      if (!q) return list.slice(0, 8);
+      var pref = [];
+      var mid = [];
+      list.forEach(function (item) {
+        var folded = foldQ(item);
+        if (folded === q) return;
+        if (folded.indexOf(q) === 0) pref.push(item);
+        else if (folded.indexOf(q) >= 0) mid.push(item);
+      });
+      return pref.concat(mid).slice(0, 8);
+    }
+    function findOpt() {
+      var opt = { de: true, tr: true };
+      try {
+        var saved = JSON.parse(localStorage.getItem("jasem-find-opt") || "");
+        if (saved && saved.de === false) opt.de = false;
+        if (saved && saved.tr === false) opt.tr = false;
+      } catch (e) {}
+      return opt;
+    }
+    function closeSet() {
+      set.hidden = true;
+      gear.setAttribute("aria-expanded", "false");
+    }
+    function syncClear() {
+      clearBtn.hidden = !input.value;
+    }
+    function paintFind(found, ready) {
+      pickAt = -1;
+      var raw = input.value.trim();
+      var hist = suggest(input.value);
+      if (!raw && !hist.length) {
+        hits.hidden = true;
+        hits.innerHTML = "";
         return;
       }
-      var html = found.slice(0, 8).map(function (hit) {
-        var note = hit.page ? "<small>" + esc(hit.page) + "</small>" : "";
-        return "<a href=\"" + esc(hit.href) + "\">" + esc(hit.title) + note + "</a>";
-      }).join("");
-      html += "<a class=\"top-more\" href=\"/lernen/integration/index.html?q=" + encodeURIComponent(raw) + "\">" + esc(tr("su.n", { n: found.length })) + "</a>";
+      var html = "";
+      if (hist.length) {
+        html += "<small class=\"top-lab\">" + esc(tr("su.recent")) + "</small>";
+        html += hist.map(function (item) {
+          return "<button type=\"button\" class=\"top-hist top-pick\" data-q=\"" + esc(item) + "\">" + esc(item) + "</button>";
+        }).join("");
+      }
+      if (raw && ready) {
+        if (!found.length) html += "<small>" + esc(tr("su.empty")) + "</small>";
+        else {
+          html += found.slice(0, 8).map(function (hit) {
+            var note = hit.page ? "<small>" + esc(hit.page) + "</small>" : "";
+            var snip = hit.snippet ? "<small>" + esc(hit.snippet) + "</small>" : "";
+            return "<a class=\"top-pick\" href=\"" + esc(hit.href) + "\">" + esc(hit.title) + note + snip + "</a>";
+          }).join("");
+          html += "<a class=\"top-more\" href=\"/lernen/integration/index.html?q=" + encodeURIComponent(raw) + "\">" + esc(tr("su.n", { n: found.length })) + "</a>";
+        }
+      }
       hits.innerHTML = html;
       hits.hidden = false;
     }
     function runSearch() {
       var raw = input.value.trim();
+      syncClear();
       if (!raw) {
-        hits.hidden = true;
-        hits.innerHTML = "";
+        paintFind([], true);
         return;
       }
       loadSearch().then(function () {
         if (input.value.trim() !== raw) return;
-        drawHits(raw);
+        paintFind((window.SUCHE && SUCHE.search(raw)) || [], true);
       });
     }
+    ["de", "tr"].forEach(function (key) {
+      var label = document.createElement("label");
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = findOpt()[key] !== false;
+      var span = document.createElement("span");
+      span.textContent = tr(key === "de" ? "su.de" : "su.tr");
+      label.appendChild(box);
+      label.appendChild(span);
+      set.appendChild(label);
+      box.addEventListener("change", function () {
+        var opt = findOpt();
+        opt[key] = box.checked;
+        try { localStorage.setItem("jasem-find-opt", JSON.stringify(opt)); } catch (e) {}
+        if (input.value.trim()) runSearch();
+      });
+    });
+    gear.addEventListener("click", function () {
+      var open = set.hidden;
+      set.hidden = !open;
+      gear.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) hits.hidden = true;
+      closeLang();
+    });
+    clearBtn.addEventListener("click", function () {
+      input.value = "";
+      syncClear();
+      input.focus();
+      paintFind([], true);
+    });
+    hits.addEventListener("click", function (event) {
+      var btn = event.target.closest(".top-hist");
+      if (btn) {
+        input.value = btn.getAttribute("data-q") || "";
+        syncClear();
+        remember(input.value);
+        runSearch();
+        return;
+      }
+      if (event.target.closest("a[href]") && input.value.trim()) remember(input.value.trim());
+    });
+    input.addEventListener("focus", function () {
+      if (!input.value.trim()) paintFind([], true);
+    });
     input.addEventListener("input", function () {
+      syncClear();
+      closeSet();
+      paintFind([], false);
       clearTimeout(searchTimer);
       searchTimer = setTimeout(runSearch, 160);
+    });
+    input.addEventListener("keydown", function (event) {
+      var list = Array.prototype.slice.call(hits.querySelectorAll(".top-pick"));
+      if ((event.key === "ArrowDown" || event.key === "ArrowUp") && list.length && !hits.hidden) {
+        event.preventDefault();
+        if (event.key === "ArrowDown") pickAt = pickAt < list.length - 1 ? pickAt + 1 : 0;
+        else pickAt = pickAt > 0 ? pickAt - 1 : list.length - 1;
+        list.forEach(function (el, i) { el.classList.toggle("on", i === pickAt); });
+        list[pickAt].scrollIntoView({ block: "nearest" });
+        return;
+      }
+      if (event.key === "Enter" && pickAt >= 0 && list[pickAt]) {
+        event.preventDefault();
+        list[pickAt].click();
+      }
     });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var raw = input.value.trim();
       if (!raw) return;
+      remember(raw);
       loadSearch().then(function () {
         var found = (window.SUCHE && SUCHE.search(raw)) || [];
         location.href = found[0] ? found[0].href : "/lernen/integration/index.html?q=" + encodeURIComponent(raw);
       });
     });
+    syncClear();
 
     document.addEventListener("keydown", function (event) {
       if (event.key !== "Escape") return;
       closeLang();
       closeNav();
+      closeSet();
       hits.hidden = true;
     });
     document.addEventListener("pointerdown", function (event) {
       if (!pick.contains(event.target)) closeLang();
-      if (!form.contains(event.target)) hits.hidden = true;
+      if (!form.contains(event.target)) {
+        hits.hidden = true;
+        closeSet();
+      }
     });
 
     var tail = document.createElement("div");
@@ -590,6 +770,147 @@
 
   window.markFound = markFound;
 
+  function headerRow(table) {
+    if (table.tHead && table.tHead.rows.length) return table.tHead.rows[0];
+    return table.rows[0] || null;
+  }
+
+  function baseName(table) {
+    if (table.id) return table.id;
+    var node = table;
+    while (node && node !== document.body) {
+      var prev = node.previousElementSibling;
+      while (prev) {
+        if (/^H[1-6]$/.test(prev.tagName) && prev.id) return prev.id;
+        prev = prev.previousElementSibling;
+      }
+      if (node.id && node !== table) return node.id;
+      node = node.parentElement;
+    }
+    return "";
+  }
+
+  function nameOf(table) {
+    var base = baseName(table);
+    var same = [];
+    document.querySelectorAll(".vb-table").forEach(function (item) {
+      if (baseName(item) === base) same.push(item);
+    });
+    var index = same.indexOf(table);
+    if (same.length < 2) return base || "t" + index;
+    return (base || "t") + "." + index;
+  }
+
+  function colKey(table) {
+    return herePath() + "|" + nameOf(table);
+  }
+
+  function colStore() {
+    try { return JSON.parse(localStorage.getItem("jasem-cols") || "{}"); }
+    catch (err) { return {}; }
+  }
+
+  function measureCols(table) {
+    var row = headerRow(table);
+    var widths = [];
+    if (!row) return widths;
+    for (var i = 0; i < row.cells.length; i++) widths.push(row.cells[i].getBoundingClientRect().width);
+    return widths;
+  }
+
+  function applyWidths(table, widths) {
+    var row = headerRow(table);
+    if (!row) return;
+    var n = row.cells.length;
+    var group = table.querySelector("colgroup");
+    if (!group) {
+      group = document.createElement("colgroup");
+      table.insertBefore(group, table.firstChild);
+    }
+    while (group.children.length < n) group.appendChild(document.createElement("col"));
+    while (group.children.length > n) group.removeChild(group.lastChild);
+    var sum = 0;
+    for (var i = 0; i < n; i++) {
+      var w = Math.max(48, Math.round(widths[i] || 48));
+      widths[i] = w;
+      group.children[i].style.width = w + "px";
+      sum += w;
+    }
+    table.classList.add("sized");
+    table.style.width = sum + "px";
+  }
+
+  function saveCols(table, widths) {
+    var all = colStore();
+    all[colKey(table)] = widths.slice();
+    try { localStorage.setItem("jasem-cols", JSON.stringify(all)); } catch (err) {}
+  }
+
+  function dragCol(table, index, event) {
+    event.preventDefault();
+    var widths = measureCols(table);
+    var startX = event.clientX;
+    var startW = widths[index];
+    var rtl = document.documentElement.dir === "rtl";
+    function move(ev) {
+      var dx = ev.clientX - startX;
+      if (rtl) dx = -dx;
+      widths[index] = startW + dx;
+      applyWidths(table, widths);
+    }
+    function end() {
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", end);
+      document.removeEventListener("pointercancel", end);
+      document.documentElement.classList.remove("col-drag");
+      saveCols(table, widths);
+    }
+    document.documentElement.classList.add("col-drag");
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", end);
+    document.addEventListener("pointercancel", end);
+  }
+
+  function sizeCols(table) {
+    if (!table || table.getAttribute("data-cols") === "1") return;
+    var row = headerRow(table);
+    if (!row || row.cells.length < 1) return;
+    table.setAttribute("data-cols", "1");
+    var saved = colStore()[colKey(table)];
+    if (saved && saved.length === row.cells.length) applyWidths(table, saved.slice());
+    for (var i = 0; i < row.cells.length; i++) {
+      (function (index) {
+        var cell = row.cells[index];
+        if (getComputedStyle(cell).position === "static") cell.style.position = "relative";
+        var grip = document.createElement("button");
+        grip.type = "button";
+        grip.className = "col-grip";
+        grip.setAttribute("aria-label", tr("col.w"));
+        grip.addEventListener("pointerdown", function (event) { dragCol(table, index, event); });
+        grip.addEventListener("keydown", function (event) {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          var widths = measureCols(table);
+          var dir = event.key === "ArrowRight" ? 1 : -1;
+          if (document.documentElement.dir === "rtl") dir = -dir;
+          widths[index] += dir * 16;
+          applyWidths(table, widths);
+          saveCols(table, widths);
+        });
+        cell.appendChild(grip);
+      })(i);
+    }
+  }
+
+  function watchCols() {
+    document.querySelectorAll(".vb-table").forEach(sizeCols);
+    if (document.body.getAttribute("data-cols-watch")) return;
+    document.body.setAttribute("data-cols-watch", "1");
+    new MutationObserver(function () {
+      document.querySelectorAll(".vb-table:not([data-cols])").forEach(sizeCols);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   function apply() {
     applyText();
     applyGloss();
@@ -599,6 +920,7 @@
     shell();
     visits();
     markFound();
+    watchCols();
     document.documentElement.classList.add("i18n-ready");
   }
 

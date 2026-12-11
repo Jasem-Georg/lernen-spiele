@@ -300,7 +300,7 @@
   function wordLinks() {
     var bag = {};
     cards.forEach(function (card) {
-      if (card.kind === "verb" || card.kind === "letter") return;
+      if (card.kind === "verb" || card.kind === "letter" || card.kind === "dialekt") return;
       var seen = {};
       card.lines.forEach(function (item) {
         if (item.lang && item.lang !== "de") return;
@@ -326,6 +326,7 @@
     edges = {};
     buildKarten();
     buildLex();
+    buildDialekt();
     buildRede();
     buildVerbs();
     buildLetters();
@@ -384,8 +385,60 @@
     return packText(card.page) || "";
   }
 
+  function findOpt() {
+    var opt = { de: true, tr: true };
+    try {
+      var saved = JSON.parse(localStorage.getItem("jasem-find-opt") || "");
+      if (saved && saved.de === false) opt.de = false;
+      if (saved && saved.tr === false) opt.tr = false;
+    } catch (e) {}
+    return opt;
+  }
+
+  function lineOn(item, opt) {
+    if (!item.lang || item.lang === "de") return opt.de;
+    return opt.tr;
+  }
+
+  function buildDialekt() {
+    var book = root.DIALEKT;
+    if (!book) return;
+    function put(row, title) {
+      if (!row || !row.id) return;
+      var lines = [];
+      ["fr", "ba", "de", "ex", "hd"].forEach(function (key) {
+        var item = line(row[key], key === "de" || key === "fr" ? "title" : "body", "de");
+        if (item) lines.push(item);
+      });
+      if (row.sit) LANGS.forEach(function (code) {
+        var item = line(row.sit[code], "body", code);
+        if (item) lines.push(item);
+      });
+      LANGS.forEach(function (code) {
+        if (code === "de" || !row[code]) return;
+        var item = line(row[code], "body", code);
+        if (item) lines.push(item);
+      });
+      addCard({
+        id: row.id,
+        href: "/lernen/integration/lexikon/index.html#" + row.id,
+        kind: "dialekt",
+        titleKey: "",
+        titleText: title,
+        page: "dk.h",
+        lines: lines,
+        field: ""
+      });
+    }
+    (book.rows || []).forEach(function (row) { put(row, row.fr); });
+    (book.fr || []).forEach(function (row) { put(row, row.de); });
+    (book.ba || []).forEach(function (row) { put(row, row.de); });
+    (book.know || []).forEach(function (row) { put(row, row.fr); });
+  }
+
   function search(raw) {
     ensure();
+    var opt = findOpt();
     var tokens = words(raw).filter(function (token) { return token.length >= 2; });
     var content = tokens.filter(function (token) { return !SKIP[token]; });
     var need = content.length ? content : tokens;
@@ -400,6 +453,7 @@
         var local = 0;
         var localLine = null;
         card.lines.forEach(function (item) {
+          if (!lineOn(item, opt)) return;
           var n = scoreLine(token, item);
           if (n > local) {
             local = n;
@@ -450,7 +504,7 @@
         var wa = bag[a.id] || 0;
         var wb = bag[b.id] || 0;
         if (wa !== wb) return wb - wa;
-        var rank = { table: 0, rule: 1, lex: 2, rede: 3, verb: 4, letter: 5 };
+        var rank = { table: 0, rule: 1, lex: 2, dialekt: 2, rede: 3, verb: 4, letter: 5 };
         return (rank[a.kind] || 9) - (rank[b.kind] || 9);
       });
       near.slice(0, 4).forEach(function (card) {

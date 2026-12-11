@@ -1,10 +1,10 @@
 (function (root) {
-  function V(inf, lv, kl, sch, kind, sep, aux, part, praet, p23, k2, pres, imp) {
+  function V(inf, lv, kl, sch, kind, sep, aux, part, praet, p23, k2, pres, imp, refl) {
     return {
       inf: inf, lv: lv, kl: kl, sch: sch, kind: kind || "",
       sep: sep || "", aux: aux || "haben", part: part,
       praet: praet || "", p23: p23 || "", k2: k2 || "",
-      pres: pres || null, imp: imp || ""
+      pres: pres || null, imp: imp || "", refl: refl || ""
     };
   }
 
@@ -213,7 +213,40 @@
     V("schwellen", "c", "s", 5, "", "", "sein", "geschwollen", "schwoll", "schwill", "schwölle"),
     V("bergen", "c", "s", 5, "", "", "haben", "geborgen", "barg", "birg", "bärge"),
     V("senden", "b", "m", 2, "", "", "haben", "gesandt", "sandte", "", "sendete"),
-    V("wenden", "b", "m", 2, "", "", "haben", "gewandt", "wandte", "", "wendete")
+    V("wenden", "b", "m", 2, "", "", "haben", "gewandt", "wandte", "", "wendete"),
+    V("sich waschen", "a", "s", 4, "", "", "haben", "gewaschen", "wusch", "wäsch", "wüsche", null, "", "a"),
+    V("sich duschen", "a", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich setzen", "a", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich freuen", "a", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich anziehen", "a", "s", 1, "s", "an", "haben", "angezogen", "zog", "", "zöge", null, "", "a"),
+    V("sich ausziehen", "a", "s", 1, "s", "aus", "haben", "ausgezogen", "zog", "", "zöge", null, "", "a"),
+    V("sich fühlen", "a", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich treffen", "a", "s", 5, "", "", "haben", "getroffen", "traf", "triff", "träfe", null, "", "a"),
+    V("sich beeilen", "a", "w", 1, "i", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich vorstellen", "a", "w", 1, "s", "vor", "haben", "", "", "", "", null, "", "a"),
+    V("sich erinnern", "a", "w", 1, "i", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich entschuldigen", "a", "w", 1, "i", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich anmelden", "a", "w", 1, "s", "an", "haben", "", "", "", "", null, "", "a"),
+    V("sich kümmern", "a", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich wünschen", "a", "w", 1, "", "", "haben", "", "", "", "", null, "", "d"),
+    V("sich ansehen", "a", "s", 6, "s", "an", "haben", "angesehen", "sah", "sieh", "sähe", null, "", "d"),
+    V("sich wehtun", "a", "s", 1, "s", "weh", "haben", "wehgetan", "tat", "", "täte", null, "tu", "d"),
+    V("sich interessieren", "b", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich konzentrieren", "b", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich unterhalten", "b", "s", 4, "i", "", "haben", "unterhalten", "unterhielt", "unterhält", "unterhielte", null, "unterhalt", "a"),
+    V("sich entscheiden", "b", "s", 2, "i", "", "haben", "entschieden", "entschied", "", "entschiede", null, "", "a"),
+    V("sich vorbereiten", "b", "w", 2, "s", "vor", "haben", "", "", "", "", null, "", "a"),
+    V("sich umziehen", "b", "s", 1, "s", "um", "haben", "umgezogen", "zog", "", "zöge", null, "", "a"),
+    V("sich erholen", "b", "w", 1, "i", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich erkälten", "b", "w", 2, "i", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich bewerben", "b", "s", 5, "i", "", "haben", "beworben", "bewarb", "bewirb", "bewürbe", null, "", "a"),
+    V("sich beschweren", "b", "w", 1, "i", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich schämen", "b", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich irren", "b", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich befinden", "b", "s", 1, "i", "", "haben", "befunden", "befand", "", "befände", null, "", "a"),
+    V("sich gewöhnen", "b", "w", 1, "", "", "haben", "", "", "", "", null, "", "a"),
+    V("sich merken", "b", "w", 1, "", "", "haben", "", "", "", "", null, "", "d"),
+    V("sich überlegen", "b", "w", 1, "i", "", "haben", "", "", "", "", null, "", "d")
   ];
 
   var seen = {};
@@ -229,8 +262,40 @@
     return base;
   }
 
+  function verbInf(v) {
+    return v.inf.indexOf("sich ") === 0 ? v.inf.slice(5) : v.inf;
+  }
+
   function baseOf(v) {
-    return v.sep ? v.inf.slice(v.sep.length) : v.inf;
+    var inf = verbInf(v);
+    return v.sep ? inf.slice(v.sep.length) : inf;
+  }
+
+  var REFL_A = ["mich", "dich", "sich", "uns", "euch", "sich"];
+  var REFL_D = ["mir", "dir", "sich", "uns", "euch", "sich"];
+
+  function reflPronouns(v) {
+    if (v.refl === "d") return { fin: REFL_D, imp: ["dir", "euch", "sich"] };
+    if (v.refl === "a") return { fin: REFL_A, imp: ["dich", "euch", "sich"] };
+    return null;
+  }
+
+  function placeRefl(form, pronoun, sep) {
+    if (!form || form === "—" || !pronoun) return form;
+    var core = form;
+    if (sep && core.endsWith(" " + sep)) core = core.slice(0, -(sep.length + 1));
+    var sie = core.indexOf(" Sie");
+    if (sie >= 0) core = core.slice(0, sie) + " Sie " + pronoun + core.slice(sie + 4);
+    else {
+      var sp = core.indexOf(" ");
+      core = sp < 0 ? core + " " + pronoun : core.slice(0, sp) + " " + pronoun + core.slice(sp);
+    }
+    return sep ? core + " " + sep : core;
+  }
+
+  function withRefl(forms, pronouns, sep) {
+    if (!pronouns) return forms;
+    return forms.map(function (f, i) { return placeRefl(f, pronouns[i], sep); });
   }
 
   function personsFrom(w) {
@@ -349,13 +414,18 @@
       var sie = v.inf === "sein" ? "seien Sie" : base + " Sie";
       imp = [du, ihr, sie];
     }
-    if (!v.k2) k2 = WURDE.map(function (w) { return w + " " + v.inf; });
+    var rx = reflPronouns(v);
+    if (!v.k2) {
+      k2 = rx
+        ? WURDE.map(function (w, i) { return w + " " + rx.fin[i] + " " + verbInf(v); })
+        : WURDE.map(function (w) { return w + " " + v.inf; });
+    }
     return {
-      pres: withSep(pres, v.sep),
-      praet: withSep(praet, v.sep),
-      perf: perf,
-      k2: v.k2 ? withSep(k2, v.sep) : k2,
-      imp: withSep(imp, v.sep)
+      pres: withRefl(withSep(pres, v.sep), rx && rx.fin, v.sep),
+      praet: withRefl(withSep(praet, v.sep), rx && rx.fin, v.sep),
+      perf: withRefl(perf, rx && rx.fin, ""),
+      k2: v.k2 ? withRefl(withSep(k2, v.sep), rx && rx.fin, v.sep) : k2,
+      imp: withRefl(withSep(imp, v.sep), rx && rx.imp, v.sep)
     };
   }
 
@@ -377,17 +447,27 @@
   }
 
   function ask(form, who, sep, mid) {
-    var s = bare(form, sep) + " " + who;
+    var core = bare(form, sep);
+    var sp = core.indexOf(" ");
+    var fin = sp < 0 ? core : core.slice(0, sp);
+    var rest = sp < 0 ? "" : core.slice(sp);
+    var s = fin + " " + who + rest;
     if (mid) s += " " + mid;
     if (sep) s += " " + sep;
     return cap(s) + "?";
   }
 
   function perfect(who, form, mid) {
-    var i = form.indexOf(" ");
-    var s = who + " " + form.slice(0, i);
-    if (mid) s += " " + mid;
-    return s + " " + form.slice(i + 1) + ".";
+    var bits = form.split(" ");
+    var aux = bits[0];
+    var rest = bits.slice(1);
+    var s = who + " " + aux;
+    if (rest.length >= 2 && mid) s += " " + rest[0] + " " + mid + " " + rest.slice(1).join(" ");
+    else {
+      if (mid) s += " " + mid;
+      if (rest.length) s += " " + rest.join(" ");
+    }
+    return s + ".";
   }
 
   function order(form, sep, mid) {
@@ -459,7 +539,16 @@
     studieren: "Medizin", telefonieren: "mit Anna", reservieren: "einen Tisch", diskutieren: "das Thema",
     reparieren: "das Fahrrad", probieren: "die Suppe", wandern: "im Wald", feiern: "den Geburtstag",
     schicken: "eine Nachricht", buchen: "ein Zimmer", erreichen: "das Ziel", erklären: "die Regel",
-    besuchen: "die Oma", bezahlen: "die Rechnung", bestellen: "einen Kaffee"
+    besuchen: "die Oma", bezahlen: "die Rechnung", bestellen: "einen Kaffee",
+    "sich freuen": "auf den Urlaub", "sich fühlen": "gut", "sich treffen": "am Bahnhof",
+    "sich setzen": "auf den Stuhl", "sich vorstellen": "kurz", "sich erinnern": "an den Namen",
+    "sich entschuldigen": "für die Verspätung", "sich anmelden": "für den Kurs", "sich kümmern": "um das Kind",
+    "sich wünschen": "einen Kaffee", "sich ansehen": "den Film", "sich wehtun": "am Knie",
+    "sich interessieren": "für Deutsch", "sich konzentrieren": "auf die Arbeit", "sich unterhalten": "über den Film",
+    "sich entscheiden": "für den Kurs", "sich vorbereiten": "auf die Prüfung", "sich erholen": "im Urlaub",
+    "sich bewerben": "um die Stelle", "sich beschweren": "über den Lärm", "sich schämen": "für den Fehler",
+    "sich befinden": "im Zimmer", "sich gewöhnen": "an die Stadt", "sich merken": "den Namen",
+    "sich überlegen": "den Plan"
   };
 
   var MEAN = {
@@ -671,7 +760,40 @@
     schwellen: { ru: "опухать", uk: "пухнути", ar: "يتورم", sy: "بيتورّم", ku: "ئاوسان" },
     bergen: { ru: "спасать", uk: "рятувати", ar: "ينقذ", sy: "بينقّذ", ku: "ڕزگارکردن" },
     senden: { ru: "посылать", uk: "надсилати", ar: "يرسل", sy: "بيبعت", ku: "ناردن" },
-    wenden: { ru: "поворачивать", uk: "повертати", ar: "يدير", sy: "بيلوّي", ku: "وەرگەڕان" }
+    wenden: { ru: "поворачивать", uk: "повертати", ar: "يدير", sy: "بيلوّي", ku: "وەرگەڕان" },
+    "sich waschen": { ru: "мыться · умываться", uk: "митися · умиватися", ar: "يغتسل", sy: "بيغتسل", ku: "خۆشوشتن" },
+    "sich duschen": { ru: "принимать душ", uk: "приймати душ", ar: "يستحم", sy: "بيستحم", ku: "خۆشوشتن بە دوش" },
+    "sich setzen": { ru: "садиться", uk: "сідати", ar: "يجلس", sy: "بيقعد", ku: "دانیشتن" },
+    "sich freuen": { ru: "радоваться", uk: "радіти", ar: "يفرح", sy: "بيفرح", ku: "دڵخۆشبوون" },
+    "sich anziehen": { ru: "одеваться", uk: "одягатися", ar: "يرتدي", sy: "بيلبس", ku: "جل بەرکردن" },
+    "sich ausziehen": { ru: "раздеваться", uk: "роздягатися", ar: "يخلع ملابسه", sy: "بيقلّع", ku: "جل داکەندن" },
+    "sich fühlen": { ru: "чувствовать себя", uk: "почуватися", ar: "يشعر", sy: "بيحس حالو", ku: "هەستکردن بە خۆی" },
+    "sich treffen": { ru: "встречаться", uk: "зустрічатися", ar: "يلتقي", sy: "بيلتقي", ku: "یەکتر بینین" },
+    "sich beeilen": { ru: "торопиться", uk: "поспішати", ar: "يستعجل", sy: "بيستعجل", ku: "پەلەکردن" },
+    "sich vorstellen": { ru: "представляться", uk: "відрекомендовуватися", ar: "يعرّف بنفسه", sy: "بيقدّم حالو", ku: "خۆناساندن" },
+    "sich erinnern": { ru: "вспоминать · помнить", uk: "згадувати · пам’ятати", ar: "يتذكّر", sy: "بيتذكّر", ku: "بیرهاتنەوە" },
+    "sich entschuldigen": { ru: "извиняться", uk: "вибачатися", ar: "يعتذر", sy: "بيعتذر", ku: "داوای لێبوردن" },
+    "sich anmelden": { ru: "записываться · регистрироваться", uk: "записуватися · реєструватися", ar: "يسجّل", sy: "بيسجّل", ku: "خۆتۆمارکردن" },
+    "sich kümmern": { ru: "заботиться", uk: "піклуватися", ar: "يهتم", sy: "بيهتم", ku: "گرنگیدان" },
+    "sich wünschen": { ru: "желать себе", uk: "бажати собі", ar: "يتمنى", sy: "بيتمنى", ku: "ئارەزووکردن" },
+    "sich ansehen": { ru: "смотреть · осматривать", uk: "дивитися · оглядати", ar: "يشاهد", sy: "بيتفرّج", ku: "سەیرکردن" },
+    "sich wehtun": { ru: "ушибиться", uk: "забитися · поранитися", ar: "يؤذي نفسه", sy: "بيأذي حالو", ku: "برینداربوونی خۆی" },
+    "sich interessieren": { ru: "интересоваться", uk: "цікавитися", ar: "يهتم", sy: "بيهتم", ku: "ئارەزوومەندبوون" },
+    "sich konzentrieren": { ru: "сосредоточиваться", uk: "зосереджуватися", ar: "يركّز", sy: "بيركّز", ku: "چڕبوونەوە" },
+    "sich unterhalten": { ru: "общаться · разговаривать", uk: "спілкуватися", ar: "يتحدث", sy: "بيحكي", ku: "گفتوگۆکردن" },
+    "sich entscheiden": { ru: "решаться", uk: "наважуватися · вирішувати", ar: "يقرّر", sy: "بيقرّر", ku: "بڕیاردان" },
+    "sich vorbereiten": { ru: "готовиться", uk: "готуватися", ar: "يستعد", sy: "بيجهّز حالو", ku: "ئامادەبوون" },
+    "sich umziehen": { ru: "переодеваться", uk: "перевдягатися", ar: "يبدّل ملابسه", sy: "بيغيّر تيابو", ku: "جل گۆڕین" },
+    "sich erholen": { ru: "отдыхать · приходить в себя", uk: "відпочивати · одужувати", ar: "يستريح", sy: "بيرتاح", ku: "پشوودان" },
+    "sich erkälten": { ru: "простудиться", uk: "застудитися", ar: "يصاب بالبرد", sy: "بيتبرّد", ku: "سەرماخواردن" },
+    "sich bewerben": { ru: "подавать заявление", uk: "подавати заяву", ar: "يتقدّم", sy: "بيقدّم", ku: "داواکاریکردن" },
+    "sich beschweren": { ru: "жаловаться", uk: "скаржитися", ar: "يشتكي", sy: "بيشتكي", ku: "گلەیی" },
+    "sich schämen": { ru: "стыдиться", uk: "соромитися", ar: "يخجل", sy: "بيستحي", ku: "شەرمکردن" },
+    "sich irren": { ru: "ошибаться", uk: "помилятися", ar: "يخطئ", sy: "بيغلط", ku: "هەڵەکردن" },
+    "sich befinden": { ru: "находиться", uk: "перебувати", ar: "يوجد", sy: "بيكون بمكان", ku: "بوون لە شوێن" },
+    "sich gewöhnen": { ru: "привыкать", uk: "звикати", ar: "يعتاد", sy: "بيتعوّد", ku: "ڕاهاتن" },
+    "sich merken": { ru: "запоминать", uk: "запам’ятовувати", ar: "يحفظ", sy: "بيحفظ", ku: "لەبەرکردن" },
+    "sich überlegen": { ru: "обдумывать", uk: "обмірковувати", ar: "يفكّر", sy: "بيفكّر", ku: "بیرکردنەوە" }
   };
 
   function meaning(inf, lang) {
@@ -694,6 +816,7 @@
       list.push(w);
     }
     add(v.inf);
+    if (v.refl) add(verbInf(v));
     (c.pres || []).forEach(add);
     (c.praet || []).forEach(add);
     (c.imp || []).forEach(function (f) { String(f).split(/\s+/).forEach(add); });
@@ -835,7 +958,7 @@
 
   verbs.forEach(function (v) {
     if (v.kl !== "w" || v.pres || v.p23 || v.praet) return;
-    var base = v.sep ? v.inf.slice(v.sep.length) : v.inf;
+    var base = baseOf(v);
     var built = weakParadigm(base, { noGe: v.kind === "i" || base.endsWith("ieren"), sep: v.sep });
     v.sch = built.sch;
     v.eWhy = built.eWhy;
@@ -855,14 +978,14 @@
 
   verbs.forEach(function (v) {
     if (v.kl !== "w") return;
-    var base = v.sep ? v.inf.slice(v.sep.length) : v.inf;
+    var base = baseOf(v);
     var stripped = stripInsep(base);
     function note(b) {
       var stem = weakStem(b);
       remember(stem, v, true);
       if (b.endsWith("eln")) remember(stem.slice(0, -2) + "l", v, false);
     }
-    note(v.inf);
+    note(verbInf(v));
     note(base);
     if (stripped !== base) note(stripped);
   });

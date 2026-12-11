@@ -401,6 +401,13 @@ html[lang="de"] .ex { grid-template-columns: 1fr; }
 .vb-scroll { overflow: auto; margin: 8px 0 28px; max-width: 100%; }
 .vb-scroll .vb-table { margin-top: 0; }
 .vb-scroll .vb-table th, .vb-scroll .vb-table td { padding-top: 8px; padding-bottom: 8px; white-space: nowrap; }
+.vb-table.sized { table-layout: fixed; }
+.vb-scroll .vb-table.sized th, .vb-scroll .vb-table.sized td, .vb-table.sized th, .vb-table.sized td { white-space: normal; overflow-wrap: break-word; }
+.col-grip { --grip: var(--muted); position: absolute; inset-block: 0; inset-inline-end: 0; width: 14px; margin: 0; padding: 0; border: 0; background: transparent; cursor: col-resize; touch-action: none; z-index: 2; }
+.col-grip::before { content: ""; position: absolute; top: 50%; height: 18px; width: 7px; margin-top: -9px; inset-inline-end: 2px; background: repeating-linear-gradient(90deg, var(--grip) 0 2px, transparent 2px 4px); }
+.col-grip:hover, .col-grip:focus-visible { --grip: var(--link); }
+.col-grip:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+html.col-drag, html.col-drag * { cursor: col-resize !important; }
 .vb-scroll .vb-table thead th { color: var(--muted); }
 .vb-table .gloss, h3 .gloss { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 400; letter-spacing: 0; text-transform: none; white-space: normal; }
 .vb-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--sch); display: inline-block; }
