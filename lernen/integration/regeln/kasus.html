@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261211d">
+	<title data-i18n="ks.h">Падежи и артикли</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261210y"></script>
+<script src="/js/ui-lang.js?v=20261210y"></script>
+<script src="/js/ui-more.js?v=20261210y"></script>
+<script src="/js/gloss.js?v=20261210y"></script>
+<script src="/js/gloss-sheets.js?v=20261210y"></script>
+<script src="/js/letters.js?v=20261210y"></script>
+<script src="/js/i18n.js?v=20261211f"></script>
+</head>
+<body>
+	<main class="wrap wide sheet">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><span data-i18n="ks.h">Падежи и артикли</span></p>
+		<h1 id="ks.h" data-i18n="ks.h">Падежи и артикли</h1>
+		<p class="lead" data-i18n="ks.lead">der, ein и kein по четырём падежам.</p>
+		<p class="hint" data-i18n="ks.note">На листе вторая таблица подписана как неопределённый артикль, а в клетках стоит kein. Ниже у каждого своё место, множественное число у kein дописано. (e)s и n в скобках — окончание существительного, не артикля.</p>
+		<div class="stack-cards">
+		<article class="stack-card">
+		<h2 id="ks.der" data-i18n="ks.der">Определённый артикль</h2>
+		<div class="vb-scroll">
+			<table class="vb-table de">
+				<thead>
+					<tr>
+						<th></th>
+						<th>Mas<span class="gloss" data-g="ks.m">м. р.</span></th>
+						<th>Neu<span class="gloss" data-g="ks.n">ср. р.</span></th>
+						<th>Fem<span class="gloss" data-g="ks.f">ж. р.</span></th>
+						<th>Pl<span class="gloss" data-g="ks.pl">мн. ч.</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Nominativ<span class="gloss" data-g="ks.nom">кто, что</span></th>
+						<td>der</td><td>das</td><td>die</td><td>die</td>
+					</tr>
+					<tr>
+						<th scope="row">Genitiv<span class="gloss" data-g="ks.gen">чей</span></th>
+						<td>des</td><td>des</td><td>der</td><td>der</td>
+					</tr>
+					<tr>
+						<th scope="row">Dativ<span class="gloss" data-g="ks.dat">кому, чему</span></th>
+						<td>dem</td><td>dem</td><td>der</td><td>den</td>
+					</tr>
+					<tr>
+						<th scope="row">Akkusativ<span class="gloss" data-g="ks.acc">кого, что</span></th>
+						<td>den</td><td>das</td><td>die</td><td>die</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		</article>
+		<article class="stack-card">
+		<h2 id="ks.ein" data-i18n="ks.ein">Неопределённый артикль</h2>
+		<p class="hint" data-i18n="ks.ein.no">У ein нет множественного числа. Во множественном артикля просто нет: Kinder.</p>
+		<div class="vb-scroll">
+			<table class="vb-table de">
+				<thead>
+					<tr>
+						<th></th>
+						<th>Mas<span class="gloss" data-g="ks.m">м. р.</span></th>
+						<th>Neu<span class="gloss" data-g="ks.n">ср. р.</span></th>
+						<th>Fem<span class="gloss" data-g="ks.f">ж. р.</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><th scope="row">Nominativ<span class="gloss" data-g="ks.nom">кто, что</span></th><td>ein</td><td>ein</td><td>eine</td></tr>
+					<tr><th scope="row">Genitiv<span class="gloss" data-g="ks.gen">чей</span></th><td>eines</td><td>eines</td><td>einer</td></tr>
+					<tr><th scope="row">Dativ<span class="gloss" data-g="ks.dat">кому, чему</span></th><td>einem</td><td>einem</td><td>einer</td></tr>
+					<tr><th scope="row">Akkusativ<span class="gloss" data-g="ks.acc">кого, что</span></th><td>einen</td><td>ein</td><td>eine</td></tr>
+				</tbody>
+			</table>
+		</div>
+		</article>
+		<article class="stack-card">
+		<h2 id="ks.kein" data-i18n="ks.kein">Отрицание kein</h2>
+		<div class="vb-scroll">
+			<table class="vb-table de">
+				<thead>
+					<tr>
+						<th></th>
+						<th>Mas<span class="gloss" data-g="ks.m">м. р.</span></th>
+						<th>Neu<span class="gloss" data-g="ks.n">ср. р.</span></th>
+						<th>Fem<span class="gloss" data-g="ks.f">ж. р.</span></th>
+						<th>Pl<span class="gloss" data-g="ks.pl">мн. ч.</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><th scope="row">Nominativ<span class="gloss" data-g="ks.nom">кто, что</span></th><td>kein</td><td>kein</td><td>keine</td><td>keine</td></tr>
+					<tr><th scope="row">Genitiv<span class="gloss" data-g="ks.gen">чей</span></th><td>keines</td><td>keines</td><td>keiner</td><td>keiner</td></tr>
+					<tr><th scope="row">Dativ<span class="gloss" data-g="ks.dat">кому, чему</span></th><td>keinem</td><td>keinem</td><td>keiner</td><td>keinen</td></tr>
+					<tr><th scope="row">Akkusativ<span class="gloss" data-g="ks.acc">кого, что</span></th><td>keinen</td><td>kein</td><td>keine</td><td>keine</td></tr>
+				</tbody>
+			</table>
+		</div>
+		</article>
+		<article class="stack-card">
+		<h2 id="ks.noun" data-i18n="ks.noun">Окончание существительного</h2>
+		<p class="hint" data-i18n="ks.noun.t">В родительном мужского и среднего к слову прибавляется -(e)s. Во множественном дательном к слову прибавляется -n, если этого окончания ещё нет.</p>
+		<div class="vb-scroll">
+			<table class="vb-table de">
+				<thead>
+					<tr>
+						<th></th>
+						<th>Mas<span class="gloss" data-g="ks.m">м. р.</span></th>
+						<th>Neu<span class="gloss" data-g="ks.n">ср. р.</span></th>
+						<th>Fem<span class="gloss" data-g="ks.f">ж. р.</span></th>
+						<th>Pl<span class="gloss" data-g="ks.pl">мн. ч.</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><th scope="row">Genitiv</th><td>des Mannes</td><td>des Kindes</td><td>der Frau</td><td>der Kinder</td></tr>
+					<tr><th scope="row">Dativ</th><td>dem Mann</td><td>dem Kind</td><td>der Frau</td><td>den Kindern</td></tr>
+				</tbody>
+			</table>
+		</div>
+		</article>
+		</div>
+	</main>
+</body>
+</html>

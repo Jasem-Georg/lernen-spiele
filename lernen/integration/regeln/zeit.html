@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261211d">
+	<title data-i18n="zt.h">Время и частота</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261210y"></script>
+<script src="/js/ui-lang.js?v=20261210y"></script>
+<script src="/js/ui-more.js?v=20261210y"></script>
+<script src="/js/gloss.js?v=20261210y"></script>
+<script src="/js/gloss-sheets.js?v=20261210y"></script>
+<script src="/js/letters.js?v=20261210y"></script>
+<script src="/js/i18n.js?v=20261211f"></script>
+</head>
+<body>
+	<main class="wrap wide sheet">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><span data-i18n="zt.h">Время и частота</span></p>
+		<h1 id="zt.h" data-i18n="zt.h">Время и частота</h1>
+		<p class="lead" data-i18n="zt.lead">Дни, части суток и как часто.</p>
+		<p class="hint" data-i18n="zt.note">Dienstag и gestern пишутся так, не Deinstag и не Giestern. Sonnabend — это суббота, не пятница. fast nie — почти никогда, не ноль. oft и häufig — одна ступень, не две. meistens на листе не было.</p>
+
+		<h2 id="zt.days" data-i18n="zt.days">Дни</h2>
+		<div class="vb-scroll">
+			<table class="vb-table de">
+				<thead><tr><th data-i18n="zt.day">День</th><th data-i18n="zt.short">Кратко</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">Montag<span class="gloss" data-g="zt.mo">понедельник</span></th><td>Mo</td></tr>
+					<tr><th scope="row">Dienstag<span class="gloss" data-g="zt.di">вторник</span></th><td>Di</td></tr>
+					<tr><th scope="row">Mittwoch<span class="gloss" data-g="zt.mi">среда</span></th><td>Mi</td></tr>
+					<tr><th scope="row">Donnerstag<span class="gloss" data-g="zt.do">четверг</span></th><td>Do</td></tr>
+					<tr><th scope="row">Freitag<span class="gloss" data-g="zt.fr">пятница</span></th><td>Fr</td></tr>
+					<tr><th scope="row">Samstag<span class="gloss" data-g="zt.sa">суббота, также Sonnabend</span></th><td>Sa</td></tr>
+					<tr><th scope="row">Sonntag<span class="gloss" data-g="zt.so">воскресенье</span></th><td>So</td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h2 id="zt.rel" data-i18n="zt.rel">Когда</h2>
+		<div class="vb-scroll">
+			<table class="vb-table de">
+				<tbody>
+					<tr><th scope="row">vorgestern<span class="gloss" data-g="zt.vorgestern">позавчера</span></th><th scope="row">jetzt<span class="gloss" data-g="zt.jetzt">сейчас</span></th></tr>
+					<tr><th scope="row">gestern<span class="gloss" data-g="zt.gestern">вчера</span></th><th scope="row">dann<span class="gloss" data-g="zt.dann">потом</span></th></tr>
+					<tr><th scope="row">heute<span class="gloss" data-g="zt.heute">сегодня</span></th><th scope="row">sofort, direkt<span class="gloss" data-g="zt.sofort">сразу</span></th></tr>
+					<tr><th scope="row">morgen<span class="gloss" data-g="zt.morgen">завтра</span></th><th scope="row">bald<span class="gloss" data-g="zt.bald">скоро</span></th></tr>
+					<tr><th scope="row">übermorgen<span class="gloss" data-g="zt.ueber">послезавтра</span></th><th scope="row">früher<span class="gloss" data-g="zt.frueher">раньше</span></th></tr>
+					<tr><th scope="row"></th><th scope="row">später<span class="gloss" data-g="zt.spaeter">позже</span></th></tr>
+					<tr><td>letzte Woche<span class="gloss" data-g="zt.lw">на прошлой неделе</span></td><td>letzten Monat<span class="gloss" data-g="zt.lm">в прошлом месяце</span></td></tr>
+					<tr><td>letztes Jahr<span class="gloss" data-g="zt.lj">в прошлом году</span></td><td>diese Woche<span class="gloss" data-g="zt.dw">на этой неделе</span></td></tr>
+					<tr><td>diesen Monat<span class="gloss" data-g="zt.dm">в этом месяце</span></td><td>dieses Jahr<span class="gloss" data-g="zt.dj">в этом году</span></td></tr>
+					<tr><td>nächste Woche<span class="gloss" data-g="zt.nw">на следующей неделе</span></td><td>nächsten Monat<span class="gloss" data-g="zt.nm">в следующем месяце</span></td></tr>
+					<tr><td>nächstes Jahr<span class="gloss" data-g="zt.nj">в следующем году</span></td><td></td></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h2 id="zt.parts" data-i18n="zt.parts">Части суток</h2>
+		<p class="hint" data-i18n="zt.morgen.t">der Morgen — утро. morgen без артикля — завтра.</p>
+		<div class="vb-scroll">
+			<table class="vb-table de">
+				<tbody>
+					<tr><th scope="row">der Morgen<span class="gloss" data-g="zt.pmo">утро</span></th><th scope="row">der Vormittag<span class="gloss" data-g="zt.vorm">до обеда</span></th></tr>
+					<tr><th scope="row">der Mittag<span class="gloss" data-g="zt.mittag">полдень, обед</span></th><th scope="row">der Nachmittag<span class="gloss" data-g="zt.nachm">после обеда</span></th></tr>
+					<tr><th scope="row">der Abend<span class="gloss" data-g="zt.abend">вечер</span></th><th scope="row">die Nacht<span class="gloss" data-g="zt.nacht">ночь</span></th></tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h2 id="zt.freq" data-i18n="zt.freq">Как часто</h2>
+		<div class="vb-scroll">
+			<table class="vb-table de">
+				<tbody>
+					<tr><th scope="row">immer<span class="gloss" data-g="zt.immer">всегда</span></th></tr>
+					<tr><th scope="row">fast immer, nahezu immer<span class="gloss" data-g="zt.fastimmer">почти всегда</span></th></tr>
+					<tr><th scope="row">meistens<span class="gloss" data-g="zt.meistens">обычно</span></th></tr>
+					<tr><th scope="row">sehr oft<span class="gloss" data-g="zt.sehroft">очень часто</span></th></tr>
+					<tr><th scope="row">oft, häufig, recht oft<span class="gloss" data-g="zt.oft">часто</span></th></tr>
+					<tr><th scope="row">manchmal<span class="gloss" data-g="zt.manchmal">иногда</span></th></tr>
+					<tr><th scope="row">gelegentlich, ab und zu<span class="gloss" data-g="zt.geleg">изредка</span></th></tr>
+					<tr><th scope="row">selten<span class="gloss" data-g="zt.selten">редко</span></th></tr>
+					<tr><th scope="row">fast nie<span class="gloss" data-g="zt.fastnie">почти никогда</span></th></tr>
+					<tr><th scope="row">nie, niemals<span class="gloss" data-g="zt.nie">никогда</span></th></tr>
+				</tbody>
+			</table>
+		</div>
+	</main>
+</body>
+</html>

@@ -1,16 +1,28 @@
 <!doctype html>
 <html lang="ru">
 <head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../css/portal.css">
+	<link rel="stylesheet" href="../../css/portal.css?v=20261210q">
 	<title data-i18n="gym.div.t">Правила делимости</title>
 <script>
 (function(){
   var k='jasem-lang',l=null;
   try{l=localStorage.getItem(k)}catch(e){}
-  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'){
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
     var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
     l='ru';
     for(var i=0;i<list.length;i++){
@@ -18,21 +30,24 @@
       if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
       if(x.indexOf('ru')===0){l='ru';break}
       if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
       if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
     }
   }
   var h=document.documentElement;
-  h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
   var s=document.createElement('style');
-  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js"></script>
-<script src="/js/ui-lang.js"></script>
-<script src="/js/gloss.js"></script>
-<script src="/js/letters.js"></script>
-<script src="/js/i18n.js"></script>
+<script src="/js/ui.js?v=20261210q"></script>
+<script src="/js/ui-lang.js?v=20261210q"></script>
+<script src="/js/ui-more.js?v=20261210q"></script>
+<script src="/js/gloss.js?v=20261210q"></script>
+<script src="/js/letters.js?v=20261210q"></script>
+<script src="/js/i18n.js?v=20261211f"></script>
 </head>
 <body>
 	<main class="wrap sheet">
@@ -172,6 +187,74 @@
 				<p><strong>القاعدة:</strong> يقبل العدد القسمة على 5 إذا كان <strong>آخر رقم</strong> 0 أو 5.</p>
 				<p><strong>مثال:</strong> 125 يقبل. 123 لا يقبل. 12340 يقبل.</p>
 				<p class="note"><strong>للطفل:</strong> إذا انتهى العدد بـ 0 أو 5 فهو يقبل القسمة على 5. مثل توزيع الحلوى خمسًا خمسًا.</p>
+			</section>
+		</div>
+
+		<div class="langpack" data-lang="sy" hidden>
+			<div class="poem">
+				<p>افحص الرقم متل المحقق:</p>
+				<p>عالاثنين: آخر رقم زوجي، يعني بينقسم.</p>
+				<p>عالتلاتة: اجمع الأرقام،<br>إذا ضل 3 أو 6 أو 9 بينقسم.</p>
+				<p>عالأربعة: خد آخر رقمين،<br>إذا انقسموا عالأربعة انقسم الرقم كلو.</p>
+				<p>عالخمسة: آخر رقم 0 أو 5،<br>يعني الرقم بينقسم عالخمسة.</p>
+			</div>
+			<section class="rule">
+				<h2>1. القسمة عالاثنين</h2>
+				<p><strong>القاعدة:</strong> الرقم بينقسم عالاثنين إذا <strong>آخر رقم</strong> زوجي: 0 أو 2 أو 4 أو 6 أو 8.</p>
+				<p><strong>مثال:</strong> 1234 بينقسم (آخره 4). 567 ما بينقسم (آخره 7).</p>
+				<p class="note"><strong>للولد:</strong> شوف آخر رقم. إذا 0 أو 2 أو 4 أو 6 أو 8، فيك تقسم الرقم بالتساوي بين رفيقين.</p>
+			</section>
+			<section class="rule">
+				<h2>2. القسمة عالتلاتة</h2>
+				<p><strong>القاعدة:</strong> الرقم بينقسم عالتلاتة إذا <strong>مجموع أرقامه</strong> بينقسم عالتلاتة. إذا المجموع كبير، اجمع أرقامه تاني لحد ما يضل رقم واحد. إذا 0 أو 3 أو 6 أو 9، الرقم بينقسم عالتلاتة.</p>
+				<p><strong>مثال:</strong> 123: 1+2+3=6، بينقسم. 124: 1+2+4=7، ما بينقسم. 54321: 5+4+3+2+1=15 وبعدين 1+5=6، بينقسم.</p>
+				<p class="note"><strong>للولد:</strong> اجمع الأرقام متل المكعبات. إذا المجموع بينقسم عالتلاتة، الرقم كلو بينقسم، متل قالب حلو منقسم تلات أقسام.</p>
+			</section>
+			<section class="rule">
+				<h2>3. القسمة عالأربعة</h2>
+				<p><strong>القاعدة:</strong> الرقم بينقسم عالأربعة إذا <strong>آخر رقمين</strong> عملوا رقم بينقسم عالأربعة. 100 بينقسم عالأربعة، فما في داعي تشوف البداية. و00 كمان ماشي.</p>
+				<p><strong>مثال:</strong> 532: آخر رقمين 32، و32÷4=8، بينقسم. 1234: 34 ما بينقسم عالأربعة. 123456: 56÷4=14، بينقسم.</p>
+				<p class="note"><strong>للولد:</strong> شوف آخر رقمين متل رقم السيارة. إذا هالرقم بينقسم عالأربعة، الرقم كلو بينقسم.</p>
+			</section>
+			<section class="rule">
+				<h2>4. القسمة عالخمسة</h2>
+				<p><strong>القاعدة:</strong> الرقم بينقسم عالخمسة إذا <strong>آخر رقم</strong> 0 أو 5.</p>
+				<p><strong>مثال:</strong> 125 بينقسم. 123 ما بينقسم. 12340 بينقسم.</p>
+				<p class="note"><strong>للولد:</strong> إذا الرقم خلّص بـ 0 أو 5، بينقسم عالخمسة. متل توزيع الحلو خمس خمس.</p>
+			</section>
+		</div>
+
+		<div class="langpack" data-lang="ku" hidden>
+			<div class="poem">
+				<p>ژمارەکە وەک لێکۆڵەرێک بپشکنە:</p>
+				<p>بەسەر ٢: ژمارەی کۆتایی جووت بێت، دابەش دەبێت.</p>
+				<p>بەسەر ٣: ژمارەکان کۆ بکەرەوە،<br>ئەگەر ٣ یان ٦ یان ٩ بمێنێتەوە، دابەش دەبێت.</p>
+				<p>بەسەر ٤: دوو ژمارەی کۆتایی وەربگرە،<br>ئەگەر ئەوان بەسەر ٤ دابەش بن، هەموو ژمارەکە دابەش دەبێت.</p>
+				<p>بەسەر ٥: ژمارەی کۆتایی ٠ یان ٥ بێت،<br>ژمارەکە بەسەر ٥ دابەش دەبێت.</p>
+			</div>
+			<section class="rule">
+				<h2>١. دابەشبوون بەسەر ٢</h2>
+				<p><strong>یاسا:</strong> ژمارە بەسەر ٢ دابەش دەبێت ئەگەر <strong>ژمارەی کۆتایی</strong> جووت بێت: ٠ یان ٢ یان ٤ یان ٦ یان ٨.</p>
+				<p><strong>نموونە:</strong> ١٢٣٤ دابەش دەبێت (کۆتایی ٤ ـە). ٥٦٧ نابێت (کۆتایی ٧ ـە).</p>
+				<p class="note"><strong>بۆ منداڵ:</strong> سەیری ژمارەی کۆتایی بکە. ئەگەر ٠ یان ٢ یان ٤ یان ٦ یان ٨ بێت، ژمارەکە دەتوانرێت بە یەکسانی لە نێوان دوو هاوڕێ دابەش بکرێت.</p>
+			</section>
+			<section class="rule">
+				<h2>٢. دابەشبوون بەسەر ٣</h2>
+				<p><strong>یاسا:</strong> ژمارە بەسەر ٣ دابەش دەبێت ئەگەر <strong>کۆی ژمارەکانی</strong> بەسەر ٣ دابەش بێت. ئەگەر کۆکە گەورە بێت، دیسان کۆی بکەرەوە تا یەک ژمارە بمێنێتەوە. ئەگەر ٠ یان ٣ یان ٦ یان ٩ بێت، ژمارەکە بەسەر ٣ دابەش دەبێت.</p>
+				<p><strong>نموونە:</strong> ١٢٣: ١+٢+٣=٦، دەبێت. ١٢٤: ١+٢+٤=٧، نابێت. ٥٤٣٢١: ٥+٤+٣+٢+١=١٥، پاشان ١+٥=٦، دەبێت.</p>
+				<p class="note"><strong>بۆ منداڵ:</strong> ژمارەکان وەک مەکعب کۆ بکەرەوە. ئەگەر کۆکە بەسەر ٣ دابەش بێت، هەموو ژمارەکەش دەبێت، وەک کێکێک لە سێ پارچە.</p>
+			</section>
+			<section class="rule">
+				<h2>٣. دابەشبوون بەسەر ٤</h2>
+				<p><strong>یاسا:</strong> ژمارە بەسەر ٤ دابەش دەبێت ئەگەر <strong>دوو ژمارەی کۆتایی</strong> ژمارەیەک دروست بکەن کە بەسەر ٤ دابەش دەبێت. ١٠٠ بەسەر ٤ دابەش دەبێت، بۆیە پێویست ناکات سەرەتاکە ببینیت. ٠٠ ـیش دەبێت.</p>
+				<p><strong>نموونە:</strong> ٥٣٢: دوو کۆتایی ٣٢ ـن، ٣٢÷٤=٨، دەبێت. ١٢٣٤: ٣٤ بەسەر ٤ نابێت. ١٢٣٤٥٦: ٥٦÷٤=١٤، دەبێت.</p>
+				<p class="note"><strong>بۆ منداڵ:</strong> سەیری دوو ژمارەی کۆتایی بکە وەک ژمارەی ئۆتۆمبێل. ئەگەر ئەو بەسەر ٤ دابەش بێت، هەموو ژمارەکەش دەبێت.</p>
+			</section>
+			<section class="rule">
+				<h2>٤. دابەشبوون بەسەر ٥</h2>
+				<p><strong>یاسا:</strong> ژمارە بەسەر ٥ دابەش دەبێت ئەگەر <strong>ژمارەی کۆتایی</strong> ٠ یان ٥ بێت.</p>
+				<p><strong>نموونە:</strong> ١٢٥ دەبێت. ١٢٣ نابێت. ١٢٣٤٠ دەبێت.</p>
+				<p class="note"><strong>بۆ منداڵ:</strong> ئەگەر ژمارەکە بە ٠ یان ٥ کۆتایی بێت، بەسەر ٥ دابەش دەبێت. وەک شیرینی پێنج پێنج.</p>
 			</section>
 		</div>
 	</main>

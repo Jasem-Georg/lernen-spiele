@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261211d">
+	<title data-i18n="lx.h">Активная лексика</title>
+	<style>
+		.lx-abc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+		.lx-abc button {
+			font: inherit;
+			font-size: 0.92rem;
+			padding: 4px 10px;
+			color: var(--muted);
+			background: transparent;
+			border: 1px solid var(--line);
+			border-radius: 999px;
+			cursor: pointer;
+		}
+		.lx-abc button.on { color: var(--link); border-color: var(--link); }
+		.lx-abc button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+		.exs { margin: 8px 0 22px; }
+		.ex {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 8px 16px;
+			align-items: start;
+			margin: 0 0 8px;
+			padding: 12px 14px;
+			background: var(--card);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+		}
+		.ex p { margin: 0; }
+		.ex .gloss {
+			color: var(--muted);
+			padding-left: 14px;
+			border-left: 1px solid rgba(183, 174, 163, 0.35);
+		}
+		.lx-meta { margin-top: 6px; }
+		.lx-exp { color: var(--muted); font-style: italic; font-weight: 400; }
+		@media (max-width: 640px) {
+			.ex { grid-template-columns: 1fr; }
+			.ex .gloss { padding-left: 0; padding-top: 8px; border-left: 0; border-top: 1px solid rgba(183, 174, 163, 0.35); }
+		}
+		html[lang="de"] .ex { grid-template-columns: 1fr; }
+	</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261210x"></script>
+<script src="/js/ui-lang.js?v=20261210x"></script>
+<script src="/js/ui-more.js?v=20261210x"></script>
+<script src="/js/gloss.js?v=20261210w"></script>
+<script src="/js/lex.js?v=20261210w"></script>
+<script src="/js/letters.js?v=20261210v"></script>
+<script src="/js/i18n.js?v=20261211f"></script>
+</head>
+<body>
+	<main class="wrap sheet">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><span data-i18n="crumb.lex">Активная лексика</span></p>
+		<h1 id="lx.h" data-i18n="lx.h">Активная лексика</h1>
+		<p class="lead" data-i18n="lx.lead">Слова, которые берём в работу. Поиск идёт по немецкому и по переводу, можно с опечаткой.</p>
+		<div class="lx-abc" id="abc"></div>
+		<p class="vb-query"><input class="vb-find" id="q" type="search" autocomplete="off"></p>
+		<details class="vb-fold" id="fold">
+			<summary data-i18n="lx.filters">Фильтры</summary>
+			<div class="vb-line" id="levels">
+				<b data-i18n="lx.level">Уровень</b>
+				<label><input type="checkbox" data-lv="A1" checked> A1</label>
+				<label><input type="checkbox" data-lv="A2" checked> A2</label>
+				<label><input type="checkbox" data-lv="B1" checked> B1</label>
+				<label><input type="checkbox" data-lv="B2" checked> B2</label>
+				<label><input type="checkbox" data-lv="C1" checked> C1</label>
+			</div>
+			<div class="vb-line" id="lessons"><b data-i18n="lx.lesson">Раздел</b></div>
+			<div class="vb-line" id="fields"><b data-i18n="lx.field">Тема</b></div>
+			<div class="vb-line" id="books"><b data-i18n="lx.book">Книга</b></div>
+		</details>
+		<details class="vb-fold" id="abbr-fold">
+			<summary data-i18n="lx.abbr">Сокращения</summary>
+			<div id="abbr"></div>
+		</details>
+		<p class="vb-meta" id="count"></p>
+		<div class="exs" id="list"></div>
+	</main>
+<script>
+(function () {
+  var letter = "";
+  var q = document.getElementById("q");
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, function (c) {
+      return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;";
+    });
+  }
+  function fold(s) {
+    return String(s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+  }
+  function bare(de) {
+    var s = String(de);
+    var re = /^(der|die|das|ein|eine|einen|einem|einer|jmdn\.|jmdm\.|sich|etw\.|um)\s+/i;
+    var next = s;
+    do { s = next; next = s.replace(re, ""); } while (next !== s);
+    return s;
+  }
+  function letterOf(de) {
+    var c = bare(de).charAt(0).toUpperCase();
+    if (c === "Ä" || c === "Ö" || c === "Ü") return c;
+    var f = fold(c).toUpperCase();
+    return f || c;
+  }
+  function dist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 3;
+    var prev = [];
+    for (var j = 0; j <= b.length; j++) prev[j] = j;
+    for (var i = 1; i <= a.length; i++) {
+      var cur = [i];
+      var low = i;
+      for (j = 1; j <= b.length; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+        if (cur[j] < low) low = cur[j];
+      }
+      if (low > 2) return 3;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function near(q, text) {
+    var limit = q.length < 5 ? 1 : 2;
+    var parts = fold(text).split(/[^a-z0-9]+/);
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i] && dist(q, parts[i]) <= limit) return true;
+    }
+    return dist(q, fold(bare(text)).replace(/[^a-z0-9]+/g, "")) <= limit;
+  }
+  function withAbbr(de) {
+    var s = String(de || "");
+    var list = (window.LEX && window.LEX.abbr) || [];
+    list.forEach(function (a) { s = s.split(a.mark).join(a.mark + " " + a.de); });
+    return s;
+  }
+  function deHtml(de) {
+    var html = esc(de);
+    var list = (window.LEX && window.LEX.abbr) || [];
+    list.forEach(function (a) {
+      html = html.split(esc(a.mark)).join(esc(a.mark) + " <span class=\"lx-exp\">" + esc(a.de) + "</span>");
+    });
+    return html;
+  }
+  function hit(row, raw) {
+    if (!raw) return true;
+    var query = fold(raw).replace(/^(der|die|das|ein|eine)\s+/, "");
+    if (!query) return true;
+    var extra = [];
+    var list = (window.LEX && window.LEX.abbr) || [];
+    list.forEach(function (a) {
+      if (String(row.de).indexOf(a.mark) >= 0) extra.push(a.de, a.ru, a.uk, a.ar, a.sy, a.ku);
+    });
+    var bag = [withAbbr(row.de), row.ru, row.uk, row.ar, row.sy, row.ku].concat(extra).join(" ");
+    if (fold(bag).indexOf(query) >= 0) return true;
+    if (query.length <= 2) return false;
+    return near(query, withAbbr(row.de)) || near(query, row.ru) || near(query, row.uk) || near(query, row.ar) || near(query, row.sy) || near(query, row.ku);
+  }
+  function checked(sel, attr) {
+    var out = {};
+    var n = 0;
+    document.querySelectorAll(sel).forEach(function (el) {
+      n++;
+      if (el.checked) out[el.getAttribute(attr)] = 1;
+    });
+    out._n = n;
+    return out;
+  }
+  function pool() {
+    var lv = checked("[data-lv]", "data-lv");
+    var lesson = checked("[data-lesson]", "data-lesson");
+    var field = checked("[data-field]", "data-field");
+    var book = checked("[data-book]", "data-book");
+    return (window.LEX || []).filter(function (row) {
+      if (!lv[row.lv]) return false;
+      if (!lesson[String(row.lesson)]) return false;
+      if (!field[row.field]) return false;
+      if (!book[row.book]) return false;
+      return true;
+    });
+  }
+  function drawLetters(rows) {
+    var have = {};
+    rows.forEach(function (row) { have[letterOf(row.de)] = 1; });
+    var keys = Object.keys(have).sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+    var html = "<button type=\"button\" data-letter=\"\"" + (letter ? "" : " class=\"on\"") + ">" + esc(tr("lx.letters")) + "</button>";
+    keys.forEach(function (key) {
+      html += "<button type=\"button\" data-letter=\"" + esc(key) + "\"" + (letter === key ? " class=\"on\"" : "") + ">" + esc(key) + "</button>";
+    });
+    document.getElementById("abc").innerHTML = html;
+  }
+  function draw() {
+    var rows = pool().filter(function (row) { return hit(row, q.value.trim()); });
+    drawLetters(rows.filter(function (row) { return hit(row, q.value.trim()); }));
+    var shown = letter ? rows.filter(function (row) { return letterOf(row.de) === letter; }) : rows;
+    var lang = document.documentElement.lang;
+    var rtl = lang === "ar" || lang === "sy" || lang === "ku";
+    document.getElementById("count").textContent = tr("lx.n", { n: shown.length });
+    document.getElementById("list").innerHTML = shown.length ? shown.map(function (row) {
+      var gloss = "";
+      if (lang !== "de") {
+        gloss = "<p class=\"gloss\" lang=\"" + lang + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">" + esc(row[lang] || row.ru || "") + "</p>";
+      }
+      var meta = row.lv + " · " + row.lesson + " · " + tr("lx.f." + row.field);
+      return "<article class=\"ex\" id=\"" + row.id + "\"><div><p class=\"de\" lang=\"de\">" + deHtml(row.de) + "</p><p class=\"vb-meta lx-meta\">" + esc(meta) + "</p></div>" + gloss + "</article>";
+    }).join("") : "<p>" + esc(tr("lx.empty")) + "</p>";
+  }
+  function boxes(id, items, attr, label) {
+    var line = document.getElementById(id);
+    items.forEach(function (item) {
+      var lab = document.createElement("label");
+      lab.innerHTML = "<input type=\"checkbox\" " + attr + "=\"" + esc(item.value) + "\" checked> <span>" + esc(label(item)) + "</span>";
+      line.appendChild(lab);
+    });
+    line.addEventListener("change", function () { letter = ""; draw(); });
+  }
+  function start() {
+    q.placeholder = tr("lx.find");
+    var params = new URLSearchParams(location.search);
+    if (params.get("q")) q.value = params.get("q");
+    var list = window.LEX || [];
+    var lessons = [];
+    var fields = [];
+    var books = [];
+    list.forEach(function (row) {
+      if (lessons.indexOf(row.lesson) < 0) lessons.push(row.lesson);
+      if (fields.indexOf(row.field) < 0) fields.push(row.field);
+      if (books.indexOf(row.book) < 0) books.push(row.book);
+    });
+    lessons.sort(function (a, b) { return a - b; });
+    boxes("lessons", lessons.map(function (n) { return { value: String(n) }; }), "data-lesson", function (item) { return item.value; });
+    boxes("fields", fields.map(function (f) { return { value: f }; }), "data-field", function (item) { return tr("lx.f." + item.value); });
+    boxes("books", books.map(function (b) { return { value: b }; }), "data-book", function (item) {
+      return item.value === "einfach-besser-beruf-b1" ? tr("lx.book.b1") : item.value;
+    });
+    document.getElementById("levels").addEventListener("change", function () { letter = ""; draw(); });
+    document.getElementById("abc").addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      letter = btn.getAttribute("data-letter") || "";
+      draw();
+    });
+    q.addEventListener("input", function () { letter = ""; draw(); });
+    var fold = document.getElementById("fold");
+    var saved = null;
+    try { saved = localStorage.getItem("jasem-lex-filters"); } catch (err) {}
+    fold.open = saved !== "0";
+    fold.addEventListener("toggle", function () {
+      try { localStorage.setItem("jasem-lex-filters", fold.open ? "1" : "0"); } catch (err) {}
+    });
+    var abbrFold = document.getElementById("abbr-fold");
+    var abbrSaved = null;
+    try { abbrSaved = localStorage.getItem("jasem-lex-abbr"); } catch (err) {}
+    abbrFold.open = abbrSaved === "1";
+    abbrFold.addEventListener("toggle", function () {
+      try { localStorage.setItem("jasem-lex-abbr", abbrFold.open ? "1" : "0"); } catch (err) {}
+    });
+    drawAbbr();
+    draw();
+    if (window.markFound) markFound();
+  }
+  function drawAbbr() {
+    var lang = document.documentElement.lang;
+    var rtl = lang === "ar" || lang === "sy" || lang === "ku";
+    var list = (window.LEX && window.LEX.abbr) || [];
+    document.getElementById("abbr").innerHTML = list.map(function (a) {
+      var gloss = lang === "de" ? "" : "<span lang=\"" + lang + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">" + esc(a[lang] || a.ru || "") + "</span>";
+      return "<div class=\"vb-line\"><span class=\"de\" lang=\"de\">" + esc(a.mark) + " = " + esc(a.de) + "</span>" + gloss + "</div>";
+    }).join("");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+</body>
+</html>

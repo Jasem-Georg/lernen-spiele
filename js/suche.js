@@ -1,0 +1,497 @@
+(function (root) {
+  var LANGS = ["ru", "uk", "de", "ar", "sy", "ku"];
+  var SKIP = { der: 1, die: 1, das: 1, ein: 1, eine: 1, und: 1, oder: 1 };
+  var STOP = {
+    der: 1, die: 1, das: 1, den: 1, dem: 1, des: 1, ein: 1, eine: 1, einen: 1, einem: 1, einer: 1,
+    und: 1, oder: 1, aber: 1, ich: 1, du: 1, sie: 1, wir: 1, ihr: 1, nicht: 1, mit: 1, von: 1,
+    zum: 1, zur: 1, auf: 1, fur: 1, ist: 1, sind: 1, hat: 1, haben: 1, bin: 1, sein: 1, wird: 1,
+    werden: 1, auch: 1, noch: 1, man: 1, aus: 1, bei: 1, nach: 1, vor: 1, uber: 1, unter: 1,
+    ohne: 1, gegen: 1, durch: 1, kein: 1, keine: 1, einen: 1, sich: 1, dass: 1, wie: 1, was: 1
+  };
+  var cards = null;
+  var edges = null;
+
+  function lang() {
+    try {
+      var l = document.documentElement.lang;
+      if (LANGS.indexOf(l) >= 0) return l;
+    } catch (e) {}
+    return "ru";
+  }
+
+  function packText(key) {
+    var ui = root.UI || {};
+    var pack = ui[lang()] || {};
+    if (pack[key] != null) return strip(pack[key]);
+    if (ui.ru && ui.ru[key] != null) return strip(ui.ru[key]);
+    return "";
+  }
+
+  function allPacks(key) {
+    var ui = root.UI || {};
+    var out = [];
+    LANGS.forEach(function (code) {
+      var pack = ui[code];
+      if (pack && pack[key] != null) out.push({ text: strip(pack[key]), lang: code, role: "body" });
+    });
+    return out;
+  }
+
+  function glossLines(id) {
+    var row = (root.GLOSS && GLOSS[id]) || {};
+    var out = [];
+    LANGS.forEach(function (code) {
+      if (code === "de" || !row[code]) return;
+      out.push({ text: String(row[code]), lang: code, role: "body" });
+    });
+    return out;
+  }
+
+  function strip(s) {
+    return String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function fold(s) {
+    return String(s || "").toLowerCase()
+      .replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+  }
+
+  function words(s) {
+    return fold(s).split(/[^a-z0-9\u0400-\u04ff\u0600-\u06ff\u0750-\u077f]+/).filter(Boolean);
+  }
+
+  function dist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 3;
+    var prev = [];
+    for (var j = 0; j <= b.length; j++) prev[j] = j;
+    for (var i = 1; i <= a.length; i++) {
+      var cur = [i];
+      var low = i;
+      for (j = 1; j <= b.length; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+        if (cur[j] < low) low = cur[j];
+      }
+      if (low > 2) return 3;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  function link(a, b, w) {
+    if (!a || !b || a === b) return;
+    w = w || 1;
+    function put(x, y) {
+      var bag = edges[x] || (edges[x] = {});
+      if (!bag[y] || bag[y] < w) bag[y] = w;
+    }
+    put(a, b);
+    put(b, a);
+  }
+
+  function addCard(card) {
+    cards.push(card);
+  }
+
+  function line(text, role, code) {
+    text = strip(text);
+    if (!text) return null;
+    return { text: text, role: role || "body", lang: code || "" };
+  }
+
+  function buildKarten() {
+    (root.KARTEN || []).forEach(function (row) {
+      var lines = [];
+      if (row.titleText) lines.push(line(row.titleText, "title", "de"));
+      else if (row.title) allPacks(row.title).forEach(function (item) {
+        item.role = "title";
+        lines.push(item);
+      });
+      (row.keys || []).forEach(function (key) {
+        allPacks(key).forEach(function (item) { lines.push(item); });
+      });
+      (row.gloss || []).forEach(function (id) {
+        glossLines(id).forEach(function (item) { lines.push(item); });
+      });
+      (row.bits || []).forEach(function (bit) {
+        var de = line(bit[0], "body", "de");
+        if (de) lines.push(de);
+        for (var i = 1; i < bit.length; i++) glossLines(bit[i]).forEach(function (item) { lines.push(item); });
+      });
+      addCard({
+        id: row.id,
+        href: row.href,
+        kind: row.kind || "rule",
+        titleKey: row.title || "",
+        titleText: row.titleText || "",
+        page: row.page || "",
+        lines: lines,
+        field: ""
+      });
+      (row.near || []).forEach(function (id) { link(row.id, id, 2); });
+    });
+  }
+
+  function buildLex() {
+    var abbr = (root.LEX && LEX.abbr) || [];
+    (root.LEX || []).forEach(function (row) {
+      if (!row || !row.id) return;
+      var de = String(row.de || "");
+      abbr.forEach(function (a) { de = de.split(a.mark).join(a.mark + " " + a.de); });
+      var lines = [line(de, "title", "de")];
+      LANGS.forEach(function (code) {
+        if (code === "de" || !row[code]) return;
+        var text = String(row[code]);
+        abbr.forEach(function (a) {
+          if (de.indexOf(a.mark) >= 0 && a[code]) text += " " + a[code];
+        });
+        var item = line(text, "body", code);
+        if (item) lines.push(item);
+      });
+      addCard({
+        id: row.id,
+        href: "/lernen/integration/lexikon/index.html?q=" + encodeURIComponent(row.de) + "#" + row.id,
+        kind: "lex",
+        titleKey: "",
+        titleText: row.de,
+        page: "lx.h",
+        lines: lines,
+        field: row.field || ""
+      });
+    });
+  }
+
+  function buildRede() {
+    (root.REDE || []).forEach(function (row) {
+      if (!row || !row.id) return;
+      var lines = [line(row.de, "title", "de")];
+      LANGS.forEach(function (code) {
+        if (code === "de" || !row[code]) return;
+        var item = line(row[code], "body", code);
+        if (item) lines.push(item);
+      });
+      addCard({
+        id: row.id,
+        href: "/lernen/integration/rede/index.html#" + row.id,
+        kind: "rede",
+        titleKey: "",
+        titleText: row.de,
+        page: "rd.h",
+        lines: lines,
+        field: row.field || ""
+      });
+    });
+  }
+
+  function buildVerbs() {
+    var book = root.VERBEN;
+    if (!book || !book.list) return;
+    book.list.forEach(function (v) {
+      var lines = [line(v.inf, "title", "de")];
+      var forms = [];
+      try {
+        var c = book.conjugate(v);
+        ["pres", "praet", "perf", "k2", "imp"].forEach(function (key) {
+          (c[key] || []).forEach(function (form) {
+            var text = strip(form);
+            if (text && forms.indexOf(text) < 0) forms.push(text);
+          });
+        });
+      } catch (e) {}
+      if (v.part) forms.push(v.part);
+      if (v.praet) forms.push(v.praet);
+      forms.forEach(function (form) {
+        var item = line(form, "body", "de");
+        if (item) lines.push(item);
+      });
+      try {
+        book.examples(v).forEach(function (ex) {
+          var item = line(ex, "body", "de");
+          if (item) lines.push(item);
+        });
+      } catch (e) {}
+      LANGS.forEach(function (code) {
+        if (code === "de") return;
+        var text = book.meaning(v.inf, code);
+        var item = line(text, "body", code);
+        if (item) lines.push(item);
+      });
+      addCard({
+        id: "v-" + v.inf,
+        href: "/lernen/integration/regeln/konjugation/lexikon.html?q=" + encodeURIComponent(v.inf) + "#" + encodeURIComponent("v-" + v.inf),
+        kind: "verb",
+        titleKey: "",
+        titleText: v.inf,
+        page: "vb.h",
+        lines: lines,
+        field: ""
+      });
+      link("v-" + v.inf, "sch" + v.sch, 2);
+      try {
+        var fam = book.family(v.inf) || [];
+        var n = 0;
+        fam.forEach(function (other) {
+          if (!other || other.inf === v.inf || n >= 6) return;
+          link("v-" + v.inf, "v-" + other.inf, 2);
+          n++;
+        });
+      } catch (e) {}
+    });
+  }
+
+  function buildLetters() {
+    var i;
+    for (i = 1; i <= 20; i++) {
+      var key = "b" + i + ".h";
+      addCard({
+        id: "b" + i,
+        href: "/lernen/integration/briefe/proben/index.html#b" + i,
+        kind: "letter",
+        titleKey: key,
+        titleText: "",
+        page: "samples.h",
+        lines: allPacks(key).map(function (item) { item.role = "title"; return item; }),
+        field: ""
+      });
+    }
+    for (i = 1; i <= 18; i++) {
+      var task = "z" + i + ".h";
+      addCard({
+        id: "z" + i,
+        href: "/lernen/integration/briefe/aufgaben/index.html#z" + i,
+        kind: "letter",
+        titleKey: task,
+        titleText: "",
+        page: "tasks.h",
+        lines: allPacks(task).map(function (item) { item.role = "title"; return item; }),
+        field: ""
+      });
+    }
+    ["iv.qa", "iv.mono"].forEach(function (key) {
+      addCard({
+        id: key,
+        href: "/lernen/integration/interview/index.html#" + (key === "iv.qa" ? "qa" : "mono"),
+        kind: "letter",
+        titleKey: key,
+        titleText: "",
+        page: "iv.h",
+        lines: allPacks(key).map(function (item) { item.role = "title"; return item; }),
+        field: ""
+      });
+    });
+  }
+
+  function fieldLinks() {
+    var lex = {};
+    var rede = {};
+    cards.forEach(function (card) {
+      if (!card.field) return;
+      var bag = card.kind === "lex" ? lex : card.kind === "rede" ? rede : null;
+      if (!bag) return;
+      (bag[card.field] || (bag[card.field] = [])).push(card.id);
+    });
+    Object.keys(lex).forEach(function (field) {
+      (lex[field] || []).forEach(function (a) {
+        (rede[field] || []).forEach(function (b) { link(a, b, 2); });
+      });
+    });
+  }
+
+  function wordLinks() {
+    var bag = {};
+    cards.forEach(function (card) {
+      if (card.kind === "verb" || card.kind === "letter") return;
+      var seen = {};
+      card.lines.forEach(function (item) {
+        if (item.lang && item.lang !== "de") return;
+        words(item.text).forEach(function (word) {
+          if (word.length < 5 || STOP[word] || seen[word]) return;
+          seen[word] = 1;
+          (bag[word] || (bag[word] = [])).push(card.id);
+        });
+      });
+    });
+    Object.keys(bag).forEach(function (word) {
+      var ids = bag[word];
+      if (ids.length < 2 || ids.length > 4) return;
+      for (var i = 0; i < ids.length; i++) {
+        for (var j = i + 1; j < ids.length; j++) link(ids[i], ids[j]);
+      }
+    });
+  }
+
+  function ensure() {
+    if (cards) return;
+    cards = [];
+    edges = {};
+    buildKarten();
+    buildLex();
+    buildRede();
+    buildVerbs();
+    buildLetters();
+    fieldLinks();
+    wordLinks();
+  }
+
+  function scoreWord(token, word, role) {
+    if (!word) return 0;
+    var whole = token === word ? (role === "title" ? 120 : 80) : 0;
+    if (whole) return whole;
+    var latin = /^[a-z]+$/.test(token);
+    if (token.length >= 3 && word.indexOf(token) === 0 && (latin || token.length >= 5)) return role === "title" ? 64 : 50;
+    if (token.length >= 5 && word.indexOf(token) >= 0) return 40;
+    if (token.length < 4 || token.charAt(0) !== word.charAt(0)) return 0;
+    if (Math.abs(token.length - word.length) > 1) return 0;
+    var limit = token.length >= 8 && token.length === word.length ? 2 : 1;
+    if (dist(token, word) <= limit) return role === "title" ? 36 : 28;
+    return 0;
+  }
+
+  function scoreLine(token, item) {
+    var best = 0;
+    words(item.text).forEach(function (word) {
+      var n = scoreWord(token, word, item.role);
+      if (n > best) best = n;
+    });
+    return best;
+  }
+
+  function clip(text, tokens) {
+    if (!text) return "";
+    if (text.length <= 180) return text;
+    var low = fold(text);
+    if (low.length !== text.length) return text.slice(0, 177) + "…";
+    var at = -1;
+    (tokens || []).some(function (token) {
+      at = low.indexOf(token);
+      return at >= 0;
+    });
+    if (at < 0) at = 0;
+    var start = Math.max(0, at - 42);
+    var end = Math.min(text.length, at + 96);
+    var slice = text.slice(start, end).trim();
+    if (start > 0) slice = "…" + slice;
+    if (end < text.length) slice += "…";
+    return slice;
+  }
+
+  function titleOf(card) {
+    if (card.titleText) return card.titleText;
+    return packText(card.titleKey) || card.titleKey;
+  }
+
+  function pageOf(card) {
+    return packText(card.page) || "";
+  }
+
+  function search(raw) {
+    ensure();
+    var tokens = words(raw).filter(function (token) { return token.length >= 2; });
+    var content = tokens.filter(function (token) { return !SKIP[token]; });
+    var need = content.length ? content : tokens;
+    if (!need.length) return [];
+    var direct = [];
+    cards.forEach(function (card) {
+      var sum = 0;
+      var bestLine = null;
+      var bestN = 0;
+      var ok = true;
+      need.forEach(function (token) {
+        var local = 0;
+        var localLine = null;
+        card.lines.forEach(function (item) {
+          var n = scoreLine(token, item);
+          if (n > local) {
+            local = n;
+            localLine = item;
+          }
+        });
+        if (!local) ok = false;
+        sum += local;
+        if (local > bestN && localLine) {
+          bestN = local;
+          bestLine = localLine;
+        }
+      });
+      if (!ok || !sum) return;
+      direct.push({ card: card, score: sum, line: bestLine });
+    });
+    direct = direct.filter(function (hit) {
+      if (hit.card.kind !== "verb" || !hit.line || hit.line.role !== "title") return true;
+      return !direct.some(function (other) {
+        return other !== hit && other.card.kind !== "verb" && fold(titleOf(other.card)) === fold(hit.card.titleText || "");
+      });
+    });
+    direct.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      var la = a.line ? words(a.line.text).length : 99;
+      var lb = b.line ? words(b.line.text).length : 99;
+      return la - lb;
+    });
+    var shown = {};
+    var out = [];
+    direct.slice(0, 20).forEach(function (hit) {
+      shown[hit.card.id] = 1;
+      out.push(packHit(hit.card, hit.line, hit.score, "", need));
+    });
+    if (direct.length) {
+      var near = [];
+      var seed = direct[0].card.id;
+      var bag = edges[seed] || {};
+      Object.keys(bag).forEach(function (id) {
+        if (shown[id] || bag[id] < 2) return;
+        var card = null;
+        cards.some(function (item) { if (item.id === id) { card = item; return true; } });
+        if (!card) return;
+        near.push(card);
+      });
+      near.sort(function (a, b) {
+        var bag = edges[seed] || {};
+        var wa = bag[a.id] || 0;
+        var wb = bag[b.id] || 0;
+        if (wa !== wb) return wb - wa;
+        var rank = { table: 0, rule: 1, lex: 2, rede: 3, verb: 4, letter: 5 };
+        return (rank[a.kind] || 9) - (rank[b.kind] || 9);
+      });
+      near.slice(0, 4).forEach(function (card) {
+        var body = null;
+        card.lines.some(function (item) {
+          if (item.role !== "title" && (item.lang === lang() || item.lang === "de")) { body = item; return item.lang === lang(); }
+        });
+        out.push(packHit(card, body, 16, "graph", need));
+      });
+    }
+    return out;
+  }
+
+  function packHit(card, lineItem, score, via, tokens) {
+    var title = titleOf(card);
+    var snippet = "";
+    if (lineItem && fold(lineItem.text) !== fold(title)) snippet = clip(lineItem.text, tokens);
+    if (!snippet) {
+      card.lines.some(function (item) {
+        if (item.role === "title") return false;
+        if (item.lang !== lang() && item.lang !== "de") return false;
+        if (fold(item.text) === fold(title)) return false;
+        snippet = clip(item.text, tokens);
+        return item.lang === lang();
+      });
+    }
+    if (via === "graph" && lang() !== "de") {
+      card.lines.some(function (item) {
+        if (item.lang === lang() && item.role !== "title") { snippet = clip(item.text, tokens); return true; }
+      });
+    }
+    return {
+      id: card.id,
+      href: card.href,
+      title: title,
+      snippet: snippet,
+      page: pageOf(card),
+      via: via,
+      score: score
+    };
+  }
+
+  root.SUCHE = { search: search };
+})(typeof window !== "undefined" ? window : globalThis);
