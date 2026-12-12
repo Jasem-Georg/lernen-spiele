@@ -161,6 +161,43 @@
     });
   }
 
+  function buildBegriffe() {
+    (root.BEGRIFFE || []).forEach(function (row) {
+      if (!row || !row.id) return;
+      var lines = [line(row.de, "title", "de")];
+      LANGS.forEach(function (code) {
+        if (code === "de" || !row[code]) return;
+        var term = line(row[code], "title", code);
+        if (term) lines.push(term);
+      });
+      [row.text || {}, row.easy || {}].forEach(function (bag) {
+        LANGS.forEach(function (code) {
+          var item = line(bag[code], "body", code);
+          if (item) lines.push(item);
+        });
+      });
+      (row.ex || []).forEach(function (ex) {
+        LANGS.forEach(function (code) {
+          var item = line(ex[code], "body", code);
+          if (item) lines.push(item);
+        });
+      });
+      addCard({
+        id: row.id,
+        href: "/lernen/integration/begriffe/index.html#" + row.id,
+        kind: "begriff",
+        titleKey: "",
+        titleText: row.de,
+        page: "bg.h",
+        lines: lines,
+        field: ""
+      });
+    });
+    link("pronomen", "pr.per", 2);
+    link("praeposition", "pp.place", 2);
+    link("verb", "vb.reg", 2);
+  }
+
   function buildRede() {
     (root.REDE || []).forEach(function (row) {
       if (!row || !row.id) return;
@@ -328,6 +365,7 @@
     buildLex();
     buildDialekt();
     buildRede();
+    buildBegriffe();
     buildVerbs();
     buildLetters();
     fieldLinks();

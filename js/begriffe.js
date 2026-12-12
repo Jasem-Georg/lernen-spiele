@@ -1,0 +1,413 @@
+window.BEGRIFFE = [
+  {
+    id: "nomen",
+    lv: "A1",
+    de: "das Nomen",
+    ru: "существительное",
+    uk: "іменник",
+    ar: "الاسم",
+    sy: "الاسم",
+    ku: "ناو",
+    text: {
+      de: "Ein Nomen bezeichnet eine Person, ein Ding oder einen Begriff. Es hat ein Genus und wird großgeschrieben.",
+      ru: "Существительное обозначает лицо, предмет или понятие. У него есть род, и оно пишется с большой буквы.",
+      uk: "Іменник позначає особу, предмет або поняття. У нього є рід, і він пишеться з великої літери.",
+      ar: "الاسم يدل على شخص أو شيء أو مفهوم. له جنس ويُكتب بحرف كبير.",
+      sy: "الاسم بيدل على شخص أو شي أو مفهوم. إله جنس ومنكتبو بحرف كبير.",
+      ku: "ناو کەس، شت یان چەمکێک دەناسێنێت. ڕەگەزی هەیە و بە پیتی گەورە دەنووسرێت."
+    },
+    easy: {
+      de: "Ein Nomen ist der Name für einen Menschen, ein Ding oder eine Sache. Man schreibt ihn groß.",
+      ru: "Это имя человека, вещи или дела. Его пишут с большой буквы.",
+      uk: "Це ім’я людини, речі або справи. Його пишуть з великої літери.",
+      ar: "هذا اسم لإنسان أو لشيء أو لأمر. يُكتب بحرف كبير.",
+      sy: "هاد اسم لإنسان أو لشي أو لأمر. منكتبو بحرف كبير.",
+      ku: "ئەمە ناوی کەسێک، شتێک یان کارێکە. بە پیتی گەورە دەنووسرێت."
+    },
+    ex: [
+      { de: "der Tisch", ru: "стол", uk: "стіл", ar: "الطاولة", sy: "الطاولة", ku: "مێز" },
+      { de: "das Kind", ru: "ребёнок", uk: "дитина", ar: "الطفل", sy: "الطفل", ku: "منداڵ" }
+    ]
+  },
+  {
+    id: "artikel",
+    lv: "A1",
+    de: "der Artikel",
+    ru: "артикль",
+    uk: "артикль",
+    ar: "الأداة",
+    sy: "الأداة",
+    ku: "ئارتیکڵ",
+    text: {
+      de: "Der Artikel steht vor dem Nomen und nennt sein Genus. Der bestimmte Artikel ist der, die, das, der unbestimmte ein, eine.",
+      ru: "Артикль стоит перед существительным и называет его род. Определённый артикль — der, die, das, неопределённый — ein, eine.",
+      uk: "Артикль стоїть перед іменником і називає його рід. Означений артикль — der, die, das, неозначений — ein, eine.",
+      ar: "الأداة تقف قبل الاسم وتسمّي جنسه. أداة المعرفة هي der و die و das، وأداة النكرة ein و eine.",
+      sy: "الأداة بتقف قبل الاسم وبتسمّي جنسو. المعرفة هي der و die و das، والنكرة ein و eine.",
+      ku: "ئارتیکڵ لە پێش ناو دەوەستێت و ڕەگەزەکەی دەڵێت. دیاریکراو der و die و das ـە، نادیار ein و eine."
+    },
+    easy: {
+      de: "Ein kleines Wort vor dem Namen: der, die, das oder ein, eine.",
+      ru: "Маленькое слово перед именем: der, die, das или ein, eine.",
+      uk: "Маленьке слово перед іменем: der, die, das або ein, eine.",
+      ar: "كلمة صغيرة قبل الاسم: der أو die أو das أو ein أو eine.",
+      sy: "كلمة صغيرة قبل الاسم: der أو die أو das أو ein أو eine.",
+      ku: "وشەیەکی بچووک لە پێش ناو: der یان die یان das یان ein یان eine."
+    },
+    ex: [
+      { de: "der Tisch", ru: "стол", uk: "стіл", ar: "الطاولة", sy: "الطاولة", ku: "مێز" },
+      { de: "eine Frau", ru: "какая-то женщина", uk: "якась жінка", ar: "امرأة ما", sy: "ست", ku: "ئافرەتێک" }
+    ]
+  },
+  {
+    id: "adjektiv",
+    lv: "A1",
+    de: "das Adjektiv",
+    ru: "прилагательное",
+    uk: "прикметник",
+    ar: "الصفة",
+    sy: "الصفة",
+    ku: "ئاوەڵناو",
+    text: {
+      de: "Ein Adjektiv beschreibt ein Nomen. Es steht vor dem Nomen oder als Ergänzung nach ist.",
+      ru: "Прилагательное описывает существительное. Оно стоит перед существительным или как дополнение после ist.",
+      uk: "Прикметник описує іменник. Він стоїть перед іменником або як додаток після ist.",
+      ar: "الصفة تصف الاسم. تقف قبل الاسم أو تكملةً بعد ist.",
+      sy: "الصفة بتوصف الاسم. بتقف قبل الاسم أو تكملة بعد ist.",
+      ku: "ئاوەڵناو ناو وەسف دەکات. لە پێش ناو دەوەستێت یان وەک تەواوکەر دوای ist."
+    },
+    easy: {
+      de: "Es sagt, wie etwas ist: neu, groß, schnell.",
+      ru: "Говорит, какое это: новый, большой, быстрый.",
+      uk: "Каже, яке це: новий, великий, швидкий.",
+      ar: "تقول كيف الشيء: جديد، كبير، سريع.",
+      sy: "بتقول كيف الشي: جديد، كبير، سريع.",
+      ku: "دەڵێت شتەکە چۆنە: نوێ، گەورە، خێرا."
+    },
+    ex: [
+      { de: "ein neuer Tisch", ru: "новый стол", uk: "новий стіл", ar: "طاولة جديدة", sy: "طاولة جديدة", ku: "مێزێکی نوێ" },
+      { de: "Der Tisch ist neu.", ru: "Стол новый.", uk: "Стіл новий.", ar: "الطاولة جديدة.", sy: "الطاولة جديدة.", ku: "مێزەکە نوێیە." }
+    ]
+  },
+  {
+    id: "verb",
+    lv: "A1",
+    de: "das Verb",
+    ru: "глагол",
+    uk: "дієслово",
+    ar: "الفعل",
+    sy: "الفعل",
+    ku: "کردار",
+    href: "/lernen/integration/regeln/konjugation/index.html",
+    text: {
+      de: "Ein Verb bezeichnet eine Handlung oder einen Zustand und richtet sich im Satz nach der Person.",
+      ru: "Глагол обозначает действие или состояние и в предложении согласуется с лицом.",
+      uk: "Дієслово позначає дію або стан і в реченні узгоджується з особою.",
+      ar: "الفعل يدل على عمل أو حال ويتوافق في الجملة مع الشخص.",
+      sy: "الفعل بيدل على عمل أو حالة وبالجملة بيتوافق مع الشخص.",
+      ku: "کردار کارێک یان دۆخێک دەناسێنێت و لە ڕستەدا لەگەڵ کەس دەگونجێت."
+    },
+    easy: {
+      de: "Das Wort dafür, was jemand tut oder ist: lesen, kommen, sein.",
+      ru: "Слово про то, что кто-то делает или чем является: читать, приходить, быть.",
+      uk: "Слово про те, що хтось робить або чим є: читати, приходити, бути.",
+      ar: "الكلمة لما يفعله أحد أو لما يكونه: يقرأ، يأتي، يكون.",
+      sy: "الكلمة للي حد بيعملو أو للي هو ياه: يقرأ، يجي، يكون.",
+      ku: "وشە بۆ ئەوەی کەسێک دەیکات یان ئەوەی کە هەیە: خوێندنەوە، هاتن، بوون."
+    },
+    ex: [
+      { de: "Ich lese.", ru: "Я читаю.", uk: "Я читаю.", ar: "أقرأ.", sy: "عم اقرأ.", ku: "دەخوێنمەوە." },
+      { de: "Die Frau kommt.", ru: "Женщина приходит.", uk: "Жінка приходить.", ar: "المرأة تأتي.", sy: "الست جاية.", ku: "ئافرەتەکە دێت." }
+    ]
+  },
+  {
+    id: "adverb",
+    lv: "A1",
+    de: "das Adverb",
+    ru: "наречие",
+    uk: "прислівник",
+    ar: "الظرف",
+    sy: "الظرف",
+    ku: "ئاوەڵکار",
+    text: {
+      de: "Ein Adverb bestimmt ein Verb, ein Adjektiv oder einen Satz näher und wird nicht gebeugt.",
+      ru: "Наречие уточняет глагол, прилагательное или предложение и не изменяется.",
+      uk: "Прислівник уточнює дієслово, прикметник або речення і не змінюється.",
+      ar: "الظرف يحدد الفعل أو الصفة أو الجملة ولا يُصرَّف.",
+      sy: "الظرف بيحدد الفعل أو الصفة أو الجملة وما بيتصرّف.",
+      ku: "ئاوەڵکار کردار، ئاوەڵناو یان ڕستە ورد دەکاتەوە و ناگۆڕێت."
+    },
+    easy: {
+      de: "Es sagt, wie, wo, wann oder wie viel, und bleibt, wie es ist.",
+      ru: "Говорит как, где, когда или сколько, и само не меняется.",
+      uk: "Каже як, де, коли або скільки, і саме не змінюється.",
+      ar: "يقول كيف أو أين أو متى أو كم، وهو نفسه لا يتغيّر.",
+      sy: "بيقول كيف أو وين أو إيمتى أو قديش، وهو نفسه ما بيتغيّر.",
+      ku: "دەڵێت چۆن، لە کوێ، کەی یان چەند، و خۆی ناگۆڕێت."
+    },
+    ex: [
+      { de: "Er liest schnell.", ru: "Он читает быстро.", uk: "Він читає швидко.", ar: "يقرأ بسرعة.", sy: "عم يقرأ بسرعة.", ku: "ئەو بە خێرایی دەخوێنێتەوە." },
+      { de: "Sie kommt heute.", ru: "Она приходит сегодня.", uk: "Вона приходить сьогодні.", ar: "تأتي اليوم.", sy: "هي جاية اليوم.", ku: "ئەو ئەمڕۆ دێت." }
+    ]
+  },
+  {
+    id: "pronomen",
+    lv: "A1",
+    de: "das Pronomen",
+    ru: "местоимение",
+    uk: "займенник",
+    ar: "الضمير",
+    sy: "الضمير",
+    ku: "جێناو",
+    href: "/lernen/integration/regeln/pronomen.html",
+    text: {
+      de: "Ein Pronomen vertritt ein Nomen oder nennt den Besitzer.",
+      ru: "Местоимение замещает существительное или называет владельца.",
+      uk: "Займенник замінює іменник або називає власника.",
+      ar: "الضمير يحل محل الاسم أو يسمّي صاحب الشيء.",
+      sy: "الضمير بحل محل الاسم أو بيسمّي صاحب الشي.",
+      ku: "جێناو لە جیاتی ناو دەوەستێت یان خاوەنی شتەکە دەڵێت."
+    },
+    easy: {
+      de: "Statt eines Namens, oder wem etwas gehört: ich, mein.",
+      ru: "Вместо имени, или чьё это: я, мой.",
+      uk: "Замість імені, або чиє це: я, мій.",
+      ar: "بدل الاسم، أو لمن الشيء: أنا، لي.",
+      sy: "بدل الاسم، أو لمين الشي: أنا، إلي.",
+      ku: "لە جیاتی ناو، یان هی کێیە: من، هی من."
+    },
+    ex: [
+      { de: "Ich lese.", ru: "Я читаю.", uk: "Я читаю.", ar: "أقرأ.", sy: "عم اقرأ.", ku: "دەخوێنمەوە." },
+      { de: "Das ist mein Tisch.", ru: "Это мой стол.", uk: "Це мій стіл.", ar: "هذه طاولتي.", sy: "هاي طاولتي.", ku: "ئەمە مێزەکەی منە." }
+    ]
+  },
+  {
+    id: "praeposition",
+    lv: "A1",
+    de: "die Präposition",
+    ru: "предлог",
+    uk: "прийменник",
+    ar: "حرف الجر",
+    sy: "حرف الجر",
+    ku: "پێشەکی",
+    href: "/lernen/integration/regeln/praepositionen.html",
+    text: {
+      de: "Eine Präposition steht vor einer Wortgruppe und fordert einen bestimmten Kasus.",
+      ru: "Предлог стоит перед группой слов и требует определённый падеж.",
+      uk: "Прийменник стоїть перед групою слів і вимагає певний відмінок.",
+      ar: "حرف الجر يقف قبل مجموعة كلمات ويطلب حالة إعراب معيّنة.",
+      sy: "حرف الجر بيقف قبل مجموعة كلمات وبيطلب حالة معيّنة.",
+      ku: "پێشەکی لە پێش کۆمەڵە وشەیەک دەوەستێت و حاڵەتێکی دیاریکراو دەخوازێت."
+    },
+    easy: {
+      de: "Ein kleines Wort wie auf, mit oder in. Es sagt, wo, wohin, wann oder mit wem.",
+      ru: "Маленькое слово вроде auf, mit или in. Говорит где, куда, когда или с кем.",
+      uk: "Маленьке слово на зразок auf, mit або in. Каже де, куди, коли або з ким.",
+      ar: "كلمة صغيرة مثل auf أو mit أو in. تقول أين أو إلى أين أو متى أو مع من.",
+      sy: "كلمة صغيرة متل auf أو mit أو in. بتقول وين أو لوين أو إيمتى أو مع مين.",
+      ku: "وشەیەکی بچووک وەک auf یان mit یان in. دەڵێت لە کوێ، بۆ کوێ، کەی یان لەگەڵ کێ."
+    },
+    ex: [
+      { de: "auf dem Tisch", ru: "на столе", uk: "на столі", ar: "على الطاولة", sy: "عالطاولة", ku: "لەسەر مێز" },
+      { de: "mit der Frau", ru: "с женщиной", uk: "з жінкою", ar: "مع المرأة", sy: "مع الست", ku: "لەگەڵ ئافرەتەکە" }
+    ]
+  },
+  {
+    id: "konjunktion",
+    lv: "A2",
+    de: "die Konjunktion",
+    ru: "союз",
+    uk: "сполучник",
+    ar: "أداة الربط",
+    sy: "حرف الربط",
+    ku: "پێکەوەبەستەر",
+    text: {
+      de: "Eine Konjunktion verbindet Wörter, Wortgruppen oder Sätze miteinander.",
+      ru: "Союз соединяет друг с другом слова, группы слов или предложения.",
+      uk: "Сполучник з’єднує між собою слова, групи слів або речення.",
+      ar: "أداة الربط تصل الكلمات أو مجموعات الكلمات أو الجمل بعضها ببعض.",
+      sy: "حرف الربط بيوصل الكلمات أو مجموعات الكلمات أو الجمل ببعض.",
+      ku: "پێکەوەبەستەر وشە، کۆمەڵە وشە یان ڕستە بە یەکەوە دەبەستێت."
+    },
+    easy: {
+      de: "Ein Wort wie und oder weil. Es hält zwei Teile fest.",
+      ru: "Слово вроде und или weil. Оно держит два куска вместе.",
+      uk: "Слово на зразок und або weil. Воно тримає два шматки разом.",
+      ar: "كلمة مثل und أو weil. تمسك قطعتين معًا.",
+      sy: "كلمة متل und أو weil. بتمسك قطعتين مع بعض.",
+      ku: "وشەیەک وەک und یان weil. دوو پارچە پێکەوە دەگرێت."
+    },
+    ex: [
+      { de: "Tee und Kaffee.", ru: "Чай и кофе.", uk: "Чай і кава.", ar: "شاي وقهوة.", sy: "شاي وقهوة.", ku: "چا و قاوە." },
+      { de: "Ich bleibe, weil es regnet.", ru: "Я остаюсь, потому что идёт дождь.", uk: "Я лишаюся, бо йде дощ.", ar: "أبقى لأن المطر ينزل.", sy: "بضل لأنو عم تشتي.", ku: "دەمێنمەوە چونکە باران دەبارێت." }
+    ]
+  },
+  {
+    id: "numerale",
+    lv: "A1",
+    de: "das Numerale",
+    ru: "числительное",
+    uk: "числівник",
+    ar: "العدد",
+    sy: "العدد",
+    ku: "ژمارە",
+    text: {
+      de: "Ein Numerale nennt eine Menge oder eine Stelle in einer Reihe.",
+      ru: "Числительное называет количество или место в ряду.",
+      uk: "Числівник називає кількість або місце в ряді.",
+      ar: "العدد يسمّي كمية أو موضعًا في سلسلة.",
+      sy: "العدد بيسمّي كمية أو محل بسلسلة.",
+      ku: "ژمارە بڕێک یان شوێنێک لە ڕیزێکدا دەناسێنێت."
+    },
+    easy: {
+      de: "Ein Wort für eine Zahl: zwei oder der erste.",
+      ru: "Слово для числа: два или первый.",
+      uk: "Слово для числа: два або перший.",
+      ar: "كلمة لرقم: اثنان أو الأول.",
+      sy: "كلمة لرقم: تنين أو أول واحد.",
+      ku: "وشە بۆ ژمارەیەک: دوو یان یەکەم."
+    },
+    ex: [
+      { de: "zwei Tische", ru: "два стола", uk: "два столи", ar: "طاولتان", sy: "طاولاتين", ku: "دوو مێز" },
+      { de: "der erste Tag", ru: "первый день", uk: "перший день", ar: "اليوم الأول", sy: "أول يوم", ku: "یەکەم ڕۆژ" }
+    ]
+  },
+  {
+    id: "interjektion",
+    lv: "A1",
+    de: "die Interjektion",
+    ru: "междометие",
+    uk: "вигук",
+    ar: "التعجب",
+    sy: "التعجب",
+    ku: "هاوارەوشە",
+    text: {
+      de: "Eine Interjektion ist ein Ausruf. Sie steht außerhalb des Satzgefüges.",
+      ru: "Междометие — это возглас. Оно стоит вне строя предложения.",
+      uk: "Вигук — це оклик. Він стоїть поза будовою речення.",
+      ar: "التعجب صيحة. يقف خارج بناء الجملة.",
+      sy: "التعجب صيحة. بيقف برّا تركيب الجملة.",
+      ku: "هاوارەوشە هاوارێکە. لە دەرەوەی پێکهاتەی ڕستە دەوەستێت."
+    },
+    easy: {
+      de: "Ein kurzer Laut für sich: oh oder hallo.",
+      ru: "Короткий звук сам по себе: ой или привет.",
+      uk: "Короткий звук сам по собі: ой або привіт.",
+      ar: "صوت قصير وحده: آه أو مرحبًا.",
+      sy: "صوت قصير لحاله: آه أو مرحبا.",
+      ku: "دەنگێکی کورت بە تەنها: ئۆه یان سڵاو."
+    },
+    ex: [
+      { de: "Oh!", ru: "Ой!", uk: "Ой!", ar: "آه!", sy: "آه!", ku: "ئۆه!" },
+      { de: "Hallo!", ru: "Привет!", uk: "Привіт!", ar: "مرحبًا!", sy: "مرحبا!", ku: "سڵاو!" }
+    ]
+  }
+];
+
+(function (root) {
+  var ART = { der: 1, die: 1, das: 1, ein: 1, eine: 1 };
+  var terms = null;
+
+  function isLetter(ch) {
+    return /[0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(ch);
+  }
+
+  function termList() {
+    if (terms) return terms;
+    var list = [];
+    (root.BEGRIFFE || []).forEach(function (row) {
+      ["de", "ru", "uk", "ar", "sy", "ku"].forEach(function (code) {
+        var raw = String(row[code] || "").trim();
+        if (raw.length < 3) return;
+        list.push({ id: row.id, low: raw.toLowerCase() });
+        if (code !== "de") return;
+        var parts = raw.split(/\s+/);
+        if (parts.length < 2 || !ART[parts[0].toLowerCase()]) return;
+        var noun = parts.slice(1).join(" ");
+        if (noun.length >= 3) list.push({ id: row.id, low: noun.toLowerCase() });
+      });
+    });
+    list.sort(function (a, b) { return b.low.length - a.low.length; });
+    terms = list;
+    return list;
+  }
+
+  function hrefFor(id) {
+    if (location.pathname.indexOf("/begriffe/") >= 0) return "#" + id;
+    return "/lernen/integration/begriffe/index.html#" + id;
+  }
+
+  function matchAt(text, low, i, skipId) {
+    if (i > 0 && isLetter(text.charAt(i - 1))) return null;
+    var best = null;
+    termList().forEach(function (term) {
+      if (term.id === skipId || term.low.length < 3) return;
+      var len = 0;
+      if (low.substr(i, term.low.length) === term.low) {
+        var end = i + term.low.length;
+        var more = 0;
+        while (end < text.length && isLetter(text.charAt(end))) { more++; end++; }
+        if (more > 3) return;
+        if (more && term.low.length < 6) return;
+        len = end - i;
+      } else if (term.low.length >= 8) {
+        var stem = term.low.slice(0, -2);
+        if (stem.length < 6 || low.substr(i, stem.length) !== stem) return;
+        var j = i + stem.length;
+        var extra = 0;
+        while (j < text.length && isLetter(text.charAt(j))) { extra++; j++; }
+        if (extra < 2 || extra > 5) return;
+        len = j - i;
+      }
+      if (len && (!best || len > best.len)) best = { id: term.id, len: len };
+    });
+    return best;
+  }
+
+  function replaceText(node, skipId) {
+    var text = node.nodeValue;
+    if (!text || !/[0-9A-Za-z\u00C0-\u04FF\u0600-\u06FF]/.test(text)) return;
+    var low = text.toLowerCase();
+    var frag = null;
+    var buf = "";
+    var i = 0;
+    function flush() {
+      if (!buf) return;
+      if (!frag) frag = document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(buf));
+      buf = "";
+    }
+    while (i < text.length) {
+      var hit = matchAt(text, low, i, skipId);
+      if (!hit) { buf += text.charAt(i); i++; continue; }
+      flush();
+      if (!frag) frag = document.createDocumentFragment();
+      var a = document.createElement("a");
+      a.className = "term";
+      a.href = hrefFor(hit.id);
+      a.textContent = text.substr(i, hit.len);
+      frag.appendChild(a);
+      i += hit.len;
+    }
+    if (!frag) return;
+    flush();
+    node.parentNode.replaceChild(frag, node);
+  }
+
+  function walk(el, skipId) {
+    if (!el || el.nodeType !== 1) return;
+    var tag = el.tagName;
+    if (tag === "A" || tag === "BUTTON" || tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return;
+    if (el.classList && (el.classList.contains("title") || el.classList.contains("kicker") || el.classList.contains("crumb") || el.classList.contains("bg-sheet") || el.classList.contains("bg-kind"))) return;
+    var next = el.classList && el.classList.contains("bg-card") ? el.id : skipId;
+    [].slice.call(el.childNodes).forEach(function (node) {
+      if (node.nodeType === 3) replaceText(node, next);
+      else if (node.nodeType === 1) walk(node, next);
+    });
+  }
+
+  root.linkBegriffe = function (scope) {
+    if (!scope) return;
+    walk(scope, "");
+  };
+})(window);

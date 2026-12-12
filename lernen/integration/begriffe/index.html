@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<title data-i18n="bg.h">Части речи</title>
+	<style>
+		.bg-list { display: grid; gap: 12px; }
+		.bg-card { scroll-margin-top: 72px; }
+		.bg-kind { margin: 14px 0 4px; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; line-height: 1.2; }
+		.bg-def { margin: 0; color: var(--ink); }
+		.bg-ex { margin-top: 10px; }
+		.bg-ex p { margin: 0; }
+		.bg-ex .text { margin-top: 2px; }
+		.bg-sheet { display: inline-block; margin-top: 12px; }
+		html[lang="de"] .bg-card .kicker { display: none; }
+	</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261213b"></script>
+<script src="/js/ui-lang.js?v=20261213b"></script>
+<script src="/js/ui-more.js?v=20261213b"></script>
+<script src="/js/begriffe.js?v=20261213b"></script>
+<script src="/js/i18n.js?v=20261213b"></script>
+</head>
+<body>
+	<main class="wrap">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><span data-i18n="crumb.bg">Части речи</span></p>
+		<h1 id="bg.h" data-i18n="bg.h">Части речи</h1>
+		<p class="lead" data-i18n="bg.lead">Одна часть речи на одной карточке: официально, примитивно и два примера.</p>
+		<div class="bg-list cards" id="bg-list"></div>
+	</main>
+<script>
+(function () {
+  var LANGS = ["ru", "uk", "de", "ar", "sy", "ku"];
+  function lang() {
+    var l = document.documentElement.lang;
+    return LANGS.indexOf(l) >= 0 ? l : "ru";
+  }
+  function pick(row) {
+    if (!row) return "";
+    var l = lang();
+    if (row[l]) return row[l];
+    if (l !== "de" && row.ru) return row.ru;
+    return row.de || "";
+  }
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (ch) {
+      return ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : ch === ">" ? "&gt;" : ch === "\"" ? "&quot;" : "&#39;";
+    });
+  }
+  var box = document.getElementById("bg-list");
+  box.innerHTML = (window.BEGRIFFE || []).map(function (row) {
+    var ex = (row.ex || []).map(function (item) {
+      var gloss = lang() === "de" ? "" : "<p class=\"text\">" + esc(pick(item)) + "</p>";
+      return "<div class=\"bg-ex\"><p lang=\"de\">" + esc(item.de) + "</p>" + gloss + "</div>";
+    }).join("");
+    function block(key, bag) {
+      return "<h3 class=\"bg-kind\">" + esc(tr(key)) + "</h3><p class=\"bg-def\">" + esc(pick(bag)) + "</p>";
+    }
+    var sheet = row.href ? "<a class=\"bg-sheet\" href=\"" + esc(row.href) + "\">" + esc(tr("bg.sheet")) + "</a>" : "";
+    var lv = String(row.lv || "A1").toLowerCase();
+    return "<article class=\"card learn bg-card lv-" + esc(lv) + "\" id=\"" + esc(row.id) + "\">" +
+      "<span class=\"kicker\" lang=\"de\">" + esc(row.de) + "</span>" +
+      "<span class=\"title\">" + esc(pick(row)) + "</span>" +
+      block("bg.off", row.text) + block("bg.prim", row.easy) +
+      ex + sheet + "</article>";
+  }).join("");
+})();
+</script>
+</body>
+</html>
