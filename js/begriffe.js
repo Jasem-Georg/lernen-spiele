@@ -24,6 +24,14 @@ window.BEGRIFFE = [
       sy: "هاد اسم لإنسان أو لشي أو لأمر. منكتبو بحرف كبير.",
       ku: "ئەمە ناوی کەسێک، شتێک یان کارێکە. بە پیتی گەورە دەنووسرێت."
     },
+    ask: {
+      de: "Wer? Was?",
+      ru: "кто? что?",
+      uk: "хто? що?",
+      ar: "من؟ ما؟",
+      sy: "مين؟ شو؟",
+      ku: "کێ؟ چی؟"
+    },
     ex: [
       { de: "der Tisch", ru: "стол", uk: "стіл", ar: "الطاولة", sy: "الطاولة", ku: "مێز" },
       { de: "das Kind", ru: "ребёнок", uk: "дитина", ar: "الطفل", sy: "الطفل", ku: "منداڵ" }
@@ -76,6 +84,14 @@ window.BEGRIFFE = [
       sy: "الصفة بتوصف الاسم. بتقف قبل الاسم أو تكملة بعد ist.",
       ku: "ئاوەڵناو ناو وەسف دەکات. لە پێش ناو دەوەستێت یان وەک تەواوکەر دوای ist."
     },
+    ask: {
+      de: "Wie ist etwas?",
+      ru: "какой? какая? какое?",
+      uk: "який? яка? яке?",
+      ar: "كيف هو؟",
+      sy: "كيف؟",
+      ku: "چۆنە؟"
+    },
     easy: {
       de: "Es sagt, wie etwas ist: neu, groß, schnell.",
       ru: "Говорит, какое это: новый, большой, быстрый.",
@@ -99,6 +115,14 @@ window.BEGRIFFE = [
     sy: "الفعل",
     ku: "کردار",
     href: "/lernen/integration/regeln/konjugation/index.html",
+    ask: {
+      de: "Was tut jemand?",
+      ru: "что делает? что делать?",
+      uk: "що робить? що робити?",
+      ar: "ماذا يفعل؟",
+      sy: "شو بيعمل؟",
+      ku: "چی دەکات؟"
+    },
     text: {
       de: "Ein Verb bezeichnet eine Handlung oder einen Zustand und richtet sich im Satz nach der Person.",
       ru: "Глагол обозначает действие или состояние и в предложении согласуется с лицом.",
@@ -137,6 +161,14 @@ window.BEGRIFFE = [
       sy: "الظرف بيحدد الفعل أو الصفة أو الجملة وما بيتصرّف.",
       ku: "ئاوەڵکار کردار، ئاوەڵناو یان ڕستە ورد دەکاتەوە و ناگۆڕێت."
     },
+    ask: {
+      de: "Wie? Wo? Wann?",
+      ru: "как? где? когда?",
+      uk: "як? де? коли?",
+      ar: "كيف؟ أين؟ متى؟",
+      sy: "كيف؟ وين؟ إيمتى؟",
+      ku: "چۆن؟ لە کوێ؟ کەی؟"
+    },
     easy: {
       de: "Es sagt, wie, wo, wann oder wie viel, und bleibt, wie es ist.",
       ru: "Говорит как, где, когда или сколько, и само не меняется.",
@@ -160,6 +192,14 @@ window.BEGRIFFE = [
     sy: "الضمير",
     ku: "جێناو",
     href: "/lernen/integration/regeln/pronomen.html",
+    ask: {
+      de: "Wer? Was? Wessen?",
+      ru: "кто? что? чей?",
+      uk: "хто? що? чий?",
+      ar: "من؟ ما؟ لمن؟",
+      sy: "مين؟ شو؟ لمين؟",
+      ku: "کێ؟ چی؟ هی کێ؟"
+    },
     text: {
       de: "Ein Pronomen vertritt ein Nomen oder nennt den Besitzer.",
       ru: "Местоимение замещает существительное или называет владельца.",
@@ -191,6 +231,14 @@ window.BEGRIFFE = [
     sy: "حرف الجر",
     ku: "پێشەکی",
     href: "/lernen/integration/regeln/praepositionen.html",
+    ask: {
+      de: "Wo? Wohin? Wann? Mit wem?",
+      ru: "где? куда? когда? с кем?",
+      uk: "де? куди? коли? з ким?",
+      ar: "أين؟ إلى أين؟ متى؟ مع من؟",
+      sy: "وين؟ لوين؟ إيمتى؟ مع مين؟",
+      ku: "لە کوێ؟ بۆ کوێ؟ کەی؟ لەگەڵ کێ؟"
+    },
     text: {
       de: "Eine Präposition steht vor einer Wortgruppe und fordert einen bestimmten Kasus.",
       ru: "Предлог стоит перед группой слов и требует определённый падеж.",
@@ -258,6 +306,14 @@ window.BEGRIFFE = [
       ar: "العدد يسمّي كمية أو موضعًا في سلسلة.",
       sy: "العدد بيسمّي كمية أو محل بسلسلة.",
       ku: "ژمارە بڕێک یان شوێنێک لە ڕیزێکدا دەناسێنێت."
+    },
+    ask: {
+      de: "Wie viele? Der wievielte?",
+      ru: "сколько? который?",
+      uk: "скільки? котрий?",
+      ar: "كم؟ أي ترتيب؟",
+      sy: "قديش؟ أي واحد؟",
+      ku: "چەند؟ کامیان؟"
     },
     easy: {
       de: "Ein Wort für eine Zahl: zwei oder der erste.",
@@ -398,7 +454,9 @@ window.BEGRIFFE = [
     if (!el || el.nodeType !== 1) return;
     var tag = el.tagName;
     if (tag === "A" || tag === "BUTTON" || tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return;
+    if (tag === "H2" && el.parentElement && el.parentElement.classList.contains("lang-branch")) return;
     if (el.classList && (el.classList.contains("title") || el.classList.contains("kicker") || el.classList.contains("crumb") || el.classList.contains("bg-sheet") || el.classList.contains("bg-kind"))) return;
+    if (el.classList && el.classList.contains("bg-head")) skipId = el.getAttribute("data-begriff") || skipId;
     var next = el.classList && el.classList.contains("bg-card") ? el.id : skipId;
     [].slice.call(el.childNodes).forEach(function (node) {
       if (node.nodeType === 3) replaceText(node, next);
@@ -410,4 +468,55 @@ window.BEGRIFFE = [
     if (!scope) return;
     walk(scope, "");
   };
+
+  function headLang() {
+    var l = document.documentElement.lang;
+    return l === "uk" || l === "ru" || l === "de" || l === "ar" || l === "sy" || l === "ku" ? l : "ru";
+  }
+
+  function headPick(row) {
+    if (!row) return "";
+    var l = headLang();
+    if (row[l]) return row[l];
+    if (l !== "de" && row.ru) return row.ru;
+    return row.de || "";
+  }
+
+  function headEsc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (ch) {
+      return ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : ch === ">" ? "&gt;" : ch === "\"" ? "&quot;" : "&#39;";
+    });
+  }
+
+  function askBlock(row, textOf, esc, isDe) {
+    if (!row || !row.ask || !row.ask.de) return "";
+    var gloss = isDe ? "" : "<p class=\"text\">" + esc(textOf(row.ask)) + "</p>";
+    return "<div class=\"bg-ask\"><p lang=\"de\">" + esc(row.ask.de) + "</p>" + gloss + "</div>";
+  }
+
+  root.askBlock = askBlock;
+
+  function mountHeads() {
+    if (typeof tr !== "function") return;
+    document.querySelectorAll("[data-begriff]").forEach(function (el) {
+      var id = el.getAttribute("data-begriff");
+      var row = null;
+      (root.BEGRIFFE || []).some(function (item) {
+        if (item.id === id) { row = item; return true; }
+      });
+      if (!row) return;
+      function block(key, bag) {
+        return "<h3 class=\"bg-kind\">" + headEsc(tr(key)) + "</h3><p>" + headEsc(headPick(bag)) + "</p>";
+      }
+      var ex = (row.ex || []).map(function (item) {
+        var gloss = headLang() === "de" ? "" : "<p class=\"text\">" + headEsc(headPick(item)) + "</p>";
+        return "<div class=\"bg-ex\"><p lang=\"de\">" + headEsc(item.de) + "</p>" + gloss + "</div>";
+      }).join("");
+      el.innerHTML = askBlock(row, headPick, headEsc, headLang() === "de") + block("bg.off", row.text) + block("bg.prim", row.easy) + ex;
+      walk(el, id || "");
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountHeads);
+  else mountHeads();
 })(window);

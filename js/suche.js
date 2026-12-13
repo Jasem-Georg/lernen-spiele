@@ -102,9 +102,10 @@
   function buildKarten() {
     (root.KARTEN || []).forEach(function (row) {
       var lines = [];
-      if (row.titleText) lines.push(line(row.titleText, "title", "de"));
+      var headRole = row.title && row.title === row.page ? "section" : "title";
+      if (row.titleText) lines.push(line(row.titleText, headRole, "de"));
       else if (row.title) allPacks(row.title).forEach(function (item) {
-        item.role = "title";
+        item.role = headRole;
         lines.push(item);
       });
       (row.keys || []).forEach(function (key) {
@@ -170,7 +171,7 @@
         var term = line(row[code], "title", code);
         if (term) lines.push(term);
       });
-      [row.text || {}, row.easy || {}].forEach(function (bag) {
+      [row.text || {}, row.easy || {}, row.ask || {}].forEach(function (bag) {
         LANGS.forEach(function (code) {
           var item = line(bag[code], "body", code);
           if (item) lines.push(item);
@@ -318,6 +319,39 @@
     });
   }
 
+  function buildPages() {
+    var home = { "vb.h": "/lernen/integration/regeln/konjugation/index.html" };
+    var titled = {};
+    cards.forEach(function (card) {
+      if (card.titleKey) titled[card.titleKey] = 1;
+    });
+    var seen = {};
+    (root.KARTEN || []).forEach(function (row) {
+      if (!row || !row.page || seen[row.page]) return;
+      seen[row.page] = row;
+    });
+    Object.keys(seen).forEach(function (key) {
+      if (titled[key]) return;
+      var row = seen[key];
+      var href = home[key] || String(row.href || "").split("#")[0];
+      var lines = allPacks(key).map(function (item) {
+        item.role = "section";
+        return item;
+      });
+      if (!lines.length || !href) return;
+      addCard({
+        id: "page-" + key,
+        href: href,
+        kind: "rule",
+        titleKey: key,
+        titleText: "",
+        page: key,
+        lines: lines,
+        field: ""
+      });
+    });
+  }
+
   function fieldLinks() {
     var lex = {};
     var rede = {};
@@ -368,28 +402,44 @@
     buildBegriffe();
     buildVerbs();
     buildLetters();
+    buildPages();
     fieldLinks();
     wordLinks();
   }
 
-  function scoreWord(token, word, role) {
+  function scoreWord(token, word, role, fit) {
     if (!word) return 0;
-    var whole = token === word ? (role === "title" ? 120 : 80) : 0;
-    if (whole) return whole;
-    var latin = /^[a-z]+$/.test(token);
-    if (token.length >= 3 && word.indexOf(token) === 0 && (latin || token.length >= 5)) return role === "title" ? 64 : 50;
-    if (token.length >= 5 && word.indexOf(token) >= 0) return 40;
-    if (token.length < 4 || token.charAt(0) !== word.charAt(0)) return 0;
-    if (Math.abs(token.length - word.length) > 1) return 0;
-    var limit = token.length >= 8 && token.length === word.length ? 2 : 1;
-    if (dist(token, word) <= limit) return role === "title" ? 36 : 28;
-    return 0;
+    fit = fit || "typo";
+    var head = role === "title" || role === "section";
+    var n = 0;
+    if (token === word) n = head ? 120 : 80;
+    else if (fit !== "word") {
+      var prefix = token.length >= 3 && word.indexOf(token) === 0;
+      var inside = word.indexOf(token) >= 0;
+      if (fit === "start") {
+        if (prefix) n = head ? 64 : 50;
+      } else if (fit === "part") {
+        if (prefix) n = head ? 64 : 50;
+        else if (token.length >= 4 && inside) n = 40;
+      } else {
+        var latin = /^[a-z]+$/.test(token);
+        if (prefix && (latin || token.length >= 5)) n = head ? 64 : 50;
+        else if (token.length >= 5 && inside) n = 40;
+        else if (token.length >= 4 && token.charAt(0) === word.charAt(0) && Math.abs(token.length - word.length) <= 1) {
+          var limit = token.length >= 8 && token.length === word.length ? 2 : 1;
+          if (dist(token, word) <= limit) n = head ? 36 : 28;
+        }
+      }
+    }
+    if (!n) return 0;
+    var place = role === "section" ? 3000 : role === "title" ? 2000 : 1000;
+    return n + place;
   }
 
-  function scoreLine(token, item) {
+  function scoreLine(token, item, fit) {
     var best = 0;
     words(item.text).forEach(function (word) {
-      var n = scoreWord(token, word, item.role);
+      var n = scoreWord(token, word, item.role, fit);
       if (n > best) best = n;
     });
     return best;
@@ -424,11 +474,15 @@
   }
 
   function findOpt() {
-    var opt = { de: true, tr: true };
+    var opt = { de: true, tr: true, fit: "typo", order: "rank" };
+    var fits = { word: 1, start: 1, part: 1, typo: 1 };
+    var orders = { rank: 1, mentions: 1 };
     try {
       var saved = JSON.parse(localStorage.getItem("jasem-find-opt") || "");
       if (saved && saved.de === false) opt.de = false;
       if (saved && saved.tr === false) opt.tr = false;
+      if (saved && fits[saved.fit]) opt.fit = saved.fit;
+      if (saved && orders[saved.order]) opt.order = saved.order;
     } catch (e) {}
     return opt;
   }
@@ -482,8 +536,17 @@
     var need = content.length ? content : tokens;
     if (!need.length) return [];
     var direct = [];
+    function mentionsOf(token, item, fit) {
+      if (item.lang && item.lang !== "de" && item.lang !== lang()) return 0;
+      var n = 0;
+      words(item.text).forEach(function (word) {
+        if (scoreWord(token, word, "body", fit)) n += 1;
+      });
+      return n;
+    }
     cards.forEach(function (card) {
       var sum = 0;
+      var hits = 0;
       var bestLine = null;
       var bestN = 0;
       var ok = true;
@@ -492,7 +555,8 @@
         var localLine = null;
         card.lines.forEach(function (item) {
           if (!lineOn(item, opt)) return;
-          var n = scoreLine(token, item);
+          hits += mentionsOf(token, item, opt.fit);
+          var n = scoreLine(token, item, opt.fit);
           if (n > local) {
             local = n;
             localLine = item;
@@ -506,7 +570,7 @@
         }
       });
       if (!ok || !sum) return;
-      direct.push({ card: card, score: sum, line: bestLine });
+      direct.push({ card: card, score: sum, line: bestLine, hits: hits });
     });
     direct = direct.filter(function (hit) {
       if (hit.card.kind !== "verb" || !hit.line || hit.line.role !== "title") return true;
@@ -515,6 +579,7 @@
       });
     });
     direct.sort(function (a, b) {
+      if (opt.order === "mentions" && b.hits !== a.hits) return b.hits - a.hits;
       if (b.score !== a.score) return b.score - a.score;
       var la = a.line ? words(a.line.text).length : 99;
       var lb = b.line ? words(b.line.text).length : 99;

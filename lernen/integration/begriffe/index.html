@@ -61,7 +61,7 @@
 </head>
 <body>
 	<main class="wrap">
-		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><span data-i18n="crumb.bg">Части речи</span></p>
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../regeln/index.html" data-i18n="crumb.rules">Язык</a><span aria-hidden="true">/</span><span data-i18n="crumb.bg">Части речи</span></p>
 		<h1 id="bg.h" data-i18n="bg.h">Части речи</h1>
 		<p class="lead" data-i18n="bg.lead">Одна часть речи на одной карточке: официально, примитивно и два примера.</p>
 		<div class="bg-list cards" id="bg-list"></div>
@@ -94,12 +94,13 @@
     function block(key, bag) {
       return "<h3 class=\"bg-kind\">" + esc(tr(key)) + "</h3><p class=\"bg-def\">" + esc(pick(bag)) + "</p>";
     }
+    var ask = window.askBlock ? window.askBlock(row, pick, esc, lang() === "de") : "";
     var sheet = row.href ? "<a class=\"bg-sheet\" href=\"" + esc(row.href) + "\">" + esc(tr("bg.sheet")) + "</a>" : "";
     var lv = String(row.lv || "A1").toLowerCase();
     return "<article class=\"card learn bg-card lv-" + esc(lv) + "\" id=\"" + esc(row.id) + "\">" +
       "<span class=\"kicker\" lang=\"de\">" + esc(row.de) + "</span>" +
       "<span class=\"title\">" + esc(pick(row)) + "</span>" +
-      block("bg.off", row.text) + block("bg.prim", row.easy) +
+      ask + block("bg.off", row.text) + block("bg.prim", row.easy) +
       ex + sheet + "</article>";
   }).join("");
 })();

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../css/portal.css?v=20261213d">
+	<title data-i18n="menu.map">Карта раздела</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261213d"></script>
+<script src="/js/ui-lang.js?v=20261213d"></script>
+<script src="/js/ui-more.js?v=20261213d"></script>
+<script src="/js/i18n.js?v=20261213d"></script>
+</head>
+<body>
+	<main class="wrap">
+		<p class="crumb"><a href="../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><span data-i18n="menu.map">Карта раздела</span></p>
+		<h1 data-i18n="menu.map">Карта раздела</h1>
+		<p class="lead" data-i18n="int.h">Интеграционный курс</p>
+		<nav class="sec-map" data-i18n="int.h" data-i18n-aria>
+			<ul>
+				<li>
+					<a href="regeln/index.html" data-i18n="int.rule.t">Язык</a>
+					<ul>
+						<li><a href="regeln/index.html" data-i18n="bg.h">Части речи</a>
+							<ul>
+								<li><a href="begriffe/index.html#nomen" data-i18n="pos.nomen">Существительное</a></li>
+								<li><a href="begriffe/index.html#artikel" data-i18n="pos.artikel">Артикль</a></li>
+								<li><a href="begriffe/index.html#adjektiv" data-i18n="pos.adjektiv">Прилагательное</a></li>
+								<li><a href="regeln/konjugation/index.html" data-i18n="lang.verb">Глагол</a>
+									<ul>
+										<li><span data-i18n="rule.kon.t">Спряжение</span>
+											<ul>
+												<li><a href="regeln/konjugation/regeln.html" data-i18n="vb.nav.rules">Правила</a></li>
+												<li><a href="regeln/konjugation/tafeln.html" data-i18n="vb.nav.sheet">Таблицы</a></li>
+												<li><a href="regeln/konjugation/lexikon.html" data-i18n="vb.nav.dict">Словарь</a></li>
+											</ul>
+										</li>
+										<li><a href="perfekt/index.html" data-i18n="int.pf.t">Perfekt</a></li>
+										<li><a href="trennbare/index.html" data-i18n="int.tr.t">Разделяемые глаголы</a></li>
+									</ul>
+								</li>
+								<li><a href="begriffe/index.html#adverb" data-i18n="pos.adverb">Наречие</a></li>
+								<li><a href="regeln/pronomen.html" data-i18n="rule.pr.t">Местоимения</a></li>
+								<li><a href="regeln/praepositionen.html" data-i18n="rule.pp.t">Предлоги</a></li>
+								<li><a href="begriffe/index.html#konjunktion" data-i18n="pos.konjunktion">Союз</a></li>
+								<li><a href="begriffe/index.html#numerale" data-i18n="pos.numerale">Числительное</a></li>
+								<li><a href="begriffe/index.html#interjektion" data-i18n="pos.interjektion">Междометие</a></li>
+							</ul>
+						</li>
+						<li><a href="regeln/index.html" data-i18n="lang.sheets">Листы</a>
+							<ul>
+								<li><a href="regeln/kasus.html" data-i18n="rule.ks.t">Падежи и артикли</a></li>
+								<li><a href="regeln/fragen.html" data-i18n="rule.qw.t">Вопросительные слова</a></li>
+								<li><a href="regeln/zeit.html" data-i18n="rule.zt.t">Время и частота</a></li>
+							</ul>
+						</li>
+					</ul>
+				</li>
+				<li><a href="lexikon/index.html" data-i18n="int.lex.t">Активная лексика</a></li>
+				<li><a href="rede/index.html" data-i18n="int.rede.t">Речевые средства</a></li>
+				<li>
+					<a href="briefe/index.html" data-i18n="int.let.t">Написание писем</a>
+					<ul>
+						<li><a href="briefe/proben/index.html" data-i18n="let.samples.t">Образцы</a></li>
+						<li><a href="briefe/aufgaben/index.html" data-i18n="let.tasks.t">Задания</a></li>
+					</ul>
+				</li>
+				<li><a href="interview/index.html" data-i18n="int.iv.t">Интервью о себе</a></li>
+			</ul>
+		</nav>
+	</main>
+</body>
+</html>
