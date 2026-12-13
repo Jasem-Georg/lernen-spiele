@@ -523,6 +523,7 @@ html[lang="de"] .is-idea .kicker { display: none; }
 .sheet-screen + .sheet-screen { margin-top: 16px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 html.sheet-split .sheet-screen { display: none; }
 html.sheet-split .sheet-screen.is-on { display: block; margin-top: 0; padding-top: 0; border-top: 0; }
+html:not(.sheet-split) .sheet-nav-box.split-nav { display: none; }
 @media (max-width: 1099px) {
   .sheet-screens { display: block; max-width: 100%; }
   .sheet-screen + .sheet-screen { margin-top: 16px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
