@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<title data-i18n="zl.h">Числа</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261214l"></script>
+<script src="/js/ui-lang.js?v=20261214l"></script>
+<script src="/js/ui-more.js?v=20261214l"></script>
+<script src="/js/gloss.js?v=20261211b"></script>
+<script src="/js/gloss-sheets.js?v=20261211b"></script>
+<script src="/js/letters.js?v=20261210y"></script>
+<script src="/js/i18n.js?v=20261213b"></script>
+<script src="/js/zahl-text.js?v=20261214a"></script>
+<style>
+.zl-go{color:var(--link);text-decoration:none}
+.zl-go:hover,.zl-go:focus-visible{text-decoration:none;color:var(--ink)}
+.zl-pow tbody tr{cursor:pointer}
+.zl-pow th,.zl-pow td{font-size:15px;padding:5px 8px;text-transform:none;letter-spacing:0}
+.zl-pow .zl-n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.zl-pow .zl-p{white-space:nowrap;color:var(--muted)}
+.zl-pow .nat{display:none}
+.zl-pow .nat-in{display:none;margin-top:2px;color:var(--ink);font-size:.92em}
+.zl-pow tr.open .nat-in{display:block}
+.zl-pow tr.open td{background:color-mix(in srgb,var(--link) 8%,transparent)}
+@media (min-width:640px){.zl-pow .nat{display:table-cell}.zl-pow tr.open .nat-in{display:none}.zl-pow tbody tr{cursor:default}.zl-pow tr.open td{background:none}}
+html[lang="de"] .zl-pow .nat,html[lang="de"] .zl-pow .nat-in{display:none!important}
+html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet lv-a1">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><span data-i18n="zl.h">Числа</span></p>
+		<div class="sheet-head">
+			<h1 id="zl.h" data-i18n="zl.h">Числа</h1>
+			<button type="button" class="mark-btn info-mark" aria-expanded="false" aria-controls="zl-info"><span aria-hidden="true">i</span></button>
+		</div>
+		<div id="zl-info" class="sheet-info" hidden>
+			<p class="lead" data-i18n="zl.lead">Числа по-немецки — от нуля до гугола.</p>
+			<p class="hint" data-i18n="zl.note">Нажми на немецкое слово — откроется тренажёр с этим числом.</p>
+		</div>
+		<div class="sheet-nav-box">
+		<nav class="sheet-nav" data-i18n="pr.nav" data-i18n-aria aria-label="Разделы">
+			<a href="#zl.base" data-i18n="zl.base">0–20, 100, 1000</a>
+			<a href="#zl.build" data-i18n="zl.build">Как собрать</a>
+			<a href="#zl.big" data-i18n="zl.big">Большие числа</a>
+			<a href="#zl.tr" data-i18n="zl.tr.h">Тренажёр чисел</a>
+		</nav>
+		<span class="nav-edge prev" hidden aria-hidden="true">‹</span>
+		<span class="nav-edge next" hidden aria-hidden="true">›</span>
+		</div>
+		<div class="sheet-screens">
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="zl.base" data-i18n="zl.base">0–20, 100, 1000</h2></div>
+		<div class="vb-scroll">
+		<table class="vb-table de fit zl-base">
+			<thead><tr><th scope="col" data-i18n="zl.num">Число</th><th scope="col" data-i18n="zl.de">По-немецки</th></tr></thead>
+			<tbody>
+			<tr><th scope="row" dir="ltr">0</th><td><a class="zl-go" href="zahlen-trainer.html?n=0" lang="de">null</a></td></tr>
+			<tr><th scope="row" dir="ltr">1</th><td><a class="zl-go" href="zahlen-trainer.html?n=1" lang="de">eins</a></td></tr>
+			<tr><th scope="row" dir="ltr">2</th><td><a class="zl-go" href="zahlen-trainer.html?n=2" lang="de">zwei</a></td></tr>
+			<tr><th scope="row" dir="ltr">3</th><td><a class="zl-go" href="zahlen-trainer.html?n=3" lang="de">drei</a></td></tr>
+			<tr><th scope="row" dir="ltr">4</th><td><a class="zl-go" href="zahlen-trainer.html?n=4" lang="de">vier</a></td></tr>
+			<tr><th scope="row" dir="ltr">5</th><td><a class="zl-go" href="zahlen-trainer.html?n=5" lang="de">fünf</a></td></tr>
+			<tr><th scope="row" dir="ltr">6</th><td><a class="zl-go" href="zahlen-trainer.html?n=6" lang="de">sechs</a></td></tr>
+			<tr><th scope="row" dir="ltr">7</th><td><a class="zl-go" href="zahlen-trainer.html?n=7" lang="de">sieben</a></td></tr>
+			<tr><th scope="row" dir="ltr">8</th><td><a class="zl-go" href="zahlen-trainer.html?n=8" lang="de">acht</a></td></tr>
+			<tr><th scope="row" dir="ltr">9</th><td><a class="zl-go" href="zahlen-trainer.html?n=9" lang="de">neun</a></td></tr>
+			<tr><th scope="row" dir="ltr">10</th><td><a class="zl-go" href="zahlen-trainer.html?n=10" lang="de">zehn</a></td></tr>
+			<tr><th scope="row" dir="ltr">11</th><td><a class="zl-go" href="zahlen-trainer.html?n=11" lang="de">elf</a></td></tr>
+			<tr><th scope="row" dir="ltr">12</th><td><a class="zl-go" href="zahlen-trainer.html?n=12" lang="de">zwölf</a></td></tr>
+			<tr><th scope="row" dir="ltr">13</th><td><a class="zl-go" href="zahlen-trainer.html?n=13" lang="de">dreizehn</a></td></tr>
+			<tr><th scope="row" dir="ltr">14</th><td><a class="zl-go" href="zahlen-trainer.html?n=14" lang="de">vierzehn</a></td></tr>
+			<tr><th scope="row" dir="ltr">15</th><td><a class="zl-go" href="zahlen-trainer.html?n=15" lang="de">fünfzehn</a></td></tr>
+			<tr><th scope="row" dir="ltr">16</th><td><a class="zl-go" href="zahlen-trainer.html?n=16" lang="de">sechzehn</a></td></tr>
+			<tr><th scope="row" dir="ltr">17</th><td><a class="zl-go" href="zahlen-trainer.html?n=17" lang="de">siebzehn</a></td></tr>
+			<tr><th scope="row" dir="ltr">18</th><td><a class="zl-go" href="zahlen-trainer.html?n=18" lang="de">achtzehn</a></td></tr>
+			<tr><th scope="row" dir="ltr">19</th><td><a class="zl-go" href="zahlen-trainer.html?n=19" lang="de">neunzehn</a></td></tr>
+			<tr><th scope="row" dir="ltr">20</th><td><a class="zl-go" href="zahlen-trainer.html?n=20" lang="de">zwanzig</a></td></tr>
+			<tr><th scope="row" dir="ltr">100</th><td><a class="zl-go" href="zahlen-trainer.html?n=100" lang="de">hundert · einhundert</a></td></tr>
+			<tr><th scope="row" dir="ltr">1000</th><td><a class="zl-go" href="zahlen-trainer.html?n=1000" lang="de">tausend · eintausend</a></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="prose" data-i18n="zl.base.n" data-i18n-html>При счёте — <i>eins</i>, перед <i>hundert</i> и <i>tausend</i> — <i>ein</i>: <i>einhundert</i>. Без лишних букв: <i>sechzehn</i>, <i>siebzehn</i>, <i>dreißig</i>.</p>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="zl.build" data-i18n="zl.build">Как собрать</h2></div>
+		<p class="prose" data-i18n="zl.build.p" data-i18n-html>Единицы стоят перед десятками, через <i>und</i>: <i>einundzwanzig</i> — 21, <i>zweiunddreißig</i> — 32. Десятки: <i>zwanzig, dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig</i>. До миллиона число пишут одним словом: <i>dreitausendvierhundertzwölf</i>. С миллиона — раздельно: <i>zwei Millionen dreihunderttausend</i>.</p>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="zl.big" data-i18n="zl.big">Большие числа</h2></div>
+		<p class="prose" data-i18n="zl.big.n" data-i18n-html>Немецкий счёт длинный: <i>Milliarde</i> — 10⁹, а <i>Billion</i> — 10¹², то есть наш триллион. Нажми на строку — увидишь название по-русски.</p>
+		<div class="vb-scroll">
+		<table class="vb-table de zl-pow">
+			<thead><tr><th scope="col" data-i18n="zl.num">Число</th><th scope="col" data-i18n="zl.pow">Степень</th><th scope="col" data-i18n="zl.de">По-немецки</th><th scope="col" class="nat" data-i18n="zl.nat">По-русски</th></tr></thead>
+			<tbody>
+			<tr data-g="1"><td class="zl-n" dir="ltr">1 000</td><td class="zl-p" dir="ltr">10³</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^3" lang="de">tausend</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="2"><td class="zl-n" dir="ltr">1 000 000</td><td class="zl-p" dir="ltr">10⁶</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^6" lang="de">eine Million</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="3"><td class="zl-n" dir="ltr">1 000 000 000</td><td class="zl-p" dir="ltr">10⁹</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^9" lang="de">eine Milliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="4"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10¹²</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^12" lang="de">eine Billion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="5"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10¹⁵</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^15" lang="de">eine Billiarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="6"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10¹⁸</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^18" lang="de">eine Trillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="7"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10²¹</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^21" lang="de">eine Trilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="8"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10²⁴</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^24" lang="de">eine Quadrillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="9"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10²⁷</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^27" lang="de">eine Quadrilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="10"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10³⁰</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^30" lang="de">eine Quintillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="11"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10³³</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^33" lang="de">eine Quintilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="12"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10³⁶</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^36" lang="de">eine Sextillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="13"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10³⁹</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^39" lang="de">eine Sextilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="14"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁴²</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^42" lang="de">eine Septillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="15"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁴⁵</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^45" lang="de">eine Septilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="16"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁴⁸</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^48" lang="de">eine Oktillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="17"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁵¹</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^51" lang="de">eine Oktilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="18"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁵⁴</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^54" lang="de">eine Nonillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="19"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁵⁷</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^57" lang="de">eine Nonilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="20"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁶⁰</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^60" lang="de">eine Dezillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="21"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁶³</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^63" lang="de">eine Dezilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="22"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁶⁶</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^66" lang="de">eine Undezillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="23"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁶⁹</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^69" lang="de">eine Undezilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="24"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁷²</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^72" lang="de">eine Duodezillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="25"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁷⁵</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^75" lang="de">eine Duodezilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="26"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁷⁸</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^78" lang="de">eine Tredezillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="27"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁸¹</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^81" lang="de">eine Tredezilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="28"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁸⁴</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^84" lang="de">eine Quattuordezillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="29"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁸⁷</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^87" lang="de">eine Quattuordezilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="30"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁹⁰</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^90" lang="de">eine Quindezillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="31"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁹³</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^93" lang="de">eine Quindezilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="32"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁹⁶</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^96" lang="de">eine Sedezillion</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="33"><td class="zl-n" dir="ltr">1 000 … 000</td><td class="zl-p" dir="ltr">10⁹⁹</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^99" lang="de">eine Sedezilliarde</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			<tr data-g="googol"><td class="zl-n" dir="ltr">1 0…0</td><td class="zl-p" dir="ltr">10¹⁰⁰</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^100" lang="de">ein Googol</a><span class="nat-in"></span></td><td class="nat"></td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="zl.tr" data-i18n="zl.tr.h">Тренажёр чисел</h2></div>
+		<nav class="cards">
+			<a class="card learn lv-a1" href="zahlen-trainer.html"><span class="kicker" data-i18n="rule.zl.k">Числа</span><span class="title" data-i18n="zl.tr.h">Тренажёр чисел</span><span class="text" data-i18n="zl.tr.card">Введи число — увидишь его словами</span></a>
+		</nav>
+		</section>
+
+		</div>
+	</main>
+	<script>
+	(function () {
+		var lang = document.documentElement.lang;
+		var tag = lang === "sy" ? "ar" : lang;
+		document.querySelectorAll(".zl-pow tbody tr").forEach(function (tr) {
+			var g = tr.getAttribute("data-g");
+			var name = ZahlText.scale(lang, g === "googol" ? g : +g);
+			tr.querySelectorAll(".nat, .nat-in").forEach(function (el) {
+				el.textContent = name;
+				el.lang = tag;
+			});
+			// Узкий экран: строка по нажатию показывает название на своём языке.
+			tr.addEventListener("click", function (e) {
+				if (e.target.closest("a")) return;
+				tr.classList.toggle("open");
+			});
+		});
+	})();
+	</script>
+</body>
+</html>

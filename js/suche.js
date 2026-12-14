@@ -305,15 +305,28 @@
         field: ""
       });
     }
-    ["iv.qa", "iv.mono"].forEach(function (key) {
+    for (i = 1; i <= 6; i++) {
+      var b1 = "c" + i + ".h";
       addCard({
-        id: key,
-        href: "/lernen/integration/interview/index.html#" + (key === "iv.qa" ? "qa" : "mono"),
+        id: "c" + i,
+        href: "/lernen/integration/briefe/proben/b1.html#c" + i,
         kind: "letter",
-        titleKey: key,
+        titleKey: b1,
+        titleText: "",
+        page: "samples.b1.h",
+        lines: allPacks(b1).map(function (item) { item.role = "title"; return item; }),
+        field: ""
+      });
+    }
+    [["iv.qa", "qa"], ["iv.mono", "mono"], ["iv.qa.b1", "qa-b1"], ["iv.mono.b1", "mono-b1"]].forEach(function (row) {
+      addCard({
+        id: row[0],
+        href: "/lernen/integration/interview/index.html#" + row[1],
+        kind: "letter",
+        titleKey: row[0],
         titleText: "",
         page: "iv.h",
-        lines: allPacks(key).map(function (item) { item.role = "title"; return item; }),
+        lines: allPacks(row[0]).map(function (item) { item.role = "title"; return item; }),
         field: ""
       });
     });

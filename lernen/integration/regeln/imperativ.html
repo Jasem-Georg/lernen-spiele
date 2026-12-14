@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<title data-i18n="im.h">Imperativ</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261214l"></script>
+<script src="/js/ui-lang.js?v=20261214l"></script>
+<script src="/js/ui-more.js?v=20261214l"></script>
+<script src="/js/gloss.js?v=20261211b"></script>
+<script src="/js/gloss-sheets.js?v=20261211b"></script>
+<script src="/js/letters.js?v=20261210y"></script>
+<script src="/js/i18n.js?v=20261213b"></script>
+<style>
+.fv-v{color:var(--link);font-weight:600}
+.fv-pairs{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.fv-pairs li{display:grid;gap:2px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fv-pairs [lang="de"]{font-family:var(--serif);font-size:1.05rem;color:var(--ink);unicode-bidi:isolate;text-align:start}
+.fv-pairs b{color:var(--link)}
+.fv-k{font-size:.8rem;color:var(--muted)}
+.fv-k:not(:first-child){margin-top:6px}
+.vb-scroll .vb-table.fv-t{width:100%}
+.vb-scroll .vb-table.fv-t th,.vb-scroll .vb-table.fv-t td{font-size:15px;padding:5px 8px;text-transform:none;letter-spacing:0;white-space:normal;vertical-align:top;overflow-wrap:break-word}
+.vb-scroll .vb-table.fv-t td:first-child,.vb-scroll .vb-table.fv-t th:first-child{width:34%}
+.fv-g{margin:14px 0 2px;font-weight:600;color:var(--muted)}
+html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet lv-a1">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><span data-i18n="im.h">Imperativ</span></p>
+		<div class="sheet-head">
+			<h1 id="im.h" data-i18n="im.h">Imperativ</h1>
+			<button type="button" class="mark-btn info-mark" aria-expanded="false" aria-controls="im-info"><span aria-hidden="true">i</span></button>
+		</div>
+		<div id="im-info" class="sheet-info" hidden>
+			<p class="lead" data-i18n="im.lead">Как попросить, посоветовать или дать указание.</p>
+			<p class="hint" data-i18n="im.note" data-i18n-html>Три формы: <i>du</i>, <i>ihr</i> и вежливая <i>Sie</i>. Глагол стоит на месте 1.</p>
+		</div>
+		<div class="sheet-nav-box">
+		<nav class="sheet-nav" data-i18n="pr.nav" data-i18n-aria aria-label="Разделы">
+			<a href="#im.du" data-i18n="im.du">Форма du</a>
+			<a href="#im.ihr" data-i18n="im.ihr">Форма ihr</a>
+			<a href="#im.sie" data-i18n="im.sie">Вежливая форма Sie</a>
+			<a href="#im.sep" data-i18n="im.sep">Разделяемые глаголы</a>
+			<a href="#im.sein" data-i18n="im.sein">sein и haben</a>
+			<a href="#im.soft" data-i18n="im.soft">Мягче и вежливее</a>
+			<a href="#im.err" data-i18n="im.err">Частая ошибка</a>
+		</nav>
+		<span class="nav-edge prev" hidden aria-hidden="true">‹</span>
+		<span class="nav-edge next" hidden aria-hidden="true">›</span>
+		</div>
+		<div class="sheet-screens">
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="im.du" data-i18n="im.du">Форма du</h2></div>
+		<p class="prose" data-i18n="im.du.p" data-i18n-html>Берём форму <i>du</i> и убираем <i>du</i> и окончание <i>-st</i>: <i>du kommst → Komm!</i> Умлаут <i>a → ä</i> пропадает: <i>du fährst → Fahr!</i> Смена <i>e → i / ie</i> остаётся: <i>du gibst → Gib!</i> Если основа кончается на <i>-t, -d</i> или неудобное сочетание, добавляют <i>-e</i>: <i>Arbeite! Warte! Öffne!</i></p>
+		<p class="fv-g" data-i18n="im.g.reg">Обычно</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="im.c.inf">Инфинитив</th><th scope="col" data-i18n="im.c.du">du …</th><th scope="col" data-i18n="im.c.imp">Imperativ</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">kommen</td><td lang="de">du kommst</td><td lang="de" class="fv-v">Komm!</td></tr>
+				<tr><td lang="de">machen</td><td lang="de">du machst</td><td lang="de" class="fv-v">Mach!</td></tr>
+				<tr><td lang="de">gehen</td><td lang="de">du gehst</td><td lang="de" class="fv-v">Geh!</td></tr>
+				<tr><td lang="de">schreiben</td><td lang="de">du schreibst</td><td lang="de" class="fv-v">Schreib!</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="fv-g" data-i18n="im.g.uml">Без умлаута</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="im.c.inf">Инфинитив</th><th scope="col" data-i18n="im.c.du">du …</th><th scope="col" data-i18n="im.c.imp">Imperativ</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">fahren</td><td lang="de">du fährst</td><td lang="de" class="fv-v">Fahr!</td></tr>
+				<tr><td lang="de">schlafen</td><td lang="de">du schläfst</td><td lang="de" class="fv-v">Schlaf!</td></tr>
+				<tr><td lang="de">laufen</td><td lang="de">du läufst</td><td lang="de" class="fv-v">Lauf!</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="fv-g" data-i18n="im.g.ei">e → i / ie остаётся</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="im.c.inf">Инфинитив</th><th scope="col" data-i18n="im.c.du">du …</th><th scope="col" data-i18n="im.c.imp">Imperativ</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">geben</td><td lang="de">du gibst</td><td lang="de" class="fv-v">Gib!</td></tr>
+				<tr><td lang="de">nehmen</td><td lang="de">du nimmst</td><td lang="de" class="fv-v">Nimm!</td></tr>
+				<tr><td lang="de">sprechen</td><td lang="de">du sprichst</td><td lang="de" class="fv-v">Sprich!</td></tr>
+				<tr><td lang="de">lesen</td><td lang="de">du liest</td><td lang="de" class="fv-v">Lies!</td></tr>
+				<tr><td lang="de">essen</td><td lang="de">du isst</td><td lang="de" class="fv-v">Iss!</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="fv-g" data-i18n="im.g.e">С -e</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="im.c.inf">Инфинитив</th><th scope="col" data-i18n="im.c.du">du …</th><th scope="col" data-i18n="im.c.imp">Imperativ</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">arbeiten</td><td lang="de">du arbeitest</td><td lang="de" class="fv-v">Arbeite!</td></tr>
+				<tr><td lang="de">warten</td><td lang="de">du wartest</td><td lang="de" class="fv-v">Warte!</td></tr>
+				<tr><td lang="de">öffnen</td><td lang="de">du öffnest</td><td lang="de" class="fv-v">Öffne!</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="im.ihr" data-i18n="im.ihr">Форма ihr</h2></div>
+		<p class="prose" data-i18n="im.ihr.p" data-i18n-html>Это обычная форма <i>ihr</i> без самого <i>ihr</i>: <i>ihr kommt → Kommt!</i> Так обращаются к нескольким людям, с которыми на «ты».</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="im.c.inf">Инфинитив</th><th scope="col" data-i18n="im.c.ihr">ihr …</th><th scope="col" data-i18n="im.c.imp">Imperativ</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">kommen</td><td lang="de">ihr kommt</td><td lang="de" class="fv-v">Kommt!</td></tr>
+				<tr><td lang="de">arbeiten</td><td lang="de">ihr arbeitet</td><td lang="de" class="fv-v">Arbeitet!</td></tr>
+				<tr><td lang="de">nehmen</td><td lang="de">ihr nehmt</td><td lang="de" class="fv-v">Nehmt!</td></tr>
+				<tr><td lang="de">lesen</td><td lang="de">ihr lest</td><td lang="de" class="fv-v">Lest!</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="im.sie" data-i18n="im.sie">Вежливая форма Sie</h2></div>
+		<p class="prose" data-i18n="im.sie.p" data-i18n-html>Инфинитив и сразу <i>Sie</i>. Одна форма и для одного человека, и для нескольких: <i>Kommen Sie bitte!</i> Без <i>Sie</i> это звучит как команда на табличке.</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="im.c.inf">Инфинитив</th><th scope="col" data-i18n="im.c.imp">Imperativ</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">kommen</td><td lang="de" class="fv-v">Kommen Sie bitte!</td></tr>
+				<tr><td lang="de">warten</td><td lang="de" class="fv-v">Warten Sie bitte hier!</td></tr>
+				<tr><td lang="de">nehmen</td><td lang="de" class="fv-v">Nehmen Sie Platz!</td></tr>
+				<tr><td lang="de">zeigen</td><td lang="de" class="fv-v">Zeigen Sie mir bitte den Ausweis!</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="im.sep" data-i18n="im.sep">Разделяемые глаголы</h2></div>
+		<p class="prose" data-i18n="im.sep.p" data-i18n-html>Приставка уходит в конец, как в обычном предложении: <i>Mach das Fenster zu!</i> <i>Ruf mich morgen an!</i></p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="im.c.inf">Инфинитив</th><th scope="col" data-i18n="im.c.ex">Пример</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">zumachen</td><td lang="de" class="fv-v">Mach das Fenster zu!</td></tr>
+				<tr><td lang="de">anrufen</td><td lang="de" class="fv-v">Ruf mich morgen an!</td></tr>
+				<tr><td lang="de">aufstehen</td><td lang="de" class="fv-v">Steht bitte auf!</td></tr>
+				<tr><td lang="de">mitkommen</td><td lang="de" class="fv-v">Kommen Sie bitte mit!</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="im.sein" data-i18n="im.sein">sein и haben</h2></div>
+		<p class="prose" data-i18n="im.sein.p" data-i18n-html>У <i>sein</i> свои формы: <i>Sei leise! Seid pünktlich! Seien Sie bitte vorsichtig!</i> У <i>haben</i> всё по правилу: <i>Hab keine Angst! Habt Geduld! Haben Sie Geduld!</i></p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="im.c.inf">Инфинитив</th><th scope="col" lang="de">du</th><th scope="col" lang="de">ihr</th><th scope="col" lang="de">Sie</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">sein</td><td lang="de" class="fv-v">Sei!</td><td lang="de" class="fv-v">Seid!</td><td lang="de" class="fv-v">Seien Sie!</td></tr>
+				<tr><td lang="de">haben</td><td lang="de" class="fv-v">Hab!</td><td lang="de" class="fv-v">Habt!</td><td lang="de" class="fv-v">Haben Sie!</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="im.soft" data-i18n="im.soft">Мягче и вежливее</h2></div>
+		<p class="prose" data-i18n="im.soft.p" data-i18n-html>Голый Imperativ звучит резко. Смягчают словами <i>bitte</i>, <i>doch</i>, <i>mal</i>: <i>Komm doch mit!</i> <i>Warte mal!</i> Ещё вежливее — вопрос: <i>Kannst du mir bitte helfen?</i> <i>Können Sie das bitte wiederholen?</i></p>
+
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="im.err" data-i18n="im.err">Частая ошибка</h2></div>
+		<p class="prose" data-i18n="im.err.p" data-i18n-html>❌ <i>Du komm!</i> ✅ <i>Komm!</i><br>❌ <i>Gebe mir das Buch!</i> ✅ <i>Gib mir das Buch!</i><br>❌ <i>Fähr langsam!</i> ✅ <i>Fahr langsam!</i><br>❌ <i>Kommen!</i> ✅ <i>Kommen Sie!</i><br>❌ <i>Seid Sie leise!</i> ✅ <i>Seien Sie leise!</i></p>
+
+		</section>
+
+		</div>
+	</main>
+</body>
+</html>

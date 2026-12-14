@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../../css/portal.css?v=20261213b">
+	<title data-i18n="samples.b1.h">Образцы B1</title>
+	<style>
+		.letter { margin: 0 0 16px; padding: 16px 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+		.letter h2 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+		.task { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+		.letter button { font: inherit; font-size: 0.95rem; margin: 0 0 14px; padding: 6px 14px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+		.letter button:hover { background: #2c2823; }
+		.letter button:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+		.letter button[aria-expanded="true"] { color: var(--link); border-color: var(--link); }
+		.letter.open .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+		.lang { display: none; margin: 0 0 8px; color: var(--link); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+		.letter.open .lang { display: block; }
+		.de p, .ru p { margin: 0 0 0.7em; }
+		.de p:last-child, .ru p:last-child { margin-bottom: 0; }
+		.ru { padding: 12px 14px; background: #2c261c; border-radius: 12px; }
+		@media (max-width: 640px) { .letter.open .pair { grid-template-columns: 1fr; } }
+	</style>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261213e"></script>
+<script src="/js/ui-lang.js?v=20261213e"></script>
+<script src="/js/ui-more.js?v=20261213e"></script>
+<script src="/js/letters.js?v=20261213e"></script>
+<script src="/js/i18n.js?v=20261213e"></script>
+</head>
+<body>
+	<main class="wrap wide lv-b1">
+		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.letters">Написание писем</a><span aria-hidden="true">/</span><span data-i18n="samples.b1.h">Образцы B1</span></p>
+		<h1 id="samples.b1.h" data-i18n="samples.b1.h">Образцы B1</h1>
+		<p class="lead" data-i18n="samples.b1.lead">Шесть писем уровня B1. Переписывай немецкое от руки. Кнопка перевода ставит письмо слева, а перевод справа. На телефоне перевод идёт под письмом.</p>
+
+		<article class="letter" id="c1">
+			<h2 id="c1.h" data-i18n="c1.h">1. Отопление всё ещё не работает</h2>
+			<p class="task">Beschwerde an die Vermieterin. B1.</p>
+			<button type="button" aria-expanded="false" aria-controls="c1-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sehr geehrte Frau Keller,</p>
+					<p>seit Montag funktioniert die Heizung in meiner Wohnung in Lindenhain nicht. Ich habe am Dienstag schon angerufen, aber bisher ist niemand gekommen. Abends sind es nur noch 15 Grad, und meine Kinder können so nicht lernen.</p>
+					<p>Könnten Sie bitte diese Woche einen Techniker schicken? Am Donnerstag bin ich ab 16 Uhr zu Hause. Wenn der Termin früher liegt, kann meine Frau die Tür öffnen. Bitte schreiben Sie mir kurz, wann jemand kommt.</p>
+					<p>Mit freundlichen Grüßen<br>Markus Berger</p>
+				</div>
+				<div class="ru" id="c1-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Уважаемая госпожа Келлер,</p>
+					<p>с понедельника в моей квартире в Линденхайне не работает отопление. Во вторник я уже звонил, но до сих пор никто не пришёл. Вечером всего 15 градусов, и дети так не могут заниматься.</p>
+					<p>Не могли бы вы на этой неделе прислать мастера? В четверг я дома с 16 часов. Если время раньше, дверь откроет жена. Напишите, пожалуйста, коротко, когда кто-нибудь придёт.</p>
+					<p>С дружеским приветом<br>Маркус Бергер</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="c2">
+			<h2 id="c2.h" data-i18n="c2.h">2. Хочу перейти на утренний курс</h2>
+			<p class="task">Bitte an die Sprachschule. B1.</p>
+			<button type="button" aria-expanded="false" aria-controls="c2-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sehr geehrte Frau Sommer,</p>
+					<p>ich besuche Ihren Deutschkurs am Abend, montags und mittwochs, in Falkenried. Ab nächstem Monat arbeite ich wieder und kann abends nicht mehr kommen. Ich möchte den Kurs aber nicht unterbrechen, weil ich die Prüfung B1 ablegen will.</p>
+					<p>Gibt es in Ihrem Morgenkurs noch einen Platz? Mein Niveau ist B1, und ich kann schon am 3. März anfangen. Bitte schreiben Sie mir, was ich dafür tun muss.</p>
+					<p>Mit freundlichen Grüßen<br>Markus Berger</p>
+				</div>
+				<div class="ru" id="c2-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Уважаемая госпожа Зоммер,</p>
+					<p>я хожу на ваш вечерний курс немецкого, по понедельникам и средам, в Фалькенриде. Со следующего месяца я снова работаю и по вечерам приходить не смогу. Но курс я не хочу прерывать, потому что собираюсь сдавать экзамен B1.</p>
+					<p>Есть ли ещё место на утреннем курсе? Мой уровень B1, и я могу начать уже 3 марта. Напишите, пожалуйста, что мне для этого нужно сделать.</p>
+					<p>С дружеским приветом<br>Маркус Бергер</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="c3">
+			<h2 id="c3.h" data-i18n="c3.h">3. Собеседование в Фалькенриде</h2>
+			<p class="task">Bitte um Rat an einen Freund. B1.</p>
+			<button type="button" aria-expanded="false" aria-controls="c3-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Lieber Paul,</p>
+					<p>nächste Woche habe ich ein Vorstellungsgespräch in Falkenried. Die Stelle ist in der IT, und ich freue mich, aber ich bin auch nervös. Mein Deutsch ist besser geworden, doch ich spreche noch langsam, wenn ich aufgeregt bin.</p>
+					<p>Hast du am Samstag Zeit? Wir könnten uns in Lindenhain treffen, und du sagst mir, worauf ich achten soll. Ich lade dich zum Kaffee ein. Schreib mir bitte, ob das passt.</p>
+					<p>Liebe Grüße<br>dein Markus</p>
+				</div>
+				<div class="ru" id="c3-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогой Пауль,</p>
+					<p>на следующей неделе у меня собеседование в Фалькенриде. Место в IT, и я рад, но и волнуюсь. Немецкий у меня стал лучше, однако когда я нервничаю, я всё ещё говорю медленно.</p>
+					<p>У тебя есть время в субботу? Можем встретиться в Линденхайне, и ты скажешь, на что мне обратить внимание. Я приглашаю тебя на кофе. Напиши, пожалуйста, подходит ли тебе это.</p>
+					<p>С приветом<br>твой Маркус</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="c4">
+			<h2 id="c4.h" data-i18n="c4.h">4. Мне нужен приём у врача</h2>
+			<p class="task">Terminanfrage an eine Praxis. B1.</p>
+			<button type="button" aria-expanded="false" aria-controls="c4-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Sehr geehrte Damen und Herren,</p>
+					<p>ich brauche einen Termin in Ihrer Praxis in Falkenried. Seit einer Woche habe ich starke Rückenschmerzen, vor allem morgens. Die Tabletten aus der Apotheke helfen nur für ein paar Stunden, und ich kann so nicht lange sitzen.</p>
+					<p>Haben Sie noch einen Termin in dieser Woche, am besten nach 15 Uhr? Ich wohne in Lindenhain und kann auch am Freitagvormittag kommen. Bitte antworten Sie mir per E-Mail, damit ich die Arbeit planen kann.</p>
+					<p>Mit freundlichen Grüßen<br>Markus Berger</p>
+				</div>
+				<div class="ru" id="c4-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Уважаемые дамы и господа,</p>
+					<p>мне нужен приём в вашей практике в Фалькенриде. Уже неделю у меня сильная боль в спине, особенно по утрам. Таблетки из аптеки помогают только несколько часов, и я не могу долго сидеть.</p>
+					<p>Есть ли ещё время на этой неделе, лучше после 15 часов? Я живу в Линденхайне и могу прийти также в пятницу утром. Ответьте, пожалуйста, по почте, чтобы я мог спланировать работу.</p>
+					<p>С дружеским приветом<br>Маркус Бергер</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="c5">
+			<h2 id="c5.h" data-i18n="c5.h">5. Велосипед в подъезде</h2>
+			<p class="task">Vorschlag an die Nachbarin. B1.</p>
+			<button type="button" aria-expanded="false" aria-controls="c5-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Frau Novak,</p>
+					<p>seit zwei Wochen steht im Hausflur in Lindenhain ein altes Fahrrad, und der Weg zur Treppe ist sehr eng. Meine Tochter ist letzte Woche fast gestürzt. Ich möchte keinen Streit, aber so kann es nicht bleiben.</p>
+					<p>Ich schlage vor, dass wir das Fahrrad in den Keller stellen. Dort ist noch Platz neben der Tür. Wenn es Ihnen gehört, können Sie es selbst hinunterbringen, oder ich helfe Ihnen am Samstag. Wäre das für Sie in Ordnung?</p>
+					<p>Mit freundlichen Grüßen<br>Markus Berger</p>
+				</div>
+				<div class="ru" id="c5-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая госпожа Новак,</p>
+					<p>уже две недели в подъезде в Линденхайне стоит старый велосипед, и проход к лестнице очень узкий. На прошлой неделе моя дочь едва не упала. Я не хочу ссоры, но так оставлять нельзя.</p>
+					<p>Предлагаю поставить велосипед в подвал. Там ещё есть место у двери. Если он ваш, вы можете спустить его сами, или я помогу в субботу. Вас это устроит?</p>
+					<p>С дружеским приветом<br>Маркус Бергер</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="c6">
+			<h2 id="c6.h" data-i18n="c6.h">6. Я пропустил занятие</h2>
+			<p class="task">Entschuldigung an die Kursleiterin. B1.</p>
+			<button type="button" aria-expanded="false" aria-controls="c6-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Liebe Frau Sommer,</p>
+					<p>am Mittwoch konnte ich nicht zum Kurs in Falkenried kommen, weil meine Tochter krank war und ich mit ihr zum Arzt musste. Es tut mir leid, dass ich mich nicht früher gemeldet habe.</p>
+					<p>Könnten Sie mir bitte sagen, welche Aufgaben wir gemacht haben? Ich hole das Versäumte bis Montag nach. Nächste Woche bin ich wieder da und kann auch früher kommen, wenn Sie etwas erklären möchten.</p>
+					<p>Vielen Dank für Ihre Hilfe.<br>Mit freundlichen Grüßen<br>Markus Berger</p>
+				</div>
+				<div class="ru" id="c6-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Дорогая госпожа Зоммер,</p>
+					<p>в среду я не смог прийти на курс в Фалькенриде, потому что дочь заболела и мне пришлось ехать с ней к врачу. Мне жаль, что я не предупредил раньше.</p>
+					<p>Не могли бы вы сказать, какие задания мы делали? Пропущенное я наверстаю до понедельника. На следующей неделе я снова буду и могу прийти раньше, если вы захотите что-то объяснить.</p>
+					<p>Большое спасибо за помощь.<br>С дружеским приветом<br>Маркус Бергер</p>
+				</div>
+			</div>
+		</article>
+	</main>
+	<script>
+		document.querySelectorAll('.letter button').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var card = btn.closest('.letter');
+				var open = card.classList.toggle('open');
+				card.querySelector('.ru').hidden = !open;
+				btn.textContent = open ? tr('hide') : tr('show');
+				btn.setAttribute('aria-expanded', String(open));
+			});
+		});
+	</script>
+</body>
+</html>

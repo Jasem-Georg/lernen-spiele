@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="/css/portal.css?v=20261213b">
+	<title data-i18n="vb.irr.h">Неправильные глаголы</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261213d"></script>
+<script src="/js/ui-lang.js?v=20261213d"></script>
+<script src="/js/ui-more.js?v=20261213d"></script>
+<script src="/js/i18n.js?v=20261213d"></script>
+</head>
+<body>
+	<main class="wrap wide lv-a1">
+		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="vb.h">Спряжение</a><span aria-hidden="true">/</span><a href="regeln.html" data-i18n="vb.nav.rules">Правила</a><span aria-hidden="true">/</span><span data-i18n="vb.irr.h">Неправильные глаголы</span></p>
+		<h1 id="vb.irr.h" data-i18n="vb.irr.h">Неправильные глаголы</h1>
+		<div class="vb-prose">
+			<p data-i18n="vb.irr.t"></p>
+			<h2 id="vb.ex.irr" data-i18n="vb.ex.irr">Примеры неправильных</h2>
+			<ul class="vb-samples de">
+				<li>Ich fahre nach München.</li>
+				<li>Du fährst zu schnell.</li>
+				<li>Er ist mit dem Bus gefahren.</li>
+				<li>Ich gebe dir das Buch.</li>
+				<li>Gib mir bitte das Buch.</li>
+				<li>Ich lese die Nachricht.</li>
+				<li>Du liest laut.</li>
+				<li>Ich kann schwimmen.</li>
+				<li>Ich weiß die Antwort nicht.</li>
+				<li>Ich bin müde.</li>
+				<li>Ich denke an die Prüfung.</li>
+				<li>Ich rufe dich später an.</li>
+			</ul>
+		</div>
+	</main>
+</body>
+</html>

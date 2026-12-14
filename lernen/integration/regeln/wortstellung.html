@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<title data-i18n="ws.h">Порядок слов</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261214l"></script>
+<script src="/js/ui-lang.js?v=20261214l"></script>
+<script src="/js/ui-more.js?v=20261214l"></script>
+<script src="/js/gloss.js?v=20261211b"></script>
+<script src="/js/gloss-sheets.js?v=20261211b"></script>
+<script src="/js/letters.js?v=20261210y"></script>
+<script src="/js/i18n.js?v=20261213b"></script>
+<style>
+.fv-v{color:var(--link);font-weight:600}
+.fv-pairs{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.fv-pairs li{display:grid;gap:2px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fv-pairs [lang="de"]{font-family:var(--serif);font-size:1.05rem;color:var(--ink);unicode-bidi:isolate;text-align:start}
+.fv-pairs b{color:var(--link)}
+.fv-k{font-size:.8rem;color:var(--muted)}
+.fv-k:not(:first-child){margin-top:6px}
+.vb-scroll .vb-table.fv-t{width:100%}
+.vb-scroll .vb-table.fv-t th,.vb-scroll .vb-table.fv-t td{font-size:15px;padding:5px 8px;text-transform:none;letter-spacing:0;white-space:normal;vertical-align:top;overflow-wrap:break-word}
+.vb-scroll .vb-table.fv-t td:first-child,.vb-scroll .vb-table.fv-t th:first-child{width:34%}
+.fv-g{margin:14px 0 2px;font-weight:600;color:var(--muted)}
+html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet lv-a1">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><span data-i18n="ws.h">Порядок слов</span></p>
+		<div class="sheet-head">
+			<h1 id="ws.h" data-i18n="ws.h">Порядок слов</h1>
+			<button type="button" class="mark-btn info-mark" aria-expanded="false" aria-controls="ws-info"><span aria-hidden="true">i</span></button>
+		</div>
+		<div id="ws-info" class="sheet-info" hidden>
+			<p class="lead" data-i18n="ws.lead">Где в немецком предложении стоит глагол.</p>
+			<p class="hint" data-i18n="ws.note">Главное правило: спрягаемый глагол стоит на месте 2. Вторая часть глагола уходит в конец.</p>
+		</div>
+		<div class="sheet-nav-box">
+		<nav class="sheet-nav" data-i18n="pr.nav" data-i18n-aria aria-label="Разделы">
+			<a href="#ws.v2" data-i18n="ws.v2">Глагол на месте 2</a>
+			<a href="#ws.kl" data-i18n="ws.kl">Рамка</a>
+			<a href="#ws.q" data-i18n="ws.q">Вопрос</a>
+			<a href="#ws.n" data-i18n="ws.n">Где стоит nicht</a>
+			<a href="#ws.k" data-i18n="ws.k">und, aber, oder, denn</a>
+			<a href="#ws.err" data-i18n="ws.err">Частая ошибка</a>
+		</nav>
+		<span class="nav-edge prev" hidden aria-hidden="true">‹</span>
+		<span class="nav-edge next" hidden aria-hidden="true">›</span>
+		</div>
+		<div class="sheet-screens">
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ws.v2" data-i18n="ws.v2">Глагол на месте 2</h2></div>
+		<p class="prose" data-i18n="ws.v2.p" data-i18n-html>В утверждении спрягаемый глагол всегда стоит на месте 2. На месте 1 — подлежащее или другое слово: время, место, дополнение. Тогда подлежащее идёт сразу за глаголом. Место — это не одно слово, а часть предложения: <i>am Montag</i> — одно место.</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="ws.c.p1">Место 1</th><th scope="col" data-i18n="ws.c.p2">Место 2 — глагол</th><th scope="col" data-i18n="ws.c.rest">Дальше</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">Ich</td><td lang="de" class="fv-v">wohne</td><td lang="de">in Lindenhain.</td></tr>
+				<tr><td lang="de">Morgen</td><td lang="de" class="fv-v">fahre</td><td lang="de">ich nach Falkenried.</td></tr>
+				<tr><td lang="de">Am Montag</td><td lang="de" class="fv-v">habe</td><td lang="de">ich einen Termin.</td></tr>
+				<tr><td lang="de">Deutsch</td><td lang="de" class="fv-v">lerne</td><td lang="de">ich seit einem Jahr.</td></tr>
+				<tr><td lang="de">Markus Berger</td><td lang="de" class="fv-v">arbeitet</td><td lang="de">in Sonnenhain.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ws.kl" data-i18n="ws.kl">Рамка</h2></div>
+		<p class="prose" data-i18n="ws.kl.p" data-i18n-html>Если глагол состоит из двух частей, они берут середину предложения в рамку: первая часть — на месте 2, вторая — в конце. Так ведут себя модальный глагол с инфинитивом, разделяемый глагол и Perfekt.</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="ws.c.p1">Место 1</th><th scope="col" data-i18n="ws.c.p2">Место 2 — глагол</th><th scope="col" data-i18n="ws.c.mid">Середина</th><th scope="col" data-i18n="ws.c.end">Конец</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">Ich</td><td lang="de" class="fv-v">kann</td><td lang="de">heute nicht</td><td lang="de" class="fv-v">kommen.</td></tr>
+				<tr><td lang="de">Der Kurs</td><td lang="de" class="fv-v">fängt</td><td lang="de">um neun Uhr</td><td lang="de" class="fv-v">an.</td></tr>
+				<tr><td lang="de">Wir</td><td lang="de" class="fv-v">haben</td><td lang="de">gestern Pizza</td><td lang="de" class="fv-v">gegessen.</td></tr>
+				<tr><td lang="de">Morgen</td><td lang="de" class="fv-v">möchte</td><td lang="de">ich lange</td><td lang="de" class="fv-v">schlafen.</td></tr>
+				<tr><td lang="de">Markus</td><td lang="de" class="fv-v">ruft</td><td lang="de">seine Chefin</td><td lang="de" class="fv-v">an.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ws.q" data-i18n="ws.q">Вопрос</h2></div>
+		<p class="prose" data-i18n="ws.q.p" data-i18n-html>В вопросе «да или нет» глагол стоит на месте 1. В вопросе с вопросительным словом слово стоит на месте 1, глагол — на месте 2. Просьба (Imperativ) тоже начинается с глагола: <i>Komm bitte mit!</i></p>
+		<p class="fv-g" data-i18n="ws.c.yn">Да или нет</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="ws.c.v1">Место 1 — глагол</th><th scope="col" data-i18n="ws.c.rest">Дальше</th></tr></thead>
+			<tbody>
+				<tr><td lang="de" class="fv-v">Kommst</td><td lang="de">du morgen mit?</td></tr>
+				<tr><td lang="de" class="fv-v">Hast</td><td lang="de">du heute Zeit?</td></tr>
+				<tr><td lang="de" class="fv-v">Können</td><td lang="de">Sie mir helfen?</td></tr>
+				<tr><td lang="de" class="fv-v">Komm</td><td lang="de">bitte mit!</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="fv-g" data-i18n="ws.c.w">С вопросительным словом</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="ws.c.p1">Место 1</th><th scope="col" data-i18n="ws.c.p2">Место 2 — глагол</th><th scope="col" data-i18n="ws.c.rest">Дальше</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">Wann</td><td lang="de" class="fv-v">kommst</td><td lang="de">du nach Hause?</td></tr>
+				<tr><td lang="de">Wo</td><td lang="de" class="fv-v">wohnen</td><td lang="de">Sie?</td></tr>
+				<tr><td lang="de">Was</td><td lang="de" class="fv-v">möchten</td><td lang="de">Sie trinken?</td></tr>
+				<tr><td lang="de">Mit wem</td><td lang="de" class="fv-v">sprichst</td><td lang="de">du?</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ws.n" data-i18n="ws.n">Где стоит nicht</h2></div>
+		<p class="prose" data-i18n="ws.n.p" data-i18n-html>Если <i>nicht</i> отрицает всё предложение, оно стоит ближе к концу: после дополнений, но перед второй частью глагола, перед прилагательным и перед местом. Если отрицается одно слово, <i>nicht</i> стоит прямо перед ним. Существительное с <i>ein</i> или без артикля отрицают словом <i>kein</i>: <i>Ich habe keine Zeit.</i></p>
+		<ul class="fv-pairs">
+			<li><span class="fv-k" data-i18n="ws.n.end">В конце</span><span lang="de" dir="ltr">Markus arbeitet heute <b>nicht</b>.</span></li>
+			<li><span class="fv-k" data-i18n="ws.n.br">Перед второй частью глагола</span><span lang="de" dir="ltr">Ich kann heute <b>nicht</b> kommen.</span></li>
+			<li><span class="fv-k" data-i18n="ws.n.br">Перед второй частью глагола</span><span lang="de" dir="ltr">Wir haben den Brief <b>nicht</b> gelesen.</span></li>
+			<li><span class="fv-k" data-i18n="ws.n.adj">Перед прилагательным</span><span lang="de" dir="ltr">Die Wohnung ist <b>nicht</b> teuer.</span></li>
+			<li><span class="fv-k" data-i18n="ws.n.loc">Перед местом</span><span lang="de" dir="ltr">Wir fahren <b>nicht</b> nach Falkenried.</span></li>
+			<li><span class="fv-k" data-i18n="ws.n.word">Перед одним словом</span><span lang="de" dir="ltr">Ich komme <b>nicht</b> heute, sondern morgen.</span></li>
+		</ul>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ws.k" data-i18n="ws.k">und, aber, oder, denn</h2></div>
+		<p class="prose" data-i18n="ws.k.p" data-i18n-html>Эти союзы соединяют два главных предложения и места не занимают — это «место 0». После них порядок обычный: место 1, потом глагол. Перед <i>aber</i> и <i>denn</i> ставят запятую. Иначе ведут себя <i>deshalb</i> и <i>dann</i>: они сами занимают место 1, глагол идёт сразу за ними — <i>Ich esse, dann gehe ich.</i> Подробнее — на листе <a href="folge.html#fo.des">«Следствие»</a>.</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t" dir="ltr">
+			<thead><tr><th scope="col" data-i18n="ws.c.main">Главное</th><th scope="col" data-i18n="ws.c.conj">Союз — место 0</th><th scope="col" data-i18n="ws.c.p1">Место 1</th><th scope="col" data-i18n="ws.c.p2">Место 2 — глагол</th><th scope="col" data-i18n="ws.c.rest">Дальше</th></tr></thead>
+			<tbody>
+				<tr><td lang="de">Ich koche</td><td lang="de">und</td><td lang="de">mein Mann</td><td lang="de" class="fv-v">deckt</td><td lang="de">den Tisch.</td></tr>
+				<tr><td lang="de">Ich möchte kommen,</td><td lang="de">aber</td><td lang="de">ich</td><td lang="de" class="fv-v">habe</td><td lang="de">keine Zeit.</td></tr>
+				<tr><td lang="de">Wir nehmen den Bus</td><td lang="de">oder</td><td lang="de">wir</td><td lang="de" class="fv-v">gehen</td><td lang="de">zu Fuß.</td></tr>
+				<tr><td lang="de">Ich bleibe zu Hause,</td><td lang="de">denn</td><td lang="de">ich</td><td lang="de" class="fv-v">bin</td><td lang="de">krank.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ws.err" data-i18n="ws.err">Частая ошибка</h2></div>
+		<p class="prose" data-i18n="ws.err.p" data-i18n-html>❌ <i>Morgen ich fahre nach Falkenried.</i> ✅ <i>Morgen fahre ich nach Falkenried.</i><br>❌ <i>Ich kann kommen heute nicht.</i> ✅ <i>Ich kann heute nicht kommen.</i><br>❌ <i>…, denn ich krank bin.</i> ✅ <i>…, denn ich bin krank.</i><br>❌ <i>…, aber habe ich keine Zeit.</i> ✅ <i>…, aber ich habe keine Zeit.</i></p>
+
+		</section>
+
+		</div>
+	</main>
+</body>
+</html>

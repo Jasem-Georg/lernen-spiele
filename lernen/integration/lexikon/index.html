@@ -86,9 +86,9 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261212c"></script>
-<script src="/js/ui-lang.js?v=20261212c"></script>
-<script src="/js/ui-more.js?v=20261212c"></script>
+<script src="/js/ui.js?v=20261214l"></script>
+<script src="/js/ui-lang.js?v=20261214l"></script>
+<script src="/js/ui-more.js?v=20261214l"></script>
 <script src="/js/gloss.js?v=20261210w"></script>
 <script src="/js/lex.js?v=20261210w"></script>
 <script src="/js/dialekt.js?v=20261212a"></script>
@@ -111,6 +111,7 @@
 				<label><input type="checkbox" data-lv="B1" checked> B1</label>
 				<label><input type="checkbox" data-lv="B2" checked> B2</label>
 				<label><input type="checkbox" data-lv="C1" checked> C1</label>
+				<label><input type="checkbox" data-lv="" checked> <span data-i18n="lx.lv.none">без уровня</span></label>
 			</div>
 			<div class="vb-line" id="lessons"><b data-i18n="lx.lesson">Раздел</b></div>
 			<div class="vb-line" id="fields"><b data-i18n="lx.field">Тема</b></div>
@@ -221,8 +222,8 @@
     var field = checked("[data-field]", "data-field");
     var book = checked("[data-book]", "data-book");
     return (window.LEX || []).filter(function (row) {
-      if (!lv[row.lv]) return false;
-      if (!lesson[String(row.lesson)]) return false;
+      if (!lv[row.lv || ""]) return false;
+      if (row.lesson != null && !lesson[String(row.lesson)]) return false;
       if (!field[row.field]) return false;
       if (!book[row.book]) return false;
       return true;
@@ -250,7 +251,7 @@
       if (lang !== "de") {
         gloss = "<p class=\"gloss\" lang=\"" + lang + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">" + esc(row[lang] || row.ru || "") + "</p>";
       }
-      var meta = row.lv + " · " + row.lesson + " · " + tr("lx.f." + row.field);
+      var meta = [row.lv, row.lesson, tr("lx.f." + row.field)].filter(function (x) { return x != null && x !== ""; }).join(" · ");
       return "<article class=\"ex\" id=\"" + row.id + "\"><div><p class=\"de\" lang=\"de\">" + deHtml(row.de) + "</p><p class=\"vb-meta lx-meta\">" + esc(meta) + "</p></div>" + gloss + "</article>";
     }).join("") : "<p>" + esc(tr("lx.empty")) + "</p>";
   }
@@ -272,7 +273,7 @@
     var fields = [];
     var books = [];
     list.forEach(function (row) {
-      if (lessons.indexOf(row.lesson) < 0) lessons.push(row.lesson);
+      if (row.lesson != null && lessons.indexOf(row.lesson) < 0) lessons.push(row.lesson);
       if (fields.indexOf(row.field) < 0) fields.push(row.field);
       if (books.indexOf(row.book) < 0) books.push(row.book);
     });
@@ -280,7 +281,7 @@
     boxes("lessons", lessons.map(function (n) { return { value: String(n) }; }), "data-lesson", function (item) { return item.value; });
     boxes("fields", fields.map(function (f) { return { value: f }; }), "data-field", function (item) { return tr("lx.f." + item.value); });
     boxes("books", books.map(function (b) { return { value: b }; }), "data-book", function (item) {
-      return item.value === "einfach-besser-beruf-b1" ? tr("lx.book.b1") : item.value;
+      return item.value === "einfach-besser-beruf-b1" ? tr("lx.book.b1") : item.value === "kurs" ? tr("lx.book.kurs") : item.value;
     });
     document.getElementById("levels").addEventListener("change", function () { letter = ""; draw(); });
     document.getElementById("abc").addEventListener("click", function (e) {

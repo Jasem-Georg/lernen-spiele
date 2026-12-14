@@ -486,10 +486,9 @@ html.col-drag, html.col-drag * { cursor: col-resize !important; }
 .sec-map a { color: var(--link); text-decoration: none; }
 .sec-map > ul > li { margin-top: 12px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .sec-map > ul > li:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.lang-branch { margin: 4px 0 18px; padding: 2px 0 2px 12px; border-inline-start: 2px solid color-mix(in srgb, var(--ink) 28%, transparent); }
-.lang-branch > h2 { margin: 8px 0; }
-.lang-group { margin: 10px 0 12px; padding: 8px 10px 2px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 12px; }
-.lang-group > .kicker { display: block; margin: 0 0 8px; color: var(--muted); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.branch { display: contents; }
+.branch-next { display: grid; gap: 12px; margin-inline-start: 12px; padding-inline-start: 12px; border-inline-start: 2px solid color-mix(in srgb, var(--ink) 28%, transparent); }
+.branch-group > .kicker { display: block; margin: 0; color: var(--muted); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
 .sheet-follow { margin: 22px 0 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .sheet-follow a, .sheet-nav a.sheet-next { color: var(--link); text-decoration: none; }
 html[lang="de"] .is-idea .kicker { display: none; }

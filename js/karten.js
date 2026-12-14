@@ -304,6 +304,421 @@ window.KARTEN = [
     ]
   },
   {
+    id: "mv.mean", kind: "table", title: "mv.mean", page: "mv.h",
+    href: "/lernen/integration/regeln/modalverben.html#mv.mean",
+    near: ["mv.form", "mv.sb"],
+    keys: ["mv.mean.p"],
+    bits: [
+      ["Modalverben Bedeutung können dürfen müssen sollen wollen möchten mögen"]
+    ]
+  },
+  {
+    id: "mv.form", kind: "table", title: "mv.form", page: "mv.h",
+    href: "/lernen/integration/regeln/modalverben.html#mv.form",
+    near: ["mv.mean", "mv.sb"],
+    keys: ["mv.form.p"],
+    bits: [
+      ["Modalverben Formen Konjugation ich kann er kann Vokalwechsel"]
+    ]
+  },
+  {
+    id: "mv.sb", kind: "table", title: "mv.sb", page: "mv.h",
+    href: "/lernen/integration/regeln/modalverben.html#mv.sb",
+    near: ["mv.mean", "mv.form"],
+    keys: ["mv.sb.p"],
+    bits: [
+      ["Modalverb Infinitiv am Ende Satzklammer ohne zu Frage"]
+    ]
+  },
+  {
+    id: "mv.neg", kind: "table", title: "mv.neg", page: "mv.h",
+    href: "/lernen/integration/regeln/modalverben.html#mv.neg",
+    near: ["mv.mean", "mv.form"],
+    keys: ["mv.neg.p"],
+    bits: [
+      ["nicht müssen nicht dürfen nicht nötig verboten kein"]
+    ]
+  },
+  {
+    id: "mv.pol", kind: "table", title: "mv.pol", page: "mv.h",
+    href: "/lernen/integration/regeln/modalverben.html#mv.pol",
+    near: ["mv.mean", "mv.form"],
+    keys: ["mv.pol.p"],
+    bits: [
+      ["höflich möchte will Können Sie Darf ich Bitte Erlaubnis"]
+    ]
+  },
+  {
+    id: "im.du", kind: "table", title: "im.du", page: "im.h",
+    href: "/lernen/integration/regeln/imperativ.html#im.du",
+    near: ["im.ihr", "im.sie"],
+    keys: ["im.du.p"],
+    bits: [
+      ["Imperativ du-Form Befehl Aufforderung Bitte Komm! Gib! Fahr! Arbeite!"]
+    ]
+  },
+  {
+    id: "im.ihr", kind: "table", title: "im.ihr", page: "im.h",
+    href: "/lernen/integration/regeln/imperativ.html#im.ihr",
+    near: ["im.du", "im.sie"],
+    keys: ["im.ihr.p"],
+    bits: [
+      ["Imperativ ihr-Form Kommt! Nehmt! Aufforderung"]
+    ]
+  },
+  {
+    id: "im.sie", kind: "table", title: "im.sie", page: "im.h",
+    href: "/lernen/integration/regeln/imperativ.html#im.sie",
+    near: ["im.du", "im.ihr"],
+    keys: ["im.sie.p"],
+    bits: [
+      ["Imperativ Sie-Form höflich Kommen Sie! Nehmen Sie Platz!"]
+    ]
+  },
+  {
+    id: "im.sep", kind: "table", title: "im.sep", page: "im.h",
+    href: "/lernen/integration/regeln/imperativ.html#im.sep",
+    near: ["im.du", "im.ihr"],
+    keys: ["im.sep.p"],
+    bits: [
+      ["Imperativ trennbare Verben Mach zu! Ruf an! Präfix am Ende"]
+    ]
+  },
+  {
+    id: "im.sein", kind: "table", title: "im.sein", page: "im.h",
+    href: "/lernen/integration/regeln/imperativ.html#im.sein",
+    near: ["im.du", "im.ihr"],
+    keys: ["im.sein.p"],
+    bits: [
+      ["Imperativ sein haben Sei! Seid! Seien Sie! Hab!"]
+    ]
+  },
+  {
+    id: "im.soft", kind: "table", title: "im.soft", page: "im.h",
+    href: "/lernen/integration/regeln/imperativ.html#im.soft",
+    near: ["im.du", "im.ihr"],
+    keys: ["im.soft.p"],
+    bits: [
+      ["Imperativ höflich bitte doch mal Kannst du Können Sie"]
+    ]
+  },
+  {
+    id: "ws.v2", kind: "table", title: "ws.v2", page: "ws.h",
+    href: "/lernen/integration/regeln/wortstellung.html#ws.v2",
+    near: ["ws.kl", "ws.q"],
+    keys: ["ws.v2.p"],
+    bits: [
+      ["Wortstellung Verb Position 2 Verbzweitstellung Inversion Aussagesatz Satzbau"]
+    ]
+  },
+  {
+    id: "ws.kl", kind: "table", title: "ws.kl", page: "ws.h",
+    href: "/lernen/integration/regeln/wortstellung.html#ws.kl",
+    near: ["ws.v2", "ws.q"],
+    keys: ["ws.kl.p"],
+    bits: [
+      ["Satzklammer Modalverb Infinitiv trennbare Verben Perfekt Verb am Ende Satzbau"]
+    ]
+  },
+  {
+    id: "ws.q", kind: "table", title: "ws.q", page: "ws.h",
+    href: "/lernen/integration/regeln/wortstellung.html#ws.q",
+    near: ["ws.v2", "ws.kl"],
+    keys: ["ws.q.p"],
+    bits: [
+      ["Fragesatz Ja/Nein-Frage W-Frage Verb Position 1 Imperativ Satzbau"]
+    ]
+  },
+  {
+    id: "ws.n", kind: "table", title: "ws.n", page: "ws.h",
+    href: "/lernen/integration/regeln/wortstellung.html#ws.n",
+    near: ["ws.v2", "ws.kl"],
+    keys: ["ws.n.p"],
+    bits: [
+      ["nicht Negation Verneinung Position kein Satzbau"]
+    ]
+  },
+  {
+    id: "ws.k", kind: "table", title: "ws.k", page: "ws.h",
+    href: "/lernen/integration/regeln/wortstellung.html#ws.k",
+    near: ["ws.v2", "ws.kl"],
+    keys: ["ws.k.p"],
+    bits: [
+      ["und aber oder denn Position 0 Konjunktion Hauptsatz verbinden Satzbau"]
+    ]
+  },
+  {
+    id: "fo.so", kind: "table", title: "fo.so", page: "fo.h",
+    href: "/lernen/integration/regeln/folge.html#fo.so",
+    near: ["fo.des", "fo.cmp"],
+    keys: ["fo.so.p"],
+    bits: [
+      ["so … dass sodass Nebensatz Verb am Ende Folge Konsekutivsatz"]
+    ]
+  },
+  {
+    id: "fo.des", kind: "table", title: "fo.des", page: "fo.h",
+    href: "/lernen/integration/regeln/folge.html#fo.des",
+    near: ["fo.so", "fo.cmp"],
+    keys: ["fo.des.p"],
+    bits: [
+      ["deshalb darum deswegen Position 2"]
+    ]
+  },
+  {
+    id: "fo.cmp", kind: "table", title: "fo.cmp", page: "fo.h",
+    href: "/lernen/integration/regeln/folge.html#fo.cmp",
+    near: ["fo.so", "fo.des"],
+    keys: ["fo.cmp.p"],
+    bits: [
+      ["Ich habe Fieber, deshalb kann ich nicht arbeiten."]
+    ]
+  },
+  {
+    id: "fo.err", kind: "rule", title: "fo.err", page: "fo.h",
+    href: "/lernen/integration/regeln/folge.html#fo.err",
+    near: ["fo.des"],
+    keys: ["fo.err.p"],
+    bits: [
+      ["weil deshalb"]
+    ]
+  },
+  {
+    id: "vg.forms", kind: "table", title: "vg.forms", page: "vg.h",
+    href: "/lernen/integration/regeln/vergleich.html#vg.forms",
+    near: ["vg.als", "vg.am"],
+    keys: ["vg.forms.n"],
+    bits: [
+      ["Positiv Komparativ Superlativ schneller am schnellsten länger besser am besten lieber am liebsten mehr am meisten höher näher am nächsten"]
+    ]
+  },
+  {
+    id: "vg.als", kind: "rule", title: "vg.als", page: "vg.h",
+    href: "/lernen/integration/regeln/vergleich.html#vg.als",
+    near: ["vg.forms", "vg.wie"],
+    keys: ["vg.als.p"],
+    bits: [
+      ["als schneller als"]
+    ]
+  },
+  {
+    id: "vg.wie", kind: "rule", title: "vg.wie", page: "vg.h",
+    href: "/lernen/integration/regeln/vergleich.html#vg.wie",
+    near: ["vg.als"],
+    keys: ["vg.wie.p"],
+    bits: [
+      ["genauso wie so viel wie nicht so wie"]
+    ]
+  },
+  {
+    id: "vg.am", kind: "rule", title: "vg.am", page: "vg.h",
+    href: "/lernen/integration/regeln/vergleich.html#vg.am",
+    near: ["vg.forms"],
+    keys: ["vg.am.p"],
+    bits: [
+      ["am wichtigsten der schnellste"]
+    ]
+  },
+  {
+    id: "vg.err", kind: "rule", title: "vg.err", page: "vg.h",
+    href: "/lernen/integration/regeln/vergleich.html#vg.err",
+    near: ["vg.als", "vg.wie"],
+    keys: ["vg.err.p"],
+    bits: [
+      ["besser als genauso gut wie"]
+    ]
+  },
+  {
+    id: "ab.main", kind: "table", title: "ab.main", page: "ab.h",
+    href: "/lernen/integration/regeln/alphabet.html#ab.main",
+    near: ["ab.extra", "ab.spell"],
+    keys: ["ab.note"],
+    bits: [
+      ["Alphabet Buchstaben a be ce de e ef ge ha i jot ka el em en o pe ku er es te u vau we ix ypsilon zett"]
+    ]
+  },
+  {
+    id: "ab.extra", kind: "table", title: "ab.extra", page: "ab.h",
+    href: "/lernen/integration/regeln/alphabet.html#ab.extra",
+    near: ["ab.main"],
+    keys: ["ab.extra.p"],
+    bits: [
+      ["Umlaut ä ö ü ß Eszett ae oe ue ss"]
+    ]
+  },
+  {
+    id: "ab.spell", kind: "rule", title: "ab.spell", page: "ab.h",
+    href: "/lernen/integration/regeln/alphabet.html#ab.spell",
+    near: ["ab.main"],
+    keys: ["ab.spell.p"],
+    bits: [
+      ["Wie schreibt man das? buchstabieren Doppel-s"]
+    ]
+  },
+  {
+    id: "zl.base", kind: "table", title: "zl.base", page: "zl.h",
+    href: "/lernen/integration/regeln/zahlen.html#zl.base",
+    near: ["zl.build", "zl.big"],
+    keys: ["zl.base.n"],
+    bits: [
+      ["null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn zwanzig hundert tausend"]
+    ]
+  },
+  {
+    id: "zl.build", kind: "rule", title: "zl.build", page: "zl.h",
+    href: "/lernen/integration/regeln/zahlen.html#zl.build",
+    near: ["zl.base"],
+    keys: ["zl.build.p"],
+    bits: [
+      ["einundzwanzig zweiunddreißig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig"]
+    ]
+  },
+  {
+    id: "zl.big", kind: "table", title: "zl.big", page: "zl.h",
+    href: "/lernen/integration/regeln/zahlen.html#zl.big",
+    near: ["zl.tr", "zl.base"],
+    keys: ["zl.big.n"],
+    bits: [
+      ["Million Milliarde Billion Billiarde Trillion Quadrillion Googol"]
+    ]
+  },
+  {
+    id: "zl.tr", kind: "rule", title: "zl.tr.h", page: "zl.h",
+    href: "/lernen/integration/regeln/zahlen-trainer.html",
+    near: ["zl.big", "zl.base"],
+    keys: ["zl.tr.card", "zl.tr.lead"],
+    bits: [
+      ["Zahlen üben"]
+    ]
+  },
+  {
+    id: "uh.ask", kind: "rule", title: "uh.ask", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.ask",
+    near: ["uh.col", "qw.h"],
+    keys: ["uh.ask.p"],
+    bits: [
+      ["Wie spät ist es?"],
+      ["Wie viel Uhr ist es?"],
+      ["Um wie viel Uhr?"]
+    ]
+  },
+  {
+    id: "uh.two", kind: "rule", title: "uh.two", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.two",
+    near: ["uh.off", "uh.col"],
+    keys: ["uh.two.off", "uh.two.col"],
+    bits: [
+      ["vierzehn Uhr dreißig"],
+      ["halb drei"]
+    ]
+  },
+  {
+    id: "uh.off", kind: "table", title: "uh.off", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.off",
+    near: ["uh.col", "uh.uhr"],
+    keys: ["uh.off.n"],
+    bits: [
+      ["sieben Uhr"],
+      ["sieben Uhr fünf"],
+      ["vierzehn Uhr dreißig"],
+      ["null Uhr fünfzehn"],
+      ["ein Uhr"]
+    ]
+  },
+  {
+    id: "uh.col", kind: "table", title: "uh.col", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.col",
+    near: ["uh.halb", "uh.reg", "uh.tr"],
+    keys: ["uh.col.n"],
+    bits: [
+      ["drei Uhr genau drei Punkt drei"],
+      ["kurz nach drei"],
+      ["Viertel nach drei"],
+      ["zwanzig nach drei"],
+      ["zehn vor halb vier"],
+      ["fünf vor halb vier"],
+      ["halb vier"],
+      ["fünf nach halb vier"],
+      ["zwanzig vor vier"],
+      ["Viertel vor vier"],
+      ["zehn vor vier"],
+      ["kurz vor vier"]
+    ]
+  },
+  {
+    id: "uh.halb", kind: "rule", title: "uh.halb", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.halb",
+    near: ["uh.col"],
+    keys: ["uh.halb.p1", "uh.halb.p2"],
+    bits: [
+      ["halb vier"]
+    ]
+  },
+  {
+    id: "uh.uhr", kind: "rule", title: "uh.uhr", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.uhr",
+    near: ["uh.off"],
+    keys: ["uh.uhr.p"],
+    bits: [
+      ["ein Uhr"],
+      ["eins"]
+    ]
+  },
+  {
+    id: "uh.day", kind: "table", title: "uh.day", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.day",
+    near: ["zt.parts", "uh.col"],
+    keys: ["uh.day.p"],
+    bits: [
+      ["nachts morgens vormittags mittags nachmittags abends"],
+      ["um Mitternacht"]
+    ]
+  },
+  {
+    id: "uh.reg", kind: "table", title: "uh.reg", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.reg",
+    near: ["uh.col"],
+    keys: ["uh.reg.p", "uh.reg.n"],
+    bits: [
+      ["viertel vier"],
+      ["dreiviertel vier"]
+    ]
+  },
+  {
+    id: "uh.dur", kind: "rule", title: "uh.dur", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.dur",
+    near: ["uh.off"],
+    keys: ["uh.dur.p"],
+    bits: [
+      ["Uhr"],
+      ["Stunde"],
+      ["eine halbe Stunde"],
+      ["eine Viertelstunde"],
+      ["anderthalb Stunden"]
+    ]
+  },
+  {
+    id: "uh.prep", kind: "rule", title: "uh.prep", page: "uh.h",
+    href: "/lernen/integration/uhr/index.html#uh.prep",
+    near: ["pp.time"],
+    keys: ["uh.prep.p"],
+    bits: [
+      ["um 8 Uhr"],
+      ["gegen 8 Uhr"],
+      ["ab 8 Uhr"],
+      ["von 8 bis 12 Uhr"]
+    ]
+  },
+  {
+    id: "uh.tr", kind: "rule", title: "uh.tr.h", page: "uh.h",
+    href: "/lernen/integration/uhr/trainer.html",
+    near: ["uh.col", "uh.off"],
+    keys: ["uh.tr.card", "uh.tr.lead", "uh.z.h"],
+    bits: [
+      ["Uhrzeit Zeiger Zifferblatt"]
+    ]
+  },
+  {
     id: "vb.sheet.pres", kind: "table", title: "vb.sheet.pres", page: "vb.h",
     href: "/lernen/integration/regeln/konjugation/tafeln.html#vb.sheet.pres",
     near: ["sch1", "sch4", "sch5", "sch6", "vb.reg"],
@@ -363,13 +778,13 @@ window.KARTEN = [
   },
   {
     id: "vb.reg", kind: "rule", title: "vb.reg.h", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#vb.reg.h",
+    href: "/lernen/integration/regeln/konjugation/regelmaessig.html#vb.reg.h",
     near: ["sch1", "sch2", "sch3", "vb.ex.reg", "vb.irr"],
     keys: ["vb.reg.t"]
   },
   {
     id: "vb.ex.reg", kind: "table", title: "vb.ex.reg", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#vb.ex.reg",
+    href: "/lernen/integration/regeln/konjugation/regelmaessig.html#vb.ex.reg",
     near: ["vb.reg", "sch1"],
     bits: [
       ["Ich lerne Deutsch."],
@@ -392,13 +807,13 @@ window.KARTEN = [
   },
   {
     id: "vb.irr", kind: "rule", title: "vb.irr.h", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#vb.irr.h",
+    href: "/lernen/integration/regeln/konjugation/unregelmaessig.html#vb.irr.h",
     near: ["sch4", "sch5", "sch6", "sch7", "vb.ex.irr", "vb.reg"],
     keys: ["vb.irr.t"]
   },
   {
     id: "vb.ex.irr", kind: "table", title: "vb.ex.irr", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#vb.ex.irr",
+    href: "/lernen/integration/regeln/konjugation/unregelmaessig.html#vb.ex.irr",
     near: ["vb.irr", "sch4"],
     bits: [
       ["Ich fahre nach München."],
@@ -417,49 +832,49 @@ window.KARTEN = [
   },
   {
     id: "sch1", kind: "rule", title: "sch1.n", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#sch-1",
+    href: "/lernen/integration/regeln/konjugation/schemen.html#sch-1",
     near: ["sch2", "vb.reg", "vb.sheet.pres"],
     keys: ["sch1.d"]
   },
   {
     id: "sch2", kind: "rule", title: "sch2.n", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#sch-2",
+    href: "/lernen/integration/regeln/konjugation/schemen.html#sch-2",
     near: ["sch1", "sch3", "vb.reg"],
     keys: ["sch2.d"]
   },
   {
     id: "sch3", kind: "rule", title: "sch3.n", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#sch-3",
+    href: "/lernen/integration/regeln/konjugation/schemen.html#sch-3",
     near: ["sch1", "sch2", "vb.reg"],
     keys: ["sch3.d"]
   },
   {
     id: "sch4", kind: "rule", title: "sch4.n", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#sch-4",
+    href: "/lernen/integration/regeln/konjugation/schemen.html#sch-4",
     near: ["sch5", "sch6", "vb.irr", "vb.sheet.pres"],
     keys: ["sch4.d"]
   },
   {
     id: "sch5", kind: "rule", title: "sch5.n", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#sch-5",
+    href: "/lernen/integration/regeln/konjugation/schemen.html#sch-5",
     near: ["sch4", "sch6", "vb.irr"],
     keys: ["sch5.d"]
   },
   {
     id: "sch6", kind: "rule", title: "sch6.n", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#sch-6",
+    href: "/lernen/integration/regeln/konjugation/schemen.html#sch-6",
     near: ["sch4", "sch5", "vb.irr"],
     keys: ["sch6.d"]
   },
   {
     id: "sch7", kind: "rule", title: "sch7.n", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#sch-7",
+    href: "/lernen/integration/regeln/konjugation/schemen.html#sch-7",
     near: ["vb.mod", "vb.irr", "sch8"],
     keys: ["sch7.d"]
   },
   {
     id: "sch8", kind: "rule", title: "sch8.n", page: "vb.h",
-    href: "/lernen/integration/regeln/konjugation/regeln.html#sch-8",
+    href: "/lernen/integration/regeln/konjugation/schemen.html#sch-8",
     near: ["vb.sein", "vb.haben", "sch7"],
     keys: ["sch8.d"]
   },

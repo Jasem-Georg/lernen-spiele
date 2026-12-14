@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<title data-i18n="uh.tr.h">Тренажёр</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261214l"></script>
+<script src="/js/ui-lang.js?v=20261214l"></script>
+<script src="/js/ui-more.js?v=20261214l"></script>
+<script src="/js/gloss.js?v=20261211b"></script>
+<script src="/js/gloss-sheets.js?v=20261211b"></script>
+<script src="/js/letters.js?v=20261210y"></script>
+<script src="/js/i18n.js?v=20261213b"></script>
+<script src="/js/uhr.js?v=20261214f"></script>
+<script src="/js/uhr-text.js?v=20261214c"></script>
+<style>
+.uh-train{display:grid;gap:8px 32px;align-items:start;margin-top:8px}
+@media (min-width:760px){.uh-train{grid-template-columns:minmax(0,26.4rem) minmax(0,1fr)}}
+.uh-say h2{margin:12px 0 10px;font-size:1.15rem;display:flex;gap:.5em;align-items:baseline;flex-wrap:wrap}
+.uh-now{font-variant-numeric:tabular-nums;color:var(--muted)}
+.uh-vars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.uh-v{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.uh-v .de{font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
+.uh-v.is-main{border-color:var(--lv,var(--line));border-width:2px}
+.uh-v.is-main .de{font-size:1.25rem;font-weight:600}
+.uh-tags{display:flex;flex-wrap:wrap;gap:4px}
+.uh-tag{font-size:.78rem;line-height:1.4;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;white-space:nowrap}
+.uh-tag:hover,.uh-tag:focus-visible{color:var(--link);border-color:var(--link)}
+.uh-tag.k-reg,.uh-tag.k-halb{border-style:dashed}
+.uh-tag.k-off{color:var(--ink)}
+.z-nach{--z:#4fae6f}.z-vor{--z:#e09a3e}.z-kurz{--z:#b48be0}.z-genau{--z:#e8e2d6}.z-viertel{--z:#5c9be0}.z-halb{--z:#e0605a}
+.uhr-zone-g .uhr-zone{fill:var(--z);opacity:.22;transition:opacity .15s}
+.uhr-zone-g.on .uhr-zone{opacity:.75}
+.uhr-zone-g .uhr-zone-label{font-size:9px;fill:var(--muted)}
+.uhr-zone-g.on .uhr-zone-label{fill:var(--ink)}
+.uh-train.no-zones .uhr-layer-zones{display:none}
+.uh-zh{margin:20px 0 8px;font-size:1.05rem}
+.uh-show{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;color:var(--muted);cursor:pointer}
+.uh-zones{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:6px}
+.uh-z{display:flex;width:100%;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.92rem;color:var(--ink);background:none;text-align:start;cursor:pointer;touch-action:manipulation}
+.uh-z:hover{border-color:var(--z)}
+.uh-z[aria-pressed="true"]{outline:2px solid var(--z);outline-offset:1px}
+.uh-z::before{content:"";flex:none;width:12px;height:12px;border-radius:3px;background:var(--z);opacity:.5}
+.uh-z .de{color:var(--muted);font-size:.85rem}
+.uh-z.on{border-color:var(--z);background:color-mix(in srgb,var(--z) 14%,transparent)}
+.uh-z.on::before{opacity:1}
+.uh-train.picking .uhr-zone-g .uhr-zone{opacity:.07}
+.uh-train.picking .uhr-zone-g.pick .uhr-zone{opacity:.9;stroke:var(--ink);stroke-width:1}
+.uh-train.picking .uhr-zone-g .uhr-zone-label{fill:var(--muted)}
+.uh-train.picking .uhr-zone-g.pick .uhr-zone-label{fill:var(--ink);font-weight:600}
+.uh-train.no-zones .uh-zones,.uh-train.no-zones .uh-znote{opacity:.45}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet lv-a1">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="uh.h">Часы</a><span aria-hidden="true">/</span><span data-i18n="uh.tr.h">Тренажёр</span></p>
+		<div class="sheet-head">
+			<h1 id="uh.tr.h" data-i18n="uh.tr.h">Тренажёр</h1>
+			<button type="button" class="mark-btn info-mark" aria-expanded="false" aria-controls="uh-tr-info"><span aria-hidden="true">i</span></button>
+		</div>
+		<div id="uh-tr-info" class="sheet-info" hidden>
+			<p class="lead" data-i18n="uh.tr.lead">Поставь время стрелками или введи его в поля.</p>
+			<p class="hint" data-i18n="uh.tr.note">Стрелку тянут мышью или пальцем, время можно ввести и в поля. Клавиши ↑ и ↓ меняют на 1, с Shift — на 5.</p>
+		</div>
+		<div class="uh-train">
+			<div id="uh-clock" data-uhr data-time="14:30"></div>
+			<section class="uh-say" aria-labelledby="uh-say-h">
+				<h2 id="uh-say-h"><span data-i18n="uh.say">Как сказать</span> <span class="uh-now" dir="ltr"></span></h2>
+				<ol class="uh-vars" aria-live="polite"></ol>
+				<h2 class="uh-zh" data-i18n="uh.z.h">Зоны</h2>
+				<label class="uh-show"><input type="checkbox" checked> <span data-i18n="uh.z.show">Показать зоны</span></label>
+				<ul class="uh-zones">
+					<li><button type="button" class="uh-z z-genau" data-z="genau" aria-pressed="false"><span data-i18n="uh.z.genau">Ровно</span> <span class="de" lang="de" dir="ltr">genau · Punkt</span></button></li>
+					<li><button type="button" class="uh-z z-kurz" data-z="kurz" aria-pressed="false"><span data-i18n="uh.z.kurz">Около</span> <span class="de" lang="de" dir="ltr">kurz</span></button></li>
+					<li><button type="button" class="uh-z z-nach" data-z="nach" aria-pressed="false"><span data-i18n="uh.z.nach">После</span> <span class="de" lang="de" dir="ltr">nach</span></button></li>
+					<li><button type="button" class="uh-z z-vor" data-z="vor" aria-pressed="false"><span data-i18n="uh.z.vor">До</span> <span class="de" lang="de" dir="ltr">vor</span></button></li>
+					<li><button type="button" class="uh-z z-viertel" data-z="viertel" aria-pressed="false"><span data-i18n="uh.z.viertel">Четверть</span> <span class="de" lang="de" dir="ltr">Viertel</span></button></li>
+					<li><button type="button" class="uh-z z-halb" data-z="halb" aria-pressed="false"><span data-i18n="uh.z.halb">Половина</span> <span class="de" lang="de" dir="ltr">halb</span></button></li>
+				</ul>
+				<p class="hint uh-znote" data-i18n="uh.z.note">«До» и «после» считают от целого часа или от половины.</p>
+				<p class="hint uh-znote" data-i18n="uh.z.tap">Нажми на пункт или на сектор циферблата — зона выделится. Стрелку тянут за саму стрелку.</p>
+			</section>
+		</div>
+	</main>
+	<script>
+	(function () {
+		var KIND = {col: "uh.k.col", alt: "uh.k.alt", exact: "uh.k.exact", reg: "uh.k.reg", day: "uh.k.day", off: "uh.k.off"};
+		function t(k) { return typeof window.tr === "function" ? window.tr(k) : k; }
+		function node(tag, cls, text, parent) {
+			var n = document.createElement(tag);
+			if (cls) n.className = cls;
+			if (text != null) n.textContent = text;
+			if (parent) parent.appendChild(n);
+			return n;
+		}
+		function link(cls, text, rule, box) {
+			var a = node("a", "uh-tag " + cls, text, box);
+			a.href = "index.html#" + rule;
+			a.title = t("uh.tr.rule") + ": " + t(rule);
+			a.setAttribute("aria-label", text + " · " + a.title);
+			return a;
+		}
+		var list = document.querySelector(".uh-vars");
+		var now = document.querySelector(".uh-now");
+		function pad(n) { return (n < 10 ? "0" : "") + n; }
+		function render(v) {
+			now.textContent = v.h + ":" + pad(v.m);
+			list.textContent = "";
+			UhrText.say(v.h, v.m).forEach(function (x, i) {
+				var li = node("li", "uh-v k-" + x.kind + (i === 0 ? " is-main" : ""), null, list);
+				var de = node("span", "de", x.de, li);
+				de.lang = "de";
+				de.dir = "ltr";
+				var box = node("span", "uh-tags", null, li);
+				var plain = x.kind === "col" || x.kind === "alt" || x.kind === "exact";
+				link("k-" + x.kind, t(KIND[x.kind]), plain ? "uh.col" : x.rule, box);
+				if (x.off && x.kind !== "off") link("k-off", t(KIND.off), "uh.off", box);
+				if (x.rule === "uh.halb") link("k-halb", "halb", "uh.halb", box);
+			});
+		}
+		// Зоны по произношению. Минуты — края секторов на циферблате.
+		var ZONES = [
+			{z: "nach", from: 0, to: 20, r0: 60, r1: 88, label: "nach"},
+			{z: "vor", from: 20, to: 30, r0: 60, r1: 88, label: "vor halb"},
+			{z: "nach", from: 30, to: 40, r0: 60, r1: 88, label: "nach halb"},
+			{z: "vor", from: 40, to: 60, r0: 60, r1: 88, label: "vor"},
+			{z: "kurz", from: 0.5, to: 4.5, r0: 47, r1: 57},
+			{z: "kurz", from: 25.5, to: 29.5, r0: 47, r1: 57},
+			{z: "kurz", from: 30.5, to: 34.5, r0: 47, r1: 57},
+			{z: "kurz", from: 55.5, to: 59.5, r0: 47, r1: 57},
+			{z: "genau", from: 59.4, to: 0.6, r0: 47, r1: 98},
+			{z: "viertel", from: 14.4, to: 15.6, r0: 60, r1: 98},
+			{z: "viertel", from: 44.4, to: 45.6, r0: 60, r1: 98},
+			{z: "halb", from: 29.4, to: 30.6, r0: 47, r1: 98}
+		];
+		// Какие зоны звучат в эту минуту.
+		function zonesAt(m) {
+			var on = {};
+			if (m === 0) on.genau = 1;
+			else if (m === 30) on.halb = 1;
+			else {
+				if ((m % 30 >= 1 && m % 30 <= 4) || m % 30 >= 26) on.kurz = 1;
+				if (m === 15 || m === 45) on.viertel = 1;
+				if ((m > 0 && m <= 20) || (m > 30 && m <= 40)) on.nach = 1;
+				if ((m >= 20 && m < 30) || m >= 40) on.vor = 1;
+			}
+			return on;
+		}
+		// Минута m внутри сектора [from, to] (по кругу, с запасом в полминуты)?
+		function inside(m, from, to) {
+			var len = ((to - from) % 60 + 60) % 60 || 60;
+			return ((m - from + 0.5) % 60 + 60) % 60 <= len + 1;
+		}
+		// Какая зона под точкой циферблата: minute — угол в минутах, dist — от центра (R = 100).
+		function near(m, at) { return Math.abs(((m - at) % 60 + 90) % 60 - 30) <= 1; }
+		function zoneAt(m, dist) {
+			if (dist > 106) return null;
+			if (dist >= 45) {
+				if (near(m, 0)) return "genau";
+				if (near(m, 30)) return "halb";
+				if (near(m, 15) || near(m, 45)) return "viertel";
+			}
+			if (dist >= 45 && dist <= 59 && (m % 30 < 5 || m % 30 > 25)) return "kurz";
+			return (m < 20 || (m >= 30 && m < 40)) ? "nach" : "vor";
+		}
+		var drawn = [];
+		var legend = [].slice.call(document.querySelectorAll(".uh-z"));
+		function light(v) {
+			var on = zonesAt(v.m);
+			drawn.forEach(function (d, i) {
+				var hit = !!on[d.z.z] && inside(v.m, d.z.from, d.z.to);
+				d.g.classList.toggle("on", hit);
+			});
+			legend.forEach(function (li) { li.classList.toggle("on", !!on[li.getAttribute("data-z")]); });
+		}
+		function start() {
+			var clock = Uhr.mount(document.getElementById("uh-clock"));
+			ZONES.forEach(function (z) {
+				var g = clock.zone({from: z.from, to: z.to, r0: z.r0, r1: z.r1, cls: "z-" + z.z, label: z.label, labelR: 36});
+				var text = g.querySelector("text");
+				if (text && z.label.indexOf(" ") > 0) {
+					// «vor halb» в узком секторе — в две строки
+					var x = text.getAttribute("x");
+					text.textContent = "";
+					z.label.split(" ").forEach(function (w, i) {
+						var ts = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+						ts.setAttribute("x", x);
+						ts.setAttribute("dy", i ? "1.1em" : "-0.55em");
+						ts.textContent = w;
+						text.appendChild(ts);
+					});
+				}
+				drawn.push({z: z, g: g});
+			});
+			var train = document.querySelector(".uh-train");
+			var show = document.querySelector(".uh-show input");
+			// Обратная подсветка: кнопка легенды выделяет свои секторы на циферблате.
+			var picked = null;
+			function pick(z) {
+				picked = z;
+				train.classList.toggle("picking", !!z);
+				drawn.forEach(function (d) { d.g.classList.toggle("pick", d.z.z === z); });
+				legend.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-z") === z)); });
+			}
+			legend.forEach(function (b) {
+				b.addEventListener("click", function () {
+					var z = b.getAttribute("data-z");
+					if (!show.checked) { show.checked = true; train.classList.remove("no-zones"); }
+					pick(picked === z ? null : z);
+				});
+			});
+			document.addEventListener("keydown", function (e) {
+				if (e.key === "Escape" && picked) pick(null);
+			});
+			// Обратно: нажатие на сектор циферблата выбирает зону в легенде.
+			clock.el.addEventListener("uhr:press", function (e) {
+				if (!show.checked || e.detail.hand) return;
+				var z = zoneAt(e.detail.minute, e.detail.dist);
+				if (!z) return;
+				e.preventDefault();
+				pick(picked === z ? null : z);
+			});
+			show.addEventListener("change", function () {
+				if (!this.checked) pick(null);
+				train.classList.toggle("no-zones", !this.checked);
+			});
+			clock.on(render);
+			clock.on(light);
+			render(clock.get());
+			light(clock.get());
+		}
+		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+		else start();
+	})();
+	</script>
+</body>
+</html>

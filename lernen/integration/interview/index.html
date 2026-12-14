@@ -120,21 +120,91 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261212c"></script>
-<script src="/js/ui-lang.js?v=20261212c"></script>
-<script src="/js/ui-more.js?v=20261212c"></script>
+<script src="/js/ui.js?v=20261213e"></script>
+<script src="/js/ui-lang.js?v=20261213e"></script>
+<script src="/js/ui-more.js?v=20261213e"></script>
 <script src="/js/gloss.js?v=20261210q"></script>
-<script src="/js/letters.js?v=20261210q"></script>
-<script src="/js/i18n.js?v=20261212f"></script>
+<script src="/js/letters.js?v=20261213e"></script>
+<script src="/js/i18n.js?v=20261213e"></script>
 </head>
 <body>
 	<main class="wrap wide lv-a2">
 		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><span data-i18n="crumb.interview">Интервью о себе</span></p>
 		<h1 id="iv.h" data-i18n="iv.h">Интервью о себе</h1>
-		<p class="lead" data-i18n="iv.lead">Markus Berger. Устная часть экзамена A2. Вопросы говорит экзаменатор, ответы учи наизусть. Кнопка «Перевод» ставит немецкий слева, русский справа. На телефоне перевод идёт под текстом.</p>
+		<p class="lead" data-i18n="iv.lead">Markus Berger. Устная часть: сначала A1, затем A2, затем B1. Вопросы говорит экзаменатор, ответы учи наизусть. Кнопка перевода ставит немецкий слева, перевод справа. На телефоне перевод идёт под текстом.</p>
+
+		<article class="letter" id="qa-a1">
+			<h2 id="iv.qa.a1" data-i18n="iv.qa.a1">Вопросы и ответы, A1</h2>
+			<p class="task">Sich vorstellen. A1.</p>
+			<button type="button" aria-expanded="false" aria-controls="qa-a1-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Wie heißen Sie?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ich heiße Markus Berger.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Können Sie Ihren Namen bitte buchstabieren?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ja. B – E – R – G – E – R.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Wie alt sind Sie?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ich bin 55 Jahre alt.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Woher kommen Sie?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ich komme aus der Ukraine.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Wo wohnen Sie?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ich wohne in Lindenhain. Das ist bei Falkenried.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Sind Sie verheiratet? Haben Sie Kinder?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ja, ich bin verheiratet. Ich habe vier Kinder. Ich habe auch zwei Enkelkinder.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Was sind Sie von Beruf?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ich arbeite in der IT. Jetzt lerne ich Deutsch.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Welche Sprachen sprechen Sie?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ich spreche Ukrainisch und Russisch. Ich lerne Deutsch.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Was ist Ihr Hobby?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ich koche gern. Ich fotografiere gern. Ich mag auch Motorsport.</p></div>
+				</div>
+				<div class="ru" id="qa-a1-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Как вас зовут?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Меня зовут Маркус Бергер.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Можете, пожалуйста, назвать фамилию по буквам?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Да. Бэ – Е – Эр – Гэ – Е – Эр.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Сколько вам лет?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Мне 55 лет.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Откуда вы?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Я из Украины.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Где вы живёте?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Я живу в Линденхайне. Это рядом с Фалькенридом.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Вы женаты? У вас есть дети?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Да, я женат. У меня четверо детей. Ещё у меня двое внуков.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Кем вы работаете?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Я работаю в IT. Сейчас я учу немецкий.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>На каких языках вы говорите?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Я говорю по-украински и по-русски. Я учу немецкий.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Какое у вас хобби?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Я люблю готовить. Я люблю фотографировать. Ещё мне нравится автоспорт.</p></div>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="mono-a1">
+			<h2 id="iv.mono.a1" data-i18n="iv.mono.a1">Связный рассказ, A1</h2>
+			<p class="task">Erzählen Sie etwas über sich. A1.</p>
+			<button type="button" aria-expanded="false" aria-controls="mono-a1-ru">Перевод</button>
+			<div class="pair">
+				<div class="de mono" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Guten Tag. Ich heiße Markus Berger. Ich bin 55 Jahre alt. Ich komme aus der Ukraine. Ich wohne in Lindenhain. Das ist bei Falkenried.</p>
+					<p>Ich bin verheiratet. Ich habe vier Kinder und zwei Enkelkinder. Ich wohne mit meiner Frau und zwei Töchtern zusammen.</p>
+					<p>Ich arbeite in der IT. Ich spreche Ukrainisch und Russisch. Jetzt lerne ich Deutsch. Ich koche gern, und ich fotografiere gern. Danke.</p>
+				</div>
+				<div class="ru mono" id="mono-a1-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Добрый день. Меня зовут Маркус Бергер. Мне 55 лет. Я из Украины. Я живу в Линденхайне. Это рядом с Фалькенридом.</p>
+					<p>Я женат. У меня четверо детей и двое внуков. Я живу вместе с женой и двумя дочерьми.</p>
+					<p>Я работаю в IT. Я говорю по-украински и по-русски. Сейчас я учу немецкий. Я люблю готовить и люблю фотографировать. Спасибо.</p>
+				</div>
+			</div>
+		</article>
 
 		<article class="letter" id="qa">
-			<h2 id="iv.qa" data-i18n="iv.qa">Вопросы и ответы</h2>
+			<h2 id="iv.qa" data-i18n="iv.qa">Вопросы и ответы, A2</h2>
 			<p class="task">Sich vorstellen. A2.</p>
 			<button type="button" aria-expanded="false" aria-controls="qa-ru">Перевод</button>
 			<div class="pair">
@@ -244,8 +314,8 @@
 		</article>
 
 		<article class="letter" id="mono">
-			<h2 id="iv.mono" data-i18n="iv.mono">Связный рассказ</h2>
-			<p class="task">Erzählen Sie etwas über sich.</p>
+			<h2 id="iv.mono" data-i18n="iv.mono">Связный рассказ, A2</h2>
+			<p class="task">Erzählen Sie etwas über sich. A2.</p>
 			<button type="button" aria-expanded="false" aria-controls="mono-ru">Перевод</button>
 			<div class="pair">
 				<div class="de mono" lang="de">
@@ -261,6 +331,66 @@
 					<p>У меня жена и четверо детей. С женой и двумя дочерьми я живу в Германии. Старший сын и одна дочь живут в Зонненхайне. У сына есть сын, мой внук. У дочери в Зонненхайне есть дочь, моя внучка.</p>
 					<p>Я всю жизнь работал в IT, ещё с первых персональных компьютеров. Без немецкого трудно снова найти работу в IT. Какое-то время я работал электриком и устанавливал солнечные установки. Я говорю по-украински и по-русски и учу немецкий.</p>
 					<p>В свободное время мне нравятся автоспорт, фотография, аквариумы, подводное плавание и модели железных дорог. Я люблю готовить и интересуюсь медициной. Я учу немецкий, потому что хочу снова работать в IT.</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="qa-b1">
+			<h2 id="iv.qa.b1" data-i18n="iv.qa.b1">Вопросы и ответы, B1</h2>
+			<p class="task">Sich vorstellen. B1.</p>
+			<button type="button" aria-expanded="false" aria-controls="qa-b1-ru">Перевод</button>
+			<div class="pair">
+				<div class="de" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Wie sieht ein normaler Tag bei Ihnen aus?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ich stehe um halb sieben auf und frühstücke mit meiner Frau. Danach lerne ich eine Stunde Deutsch, weil ich die Prüfung B1 ablegen möchte. Am Nachmittag koche ich oder helfe im Haushalt. Abends telefoniere ich oft mit meinem Sohn in Sonnenhain.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Was war am Anfang in Deutschland schwierig?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Am schwersten waren die Sprache und die Arbeit. Obwohl ich mein Leben lang in der IT gearbeitet habe, habe ich zuerst keine Stelle gefunden, weil mein Deutsch nicht gereicht hat. Deshalb habe ich eine Zeit lang als Elektriker gearbeitet.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Finden Sie, dass jeder die Sprache des Landes lernen sollte?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ja, das finde ich. Ohne Sprache bleibt man allein: Man versteht die Briefe vom Amt nicht und kann sich bei der Arbeit nicht richtig vorstellen. Natürlich braucht das Zeit, aber es lohnt sich.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Was möchten Sie im nächsten Jahr erreichen?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Ich möchte die Prüfung B1 bestehen und wieder in der IT arbeiten, wenigstens in Teilzeit. Außerdem möchte ich meinen Enkel in Sonnenhain öfter sehen. Wenn das klappt, bin ich sehr zufrieden.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Wie unterscheidet sich Lindenhain von Ihrem früheren Wohnort?</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Lindenhain ist klein und ruhig. In meiner Stadt in der Ukraine war immer viel los. Hier kenne ich die Nachbarn, und der Weg zum Kurs in Falkenried ist kurz. Trotzdem vermisse ich manchmal das laute Leben.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Frage</span>Erzählen Sie von einem Problem, das Sie gelöst haben.</p></div>
+					<div class="turn"><p><span class="tag">Antwort</span>Im Winter war unsere Heizung kaputt. Ich habe der Vermieterin geschrieben, einen Termin vorgeschlagen und am Donnerstag auf den Techniker gewartet. Seitdem ist die Wohnung wieder warm. Ich habe gelernt, dass man höflich, aber klar schreiben muss.</p></div>
+				</div>
+				<div class="ru" id="qa-b1-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Как выглядит ваш обычный день?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Я встаю в половине седьмого и завтракаю с женой. Потом час учу немецкий, потому что хочу сдать экзамен B1. Днём готовлю или помогаю по дому. Вечером часто звоню сыну в Зонненхайн.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Что вначале было трудным в Германии?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Труднее всего были язык и работа. Хотя я всю жизнь работал в IT, сначала я не нашёл места, потому что немецкого не хватало. Поэтому какое-то время я работал электриком.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Считаете ли вы, что каждый должен учить язык страны?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Да, я так считаю. Без языка остаёшься один: не понимаешь писем из ведомства и не можешь нормально представить себя на работе. Конечно, на это нужно время, но оно того стоит.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Чего вы хотите достичь в следующем году?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Я хочу сдать экзамен B1 и снова работать в IT, хотя бы неполный день. Кроме того, я хочу чаще видеть внука в Зонненхайне. Если это получится, я буду очень доволен.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Чем Линденхайн отличается от места, где вы жили раньше?</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Линденхайн маленький и тихий. В моём городе в Украине всегда было много движения. Здесь я знаю соседей, и до курса в Фалькенриде близко. И всё же иногда мне не хватает шумной жизни.</p></div>
+					<div class="turn"><p class="q"><span class="tag">Вопрос</span>Расскажите о проблеме, которую вы решили.</p></div>
+					<div class="turn"><p><span class="tag">Ответ</span>Зимой сломалось отопление. Я написал хозяйке, предложил время и в четверг дождался мастера. С тех пор в квартире снова тепло. Я понял, что писать нужно вежливо, но ясно.</p></div>
+				</div>
+			</div>
+		</article>
+
+		<article class="letter" id="mono-b1">
+			<h2 id="iv.mono.b1" data-i18n="iv.mono.b1">Связный рассказ, B1</h2>
+			<p class="task">Erzählen Sie etwas über sich. B1.</p>
+			<button type="button" aria-expanded="false" aria-controls="mono-b1-ru">Перевод</button>
+			<div class="pair">
+				<div class="de mono" lang="de">
+					<p class="lang" data-i18n="side.de">Немецкий</p>
+					<p>Guten Tag. Ich heiße Markus Berger und wohne seit 2022 in Lindenhain, nicht weit von Falkenried. Ich bin 55 Jahre alt, komme aus der Ukraine und lebe hier mit meiner Frau und zwei Töchtern. Mein älterer Sohn und eine Tochter wohnen in Sonnenhain. Dort habe ich einen Enkel und eine Enkelin.</p>
+					<p>Ein normaler Tag beginnt früh. Ich frühstücke, lerne Deutsch und kümmere mich um den Haushalt. Abends rufe ich oft meine Familie in Sonnenhain an. Am Anfang war das Leben hier schwer, obwohl ich lange in der IT gearbeitet habe. Ohne gutes Deutsch habe ich keine Stelle gefunden und deshalb eine Zeit lang als Elektriker gearbeitet.</p>
+					<p>Ich finde, dass man die Sprache des Landes lernen sollte. Sonst versteht man weder die Briefe vom Amt noch die Menschen im Haus. Im nächsten Jahr möchte ich die Prüfung B1 bestehen und wieder in der IT arbeiten. Wenn ich nervös bin, spreche ich noch langsam, aber ich werde besser.</p>
+					<p>Im Winter war unsere Heizung kaputt. Ich habe der Vermieterin klar geschrieben, und ein Techniker ist gekommen. Seitdem ist es warm. In Lindenhain ist es ruhiger als in meiner alten Stadt, aber ich kenne die Nachbarn, und der Kurs in Falkenried ist nah. Deshalb fühle ich mich hier langsam zu Hause.</p>
+				</div>
+				<div class="ru mono" id="mono-b1-ru" lang="ru" hidden>
+					<p class="lang">Русский</p>
+					<p>Добрый день. Меня зовут Маркус Бергер, с 2022 года я живу в Линденхайне, недалеко от Фалькенрида. Мне 55 лет, я из Украины и живу здесь с женой и двумя дочерьми. Старший сын и одна дочь живут в Зонненхайне. Там у меня внук и внучка.</p>
+					<p>Обычный день начинается рано. Я завтракаю, учу немецкий и занимаюсь домом. Вечером часто звоню семье в Зонненхайн. Вначале жизнь здесь была трудной, хотя я долго работал в IT. Без хорошего немецкого я не нашёл места и поэтому какое-то время работал электриком.</p>
+					<p>Я считаю, что язык страны учить нужно. Иначе не понимаешь ни писем из ведомства, ни людей в доме. В следующем году я хочу сдать экзамен B1 и снова работать в IT. Когда я волнуюсь, я ещё говорю медленно, но мне становится лучше.</p>
+					<p>Зимой сломалось отопление. Я ясно написал хозяйке, и пришёл мастер. С тех пор тепло. В Линденхайне тише, чем в моём старом городе, но я знаю соседей, и курс в Фалькенриде рядом. Поэтому я понемногу чувствую себя здесь дома.</p>
 				</div>
 			</div>
 		</article>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<title data-i18n="zl.tr.h">Тренажёр чисел</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261214l"></script>
+<script src="/js/ui-lang.js?v=20261214l"></script>
+<script src="/js/ui-more.js?v=20261214l"></script>
+<script src="/js/gloss.js?v=20261211b"></script>
+<script src="/js/gloss-sheets.js?v=20261211b"></script>
+<script src="/js/letters.js?v=20261210y"></script>
+<script src="/js/i18n.js?v=20261213b"></script>
+<script src="/js/zahl-text.js?v=20261214a"></script>
+<style>
+.zt-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.zt-in label{display:block;width:100%;font-size:.9rem;color:var(--muted)}
+.zt-in input{flex:1 1 14rem;min-width:0;padding:8px 10px;font:600 1.3rem/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;direction:ltr;text-align:left}
+.zt-in input:focus{outline:2px solid var(--link);outline-offset:1px}
+.zt-in input[aria-invalid="true"]{border-color:#e0605a}
+.zt-btns{display:flex;flex-wrap:wrap;gap:6px}
+.zt-btns button{direction:ltr;unicode-bidi:isolate;min-width:44px;height:40px;padding:0 10px;font:600 1rem var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;touch-action:manipulation}
+.zt-btns button:hover{border-color:var(--link)}
+.zt-bad{min-height:1.3em;margin:2px 0;color:#e0605a;font-size:.9rem}
+.zt-out h2{margin:16px 0 8px;font-size:1.05rem}
+.zt-digits{font:600 1.25rem/1.45 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.zt-sci{color:var(--muted);font-size:.95rem;margin-top:2px;direction:ltr;unicode-bidi:isolate}
+.zt-vars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.zt-v{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.zt-v .de{font-family:var(--serif);font-size:1.05rem;color:var(--ink);overflow-wrap:anywhere}
+.zt-v.is-main{border-color:var(--lv,var(--line));border-width:2px}
+.zt-v.is-main .de{font-size:1.2rem;font-weight:600}
+.zt-tag{font-size:.78rem;line-height:1.4;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.zt-nat{padding:8px 12px;border:1px dashed var(--line);border-radius:10px;font-size:1.05rem;color:var(--ink);overflow-wrap:anywhere}
+html[lang="de"] .zt-natbox{display:none}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet lv-a1">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><a href="zahlen.html" data-i18n="zl.h">Числа</a><span aria-hidden="true">/</span><span data-i18n="zl.tr.h">Тренажёр чисел</span></p>
+		<div class="sheet-head">
+			<h1 id="zl.tr.h" data-i18n="zl.tr.h">Тренажёр чисел</h1>
+			<button type="button" class="mark-btn info-mark" aria-expanded="false" aria-controls="zt-info"><span aria-hidden="true">i</span></button>
+		</div>
+		<div id="zt-info" class="sheet-info" hidden>
+			<p class="lead" data-i18n="zl.tr.lead">Введи число от 0 до гугола (10¹⁰⁰): цифрами или как 10^25.</p>
+		</div>
+		<div class="zt-in">
+			<label for="zt-n" data-i18n="zl.tr.in">Число</label>
+			<input id="zt-n" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="2026" aria-describedby="zt-bad">
+			<div class="zt-btns" dir="ltr">
+				<button type="button" data-op="dec" aria-label="−1">−1</button>
+				<button type="button" data-op="inc" aria-label="+1">+1</button>
+				<button type="button" data-op="div" aria-label="÷1000">÷1000</button>
+				<button type="button" data-op="mul" aria-label="×1000">×1000</button>
+				<button type="button" data-op="rand" data-i18n="zl.tr.rand">Случайное</button>
+			</div>
+		</div>
+		<p id="zt-bad" class="zt-bad" aria-live="polite"></p>
+		<div class="zt-out">
+			<h2 data-i18n="zl.tr.digits">Цифрами</h2>
+			<div class="zt-digits"></div>
+			<div class="zt-sci"></div>
+			<h2 data-i18n="zl.tr.say">Как сказать</h2>
+			<ol class="zt-vars" aria-live="polite"></ol>
+			<div class="zt-natbox">
+				<h2 data-i18n="zl.nat">По-русски</h2>
+				<div class="zt-nat"></div>
+			</div>
+		</div>
+	</main>
+	<script>
+	(function () {
+		var KIND = {main: "zl.k.main", alt: "zl.k.alt", name: "zl.k.name"};
+		var SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+		var lang = document.documentElement.lang;
+		var input = document.getElementById("zt-n");
+		var bad = document.getElementById("zt-bad");
+		var digitsBox = document.querySelector(".zt-digits");
+		var sci = document.querySelector(".zt-sci");
+		var list = document.querySelector(".zt-vars");
+		var nat = document.querySelector(".zt-nat");
+		var cur = "2026";
+		function t(k) { return typeof window.tr === "function" ? window.tr(k) : k; }
+		function sup(n) { return String(n).replace(/\d/g, function (c) { return SUP[c]; }); }
+		function show(d) {
+			cur = d;
+			bad.textContent = "";
+			input.setAttribute("aria-invalid", "false");
+			digitsBox.textContent = ZahlText.group(d, "\u202f");
+			var k = d.length - 1;
+			if (k >= 6) {
+				var m = d.replace(/0+$/, "");
+				sci.textContent = m === "1" ? "10" + sup(k) : "≈ " + d[0] + "," + d.slice(1, 3) + " · 10" + sup(k);
+			} else sci.textContent = "";
+			list.textContent = "";
+			ZahlText.de(d).forEach(function (x, i) {
+				var li = document.createElement("li");
+				li.className = "zt-v" + (i === 0 ? " is-main" : "");
+				var de = document.createElement("span");
+				de.className = "de";
+				de.lang = "de";
+				de.dir = "ltr";
+				de.textContent = x.de;
+				var tag = document.createElement("span");
+				tag.className = "zt-tag";
+				tag.textContent = t(KIND[x.kind]);
+				li.appendChild(de);
+				li.appendChild(tag);
+				list.appendChild(li);
+			});
+			var said = ZahlText.say(lang, d);
+			nat.textContent = said || "";
+			nat.lang = lang === "sy" ? "ar" : lang;
+			var url = new URL(location.href);
+			url.searchParams.set("n", d.length > 6 && /^10*$/.test(d) ? "10^" + k : d);
+			history.replaceState(null, "", url);
+		}
+		function fromInput() {
+			var d = ZahlText.parse(input.value);
+			if (d == null) {
+				if (input.value.trim()) {
+					bad.textContent = t("zl.tr.bad");
+					input.setAttribute("aria-invalid", "true");
+				}
+				return;
+			}
+			show(d);
+		}
+		function setTo(d) {
+			if (d == null) return;
+			input.value = ZahlText.group(d, " ");
+			show(d);
+		}
+		function big(d) { return BigInt(d); }
+		function clamp(b) {
+			if (b < 0n) b = 0n;
+			var s = b.toString();
+			return ZahlText.parse(s) == null ? ZahlText.GOOGOL : s;
+		}
+		function random() {
+			var len = Math.random() < 0.6 ? 1 + Math.floor(Math.random() * 7) : 8 + Math.floor(Math.random() * 93);
+			var s = String(1 + Math.floor(Math.random() * 9));
+			for (var i = 1; i < len; i++) s += Math.random() < 0.35 ? "0" : String(Math.floor(Math.random() * 10));
+			return s;
+		}
+		document.querySelector(".zt-btns").addEventListener("click", function (e) {
+			var b = e.target.closest("button");
+			if (!b) return;
+			var op = b.getAttribute("data-op");
+			var n = big(cur);
+			if (op === "inc") setTo(clamp(n + 1n));
+			else if (op === "dec") setTo(clamp(n - 1n));
+			else if (op === "mul") setTo(clamp(n * 1000n));
+			else if (op === "div") setTo(clamp(n / 1000n));
+			else if (op === "rand") setTo(random());
+		});
+		input.addEventListener("input", fromInput);
+		input.addEventListener("keydown", function (e) {
+			if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+				e.preventDefault();
+				setTo(clamp(big(cur) + (e.key === "ArrowUp" ? 1n : -1n)));
+			}
+		});
+		var start = ZahlText.parse(new URLSearchParams(location.search).get("n") || "") || "2026";
+		setTo(start);
+	})();
+	</script>
+</body>
+</html>

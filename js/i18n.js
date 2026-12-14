@@ -342,7 +342,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261213c";
+        tag.src = "/js/" + file + "?v=20261214f";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -2236,6 +2236,9 @@
       ["/lernen/integration/begriffe/index.html#adjektiv", "pos.adjektiv"],
       ["/lernen/integration/regeln/konjugation/index.html", "lang.verb"],
       ["/lernen/integration/regeln/konjugation/regeln.html", "vb.nav.rules"],
+      ["/lernen/integration/regeln/konjugation/regelmaessig.html", "vb.reg.h"],
+      ["/lernen/integration/regeln/konjugation/unregelmaessig.html", "vb.irr.h"],
+      ["/lernen/integration/regeln/konjugation/schemen.html", "vb.rules"],
       ["/lernen/integration/regeln/konjugation/tafeln.html", "vb.nav.sheet"],
       ["/lernen/integration/regeln/konjugation/lexikon.html", "vb.nav.dict"],
       ["/lernen/integration/perfekt/index.html", "int.pf.t"],
