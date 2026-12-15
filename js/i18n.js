@@ -114,7 +114,7 @@
     ".stack-card>h2{margin:0 0 8px}",
     ".stack-card .vb-scroll{margin-bottom:0}",
     ".crumb{display:flex;flex-wrap:wrap}.crumb[hidden]{display:none !important}",
-    "@media (max-width:1099px){.crumb{gap:0;margin-bottom:12px;font-size:15px}}",
+    "@media (max-width:1099px){.crumb{gap:2px 6px;margin-bottom:12px;font-size:15px}}",
     "@media (max-width:549px){.wrap{padding-left:8px;padding-right:8px}}",
     "@media (min-width:550px){.vb-card{flex:0 0 auto;width:max-content;overflow-x:visible}.vb-schemes{grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}.stack-cards{align-items:flex-start}.stack-card{width:max-content}}",
     "html[dir=rtl] .de,html[dir=rtl] .formula,html[dir=rtl] [lang=de]{direction:ltr;text-align:start}",
