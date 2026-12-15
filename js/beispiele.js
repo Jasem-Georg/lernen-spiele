@@ -321,6 +321,11 @@
       if (byKey[key]) arm(cell, key);
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  // PAGE_READY: страница сама собирает содержимое и просит подождать его.
+  function begin() {
+    if (window.PAGE_READY) window.PAGE_READY.then(start, start);
+    else start();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin);
+  else begin();
 })();

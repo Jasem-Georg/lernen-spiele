@@ -278,5 +278,355 @@ window.REDE = [
     sy: "مو غريب!",
     ku: "سەیر نییە!",
     tr: "Hiç şaşırmadım!"
+  },
+  {
+    id: "rd29", book: "kurs", field: "arzt", act: "arzt1",
+    de: "Guten Tag, ich hätte gern einen Termin.",
+    ru: "Здравствуйте, я хотел бы записаться на приём.",
+    uk: "Добрий день, я хотів би записатися на прийом.",
+    ar: "مرحبًا، أود حجز موعد.",
+    sy: "مرحبا، بدي آخد موعد.",
+    ku: "ڕۆژباش، دەمەوێت کاتێک وەربگرم.",
+    tr: "İyi günler, randevu almak istiyorum."
+  },
+  {
+    id: "rd30", book: "kurs", field: "arzt", act: "arzt1",
+    de: "Es ist dringend. Kann ich heute noch kommen?",
+    ru: "Это срочно. Можно прийти ещё сегодня?",
+    uk: "Це терміново. Можна прийти ще сьогодні?",
+    ar: "الأمر عاجل. هل يمكنني المجيء اليوم؟",
+    sy: "الموضوع مستعجل. فيني إجي اليوم؟",
+    ku: "بەپەلەیە. دەتوانم هەر ئەمڕۆ بێم؟",
+    tr: "Acil. Bugün gelebilir miyim?"
+  },
+  {
+    id: "rd31", book: "kurs", field: "arzt", act: "arzt1",
+    de: "Ich bin zum ersten Mal hier.",
+    ru: "Я здесь впервые.",
+    uk: "Я тут уперше.",
+    ar: "هذه أول مرة آتي إلى هنا.",
+    sy: "هي أول مرة بجي لهون.",
+    ku: "یەکەم جارە دێمە ئێرە.",
+    tr: "Buraya ilk kez geliyorum."
+  },
+  {
+    id: "rd32", book: "kurs", field: "arzt", act: "arzt1",
+    de: "Ich habe um zehn Uhr einen Termin bei Frau Dr. Berger.",
+    ru: "У меня в десять часов приём у доктора Бергер.",
+    uk: "У мене о десятій прийом у лікарки Берґер.",
+    ar: "لدي موعد في العاشرة عند الدكتورة بيرغر.",
+    sy: "عندي موعد الساعة عشرة عند الدكتورة بيرغر.",
+    ku: "کاتژمێر دە لای دکتۆر بێرگەر کاتم هەیە.",
+    tr: "Saat onda Doktor Berger’den randevum var."
+  },
+  {
+    id: "rd33", book: "kurs", field: "arzt", act: "arzt1",
+    de: "Haben Sie Ihre Versichertenkarte dabei?",
+    ru: "Ваша карта медицинского страхования у вас с собой?",
+    uk: "Ваша картка медичного страхування у вас із собою?",
+    ar: "هل معك بطاقة التأمين الصحي؟",
+    sy: "معك بطاقة التأمين؟",
+    ku: "کارتی بیمەکەت پێیە؟",
+    tr: "Sigorta kartınız yanınızda mı?"
+  },
+  {
+    id: "rd34", book: "kurs", field: "arzt", act: "arzt1",
+    de: "Nehmen Sie bitte im Wartezimmer Platz.",
+    ru: "Подождите, пожалуйста, в приёмной.",
+    uk: "Зачекайте, будь ласка, у приймальні.",
+    ar: "تفضّل بالجلوس في غرفة الانتظار.",
+    sy: "تفضّل استنى بغرفة الانتظار.",
+    ku: "تکایە لە ژووری چاوەڕوانی دابنیشە.",
+    tr: "Lütfen bekleme odasında oturun."
+  },
+  {
+    id: "rd35", book: "kurs", field: "arzt", act: "arzt1",
+    de: "Ich muss den Termin leider absagen.",
+    ru: "К сожалению, я должен отменить приём.",
+    uk: "На жаль, я мушу скасувати прийом.",
+    ar: "للأسف عليّ إلغاء الموعد.",
+    sy: "للأسف لازم ألغي الموعد.",
+    ku: "بەداخەوە دەبێت کاتەکە هەڵبوەشێنمەوە.",
+    tr: "Maalesef randevuyu iptal etmem gerekiyor."
+  },
+  {
+    id: "rd36", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Mir geht es nicht gut.",
+    ru: "Мне нехорошо.",
+    uk: "Мені недобре.",
+    ar: "لست بخير.",
+    sy: "ماني منيح.",
+    ku: "باش نیم.",
+    tr: "İyi değilim."
+  },
+  {
+    id: "rd37", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Ich habe seit drei Tagen Fieber und Husten.",
+    ru: "У меня уже три дня температура и кашель.",
+    uk: "У мене вже три дні температура й кашель.",
+    ar: "عندي حرارة وسعال منذ ثلاثة أيام.",
+    sy: "صرلي تلات أيام حرارة وسعلة.",
+    ku: "سێ ڕۆژە تام هەیە و دەکۆکم.",
+    tr: "Üç gündür ateşim ve öksürüğüm var."
+  },
+  {
+    id: "rd38", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Mein Rücken tut weh.",
+    ru: "У меня болит спина.",
+    uk: "У мене болить спина.",
+    ar: "ظهري يؤلمني.",
+    sy: "ضهري عم يوجعني.",
+    ku: "پشتم دێشێت.",
+    tr: "Sırtım ağrıyor."
+  },
+  {
+    id: "rd39", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Hier tut es weh.",
+    ru: "Здесь болит.",
+    uk: "Тут болить.",
+    ar: "الألم هنا.",
+    sy: "الوجع هون.",
+    ku: "ئێرە دێشێت.",
+    tr: "Burası ağrıyor."
+  },
+  {
+    id: "rd40", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Der Schmerz ist stechend und kommt immer wieder.",
+    ru: "Боль колющая и всё время возвращается.",
+    uk: "Біль колючий і весь час повертається.",
+    ar: "الألم كالوخز ويعود باستمرار.",
+    sy: "الوجع متل النخز وعم يرجع كل شوي.",
+    ku: "ئازارەکە وەک دەرزی وایە و هەردەم دێتەوە.",
+    tr: "Ağrı batıcı ve sürekli geri geliyor."
+  },
+  {
+    id: "rd41", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Mir ist schwindelig und übel.",
+    ru: "У меня кружится голова и меня тошнит.",
+    uk: "У мене паморочиться голова й мене нудить.",
+    ar: "أشعر بالدوار والغثيان.",
+    sy: "دايخ ونفسي لاعية.",
+    ku: "گێژم و دڵم تێکەڵ دێت.",
+    tr: "Başım dönüyor ve midem bulanıyor."
+  },
+  {
+    id: "rd42", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Ich bekomme schlecht Luft.",
+    ru: "Мне трудно дышать.",
+    uk: "Мені важко дихати.",
+    ar: "أتنفس بصعوبة.",
+    sy: "نفسي ضيّق.",
+    ku: "بە زەحمەت هەناسە دەدەم.",
+    tr: "Zor nefes alıyorum."
+  },
+  {
+    id: "rd43", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Ich habe mir den Finger gebrochen.",
+    ru: "Я сломал палец.",
+    uk: "Я зламав палець.",
+    ar: "كسرت إصبعي.",
+    sy: "كسرت إصبعي.",
+    ku: "پەنجەم شکاوە.",
+    tr: "Parmağımı kırdım."
+  },
+  {
+    id: "rd44", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Ich bin allergisch gegen Penicillin.",
+    ru: "У меня аллергия на пенициллин.",
+    uk: "У мене алергія на пеніцилін.",
+    ar: "لدي حساسية من البنسلين.",
+    sy: "عندي حساسية من البنسلين.",
+    ku: "هەستیاریم بە پەنسلین هەیە.",
+    tr: "Penisiline alerjim var."
+  },
+  {
+    id: "rd45", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Ich nehme Tabletten für die Schilddrüse.",
+    ru: "Я принимаю таблетки от щитовидной железы.",
+    uk: "Я приймаю таблетки від щитоподібної залози.",
+    ar: "أتناول حبوبًا للغدة الدرقية.",
+    sy: "عم آخد حبوب للغدة الدرقية.",
+    ku: "حەبی ڕژێنی دەرەقی دەخۆم.",
+    tr: "Tiroit için hap kullanıyorum."
+  },
+  {
+    id: "rd46", book: "kurs", field: "arzt", act: "arzt2",
+    de: "Ich bin schwanger.",
+    ru: "Я беременна.",
+    uk: "Я вагітна.",
+    ar: "أنا حامل.",
+    sy: "أنا حامل.",
+    ku: "دووگیانم.",
+    tr: "Hamileyim."
+  },
+  {
+    id: "rd47", book: "kurs", field: "arzt", act: "arzt3",
+    de: "Was fehlt Ihnen?",
+    ru: "На что жалуетесь?",
+    uk: "На що скаржитеся?",
+    ar: "ممَّ تشكو؟",
+    sy: "شو عم توجعك؟",
+    ku: "چیتە؟",
+    tr: "Şikâyetiniz nedir?"
+  },
+  {
+    id: "rd48", book: "kurs", field: "arzt", act: "arzt3",
+    de: "Seit wann haben Sie die Beschwerden?",
+    ru: "С каких пор вас это беспокоит?",
+    uk: "Відколи вас це турбує?",
+    ar: "منذ متى تشعر بذلك؟",
+    sy: "من إيمتى عم تحس بهالشي؟",
+    ku: "لە کەیەوە ئەم ناڕەحەتییەت هەیە؟",
+    tr: "Bu şikâyetler ne zamandır var?"
+  },
+  {
+    id: "rd49", book: "kurs", field: "arzt", act: "arzt3",
+    de: "Nehmen Sie regelmäßig Medikamente?",
+    ru: "Вы постоянно принимаете какие-нибудь лекарства?",
+    uk: "Ви постійно приймаєте якісь ліки?",
+    ar: "هل تتناول أدوية بانتظام؟",
+    sy: "عم تاخد أدوية بشكل دايم؟",
+    ku: "بەردەوام دەرمان دەخۆیت؟",
+    tr: "Düzenli ilaç kullanıyor musunuz?"
+  },
+  {
+    id: "rd50", book: "kurs", field: "arzt", act: "arzt3",
+    de: "Machen Sie bitte den Oberkörper frei.",
+    ru: "Разденьтесь, пожалуйста, до пояса.",
+    uk: "Роздягніться, будь ласка, до пояса.",
+    ar: "اخلع ملابسك العلوية من فضلك.",
+    sy: "اشلح من فوق لو سمحت.",
+    ku: "تکایە جلی سەرەوەت داکەنە.",
+    tr: "Lütfen üst tarafınızı çıkarın."
+  },
+  {
+    id: "rd51", book: "kurs", field: "arzt", act: "arzt3",
+    de: "Atmen Sie tief ein und aus.",
+    ru: "Глубоко вдохните и выдохните.",
+    uk: "Глибоко вдихніть і видихніть.",
+    ar: "خذ نفسًا عميقًا ثم أخرجه.",
+    sy: "خود نفس عميق وطلّعو.",
+    ku: "هەناسەیەکی قووڵ هەڵمژە و بیدەرەوە.",
+    tr: "Derin nefes alın ve verin."
+  },
+  {
+    id: "rd52", book: "kurs", field: "arzt", act: "arzt3",
+    de: "Öffnen Sie bitte den Mund.",
+    ru: "Откройте, пожалуйста, рот.",
+    uk: "Відкрийте, будь ласка, рот.",
+    ar: "افتح فمك من فضلك.",
+    sy: "افتاح تمّك لو سمحت.",
+    ku: "تکایە دەمت بکەرەوە.",
+    tr: "Lütfen ağzınızı açın."
+  },
+  {
+    id: "rd53", book: "kurs", field: "arzt", act: "arzt3",
+    de: "Wir müssen Ihnen Blut abnehmen. Kommen Sie bitte nüchtern.",
+    ru: "Нам надо взять у вас кровь. Приходите, пожалуйста, натощак.",
+    uk: "Нам треба взяти у вас кров. Приходьте, будь ласка, натще.",
+    ar: "علينا أن نسحب منك الدم. تعال على الريق من فضلك.",
+    sy: "لازم نسحب منك دم. تعال عالريق لو سمحت.",
+    ku: "دەبێت خوێنت لێ وەربگرین. تکایە بە ناشتایی وەرە.",
+    tr: "Sizden kan almamız gerekiyor. Lütfen aç karnına gelin."
+  },
+  {
+    id: "rd54", book: "kurs", field: "arzt", act: "arzt3",
+    de: "Ich überweise Sie zum Facharzt.",
+    ru: "Я направлю вас к специалисту.",
+    uk: "Я направлю вас до фахівця.",
+    ar: "سأحيلك إلى طبيب مختص.",
+    sy: "رح حوّلك لدكتور اختصاصي.",
+    ku: "ڕەوانەی پزیشکی پسپۆڕت دەکەم.",
+    tr: "Sizi uzman doktora sevk ediyorum."
+  },
+  {
+    id: "rd55", book: "kurs", field: "arzt", act: "arzt3",
+    de: "Ich schreibe Sie bis Freitag krank.",
+    ru: "Я выпишу вам больничный до пятницы.",
+    uk: "Я випишу вам лікарняний до п’ятниці.",
+    ar: "سأعطيك إجازة مرضية حتى يوم الجمعة.",
+    sy: "رح أعطيك استراحة مرضية لحد الجمعة.",
+    ku: "تا هەینی مۆڵەتی نەخۆشیت دەدەمێ.",
+    tr: "Size cumaya kadar rapor yazıyorum."
+  },
+  {
+    id: "rd56", book: "kurs", field: "arzt", act: "arzt4",
+    de: "Wie oft muss ich das Medikament nehmen?",
+    ru: "Как часто надо принимать это лекарство?",
+    uk: "Як часто треба приймати ці ліки?",
+    ar: "كم مرة يجب أن أتناول الدواء؟",
+    sy: "كم مرة لازم آخد الدوا؟",
+    ku: "ڕۆژێ چەند جار دەبێت دەرمانەکە بخۆم؟",
+    tr: "İlacı ne sıklıkla almam gerekiyor?"
+  },
+  {
+    id: "rd57", book: "kurs", field: "arzt", act: "arzt4",
+    de: "Vor oder nach dem Essen?",
+    ru: "До еды или после?",
+    uk: "До їди чи після?",
+    ar: "قبل الطعام أم بعده؟",
+    sy: "قبل الأكل ولا بعدو؟",
+    ku: "پێش نان یان دوای نان؟",
+    tr: "Yemekten önce mi, sonra mı?"
+  },
+  {
+    id: "rd58", book: "kurs", field: "arzt", act: "arzt4",
+    de: "Hat das Medikament Nebenwirkungen?",
+    ru: "У этого лекарства есть побочные действия?",
+    uk: "Ці ліки мають побічну дію?",
+    ar: "هل للدواء آثار جانبية؟",
+    sy: "في للدوا أعراض جانبية؟",
+    ku: "دەرمانەکە کاریگەری لاوەکی هەیە؟",
+    tr: "İlacın yan etkisi var mı?"
+  },
+  {
+    id: "rd59", book: "kurs", field: "arzt", act: "arzt4",
+    de: "Ich brauche eine Krankmeldung für die Arbeit.",
+    ru: "Мне нужен больничный для работы.",
+    uk: "Мені потрібен лікарняний для роботи.",
+    ar: "أحتاج إلى إجازة مرضية للعمل.",
+    sy: "بدي تقرير مرضي للشغل.",
+    ku: "پێویستم بە مۆڵەتی نەخۆشییە بۆ کار.",
+    tr: "İş için rapora ihtiyacım var."
+  },
+  {
+    id: "rd60", book: "kurs", field: "arzt", act: "arzt4",
+    de: "Ich brauche ein neues Rezept.",
+    ru: "Мне нужен новый рецепт.",
+    uk: "Мені потрібен новий рецепт.",
+    ar: "أحتاج إلى وصفة جديدة.",
+    sy: "بدي وصفة جديدة.",
+    ku: "پێویستم بە ڕەچەتەیەکی نوێیە.",
+    tr: "Yeni bir reçeteye ihtiyacım var."
+  },
+  {
+    id: "rd61", book: "kurs", field: "arzt", act: "arzt4",
+    de: "Wann bekomme ich die Ergebnisse?",
+    ru: "Когда будут результаты?",
+    uk: "Коли будуть результати?",
+    ar: "متى تظهر النتائج؟",
+    sy: "إيمتى بتطلع النتايج؟",
+    ku: "کەی ئەنجامەکان وەردەگرم؟",
+    tr: "Sonuçları ne zaman alırım?"
+  },
+  {
+    id: "rd62", book: "kurs", field: "arzt", act: "arzt4",
+    de: "Können Sie das bitte einfacher erklären?",
+    ru: "Можете, пожалуйста, объяснить проще?",
+    uk: "Можете, будь ласка, пояснити простіше?",
+    ar: "هل يمكنك أن تشرح ذلك ببساطة أكثر؟",
+    sy: "فيك تشرحلي ياها أبسط لو سمحت؟",
+    ku: "تکایە دەتوانیت بە سادەتر ڕوونی بکەیتەوە؟",
+    tr: "Daha basit anlatabilir misiniz lütfen?"
+  },
+  {
+    id: "rd63", book: "kurs", field: "arzt", act: "arzt4",
+    de: "Können Sie mir das bitte aufschreiben?",
+    ru: "Можете, пожалуйста, мне это записать?",
+    uk: "Можете, будь ласка, мені це записати?",
+    ar: "هل يمكنك أن تكتب لي ذلك من فضلك؟",
+    sy: "فيك تكتبلي ياها لو سمحت؟",
+    ku: "تکایە دەتوانیت ئەوەم بۆ بنووسیت؟",
+    tr: "Bunu bana yazabilir misiniz lütfen?"
   }
 ];

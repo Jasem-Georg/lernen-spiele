@@ -381,8 +381,27 @@
     return deScale(g);
   }
 
+  // Таблица больших чисел (.zl-pow): названия разрядов на языке интерфейса.
+  function rows() {
+    var lang = document.documentElement.lang;
+    var tag = lang === "sy" ? "ar" : lang;
+    document.querySelectorAll(".zl-pow tbody tr").forEach(function (tr) {
+      var g = tr.getAttribute("data-g");
+      var name = scale(lang, g === "googol" ? g : +g);
+      tr.querySelectorAll(".nat, .nat-in").forEach(function (el) {
+        el.textContent = name;
+        el.lang = tag;
+      });
+      // Узкий экран: строка по нажатию показывает название на своём языке.
+      tr.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        tr.classList.toggle("open");
+      });
+    });
+  }
+
   var api = {
-    parse: parse, de: de, say: say, deScale: deScale, scale: scale, group: group,
+    parse: parse, de: de, say: say, deScale: deScale, scale: scale, group: group, rows: rows,
     MAX_G: MAX_G, GOOGOL: GOOGOL
   };
   if (typeof module === "object" && module.exports) module.exports = api;

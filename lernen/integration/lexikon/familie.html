@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261215a">
+	<title data-i18n="vw.h">Семья: кто кому кто</title>
+	<meta property="og:title" content="Familie: Wer ist wer?">
+	<meta property="og:description" content="Verwandtschaft auf Deutsch: tippen und sehen, wer wer ist.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261215zl"></script>
+<script src="/js/ui-lang.js?v=20261215zl"></script>
+<script src="/js/ui-more.js?v=20261215zl"></script>
+<script src="/js/gloss.js?v=20261215t"></script>
+<script src="/js/gloss-sheets.js?v=20261215t"></script>
+<script src="/js/letters.js?v=20261215t"></script>
+<script src="/js/struktur.js?v=20261215zl"></script>
+<script src="/js/i18n.js?v=20261215zl"></script>
+<script src="/js/verwandt.js?v=20261215a"></script>
+<style>
+.vw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.vw-chips button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.vw-chips button::before{content:"";display:inline-block;width:20px;margin-inline-end:8px;vertical-align:middle;border-top:3px solid var(--k,transparent)}
+.vw-chips button[data-l="0"]::before{display:none}
+.vw-chips button[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 16%,transparent)}
+[data-l="1"]{--k:#e8857c;--ks:solid}
+[data-l="2"]{--k:#7eb0e6;--ks:solid}
+[data-l="3"]{--k:#d8d0c4;--ks:dashed}
+[data-l="4"]{--k:#a79f94;--ks:dotted}
+.vw-chips button[data-l="3"]::before,.vw-chips button[data-l="4"]::before{border-top-style:var(--ks)}
+.vw-about{min-height:1.5em;margin:4px 0 10px;color:var(--muted);font-size:.95rem}
+.vw-about b{color:var(--ink)}
+.vw-map{position:relative;margin:0 0 14px}
+.vw-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vw-map line,.vw-map polyline{fill:none;stroke-width:2;opacity:.5;stroke-linejoin:round}
+.vw-map .blood{stroke:#e8857c}.vw-map .wed{stroke:#7eb0e6}
+.vw-map .hot{stroke-width:5;opacity:1}
+.vw-p{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0;padding:3px 4px;border:2px var(--ks,solid) var(--k,var(--line));border-radius:10px;background:color-mix(in srgb,var(--fam) 20%,var(--card));color:var(--ink);font:inherit;font-size:13px;line-height:1.2;text-align:center;cursor:pointer;overflow:hidden}
+.vw-p small{font-size:12px;color:var(--muted)}
+.vw-p b{font-family:var(--serif);font-size:14px;font-weight:600;hyphens:manual;overflow-wrap:break-word;max-width:100%}
+.vw-p i{font-size:12.5px;font-style:normal;color:color-mix(in srgb,var(--ink) 82%,var(--fam));max-width:100%;overflow-wrap:break-word}
+.vw-p.f1{--fam:#e6cf5a}.vw-p.f2{--fam:#5fc3de}.vw-p.f3{--fam:#ee8fa3}.vw-p.f4{--fam:#8cc46a}.vw-p.f5{--fam:#a58ad6}
+.vw-p.off{background:color-mix(in srgb,var(--fam) 8%,var(--bg))}.vw-p.off>*{opacity:.6}
+.vw-p.me{border:3px solid var(--ink);background:color-mix(in srgb,var(--fam) 52%,var(--card))}
+.vw-p.me b{font-family:inherit;font-size:16px}
+.vw-p.pick{outline:3px solid var(--link);outline-offset:2px}
+.vw-p:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.vw-wide .vw-p{font-size:15px}.vw-wide .vw-p small{font-size:14px}.vw-wide .vw-p b{font-size:17px}.vw-wide .vw-p i{font-size:15px}
+.vw-card{max-width:40rem;margin:0 0 18px;padding:12px 14px;border:1px solid var(--line);border-inline-start:4px solid var(--link);border-radius:12px;background:var(--card)}
+.vw-card p{margin:0}
+.vw-card .vw-de{font-family:var(--serif);font-size:1.12rem;text-align:start}
+.vw-card .vw-tr{margin-bottom:10px;color:var(--muted)}
+.vw-card .vw-way{margin-top:4px;font-size:.95rem;color:var(--muted)}
+.vw-card .vw-note{margin-top:8px;font-size:.95rem}
+.vw-card button{min-height:44px;margin-top:10px;padding:6px 14px;border:1px solid var(--link);border-radius:10px;background:transparent;color:var(--link);font:inherit;font-size:15px;cursor:pointer}
+
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.lex">Активная лексика</a><span aria-hidden="true">/</span><span data-i18n="vw.h">Семья: кто кому кто</span></p>
+		<div class="sheet-head"><h1 id="vw.h" data-i18n="vw.h">Семья: кто кому кто</h1></div>
+		<p class="lead" data-i18n="vw.lead">Нажми на человека — увидишь, кто это и как он связан с тобой.</p>
+		<div class="vw-chips" id="vw-chips" role="group">
+			<button type="button" data-l="0" aria-pressed="true" data-i18n="lx.letters">Все</button>
+			<button type="button" data-l="1" aria-pressed="false" data-i18n="vw.l1">Кровные</button>
+			<button type="button" data-l="2" aria-pressed="false" data-i18n="vw.l2">Супруги</button>
+			<button type="button" data-l="3" aria-pressed="false" data-i18n="vw.l3">Через брак</button>
+			<button type="button" data-l="4" aria-pressed="false" data-i18n="vw.l4">Без своего слова</button>
+		</div>
+		<p class="vw-about" id="vw-about"></p>
+		<div class="vw-map" id="vw-map" dir="ltr"></div>
+		<div class="vw-card" id="vw-card" aria-live="polite"></div>
+	</main>
+<script>
+(function () {
+  var V = window.VERWANDT;
+  var P = V.people;
+  var ids = Object.keys(P);
+  var map = document.getElementById("vw-map");
+  var card = document.getElementById("vw-card");
+  var about = document.getElementById("vw-about");
+  var me = "anna";
+  var pick = "";
+  var level = 0;
+  var TERM = { 1: "die Blutsverwandten", 2: "das Ehepaar", 3: "die angeheiratete Familie", 4: "" };
+
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, function (c) { return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; });
+  }
+  function lang() { return document.documentElement.lang || "ru"; }
+  // Длинное слово переносится по составу, а не где придётся.
+  function soft(de) {
+    return esc(de).replace(/(Schwieger|Schwipp|Groß)(?=[a-zäöü])/g, "$1\u00ad");
+  }
+  function own(words) { return lang() === "de" ? "" : words[lang()] || words.ru; }
+
+  // Широкий экран: поколения сверху вниз, как на бумаге. Телефон: слева направо,
+  // поэтому все тринадцать человек видны без прокрутки вбок.
+  var box;
+  function measure() {
+    var w = map.clientWidth;
+    var wide = w >= 860;
+    if (wide) {
+      box = { wide: true, A: (w - 5 * 34) / 6, G: 126, ga: 34, gg: 62 };
+      map.style.height = 3 * box.G + 2 * box.gg + "px";
+    } else {
+      box = { wide: false, A: 108, G: (w - 2 * 24) / 3, ga: 12, gg: 24 };
+      map.style.height = 6 * box.A + 5 * box.ga + "px";
+    }
+    map.classList.toggle("vw-wide", wide);
+  }
+  function along(a) { return a * (box.A + box.ga) + box.A / 2; }
+  function deep(g) { return g * (box.G + box.gg) + box.G / 2; }
+  function pt(a, g) { return box.wide ? a + "," + g : g + "," + a; }
+  function line(points, cls) {
+    return "<polyline class=\"" + cls + "\" points=\"" + points.map(function (p) { return pt(p[0], p[1]); }).join(" ") + "\"/>";
+  }
+
+  function pair(a, b) {
+    return [[along(P[a].a), deep(P[a].g)], [along(P[b].a), deep(P[b].g)]];
+  }
+  function homeOf(kid) {
+    return V.couples.filter(function (c) { return c[2].indexOf(kid) >= 0; })[0];
+  }
+  // Ребёнок — вниз от середины линии между родителями.
+  function bus(g) { return deep(g) - box.G / 2 - box.gg / 2; }
+  function down(kid) {
+    var c = homeOf(kid);
+    var mid = (along(P[c[0]].a) + along(P[c[1]].a)) / 2;
+    var g = P[kid].g;
+    return [[mid, deep(g - 1)], [mid, bus(g)], [along(P[kid].a), bus(g)], [along(P[kid].a), deep(g)]];
+  }
+  // Один шаг пути: какие отрезки подсветить.
+  function step(a, b, kind) {
+    if (kind === "S") return [line(pair(a, b), "wed hot")];
+    if (kind === "B") {
+      if (!homeOf(a)) return [line(pair(a, b), "blood hot")];
+      var g = P[a].g;
+      return [line([[along(P[a].a), deep(g)], [along(P[a].a), bus(g)], [along(P[b].a), bus(g)], [along(P[b].a), deep(g)]], "blood hot")];
+    }
+    var kid = kind === "C" ? b : a;
+    var up = kind === "C" ? a : b;
+    var way = down(kid);
+    return [line([[along(P[up].a), deep(P[up].g)]].concat(way), "blood hot")];
+  }
+
+  function lines() {
+    var out = [];
+    V.couples.forEach(function (c) {
+      out.push(line(pair(c[0], c[1]), "wed"));
+      c[2].forEach(function (kid) { out.push(line(down(kid), "blood")); });
+    });
+    V.sibs.forEach(function (s) { out.push(line(pair(s[0], s[1]), "blood")); });
+    if (pick) {
+      var at = me;
+      V.kin(me, pick).steps.forEach(function (s) {
+        out = out.concat(step(at, s[0], s[1]));
+        at = s[0];
+      });
+    }
+    return "<svg aria-hidden=\"true\">" + out.join("") + "</svg>";
+  }
+
+  function person(id) {
+    var p = P[id];
+    var k = id === me ? null : V.kin(me, id);
+    var on = id === me || (k.words && (!level || k.level === level));
+    var cls = "vw-p f" + p.f + (id === me ? " me" : "") + (id === pick ? " pick" : "") + (on ? "" : " off");
+    var left = box.wide ? along(p.a) - box.A / 2 : deep(p.g) - box.G / 2;
+    var top = box.wide ? deep(p.g) - box.G / 2 : along(p.a) - box.A / 2;
+    var size = box.wide ? [box.A, box.G] : [box.G, box.A];
+    var text = "<small lang=\"de\">" + p.n + "</small>";
+    if (id === me) text += "<b>" + esc(tr("vw.me")) + "</b>";
+    else if (on) {
+      var mine = own(k.words);
+      text += "<b lang=\"de\">" + soft(k.words.de) + "</b>" + (mine ? "<i dir=\"auto\">" + esc(mine) + "</i>" : "");
+    }
+    return "<button type=\"button\" class=\"" + cls + "\" data-id=\"" + id + "\"" + (on && k ? " data-l=\"" + k.level + "\"" : "") +
+      " aria-pressed=\"" + (id === pick) + "\" style=\"left:" + left + "px;top:" + top + "px;width:" + size[0] + "px;height:" + size[1] + "px\">" + text + "</button>";
+  }
+
+  function side(from, to) {
+    var k = V.kin(from, to);
+    var mine = own(k.words);
+    return "<p class=\"vw-de\" lang=\"de\" dir=\"ltr\">" + esc(V.satz(from, to)) + "</p>" + (mine ? "<p class=\"vw-tr\">" + esc(mine) + "</p>" : "");
+  }
+  function drawCard() {
+    if (!pick) {
+      card.innerHTML = "<p>" + esc(tr("vw.tap")) + "</p>";
+      return;
+    }
+    var k = V.kin(me, pick);
+    var html = k.words ? side(me, pick) + side(pick, me) : "<p>" + esc(tr("vw.none")) + "</p>";
+    if (k.steps.length > 1) {
+      var at = me;
+      html += "<p class=\"vw-way\">" + esc(tr("vw.way")) + " <span lang=\"de\" dir=\"ltr\">" + P[me].n + k.steps.map(function (s) {
+        var w = V.kin(at, s[0]).words;
+        at = s[0];
+        return " → " + P[s[0]].n + " (" + esc(w.de) + ")";
+      }).join("") + "</span></p>";
+    }
+    var note = k.code === "SBS" ? "vw.n.sbs" : k.code === "PP" || k.code === "CC" ? "vw.n.oma" :
+      k.code === "PBS" || k.code === "SBC" ? "vw.n.same" : k.level === 4 ? "vw.n.long" : "";
+    if (note) html += "<p class=\"vw-note\">" + tr(note) + "</p>";
+    card.innerHTML = html + "<button type=\"button\" id=\"vw-turn\">" + esc(tr("vw.turn", { n: P[pick].n })) + "</button>";
+  }
+
+  function draw() {
+    measure();
+    map.innerHTML = lines() + ids.map(person).join("");
+    document.querySelectorAll("#vw-chips button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(+b.getAttribute("data-l") === level));
+    });
+    about.innerHTML = level ? (TERM[level] ? "<b lang=\"de\" dir=\"ltr\">" + TERM[level] + "</b> — " : "") + esc(tr("vw.l" + level + ".d")) : "";
+    drawCard();
+  }
+  function focus(id) {
+    var el = map.querySelector("[data-id=\"" + id + "\"]");
+    if (el) el.focus({ preventScroll: true });
+  }
+
+  function start() {
+    draw();
+    map.addEventListener("click", function (e) {
+      var el = e.target.closest(".vw-p");
+      if (!el) return;
+      var id = el.getAttribute("data-id");
+      pick = id === me || id === pick ? "" : id;
+      draw();
+      focus(id);
+      // Ответ подъезжает снизу, но нажатый человек остаётся на экране.
+      if (!pick) return;
+      var low = card.getBoundingClientRect().bottom + 12 - window.innerHeight;
+      var room = map.querySelector(".pick").getBoundingClientRect().top - 76;
+      if (low > 0 && room > 0) window.scrollBy({ top: Math.min(low, room), behavior: "smooth" });
+    });
+    card.addEventListener("click", function (e) {
+      if (e.target.id !== "vw-turn") return;
+      var old = me;
+      me = pick;
+      pick = old;
+      draw();
+      document.getElementById("vw-turn").focus({ preventScroll: true });
+    });
+    document.getElementById("vw-chips").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      level = +b.getAttribute("data-l");
+      pick = "";
+      draw();
+    });
+    var wait;
+    var was = map.clientWidth;
+    window.addEventListener("resize", function () {
+      clearTimeout(wait);
+      wait = setTimeout(function () {
+        if (map.clientWidth === was) return;
+        was = map.clientWidth;
+        draw();
+      }, 120);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+</body>
+</html>

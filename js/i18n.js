@@ -374,7 +374,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261215zj";
+        tag.src = "/js/" + file + "?v=20261215zl";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -2352,6 +2352,11 @@
     }).catch(function () {});
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
-  else apply();
+  // PAGE_READY: страница сама собирает содержимое и просит подождать его.
+  function begin() {
+    if (window.PAGE_READY) window.PAGE_READY.then(apply, apply);
+    else apply();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin);
+  else begin();
 })();

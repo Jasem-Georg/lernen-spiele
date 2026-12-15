@@ -1,5 +1,21 @@
 window.KARTEN = [
   {
+    id: "ia.h", kind: "rule", title: "ia.h", page: "ia.h",
+    href: "/lernen/integration/trainer/index.html",
+    near: [], keys: ["ia.d"], bits: []
+  },
+  {
+    id: "tb.h", kind: "table", title: "tb.h", page: "tb.h",
+    href: "/lernen/integration/tabellen/index.html",
+    near: [], keys: ["int.tb.d"], bits: []
+  },
+  {
+    id: "vw.h", kind: "rule", title: "vw.h", page: "vw.h",
+    href: "/lernen/integration/lexikon/familie.html",
+    near: [], keys: ["vw.card", "vw.l1.d", "vw.l3.d", "vw.l4.d"],
+    bits: [["die Blutsverwandten"], ["die angeheiratete Familie"], ["der Schwippschwager"], ["der Schwager die Schwägerin"]]
+  },
+  {
     id: "ks.der", kind: "table", title: "ks.der", page: "ks.h",
     href: "/lernen/integration/regeln/kasus.html#ks.der",
     near: ["ks.ein", "ks.kein", "ks.noun", "pr.per"],

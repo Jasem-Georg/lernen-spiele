@@ -7,7 +7,10 @@
  * Лист:   h (адрес от /lernen/integration/), t (ключ названия), k (ключ надписи
  *         над названием) или de (немецкий термин вместо неё), d (ключ пояснения),
  *         lv (уровень), sub (вложенные листы), parts (заголовки листа для карты),
- *         off (лист открывается по адресу, но в списках не стоит).
+ *         off (лист открывается по адресу, но в списках не стоит,
+ *         act (тренажёр или схема: карточка повторяется в разделе «Тренажёры и схемы»),
+ *         tab (на листе есть таблицы: они видны и в разделе «Таблицы»;
+ *         вместо 1 можно дать ключ названия, если своё там непонятно).
  * Часть:  [якорь, ключ, вложенные части]; ключ с ":" впереди — немецкое слово как есть.
  * Порядок внутри темы: A1, потом A2, потом B1.
  */
@@ -27,13 +30,13 @@
     { id: "g-wort", t: "bg.h", sub: [
       idea("nomen", "das Nomen", "a1"),
       idea("artikel", "der Artikel", "a1", [
-        { h: "regeln/kasus.html", t: "rule.ks.t", k: "rule.ks.k", d: "rule.ks.d", lv: "a1",
+        { h: "regeln/kasus.html", tab: 1, t: "rule.ks.t", k: "rule.ks.k", d: "rule.ks.d", lv: "a1",
           parts: [["#ks.der", "ks.der"], ["#ks.ein", "ks.ein"], ["#ks.kein", "ks.kein"], ["#ks.null", "ks.null"], ["#ks.noun", "ks.noun"]] }
       ]),
-      { h: "regeln/pronomen.html", t: "rule.pr.t", de: "das Pronomen", d: "rule.pr.d", lv: "a1",
+      { h: "regeln/pronomen.html", tab: 1, t: "rule.pr.t", de: "das Pronomen", d: "rule.pr.d", lv: "a1",
         parts: [["#pr.per", "pr.per"], ["#pr.pos", "pr.pos"], ["#pr.dem", "pr.dem", [["#pr.dem.cases", "pr.dem.cases"]]], ["#pr.other", "pr.other"]] },
       idea("adjektiv", "das Adjektiv", "a1", [
-        { h: "regeln/vergleich.html", t: "rule.vg.t", k: "rule.vg.k", d: "rule.vg.d", lv: "a2",
+        { h: "regeln/vergleich.html", tab: 1, t: "rule.vg.t", k: "rule.vg.k", d: "rule.vg.d", lv: "a2",
           parts: [["#vg.forms", "vg.forms"], ["#vg.als", "vg.als"], ["#vg.wie", "vg.wie"], ["#vg.am", "vg.am"], ["#vg.err", "vg.err"]] }
       ]),
       idea("verb", "das Verb", "a1", [
@@ -45,14 +48,14 @@
             parts: [["#vb.ex.irr", "vb.ex.irr"]] },
           { h: "regeln/konjugation/schemen.html", t: "vb.rules", k: "rule.kon.t", d: "vb.card.sch", lv: "a1",
             parts: [["#sch-1", "sch1.n"], ["#sch-2", "sch2.n"], ["#sch-3", "sch3.n"], ["#sch-4", "sch4.n"], ["#sch-5", "sch5.n"], ["#sch-6", "sch6.n"], ["#sch-7", "sch7.n"], ["#sch-8", "sch8.n"]] },
-          { h: "regeln/konjugation/tafeln.html", t: "vb.nav.sheet", k: "rule.kon.t", d: "vb.card.sheet", lv: "a1",
+          { h: "regeln/konjugation/tafeln.html", tab: "rule.kon.t", t: "vb.nav.sheet", k: "rule.kon.t", d: "vb.card.sheet", lv: "a1",
             parts: [["#vb.sheet.pres", "vb.sheet.pres"], ["#vb.sein", ":sein"], ["#vb.haben", ":haben"], ["#vb.sheet.mod", "vb.sheet.mod"]] },
           { h: "regeln/konjugation/lexikon.html", t: "vb.nav.dict", k: "rule.kon.t", d: "vb.card.dict", lv: "a1",
             parts: [["?rx=1", "vb.card.rx"]] }
         ] },
-        { h: "regeln/modalverben.html", t: "rule.mv.t", k: "rule.mv.k", d: "rule.mv.d", lv: "a1",
+        { h: "regeln/modalverben.html", tab: 1, t: "rule.mv.t", k: "rule.mv.k", d: "rule.mv.d", lv: "a1",
           parts: [["#mv.mean", "mv.mean"], ["#mv.form", "mv.form"], ["#mv.sb", "mv.sb"], ["#mv.neg", "mv.neg"], ["#mv.pol", "mv.pol"], ["#mv.err", "mv.err"]] },
-        { h: "regeln/imperativ.html", t: "rule.im.t", k: "rule.im.k", d: "rule.im.d", lv: "a1",
+        { h: "regeln/imperativ.html", tab: 1, t: "rule.im.t", k: "rule.im.k", d: "rule.im.d", lv: "a1",
           parts: [["#im.du", "im.du"], ["#im.ihr", "im.ihr"], ["#im.sie", "im.sie"], ["#im.sep", "im.sep"], ["#im.sein", "im.sein"], ["#im.soft", "im.soft"], ["#im.err", "im.err"]] },
         { h: "trennbare/index.html", t: "int.tr.t", k: "lang.verb", d: "int.tr.d", lv: "a2",
           parts: [["#tr.short", "tr.short"], ["#tr.h1", "tr.h1"], ["#tr.h2", "tr.h2"], ["#tr.h3", "tr.h3"]] },
@@ -60,28 +63,28 @@
           parts: [["#pf.short", "pf.short"], ["#pf.h1", "pf.h1"], ["#pf.h2", "pf.h2"], ["#pf.h3", "pf.h3"]] }
       ], "lang.verb"),
       idea("adverb", "das Adverb", "a1", [
-        { h: "regeln/zeit.html", t: "rule.zt.t", k: "rule.zt.k", d: "rule.zt.d", lv: "a1",
+        { h: "regeln/zeit.html", tab: 1, t: "rule.zt.t", k: "rule.zt.k", d: "rule.zt.d", lv: "a1",
           parts: [["#zt.days", "zt.days"], ["#zt.rel", "zt.rel"], ["#zt.parts", "zt.parts"], ["#zt.freq", "zt.freq"]] }
       ]),
-      { h: "regeln/praepositionen.html", t: "rule.pp.t", de: "die Präposition", d: "rule.pp.d", lv: "a1",
+      { h: "regeln/praepositionen.html", tab: 1, t: "rule.pp.t", de: "die Präposition", d: "rule.pp.d", lv: "a1",
         parts: [["#pp.time", "pp.time"], ["#pp.place", "pp.place"], ["#pp.dat", "pp.dat"], ["#pp.acc", "pp.acc"], ["#pp.two", "pp.two"], ["#pp.con", "pp.con"]], sub: [
-          { h: "regeln/raum-trainer.html", t: "rm.h", k: "rule.pp.k", d: "rm.card", lv: "a1" }
+          { h: "regeln/raum-trainer.html", act: 1, t: "rm.h", k: "rule.pp.k", d: "rm.card", lv: "a1" }
         ] },
       idea("konjunktion", "die Konjunktion", "a2"),
       idea("numerale", "das Numerale", "a1", [
-        { h: "regeln/zahlen.html", t: "rule.zl.t", k: "pos.numerale", d: "rule.zl.d", lv: "a1",
+        { h: "regeln/zahlen.html", tab: 1, t: "rule.zl.t", k: "pos.numerale", d: "rule.zl.d", lv: "a1",
           parts: [["#zl.base", "zl.base"], ["#zl.build", "zl.build"], ["#zl.big", "zl.big"]], sub: [
-            { h: "regeln/zahlen-trainer.html", t: "zl.tr.h", k: "rule.zl.k", d: "zl.tr.card", lv: "a1" }
+            { h: "regeln/zahlen-trainer.html", act: 1, t: "zl.tr.h", k: "rule.zl.k", d: "zl.tr.card", lv: "a1" }
           ] }
       ]),
       idea("interjektion", "die Interjektion", "a1")
     ] },
     { id: "g-satz", t: "lang.g.satz", sub: [
-      { h: "regeln/wortstellung.html", t: "rule.ws.t", k: "rule.ws.k", d: "rule.ws.d", lv: "a1",
+      { h: "regeln/wortstellung.html", tab: 1, t: "rule.ws.t", k: "rule.ws.k", d: "rule.ws.d", lv: "a1",
         parts: [["#ws.v2", "ws.v2"], ["#ws.kl", "ws.kl"], ["#ws.q", "ws.q"], ["#ws.n", "ws.n"], ["#ws.k", "ws.k"], ["#ws.err", "ws.err"]] },
-      { h: "regeln/fragen.html", t: "rule.qw.t", k: "rule.qw.k", d: "rule.qw.d", lv: "a1",
+      { h: "regeln/fragen.html", tab: 1, t: "rule.qw.t", k: "rule.qw.k", d: "rule.qw.d", lv: "a1",
         parts: [["#qw.w", "qw.w"], ["#qw.not", "qw.not"]] },
-      { h: "regeln/folge.html", t: "rule.fo.t", k: "rule.fo.k", d: "rule.fo.d", lv: "b1",
+      { h: "regeln/folge.html", tab: 1, t: "rule.fo.t", k: "rule.fo.k", d: "rule.fo.d", lv: "b1",
         parts: [["#fo.so", "fo.so"], ["#fo.des", "fo.des"], ["#fo.cmp", "fo.cmp"], ["#fo.err", "fo.err"]] }
     ] }
   ];
@@ -96,6 +99,34 @@
       });
     })(TREE);
     return out;
+  }
+
+  // Листы с таблицами в порядке чтения. «Часы» стоят в курсе отдельным разделом.
+  function tables() {
+    var out = [];
+    (function walk(list) {
+      list.forEach(function (node) {
+        if (node.tab) out.push({ href: BASE + node.h, t: node.tab === 1 ? node.t : node.tab, lv: node.lv });
+        walk(node.sub || []);
+      });
+    })(TREE);
+    out.push({ href: BASE + "uhr/index.html", t: "int.uhr.t", lv: "a1" });
+    return out;
+  }
+
+  // Тренажёры и схемы: из «Языка» по отметке act, остальные разделы — списком здесь.
+  function acts() {
+    var out = [];
+    (function walk(list) {
+      list.forEach(function (node) {
+        if (node.act) out.push(node);
+        walk(node.sub || []);
+      });
+    })(TREE);
+    return out.concat([
+      { h: "uhr/trainer.html", t: "uh.tr.h", k: "uh.h", d: "uh.tr.card", lv: "a1" },
+      { h: "lexikon/familie.html", t: "vw.h", k: "vw.k", d: "vw.card", lv: "a1" }
+    ]);
   }
 
   function bare(path) {
@@ -173,6 +204,8 @@
         box.innerHTML = TREE.map(function (group) {
           return "<h2 id=\"" + group.id + "\"" + text(group.t) + "</h2><nav class=\"cards lang-pos\">" + cards(group.sub) + "</nav>";
         }).join("");
+      } else if (kind === "acts") {
+        box.innerHTML = acts().map(card).join("");
       } else if (kind === "map") {
         box.innerHTML = map(TREE);
       } else if (kind === "sub") {
@@ -183,7 +216,7 @@
     crumb();
   }
 
-  window.STRUKTUR = { tree: TREE, chain: chain, trail: trail };
+  window.STRUKTUR = { tree: TREE, chain: chain, trail: trail, tables: tables };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill);
   else fill();

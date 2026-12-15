@@ -45,15 +45,15 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261215zi"></script>
-<script src="/js/ui-lang.js?v=20261215zi"></script>
-<script src="/js/ui-more.js?v=20261215zi"></script>
+<script src="/js/ui.js?v=20261215zl"></script>
+<script src="/js/ui-lang.js?v=20261215zl"></script>
+<script src="/js/ui-more.js?v=20261215zl"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/struktur.js?v=20261215zd"></script>
-<script src="/js/i18n.js?v=20261215zj"></script>
-<script src="/js/zahl-text.js?v=20261215t"></script>
+<script src="/js/struktur.js?v=20261215zl"></script>
+<script src="/js/i18n.js?v=20261215zl"></script>
+<script src="/js/zahl-text.js?v=20261215u"></script>
 <style>
 .zl-go{color:var(--link);text-decoration:none}
 .zl-go:hover,.zl-go:focus-visible{text-decoration:none;color:var(--ink)}
@@ -188,24 +188,6 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 
 		</div>
 	</main>
-	<script>
-	(function () {
-		var lang = document.documentElement.lang;
-		var tag = lang === "sy" ? "ar" : lang;
-		document.querySelectorAll(".zl-pow tbody tr").forEach(function (tr) {
-			var g = tr.getAttribute("data-g");
-			var name = ZahlText.scale(lang, g === "googol" ? g : +g);
-			tr.querySelectorAll(".nat, .nat-in").forEach(function (el) {
-				el.textContent = name;
-				el.lang = tag;
-			});
-			// Узкий экран: строка по нажатию показывает название на своём языке.
-			tr.addEventListener("click", function (e) {
-				if (e.target.closest("a")) return;
-				tr.classList.toggle("open");
-			});
-		});
-	})();
-	</script>
+	<script>ZahlText.rows();</script>
 </body>
 </html>
