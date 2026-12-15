@@ -488,7 +488,6 @@ html.col-drag, html.col-drag * { cursor: col-resize !important; }
 .sec-map > ul > li:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .branch { display: contents; }
 .branch-next { display: grid; gap: 12px; margin-inline-start: 12px; padding-inline-start: 12px; border-inline-start: 2px solid color-mix(in srgb, var(--ink) 28%, transparent); }
-.branch-group > .kicker { display: block; margin: 0; color: var(--muted); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
 .sheet-follow { margin: 22px 0 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .sheet-follow a, .sheet-nav a.sheet-next { color: var(--link); text-decoration: none; }
 html[lang="de"] .is-idea .kicker { display: none; }
@@ -614,7 +613,7 @@ html:not(.sheet-split) .sheet-nav-box.split-nav { display: none; }
 }
 
 .vb-samples li::before {
-  content: "✓";
+  content: "\2713";
   position: absolute;
   inset-inline-start: 0;
   color: var(--lv, var(--stripe));

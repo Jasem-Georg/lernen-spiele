@@ -43,6 +43,7 @@ window.BEGRIFFE = [
   },
   {
     id: "artikel",
+    href: "/lernen/integration/regeln/kasus.html",
     lv: "A1",
     de: "der Artikel",
     ru: "артикль",

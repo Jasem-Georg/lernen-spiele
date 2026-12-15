@@ -16,7 +16,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="/css/portal.css?v=20261213b">
+	<link rel="stylesheet" href="/css/portal.css?v=20261215a">
 	<title data-i18n="vb.nav.sheet">Таблицы</title>
 	<meta property="og:title" content="Tabellen">
 	<meta property="og:description" content="Konjugationstabellen: Präsens, sein, haben und Modalverben.">
@@ -45,20 +45,24 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261215t"></script>
-<script src="/js/ui-lang.js?v=20261215w"></script>
-<script src="/js/ui-more.js?v=20261215w"></script>
+<script src="/js/ui.js?v=20261215zi"></script>
+<script src="/js/ui-lang.js?v=20261215zi"></script>
+<script src="/js/ui-more.js?v=20261215zi"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
-<script src="/js/i18n.js?v=20261215w"></script>
+<script src="/js/struktur.js?v=20261215zd"></script>
+<script src="/js/i18n.js?v=20261215zj"></script>
+<script src="/js/bsp-verben.js?v=20261215a"></script>
+<script src="/js/beispiele.js?v=20261215c"></script>
 </head>
 <body>
 	<main class="wrap wide lv-a1">
-		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="vb.h">Спряжение</a><span aria-hidden="true">/</span><span data-i18n="vb.nav.sheet">Таблицы</span></p>
+		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.rules">Язык</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="vb.h">Спряжение</a><span aria-hidden="true">/</span><span data-i18n="vb.nav.sheet">Таблицы</span></p>
 		<h1 id="vb.nav.sheet" data-i18n="vb.nav.sheet">Таблицы</h1>
 		<h2 id="vb.sheet.h" data-i18n="vb.sheet.h">Опорные таблицы</h2>
 		<h3 id="vb.sheet.pres" data-i18n="vb.sheet.pres">Präsens по схемам</h3>
 		<p class="hint" data-i18n="vb.sheet.pres.t">Та же восьмёрка схем одной таблицей. У ändern в ich можно опустить e: ändre. er gibt, но ihr gebt. er liest, но ihr lest.</p>
+		<p class="hint" data-i18n="bsp.tap">Нажми на слово, откроются примеры.</p>
 		<div class="vb-scroll">
 			<table class="vb-table de">
 				<thead>
@@ -76,12 +80,12 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr><th scope="row">ich</th><td>lerne</td><td>arbeite</td><td>heiße</td><td>ändere</td><td>gebe</td><td>lese</td><td>fahre</td><td>stoße</td><td>laufe</td></tr>
-					<tr><th scope="row">du</th><td>lernst</td><td>arbeitest</td><td>heißt</td><td>änderst</td><td>gibst</td><td>liest</td><td>fährst</td><td>stößt</td><td>läufst</td></tr>
-					<tr><th scope="row">er/sie/es</th><td>lernt</td><td>arbeitet</td><td>heißt</td><td>ändert</td><td>gibt</td><td>liest</td><td>fährt</td><td>stößt</td><td>läuft</td></tr>
-					<tr><th scope="row">wir</th><td>lernen</td><td>arbeiten</td><td>heißen</td><td>ändern</td><td>geben</td><td>lesen</td><td>fahren</td><td>stoßen</td><td>laufen</td></tr>
-					<tr><th scope="row">ihr</th><td>lernt</td><td>arbeitet</td><td>heißt</td><td>ändert</td><td>gebt</td><td>lest</td><td>fahrt</td><td>stoßt</td><td>lauft</td></tr>
-					<tr><th scope="row">sie/Sie</th><td>lernen</td><td>arbeiten</td><td>heißen</td><td>ändern</td><td>geben</td><td>lesen</td><td>fahren</td><td>stoßen</td><td>laufen</td></tr>
+					<tr><th scope="row">ich</th><td data-b="lernen.ich">lerne</td><td data-b="arbeiten.ich">arbeite</td><td data-b="heissen.ich">heiße</td><td data-b="aendern.ich">ändere</td><td data-b="geben.ich">gebe</td><td data-b="lesen.ich">lese</td><td data-b="fahren.ich">fahre</td><td data-b="stossen.ich">stoße</td><td data-b="laufen.ich">laufe</td></tr>
+					<tr><th scope="row">du</th><td data-b="lernen.du">lernst</td><td data-b="arbeiten.du">arbeitest</td><td data-b="heissen.du">heißt</td><td data-b="aendern.du">änderst</td><td data-b="geben.du">gibst</td><td data-b="lesen.du">liest</td><td data-b="fahren.du">fährst</td><td data-b="stossen.du">stößt</td><td data-b="laufen.du">läufst</td></tr>
+					<tr><th scope="row">er/sie/es</th><td data-b="lernen.er">lernt</td><td data-b="arbeiten.er">arbeitet</td><td data-b="heissen.er">heißt</td><td data-b="aendern.er">ändert</td><td data-b="geben.er">gibt</td><td data-b="lesen.er">liest</td><td data-b="fahren.er">fährt</td><td data-b="stossen.er">stößt</td><td data-b="laufen.er">läuft</td></tr>
+					<tr><th scope="row">wir</th><td data-b="lernen.wir">lernen</td><td data-b="arbeiten.wir">arbeiten</td><td data-b="heissen.wir">heißen</td><td data-b="aendern.wir">ändern</td><td data-b="geben.wir">geben</td><td data-b="lesen.wir">lesen</td><td data-b="fahren.wir">fahren</td><td data-b="stossen.wir">stoßen</td><td data-b="laufen.wir">laufen</td></tr>
+					<tr><th scope="row">ihr</th><td data-b="lernen.ihr">lernt</td><td data-b="arbeiten.ihr">arbeitet</td><td data-b="heissen.ihr">heißt</td><td data-b="aendern.ihr">ändert</td><td data-b="geben.ihr">gebt</td><td data-b="lesen.ihr">lest</td><td data-b="fahren.ihr">fahrt</td><td data-b="stossen.ihr">stoßt</td><td data-b="laufen.ihr">lauft</td></tr>
+					<tr><th scope="row">sie/Sie</th><td data-b="lernen.sie">lernen</td><td data-b="arbeiten.sie">arbeiten</td><td data-b="heissen.sie">heißen</td><td data-b="aendern.sie">ändern</td><td data-b="geben.sie">geben</td><td data-b="lesen.sie">lesen</td><td data-b="fahren.sie">fahren</td><td data-b="stossen.sie">stoßen</td><td data-b="laufen.sie">laufen</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -93,12 +97,12 @@
 					<tr><th></th><th>Präsens</th><th>Präteritum</th><th>Perfekt</th><th>Futur I</th><th>Imperativ</th></tr>
 				</thead>
 				<tbody>
-					<tr><th scope="row">ich</th><td>bin</td><td>war</td><td>bin gewesen</td><td>werde sein</td><td>—</td></tr>
-					<tr><th scope="row">du</th><td>bist</td><td>warst</td><td>bist gewesen</td><td>wirst sein</td><td>Sei!</td></tr>
-					<tr><th scope="row">er/sie/es</th><td>ist</td><td>war</td><td>ist gewesen</td><td>wird sein</td><td>—</td></tr>
-					<tr><th scope="row">wir</th><td>sind</td><td>waren</td><td>sind gewesen</td><td>werden sein</td><td>—</td></tr>
-					<tr><th scope="row">ihr</th><td>seid</td><td>wart</td><td>seid gewesen</td><td>werdet sein</td><td>Seid!</td></tr>
-					<tr><th scope="row">sie/Sie</th><td>sind</td><td>waren</td><td>sind gewesen</td><td>werden sein</td><td>Seien Sie!</td></tr>
+					<tr><th scope="row">ich</th><td data-b="sein.prs.ich">bin</td><td data-b="sein.prt.ich">war</td><td data-b="sein.prf.ich">bin gewesen</td><td data-b="sein.fut.ich">werde sein</td><td>—</td></tr>
+					<tr><th scope="row">du</th><td data-b="sein.prs.du">bist</td><td data-b="sein.prt.du">warst</td><td data-b="sein.prf.du">bist gewesen</td><td data-b="sein.fut.du">wirst sein</td><td data-b="sein.imp.du">Sei!</td></tr>
+					<tr><th scope="row">er/sie/es</th><td data-b="sein.prs.er">ist</td><td data-b="sein.prt.er">war</td><td data-b="sein.prf.er">ist gewesen</td><td data-b="sein.fut.er">wird sein</td><td>—</td></tr>
+					<tr><th scope="row">wir</th><td data-b="sein.prs.wir">sind</td><td data-b="sein.prt.wir">waren</td><td data-b="sein.prf.wir">sind gewesen</td><td data-b="sein.fut.wir">werden sein</td><td>—</td></tr>
+					<tr><th scope="row">ihr</th><td data-b="sein.prs.ihr">seid</td><td data-b="sein.prt.ihr">wart</td><td data-b="sein.prf.ihr">seid gewesen</td><td data-b="sein.fut.ihr">werdet sein</td><td data-b="sein.imp.ihr">Seid!</td></tr>
+					<tr><th scope="row">sie/Sie</th><td data-b="sein.prs.sie">sind</td><td data-b="sein.prt.sie">waren</td><td data-b="sein.prf.sie">sind gewesen</td><td data-b="sein.fut.sie">werden sein</td><td data-b="sein.imp.sie">Seien Sie!</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -110,12 +114,12 @@
 					<tr><th></th><th>Präsens</th><th>Präteritum</th><th>Perfekt</th><th>Futur I</th><th>Imperativ</th></tr>
 				</thead>
 				<tbody>
-					<tr><th scope="row">ich</th><td>habe</td><td>hatte</td><td>habe gehabt</td><td>werde haben</td><td>—</td></tr>
-					<tr><th scope="row">du</th><td>hast</td><td>hattest</td><td>hast gehabt</td><td>wirst haben</td><td>Hab!</td></tr>
-					<tr><th scope="row">er/sie/es</th><td>hat</td><td>hatte</td><td>hat gehabt</td><td>wird haben</td><td>—</td></tr>
-					<tr><th scope="row">wir</th><td>haben</td><td>hatten</td><td>haben gehabt</td><td>werden haben</td><td>—</td></tr>
-					<tr><th scope="row">ihr</th><td>habt</td><td>hattet</td><td>habt gehabt</td><td>werdet haben</td><td>Habt!</td></tr>
-					<tr><th scope="row">sie/Sie</th><td>haben</td><td>hatten</td><td>haben gehabt</td><td>werden haben</td><td>Haben Sie!</td></tr>
+					<tr><th scope="row">ich</th><td data-b="haben.prs.ich">habe</td><td data-b="haben.prt.ich">hatte</td><td data-b="haben.prf.ich">habe gehabt</td><td data-b="haben.fut.ich">werde haben</td><td>—</td></tr>
+					<tr><th scope="row">du</th><td data-b="haben.prs.du">hast</td><td data-b="haben.prt.du">hattest</td><td data-b="haben.prf.du">hast gehabt</td><td data-b="haben.fut.du">wirst haben</td><td data-b="haben.imp.du">Hab!</td></tr>
+					<tr><th scope="row">er/sie/es</th><td data-b="haben.prs.er">hat</td><td data-b="haben.prt.er">hatte</td><td data-b="haben.prf.er">hat gehabt</td><td data-b="haben.fut.er">wird haben</td><td>—</td></tr>
+					<tr><th scope="row">wir</th><td data-b="haben.prs.wir">haben</td><td data-b="haben.prt.wir">hatten</td><td data-b="haben.prf.wir">haben gehabt</td><td data-b="haben.fut.wir">werden haben</td><td>—</td></tr>
+					<tr><th scope="row">ihr</th><td data-b="haben.prs.ihr">habt</td><td data-b="haben.prt.ihr">hattet</td><td data-b="haben.prf.ihr">habt gehabt</td><td data-b="haben.fut.ihr">werdet haben</td><td data-b="haben.imp.ihr">Habt!</td></tr>
+					<tr><th scope="row">sie/Sie</th><td data-b="haben.prs.sie">haben</td><td data-b="haben.prt.sie">hatten</td><td data-b="haben.prf.sie">haben gehabt</td><td data-b="haben.fut.sie">werden haben</td><td data-b="haben.imp.sie">Haben Sie!</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -137,12 +141,12 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr><th scope="row">ich</th><td>darf</td><td>kann</td><td>soll</td><td>muss</td><td>will</td><td>mag</td><td>weiß</td><td>möchte</td></tr>
-					<tr><th scope="row">du</th><td>darfst</td><td>kannst</td><td>sollst</td><td>musst</td><td>willst</td><td>magst</td><td>weißt</td><td>möchtest</td></tr>
-					<tr><th scope="row">er/sie/es</th><td>darf</td><td>kann</td><td>soll</td><td>muss</td><td>will</td><td>mag</td><td>weiß</td><td>möchte</td></tr>
-					<tr><th scope="row">wir</th><td>dürfen</td><td>können</td><td>sollen</td><td>müssen</td><td>wollen</td><td>mögen</td><td>wissen</td><td>möchten</td></tr>
-					<tr><th scope="row">ihr</th><td>dürft</td><td>könnt</td><td>sollt</td><td>müsst</td><td>wollt</td><td>mögt</td><td>wisst</td><td>möchtet</td></tr>
-					<tr><th scope="row">sie/Sie</th><td>dürfen</td><td>können</td><td>sollen</td><td>müssen</td><td>wollen</td><td>mögen</td><td>wissen</td><td>möchten</td></tr>
+					<tr><th scope="row">ich</th><td data-b="duerfen.ich">darf</td><td data-b="koennen.ich">kann</td><td data-b="sollen.ich">soll</td><td data-b="muessen.ich">muss</td><td data-b="wollen.ich">will</td><td data-b="moegen.ich">mag</td><td data-b="wissen.ich">weiß</td><td data-b="moechten.ich">möchte</td></tr>
+					<tr><th scope="row">du</th><td data-b="duerfen.du">darfst</td><td data-b="koennen.du">kannst</td><td data-b="sollen.du">sollst</td><td data-b="muessen.du">musst</td><td data-b="wollen.du">willst</td><td data-b="moegen.du">magst</td><td data-b="wissen.du">weißt</td><td data-b="moechten.du">möchtest</td></tr>
+					<tr><th scope="row">er/sie/es</th><td data-b="duerfen.er">darf</td><td data-b="koennen.er">kann</td><td data-b="sollen.er">soll</td><td data-b="muessen.er">muss</td><td data-b="wollen.er">will</td><td data-b="moegen.er">mag</td><td data-b="wissen.er">weiß</td><td data-b="moechten.er">möchte</td></tr>
+					<tr><th scope="row">wir</th><td data-b="duerfen.wir">dürfen</td><td data-b="koennen.wir">können</td><td data-b="sollen.wir">sollen</td><td data-b="muessen.wir">müssen</td><td data-b="wollen.wir">wollen</td><td data-b="moegen.wir">mögen</td><td data-b="wissen.wir">wissen</td><td data-b="moechten.wir">möchten</td></tr>
+					<tr><th scope="row">ihr</th><td data-b="duerfen.ihr">dürft</td><td data-b="koennen.ihr">könnt</td><td data-b="sollen.ihr">sollt</td><td data-b="muessen.ihr">müsst</td><td data-b="wollen.ihr">wollt</td><td data-b="moegen.ihr">mögt</td><td data-b="wissen.ihr">wisst</td><td data-b="moechten.ihr">möchtet</td></tr>
+					<tr><th scope="row">sie/Sie</th><td data-b="duerfen.sie">dürfen</td><td data-b="koennen.sie">können</td><td data-b="sollen.sie">sollen</td><td data-b="muessen.sie">müssen</td><td data-b="wollen.sie">wollen</td><td data-b="moegen.sie">mögen</td><td data-b="wissen.sie">wissen</td><td data-b="moechten.sie">möchten</td></tr>
 				</tbody>
 			</table>
 		</div>

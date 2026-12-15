@@ -16,7 +16,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261215a">
 	<title data-i18n="pr.h">Местоимения</title>
 	<meta property="og:title" content="Pronomen">
 	<meta property="og:description" content="Personal-, Possessiv- und Demonstrativpronomen.">
@@ -45,18 +45,21 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/begriffe.js?v=20261215t"></script>
-<script src="/js/ui.js?v=20261215t"></script>
-<script src="/js/ui-lang.js?v=20261215w"></script>
-<script src="/js/ui-more.js?v=20261215w"></script>
+<script src="/js/begriffe.js?v=20261215zd"></script>
+<script src="/js/ui.js?v=20261215zi"></script>
+<script src="/js/ui-lang.js?v=20261215zi"></script>
+<script src="/js/ui-more.js?v=20261215zi"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/i18n.js?v=20261215w"></script>
+<script src="/js/struktur.js?v=20261215zd"></script>
+<script src="/js/i18n.js?v=20261215zj"></script>
+<script src="/js/bsp-pronomen.js?v=20261215a"></script>
+<script src="/js/beispiele.js?v=20261215c"></script>
 </head>
 <body>
 	<main class="wrap wide sheet lv-a1">
-		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><span data-i18n="pr.h">Местоимения</span></p>
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Язык</a><span aria-hidden="true">/</span><span data-i18n="pr.h">Местоимения</span></p>
 		<div class="sheet-head">
 			<h1 id="pr.h" data-i18n="pr.h">Местоимения</h1>
 			<button type="button" class="mark-btn info-mark" aria-expanded="false" aria-controls="pr-info"><span aria-hidden="true">i</span></button>
@@ -82,6 +85,7 @@
 		<h2 id="pr.per" data-i18n="pr.per">Личные</h2>
 		<div class="card-tools"></div>
 		</div>
+		<p class="hint" data-i18n="bsp.tap">Нажми на слово, откроются примеры.</p>
 		<div class="vb-scroll">
 			<table class="vb-table de fit" data-flip="1">
 				<thead>
@@ -101,19 +105,19 @@
 				<tbody>
 					<tr>
 						<th scope="row">Nominativ<span class="gloss" data-g="ks.nom">кто, что</span></th>
-						<td>ich</td><td>du</td><td>er</td><td>sie</td><td>es</td><td>wir</td><td>ihr</td><td>sie</td><td>Sie</td>
+						<td data-b="per.nom.ich">ich</td><td data-b="per.nom.du">du</td><td data-b="per.nom.er">er</td><td data-b="per.nom.sie">sie</td><td data-b="per.nom.es">es</td><td data-b="per.nom.wir">wir</td><td data-b="per.nom.ihr">ihr</td><td data-b="per.nom.siep">sie</td><td data-b="per.nom.Sie">Sie</td>
 					</tr>
 					<tr>
 						<th scope="row">Genitiv<span class="gloss" data-g="ks.gen">чей</span></th>
-						<td>meiner</td><td>deiner</td><td>seiner</td><td>ihrer</td><td>seiner</td><td>unser</td><td>euer</td><td>ihrer</td><td>Ihrer</td>
+						<td data-b="per.gen.ich">meiner</td><td data-b="per.gen.du">deiner</td><td data-b="per.gen.er">seiner</td><td data-b="per.gen.sie">ihrer</td><td data-b="per.gen.es">seiner</td><td data-b="per.gen.wir">unser</td><td data-b="per.gen.ihr">euer</td><td data-b="per.gen.siep">ihrer</td><td data-b="per.gen.Sie">Ihrer</td>
 					</tr>
 					<tr>
 						<th scope="row">Dativ<span class="gloss" data-g="ks.dat">кому</span></th>
-						<td>mir</td><td>dir</td><td>ihm</td><td>ihr</td><td>ihm</td><td>uns</td><td>euch</td><td>ihnen</td><td>Ihnen</td>
+						<td data-b="per.dat.ich">mir</td><td data-b="per.dat.du">dir</td><td data-b="per.dat.er">ihm</td><td data-b="per.dat.sie">ihr</td><td data-b="per.dat.es">ihm</td><td data-b="per.dat.wir">uns</td><td data-b="per.dat.ihr">euch</td><td data-b="per.dat.siep">ihnen</td><td data-b="per.dat.Sie">Ihnen</td>
 					</tr>
 					<tr>
 						<th scope="row">Akkusativ<span class="gloss" data-g="ks.acc">кого, что</span></th>
-						<td>mich</td><td>dich</td><td>ihn</td><td>sie</td><td>es</td><td>uns</td><td>euch</td><td>sie</td><td>Sie</td>
+						<td data-b="per.akk.ich">mich</td><td data-b="per.akk.du">dich</td><td data-b="per.akk.er">ihn</td><td data-b="per.akk.sie">sie</td><td data-b="per.akk.es">es</td><td data-b="per.akk.wir">uns</td><td data-b="per.akk.ihr">euch</td><td data-b="per.akk.siep">sie</td><td data-b="per.akk.Sie">Sie</td>
 					</tr>
 				</tbody>
 			</table>
@@ -137,14 +141,14 @@
 				</thead>
 				<tbody>
 					<tr>
-						<td>mein<span class="gloss" data-g="pr.my">мой</span></td>
-						<td>dein<span class="gloss" data-g="pr.your">твой</span></td>
-						<td>sein<span class="gloss" data-g="pr.his">его</span></td>
-						<td>ihr<span class="gloss" data-g="pr.her">её</span></td>
-						<td>unser<span class="gloss" data-g="pr.our">наш</span></td>
-						<td>euer<span class="gloss" data-g="pr.yours">ваш</span></td>
-						<td>ihr<span class="gloss" data-g="pr.their">их</span></td>
-						<td>Ihr<span class="gloss" data-g="pr.yourf">Ваш</span></td>
+						<td data-b="pos.ich">mein<span class="gloss" data-g="pr.my">мой</span></td>
+						<td data-b="pos.du">dein<span class="gloss" data-g="pr.your">твой</span></td>
+						<td data-b="pos.er">sein<span class="gloss" data-g="pr.his">его</span></td>
+						<td data-b="pos.sie">ihr<span class="gloss" data-g="pr.her">её</span></td>
+						<td data-b="pos.wir">unser<span class="gloss" data-g="pr.our">наш</span></td>
+						<td data-b="pos.ihr">euer<span class="gloss" data-g="pr.yours">ваш</span></td>
+						<td data-b="pos.siep">ihr<span class="gloss" data-g="pr.their">их</span></td>
+						<td data-b="pos.Sie">Ihr<span class="gloss" data-g="pr.yourf">Ваш</span></td>
 					</tr>
 				</tbody>
 			</table>
@@ -170,11 +174,11 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr><th scope="row">dieser<span class="gloss" data-g="pr.this">этот</span></th><td>dieser</td><td>dieses</td><td>diese</td><td>diese</td></tr>
-					<tr><th scope="row">jener<span class="gloss" data-g="pr.that">тот</span></th><td>jener</td><td>jenes</td><td>jene</td><td>jene</td></tr>
-					<tr><th scope="row">solcher<span class="gloss" data-g="pr.such">такой</span></th><td>solcher</td><td>solches</td><td>solche</td><td>solche</td></tr>
-					<tr><th scope="row">derselbe<span class="gloss" data-g="pr.same">тот же</span></th><td>derselbe</td><td>dasselbe</td><td>dieselbe</td><td>dieselben</td></tr>
-					<tr><th scope="row">derjenige<span class="gloss" data-g="pr.one">тот, который</span></th><td>derjenige</td><td>dasjenige</td><td>diejenige</td><td>diejenigen</td></tr>
+					<tr><th scope="row">dieser<span class="gloss" data-g="pr.this">этот</span></th><td data-b="dem.dieser.m">dieser</td><td data-b="dem.dieser.n">dieses</td><td data-b="dem.dieser.f">diese</td><td data-b="dem.dieser.p">diese</td></tr>
+					<tr><th scope="row">jener<span class="gloss" data-g="pr.that">тот</span></th><td data-b="dem.jener.m">jener</td><td data-b="dem.jener.n">jenes</td><td data-b="dem.jener.f">jene</td><td data-b="dem.jener.p">jene</td></tr>
+					<tr><th scope="row">solcher<span class="gloss" data-g="pr.such">такой</span></th><td data-b="dem.solcher.m">solcher</td><td data-b="dem.solcher.n">solches</td><td data-b="dem.solcher.f">solche</td><td data-b="dem.solcher.p">solche</td></tr>
+					<tr><th scope="row">derselbe<span class="gloss" data-g="pr.same">тот же</span></th><td data-b="dem.derselbe.m">derselbe</td><td data-b="dem.derselbe.n">dasselbe</td><td data-b="dem.derselbe.f">dieselbe</td><td data-b="dem.derselbe.p">dieselben</td></tr>
+					<tr><th scope="row">derjenige<span class="gloss" data-g="pr.one">тот, который</span></th><td data-b="dem.derjenige.m">derjenige</td><td data-b="dem.derjenige.n">dasjenige</td><td data-b="dem.derjenige.f">diejenige</td><td data-b="dem.derjenige.p">diejenigen</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -194,10 +198,10 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr><th scope="row">Nominativ</th><td>dieser</td><td>dieses</td><td>diese</td><td>diese</td></tr>
-					<tr><th scope="row">Genitiv</th><td>dieses</td><td>dieses</td><td>dieser</td><td>dieser</td></tr>
-					<tr><th scope="row">Dativ</th><td>diesem</td><td>diesem</td><td>dieser</td><td>diesen</td></tr>
-					<tr><th scope="row">Akkusativ</th><td>diesen</td><td>dieses</td><td>diese</td><td>diese</td></tr>
+					<tr><th scope="row">Nominativ</th><td data-b="dies.nom.m">dieser</td><td data-b="dies.nom.n">dieses</td><td data-b="dies.nom.f">diese</td><td data-b="dies.nom.p">diese</td></tr>
+					<tr><th scope="row">Genitiv</th><td data-b="dies.gen.m">dieses</td><td data-b="dies.gen.n">dieses</td><td data-b="dies.gen.f">dieser</td><td data-b="dies.gen.p">dieser</td></tr>
+					<tr><th scope="row">Dativ</th><td data-b="dies.dat.m">diesem</td><td data-b="dies.dat.n">diesem</td><td data-b="dies.dat.f">dieser</td><td data-b="dies.dat.p">diesen</td></tr>
+					<tr><th scope="row">Akkusativ</th><td data-b="dies.akk.m">diesen</td><td data-b="dies.akk.n">dieses</td><td data-b="dies.akk.f">diese</td><td data-b="dies.akk.p">diese</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -207,9 +211,9 @@
 		<div class="vb-scroll">
 			<table class="vb-table de fit">
 				<tbody>
-					<tr><th scope="row">das<span class="gloss" data-g="pr.das">это</span></th><td class="prose" data-i18n="pr.das.t">Указательное «это», можно заменить на dies.</td></tr>
-					<tr><th scope="row">es<span class="gloss" data-g="pr.es">оно, это</span></th><td class="prose" data-i18n="pr.es.t">Личное «оно» и формальное «это»: Es regnet.</td></tr>
-					<tr><th scope="row">man<span class="gloss" data-g="pr.man">люди вообще</span></th><td>man sieht<span class="gloss" data-g="pr.man.a">винительный einen, дательный einem</span></td></tr>
+					<tr><th scope="row" data-b="oth.das">das<span class="gloss" data-g="pr.das">это</span></th><td class="prose" data-i18n="pr.das.t">Указательное «это», можно заменить на dies.</td></tr>
+					<tr><th scope="row" data-b="oth.es">es<span class="gloss" data-g="pr.es">оно, это</span></th><td class="prose" data-i18n="pr.es.t">Личное «оно» и формальное «это»: Es regnet.</td></tr>
+					<tr><th scope="row" data-b="oth.man">man<span class="gloss" data-g="pr.man">люди вообще</span></th><td>man sieht<span class="gloss" data-g="pr.man.a">винительный einen, дательный einem</span></td></tr>
 				</tbody>
 			</table>
 		</div>

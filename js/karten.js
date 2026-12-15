@@ -3,6 +3,7 @@ window.KARTEN = [
     id: "ks.der", kind: "table", title: "ks.der", page: "ks.h",
     href: "/lernen/integration/regeln/kasus.html#ks.der",
     near: ["ks.ein", "ks.kein", "ks.noun", "pr.per"],
+    keys: ["ks.der.yes", "ks.der.not"],
     bits: [
       ["Nominativ der das die die", "ks.nom"],
       ["Genitiv des des der der", "ks.gen"],
@@ -14,7 +15,7 @@ window.KARTEN = [
     id: "ks.ein", kind: "table", title: "ks.ein", page: "ks.h",
     href: "/lernen/integration/regeln/kasus.html#ks.ein",
     near: ["ks.der", "ks.kein", "pr.pos"],
-    keys: ["ks.ein.no"],
+    keys: ["ks.ein.yes", "ks.ein.not", "ks.ein.no"],
     bits: [
       ["Nominativ ein ein eine", "ks.nom"],
       ["Genitiv eines eines einer", "ks.gen"],
@@ -26,12 +27,27 @@ window.KARTEN = [
     id: "ks.kein", kind: "table", title: "ks.kein", page: "ks.h",
     href: "/lernen/integration/regeln/kasus.html#ks.kein",
     near: ["ks.ein", "ks.der", "pr.pos"],
-    keys: ["ks.note"],
+    keys: ["ks.kein.yes", "ks.kein.not", "ks.note"],
     bits: [
       ["Nominativ kein kein keine keine", "ks.nom"],
       ["Genitiv keines keines keiner keiner", "ks.gen"],
       ["Dativ keinem keinem keiner keinen", "ks.dat"],
       ["Akkusativ keinen kein keine keine", "ks.acc"]
+    ]
+  },
+  {
+    id: "ks.null", kind: "rule", title: "ks.null", page: "ks.h",
+    href: "/lernen/integration/regeln/kasus.html#ks.null",
+    near: ["ks.ein", "ks.der"],
+    keys: ["ks.null.pl", "ks.null.mat", "ks.null.job", "ks.null.name", "ks.null.lang", "ks.null.mass", "ks.null.fix", "ks.null.n"],
+    bits: [
+      ["Ich kaufe Äpfel."],
+      ["Ich trinke Kaffee."],
+      ["Ich bin Arzt. Sie ist Ukrainerin."],
+      ["Markus wohnt in Lindenhain."],
+      ["Ich lerne Deutsch."],
+      ["ein Glas Wasser, ein Kilo Tomaten"],
+      ["zu Hause, zu Fuß, Angst haben"]
     ]
   },
   {

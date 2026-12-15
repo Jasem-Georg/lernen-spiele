@@ -75,6 +75,9 @@
     ".top-hits{position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:5;max-height:min(70vh,26rem);overflow:auto;margin:0;padding:6px;list-style:none;background:var(--card,#221f1b);border:1px solid var(--line,#3c362f);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}",
     ".top-hits a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none}",
     ".top-hits a.top-hit + a.top-hit{border-top:1px solid color-mix(in srgb, var(--ink,#f4efe6) 18%, transparent);border-radius:0}",
+    ".fit-1{--fit:#ffd479}.fit-2{--fit:#9ec5ef}.fit-3{--fit:#8fa3b8}.fit-4{--fit:#746c61}",
+    ".top-hits a.top-hit{color:var(--fit)}",
+    ".su-hits .card[class*=fit-]{--stripe:var(--fit)}.su-hits .card[class*=fit-] :is(.title,mark){color:var(--fit)}.su-hits .fit-4 :is(.text,.kicker),.top-hits .fit-4 small{color:var(--fit)}",
     ".top-hits a:hover{background:rgba(126,176,230,.12)}",
     ".top-hits small{display:block;color:var(--muted,#b7aea3);font-size:.78rem}",
     ".top-hits .top-more{display:block;margin-top:4px;padding:8px 10px;color:var(--link,#9ec5ef);text-align:center;text-decoration:none}",
@@ -364,13 +367,14 @@
         (file === "karten.js" && window.KARTEN) ||
         (file === "dialekt.js" && window.DIALEKT) ||
         (file === "begriffe.js" && window.BEGRIFFE) ||
+        (file === "struktur.js" && window.STRUKTUR) ||
         (file === "suche.js" && window.SUCHE);
     }
     function loadOne(file) {
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261215t";
+        tag.src = "/js/" + file + "?v=20261215zj";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -465,7 +469,7 @@
           html += found.slice(0, 8).map(function (hit) {
             var note = hit.page ? "<small>" + esc(hit.page) + "</small>" : "";
             var snip = hit.snippet ? "<small>" + esc(hit.snippet) + "</small>" : "";
-            return "<a class=\"top-hit top-pick\" href=\"" + esc(hit.href) + "\">" + esc(hit.title) + note + snip + "</a>";
+            return "<a class=\"top-hit top-pick fit-" + (hit.grade || 4) + "\" href=\"" + esc(hit.href) + "\">" + esc(hit.title) + note + snip + "</a>";
           }).join("");
           html += "<a class=\"top-more\" href=\"/lernen/integration/index.html?q=" + encodeURIComponent(raw) + "\">" + esc(tr("su.n", { n: found.length })) + "</a>";
         }
@@ -654,28 +658,12 @@
         try { localStorage.setItem("jasem-zoom", String(zoom)); } catch (e) {}
       }
       if (document.querySelector(".menu-btn")) return;
-      var POOL = [
-        "/lernen/integration/begriffe/index.html#nomen",
-        "/lernen/integration/begriffe/index.html#artikel",
-        "/lernen/integration/begriffe/index.html#adjektiv",
-        "/lernen/integration/regeln/konjugation/index.html",
-        "/lernen/integration/begriffe/index.html#adverb",
-        "/lernen/integration/regeln/pronomen.html",
-        "/lernen/integration/regeln/praepositionen.html",
-        "/lernen/integration/begriffe/index.html#konjunktion",
-        "/lernen/integration/begriffe/index.html#numerale",
-        "/lernen/integration/begriffe/index.html#interjektion",
-        "/lernen/integration/regeln/kasus.html",
-        "/lernen/integration/regeln/fragen.html",
-        "/lernen/integration/regeln/zeit.html",
-        "/lernen/integration/perfekt/index.html",
-        "/lernen/integration/trennbare/index.html"
-      ];
       function svg(inner) {
         return "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">" + inner + "</svg>";
       }
       var ico = {
         home: svg("<path fill=\"currentColor\" d=\"M12 3.2 4 10v10h5v-6h6v6h5V10L12 3.2z\"/>"),
+        back: svg("<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 12H5m6-6-6 6 6 6\"/>"),
         die: svg("<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"15.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\"/>"),
         star: svg("<path fill=\"currentColor\" d=\"m12 3.4 2.4 5.2 5.7.6-4.3 3.8 1.2 5.6L12 16.2 7 18.6l1.2-5.6L3.9 9.2l5.7-.6L12 3.4z\"/>"),
         map: svg("<path fill=\"currentColor\" d=\"M4 4h6.5v6.5H4V4zm9.5 0H20v6.5h-6.5V4zM8.75 12.5h6.5V19h-6.5v-6.5z\"/><path fill=\"currentColor\" d=\"M6.8 10.5h1.2V12H6.8zm9.2 0h1.2V12h-1.2zM11.4 10.5h1.2V12.5h-1.2z\"/>"),
@@ -738,11 +726,19 @@
       nav.setAttribute("aria-label", tr("menu"));
       var home = item(ico.home, tr("menu.home"), "a");
       home.href = "/";
+      // То же, что «Назад» в браузере: на первой странице вкладки возвращаться некуда.
+      var back = item(ico.back, tr("menu.back"));
+      back.classList.add("work-back");
+      back.disabled = history.length < 2;
+      back.addEventListener("click", function () { history.back(); });
       var rand = item(ico.die, tr("menu.random"));
       rand.addEventListener("click", function () {
         var here = location.pathname + location.hash;
-        var bag = POOL.filter(function (href) { return href !== here; });
-        location.href = bag[Math.floor(Math.random() * bag.length)];
+        loadOne("struktur.js").then(function () {
+          if (!window.STRUKTUR) return;
+          var bag = STRUKTUR.chain().map(function (row) { return row[0]; }).filter(function (href) { return href !== here; });
+          location.href = bag[Math.floor(Math.random() * bag.length)];
+        });
       });
       var favBtn = item(ico.star, tr("menu.fav"));
       favBtn.setAttribute("aria-expanded", "false");
@@ -861,6 +857,7 @@
         setBtn.setAttribute("aria-expanded", "true");
       });
       nav.appendChild(home);
+      nav.appendChild(back);
       nav.appendChild(rand);
       nav.appendChild(favBtn);
       nav.appendChild(favPanel);
@@ -1349,7 +1346,7 @@
     Array.from(table.rows).forEach(function (row) {
       Array.from(row.cells).forEach(function (cell) {
         var text = cell.dataset.full;
-        if (!text) return;
+        if (!text || cell.dataset.b || cell.querySelector(".bsp-cell")) return;
         cell.textContent = text;
         var style = getComputedStyle(cell);
         var line = parseFloat(style.lineHeight);
@@ -2033,7 +2030,7 @@
   function articleClone(node) {
     var clone = node.cloneNode(true);
     stampFace(node, clone);
-    clone.querySelectorAll(".art-tools, .work-nav, .crumb, .sheet-nav-box, .card-tools, script, style").forEach(function (el) { el.remove(); });
+    clone.querySelectorAll(".art-tools, .work-nav, .crumb, .sheet-nav-box, .card-tools, .bsp, script, style").forEach(function (el) { el.remove(); });
     paintFace(clone);
     clone.querySelectorAll("[src]").forEach(function (el) {
       var src = el.getAttribute("src");
@@ -2208,7 +2205,7 @@
       if (ownTools) return;
       var anchor = node.classList.contains("sheet-screen")
         ? (node.querySelector(".card-head") || node.querySelector("h2, h3"))
-        : (node.querySelector(".sheet-head") || node.querySelector(".title") || node.querySelector("h1"));
+        : (node.querySelector(".sheet-head") || (node.tagName === "MAIN" && node.querySelector("h1")) || node.querySelector(".title") || node.querySelector("h1"));
       if (!anchor) return;
       var href = hrefOf(node);
       var bar = document.createElement("div");
@@ -2258,29 +2255,8 @@
 
   function mountFollow() {
     if (document.querySelector(".sheet-follow")) return;
-    var chain = [
-      ["/lernen/integration/begriffe/index.html#nomen", "pos.nomen"],
-      ["/lernen/integration/begriffe/index.html#artikel", "pos.artikel"],
-      ["/lernen/integration/begriffe/index.html#adjektiv", "pos.adjektiv"],
-      ["/lernen/integration/regeln/konjugation/index.html", "lang.verb"],
-      ["/lernen/integration/regeln/konjugation/regeln.html", "vb.nav.rules"],
-      ["/lernen/integration/regeln/konjugation/regelmaessig.html", "vb.reg.h"],
-      ["/lernen/integration/regeln/konjugation/unregelmaessig.html", "vb.irr.h"],
-      ["/lernen/integration/regeln/konjugation/schemen.html", "vb.rules"],
-      ["/lernen/integration/regeln/konjugation/tafeln.html", "vb.nav.sheet"],
-      ["/lernen/integration/regeln/konjugation/lexikon.html", "vb.nav.dict"],
-      ["/lernen/integration/perfekt/index.html", "int.pf.t"],
-      ["/lernen/integration/trennbare/index.html", "int.tr.t"],
-      ["/lernen/integration/begriffe/index.html#adverb", "pos.adverb"],
-      ["/lernen/integration/regeln/pronomen.html", "rule.pr.t"],
-      ["/lernen/integration/regeln/praepositionen.html", "rule.pp.t"],
-      ["/lernen/integration/begriffe/index.html#konjunktion", "pos.konjunktion"],
-      ["/lernen/integration/begriffe/index.html#numerale", "pos.numerale"],
-      ["/lernen/integration/begriffe/index.html#interjektion", "pos.interjektion"],
-      ["/lernen/integration/regeln/kasus.html", "rule.ks.t"],
-      ["/lernen/integration/regeln/fragen.html", "rule.qw.t"],
-      ["/lernen/integration/regeln/zeit.html", "rule.zt.t"]
-    ];
+    if (!window.STRUKTUR) return;
+    var chain = STRUKTUR.chain();
     function bare(href) {
       var path = href.split("#")[0].replace(/\/index\.html$/, "");
       if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
@@ -2342,7 +2318,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261213h";
+    tag.src = "/js/begriffe.js?v=20261215zd";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

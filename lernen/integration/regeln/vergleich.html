@@ -16,7 +16,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261215a">
 	<title data-i18n="vg.h">Сравнение</title>
 	<meta property="og:title" content="Vergleiche">
 	<meta property="og:description" content="Wie man vergleicht: schneller, besser, am besten.">
@@ -45,22 +45,25 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261215t"></script>
-<script src="/js/ui-lang.js?v=20261215w"></script>
-<script src="/js/ui-more.js?v=20261215w"></script>
+<script src="/js/ui.js?v=20261215zi"></script>
+<script src="/js/ui-lang.js?v=20261215zi"></script>
+<script src="/js/ui-more.js?v=20261215zi"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/i18n.js?v=20261215w"></script>
+<script src="/js/struktur.js?v=20261215zd"></script>
+<script src="/js/i18n.js?v=20261215zj"></script>
+<script src="/js/beispiele.js?v=20261215c"></script>
 <style>
 .fv-v{color:var(--link);font-weight:600}
 .fv-g{margin:14px 0 2px;font-weight:600;color:var(--muted)}
+.vb-scroll~.fv-g{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
 	<main class="wrap wide sheet lv-a2">
-		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><span data-i18n="vg.h">Сравнение</span></p>
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Язык</a><span aria-hidden="true">/</span><span data-i18n="vg.h">Сравнение</span></p>
 		<div class="sheet-head">
 			<h1 id="vg.h" data-i18n="vg.h">Сравнение</h1>
 			<button type="button" class="mark-btn info-mark" aria-expanded="false" aria-controls="vg-info"><span aria-hidden="true">i</span></button>
@@ -84,41 +87,42 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 
 		<section class="sheet-screen">
 		<div class="card-head"><h2 id="vg.forms" data-i18n="vg.forms">Три ступени</h2></div>
+		<p class="hint" data-i18n="bsp.tap">Нажми на слово, откроются примеры.</p>
 		<p class="fv-g" data-i18n="vg.reg">Правильные</p>
 		<div class="vb-scroll">
-		<table class="vb-table de fit" dir="ltr">
+		<table class="vb-table de fit" dir="ltr" data-bsp>
 			<thead><tr><th scope="col" lang="de">Positiv</th><th scope="col" lang="de">Komparativ</th><th scope="col" lang="de">Superlativ</th></tr></thead>
 			<tbody>
-				<tr><td lang="de">schnell</td><td lang="de">schneller</td><td lang="de">am schnellsten</td></tr>
-				<tr><td lang="de">klein</td><td lang="de">kleiner</td><td lang="de">am kleinsten</td></tr>
-				<tr><td lang="de">billig</td><td lang="de">billiger</td><td lang="de">am billigsten</td></tr>
-				<tr><td lang="de">teuer</td><td lang="de">teurer</td><td lang="de">am teuersten</td></tr>
+				<tr><td lang="de">schnell</td><td lang="de">schnell<span class="pat">er</span></td><td lang="de">am schnell<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">klein</td><td lang="de">klein<span class="pat">er</span></td><td lang="de">am klein<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">billig</td><td lang="de">billig<span class="pat">er</span></td><td lang="de">am billig<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">teuer</td><td lang="de">teur<span class="pat">er</span></td><td lang="de">am teuer<span class="pat">sten</span></td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p class="fv-g" data-i18n="vg.uml">С умлаутом</p>
 		<div class="vb-scroll">
-		<table class="vb-table de fit" dir="ltr">
+		<table class="vb-table de fit" dir="ltr" data-bsp>
 			<thead><tr><th scope="col" lang="de">Positiv</th><th scope="col" lang="de">Komparativ</th><th scope="col" lang="de">Superlativ</th></tr></thead>
 			<tbody>
-				<tr><td lang="de">lang</td><td lang="de">länger</td><td lang="de">am längsten</td></tr>
-				<tr><td lang="de">alt</td><td lang="de">älter</td><td lang="de">am ältesten</td></tr>
-				<tr><td lang="de">jung</td><td lang="de">jünger</td><td lang="de">am jüngsten</td></tr>
-				<tr><td lang="de">warm</td><td lang="de">wärmer</td><td lang="de">am wärmsten</td></tr>
-				<tr><td lang="de">kurz</td><td lang="de">kürzer</td><td lang="de">am kürzesten</td></tr>
+				<tr><td lang="de">lang</td><td lang="de">l<span class="pat">ä</span>ng<span class="pat">er</span></td><td lang="de">am l<span class="pat">ä</span>ng<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">alt</td><td lang="de"><span class="pat">ä</span>lt<span class="pat">er</span></td><td lang="de">am <span class="pat">ä</span>lt<span class="pat">esten</span></td></tr>
+				<tr><td lang="de">jung</td><td lang="de">j<span class="pat">ü</span>ng<span class="pat">er</span></td><td lang="de">am j<span class="pat">ü</span>ng<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">warm</td><td lang="de">w<span class="pat">ä</span>rm<span class="pat">er</span></td><td lang="de">am w<span class="pat">ä</span>rm<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">kurz</td><td lang="de">k<span class="pat">ü</span>rz<span class="pat">er</span></td><td lang="de">am k<span class="pat">ü</span>rz<span class="pat">esten</span></td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p class="fv-g" data-i18n="vg.irr">Неправильные</p>
 		<div class="vb-scroll">
-		<table class="vb-table de fit" dir="ltr">
+		<table class="vb-table de fit" dir="ltr" data-bsp>
 			<thead><tr><th scope="col" lang="de">Positiv</th><th scope="col" lang="de">Komparativ</th><th scope="col" lang="de">Superlativ</th></tr></thead>
 			<tbody>
-				<tr><td lang="de">gut</td><td lang="de">besser</td><td lang="de">am besten</td></tr>
-				<tr><td lang="de">gern</td><td lang="de">lieber</td><td lang="de">am liebsten</td></tr>
-				<tr><td lang="de">viel</td><td lang="de">mehr</td><td lang="de">am meisten</td></tr>
-				<tr><td lang="de">hoch</td><td lang="de">höher</td><td lang="de">am höchsten</td></tr>
-				<tr><td lang="de">nah</td><td lang="de">näher</td><td lang="de">am nächsten</td></tr>
+				<tr><td lang="de">gut</td><td lang="de">bess<span class="pat">er</span></td><td lang="de">am be<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">gern</td><td lang="de">lieb<span class="pat">er</span></td><td lang="de">am lieb<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">viel</td><td lang="de">mehr</td><td lang="de">am mei<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">hoch</td><td lang="de">h<span class="pat">ö</span>h<span class="pat">er</span></td><td lang="de">am h<span class="pat">ö</span>ch<span class="pat">sten</span></td></tr>
+				<tr><td lang="de">nah</td><td lang="de">n<span class="pat">ä</span>h<span class="pat">er</span></td><td lang="de">am n<span class="pat">ä</span>ch<span class="pat">sten</span></td></tr>
 			</tbody>
 		</table>
 		</div>

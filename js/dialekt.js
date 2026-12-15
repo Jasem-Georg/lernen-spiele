@@ -23,13 +23,13 @@
       "Frankonya idari olarak Bavyera’ya bağlı olsa da Frankonca ve Bavyeraca iki ayrı lehçedir ve özellikle Frankonyalılar bu farka çok önem verir. Aşağıda günlük dilden sık kullanılan ifadeler var. Yazım, yaygın biçimlerden biridir: ses şehirden şehre biraz değişir."
     ),
     compare: t(
-      "Сравнение базовых фраз",
-      "Порівняння базових фраз",
-      "Grundlegende Sätze im Vergleich",
-      "مقارنة العبارات الأساسية",
-      "مقارنة الجمل الأساسية",
-      "بەراوردی دەستەواژە سەرەکییەکان",
-      "Temel cümlelerin karşılaştırması"
+      "Базовые фразы",
+      "Базові фрази",
+      "Grundlegende Sätze",
+      "العبارات الأساسية",
+      "الجمل الأساسية",
+      "دەستەواژە سەرەکییەکان",
+      "Temel cümleler"
     ),
     cols: {
       sit: t("Ситуация", "Ситуація", "Situation", "الموقف", "الموقف", "دۆخ", "Durum"),
@@ -73,15 +73,34 @@
       "باڤاری سەنگینترە و زۆرجار کۆتایی وشە کورت دەکاتەوە. زۆرێک لەم وشانە شانازیی ناوخۆیین: لە یەکەم بڕگەوە دەناسرێنەوە و لەگەڵ فرانکۆنی تێکەڵ نابن.",
       "Bavyeraca daha ezgilidir ve sonekleri sık sık kısaltır. Buradaki birçok kelime yerel bir gururdur: ilk heceden tanınır ve Frankonca ile karıştırılmaz."
     ),
+    kaHBa: t("Koa Ahnung", "Koa Ahnung", "Koa Ahnung", "Koa Ahnung", "Koa Ahnung", "Koa Ahnung", "Koa Ahnung"),
     kaH: t("Ka Ahnung", "Ka Ahnung", "Ka Ahnung", "Ka Ahnung", "Ka Ahnung", "Ka Ahnung", "Ka Ahnung"),
     kaLead: t(
-      "Ka Ahnung — классика в обоих регионах. В литературном немецком это keine Ahnung, «понятия не имею». Во Франконии чаще пишут Ka Ahnung, в беглой речи Ka Agnung или Ka Ahning: гласную «а» тянут мягко. Часто добавляют частицу fei: «I hob fei ka Ahnung!» — «Я, между прочим, понятия не имею». В Баварии пишут Koa Ahnung: «а» становится дифтонгом «оа», «h» почти не слышно, в речи это звучит как «коа анунг».",
-      "Ka Ahnung — класика в обох регіонах. У літературній німецькій це keine Ahnung, «гадки не маю». У Франконії частіше пишуть Ka Ahnung, у швидкій мові Ka Agnung або Ka Ahning: голосний «а» тягнуть м’яко. Часто додають частку fei: «I hob fei ka Ahnung!» — «Я, між іншим, гадки не маю». У Баварії пишуть Koa Ahnung: «а» стає дифтонгом «оа», «h» майже не чути, у мові це звучить як «коа анунґ».",
-      "Ka Ahnung ist in beiden Regionen klassisch. Hochdeutsch heißt es keine Ahnung. In Franken schreibt man meist Ka Ahnung, in flotter Rede Ka Agnung oder Ka Ahning: das a wird weich gedehnt. Oft kommt fei dazu: I hob fei ka Ahnung! In Bayern schreibt man Koa Ahnung: aus a wird der Diphthong oa, das h hört man kaum, gesprochen etwa koa anung.",
-      "Ka Ahnung كلاسيكية في المنطقتين. بالفصحى keine Ahnung، أي «لا فكرة لدي». في فرانكونيا تُكتب غالبًا Ka Ahnung، وفي الكلام السريع Ka Agnung أو Ka Ahning: يُمدّون حرف a برفق. وكثيرًا ما يضيفون fei: I hob fei ka Ahnung! أي «أنا بالمناسبة لا فكرة لدي». في بافاريا تُكتب Koa Ahnung: تصير a مقطعًا oa، والـ h تكاد لا تُسمع، فتُنطق تقريبًا koa anung.",
-      "Ka Ahnung كلاسيك بالمنطقتين. بالفصحى keine Ahnung، يعني «ما عندي فكرة». بفرانكونيا غالبًا بينكتب Ka Ahnung، وبالحكي السريع Ka Agnung أو Ka Ahning: بيمطّوا الـ a بنعومة. وكتير بيضيفوا fei: I hob fei ka Ahnung! يعني «أنا بالمناسبة ما عندي فكرة». ببافاريا بينكتب Koa Ahnung: الـ a بتصير oa، والـ h تقريبًا ما بينسمع، وبالنطق متل koa anung.",
-      "Ka Ahnung لە هەردوو ناوچەدا کلاسیکە. بە ئەڵمانی ستاندارد keine Ahnungە، واتە «هیچم لەبارەوە نییە». لە فرانکۆنیا زۆرتر Ka Ahnung دەنووسرێت، لە قسەی خێرادا Ka Agnung یان Ka Ahning: دەنگی a بە نەرمی درێژ دەکرێتەوە. زۆرجار feiیشی پێوە دەنرێت: I hob fei ka Ahnung! واتە «من بەڕاستی هیچم لەبارەوە نییە». لە باڤاریا Koa Ahnung دەنووسرێت: a دەبێتە oa، و h بەزۆری نابیسترێت، لە قسەدا وەک koa anung دەردەچێت.",
-      "Ka Ahnung iki bölgede de klasiktir. Standart Almancada keine Ahnung, yani «hiçbir fikrim yok». Frankonya’da çoğunlukla Ka Ahnung yazılır, hızlı konuşmada Ka Agnung ya da Ka Ahning denir: a yumuşakça uzatılır. Sık sık fei eklenir: «I hob fei ka Ahnung!», yani «Bu arada hiçbir fikrim yok». Bavyera’da Koa Ahnung yazılır: a, oa ikili ünlüsüne döner, h neredeyse duyulmaz, söylenişi yaklaşık koa anung’dur."
+      "Ka Ahnung — классика в обоих регионах. В литературном немецком это keine Ahnung, «понятия не имею».",
+      "Ka Ahnung — класика в обох регіонах. У літературній німецькій це keine Ahnung, «гадки не маю».",
+      "Ka Ahnung ist in beiden Regionen klassisch. Hochdeutsch heißt es keine Ahnung.",
+      "Ka Ahnung كلاسيكية في المنطقتين. بالفصحى keine Ahnung، أي «لا فكرة لدي».",
+      "Ka Ahnung كلاسيك بالمنطقتين. بالفصحى keine Ahnung، يعني «ما عندي فكرة».",
+      "Ka Ahnung لە هەردوو ناوچەدا کلاسیکە. بە ئەڵمانی ستاندارد keine Ahnungە، واتە «هیچم لەبارەوە نییە».",
+      "Ka Ahnung iki bölgede de klasiktir. Standart Almancada keine Ahnung, yani «hiçbir fikrim yok»."
+    ),
+    kaFr: t(
+      "Во Франконии чаще пишут Ka Ahnung, в беглой речи Ka Agnung или Ka Ahning: гласную «а» тянут мягко. Часто добавляют частицу fei: «I hob fei ka Ahnung!» — «Я, между прочим, понятия не имею».",
+      "У Франконії частіше пишуть Ka Ahnung, у швидкій мові Ka Agnung або Ka Ahning: голосний «а» тягнуть м’яко. Часто додають частку fei: «I hob fei ka Ahnung!» — «Я, між іншим, гадки не маю».",
+      "In Franken schreibt man meist Ka Ahnung, in flotter Rede Ka Agnung oder Ka Ahning: das a wird weich gedehnt. Oft kommt fei dazu: I hob fei ka Ahnung!",
+      "في فرانكونيا تُكتب غالبًا Ka Ahnung، وفي الكلام السريع Ka Agnung أو Ka Ahning: يُمدّون حرف a برفق. وكثيرًا ما يضيفون fei: I hob fei ka Ahnung! أي «أنا بالمناسبة لا فكرة لدي».",
+      "بفرانكونيا غالبًا بينكتب Ka Ahnung، وبالحكي السريع Ka Agnung أو Ka Ahning: بيمطّوا الـ a بنعومة. وكتير بيضيفوا fei: I hob fei ka Ahnung! يعني «أنا بالمناسبة ما عندي فكرة».",
+      "لە فرانکۆنیا زۆرتر Ka Ahnung دەنووسرێت، لە قسەی خێرادا Ka Agnung یان Ka Ahning: دەنگی a بە نەرمی درێژ دەکرێتەوە. زۆرجار feiیشی پێوە دەنرێت: I hob fei ka Ahnung! واتە «من بەڕاستی هیچم لەبارەوە نییە».",
+      "Frankonya’da çoğunlukla Ka Ahnung yazılır, hızlı konuşmada Ka Agnung ya da Ka Ahning denir: a yumuşakça uzatılır. Sık sık fei eklenir: «I hob fei ka Ahnung!», yani «Bu arada hiçbir fikrim yok»."
+    ),
+    kaBa: t(
+      "В Баварии пишут Koa Ahnung: «а» становится дифтонгом «оа», «h» почти не слышно, в речи это звучит как «коа анунг».",
+      "У Баварії пишуть Koa Ahnung: «а» стає дифтонгом «оа», «h» майже не чути, у мові це звучить як «коа анунґ».",
+      "In Bayern schreibt man Koa Ahnung: aus a wird der Diphthong oa, das h hört man kaum, gesprochen etwa koa anung.",
+      "في بافاريا تُكتب Koa Ahnung: تصير a مقطعًا oa، والـ h تكاد لا تُسمع، فتُنطق تقريبًا koa anung.",
+      "ببافاريا بينكتب Koa Ahnung: الـ a بتصير oa، والـ h تقريبًا ما بينسمع، وبالنطق متل koa anung.",
+      "لە باڤاریا Koa Ahnung دەنووسرێت: a دەبێتە oa، و h بەزۆری نابیسترێت، لە قسەدا وەک koa anung دەردەچێت.",
+      "Bavyera’da Koa Ahnung yazılır: a, oa ikili ünlüsüne döner, h neredeyse duyulmaz, söylenişi yaklaşık koa anung’dur."
     ),
     knowH: t(
       "Как ещё сказать «не знаю»",
@@ -102,12 +121,12 @@
 
   D.rows = [
     { id: "dk01", sit: t("Приветствие", "Привітання", "Gruß", "تحية", "تحية", "سڵاو", "Selamlaşma"), fr: "Allmächd! / Grüß Gott / Servus", ba: "Servus / Griaß di / Griaß God", hd: "Hallo / Guten Tag", ru: "Привет / Здравствуйте", uk: "Привіт / Добрий день", ar: "مرحبًا", sy: "مرحبا", ku: "سڵاو", tr: "Merhaba / İyi günler" },
-    { id: "dk02", sit: t("Прощание", "Прощання", "Abschied", "وداع", "توديع", "ماڵاوایی", "Vedalaşma"), fr: "Ade!", ba: "Pfiat di! / Pfiat Eahna!", hd: "Tschüss. Pfiat di zur du-Form, Pfiat Eahna zur Sie-Form.", ru: "Пока / До свидания. Pfiat di — на «ты», Pfiat Eahna — на «вы».", uk: "Бувай / До побачення. Pfiat di — на «ти», Pfiat Eahna — на «ви».", ar: "إلى اللقاء. Pfiat di للمفرد المخاطب، وPfiat Eahna للاحترام.", sy: "باي. Pfiat di للمفرد، وPfiat Eahna للاحترام.", ku: "خواحافیز. Pfiat di بۆ «تۆ»، Pfiat Eahna بۆ ڕێز.", tr: "Hoşça kal / Hoşça kalın. Pfiat di «sen», Pfiat Eahna «siz» içindir." },
+    { id: "dk02", frM: t("Пока / До свидания.", "Бувай / До побачення.", "Tschüss. / Auf Wiedersehen.", "إلى اللقاء.", "باي.", "خواحافیز.", "Hoşça kal / Hoşça kalın."), sit: t("Прощание", "Прощання", "Abschied", "وداع", "توديع", "ماڵاوایی", "Vedalaşma"), fr: "Ade!", ba: "Pfiat di! / Pfiat Eahna!", hd: "Tschüss. Pfiat di zur du-Form, Pfiat Eahna zur Sie-Form.", ru: "Пока / До свидания. Pfiat di — на «ты», Pfiat Eahna — на «вы».", uk: "Бувай / До побачення. Pfiat di — на «ти», Pfiat Eahna — на «ви».", ar: "إلى اللقاء. Pfiat di للمفرد المخاطب، وPfiat Eahna للاحترام.", sy: "باي. Pfiat di للمفرد، وPfiat Eahna للاحترام.", ku: "خواحافیز. Pfiat di بۆ «تۆ»، Pfiat Eahna بۆ ڕێز.", tr: "Hoşça kal / Hoşça kalın. Pfiat di «sen», Pfiat Eahna «siz» içindir." },
     { id: "dk03", sit: t("Высшая похвала", "Найвища похвала", "Höchstes Lob", "أعلى مدح", "أقوى مديح", "بەرزترین ستایش", "En büyük övgü"), fr: "Bassd scho.", ba: "Basst scho.", hd: "Wörtlich „es passt schon“, gemeint ist: ausgezeichnet.", ru: "«Нормально» — на деле «отлично, лучше не бывает».", uk: "«Нормально» — насправді «чудово, краще не буває».", ar: "حرفيًا «مناسب»، والمقصود «ممتاز، لا أفضل من ذلك».", sy: "حرفيًا «ماشي الحال»، والمقصود «ممتاز، أحسن من هيك ما في».", ku: "بە پیتی «باشە»، مەبەست «نایابە، لەمە باشتر نییە».", tr: "«Fena değil»; aslında «harika, daha iyisi olmaz» demektir." },
     { id: "dk04", sit: t("Удивление", "Здивування", "Überraschung", "دهشة", "استغراب", "سەرسوڕمان", "Şaşırma"), fr: "Allmächd (na)!", ba: "Sakra! / Mei! / Zefix!", hd: "Mein Gott! / Donnerwetter! / Verflixt!", ru: "Боже мой! / Вот это да! / Чёрт побери!", uk: "Боже мій! / Оце так! / От халепа!", ar: "يا إلهي! / يا للعجب! / تباً!", sy: "يا إلهي! / شو هاد! / لعنة!", ku: "ئەی خودایە! / ئەمە چییە! / نەفرەت!", tr: "Aman Tanrım! / Vay canına! / Lanet olsun!" },
     { id: "dk05", sit: t("Всё равно", "Все одно", "Gleichgültig", "لا يهم", "ما بيفرق", "گرنگ نییە", "Fark etmez"), fr: "Des is mer worschd.", ba: "Des is ma wurscht.", hd: "Das ist mir wurst. Gemeint: das ist mir egal.", ru: "Мне всё равно. Буквально «мне колбаса».", uk: "Мені все одно. Буквально «мені ковбаса».", ar: "لا يهمني. حرفيًا «هذا سجق بالنسبة لي».", sy: "ما بيفرق معي. حرفيًا «هاد سجق إلي».", ku: "گرنگ نییە بۆم. بە پیتی «ئەمە گۆشتە بۆ من».", tr: "Bana fark etmez. Kelimesi kelimesine «bana sosis»." },
     { id: "dk06", sit: t("Немного", "Трохи", "Ein bisschen", "قليل", "شوي", "کەمێک", "Biraz"), fr: "a weng", ba: "a bisserl", hd: "ein wenig / ein bisschen", ru: "немного, чуть-чуть", uk: "трохи, трішки", ar: "قليلًا", sy: "شوي", ku: "کەمێک", tr: "biraz, azıcık" },
-    { id: "dk07", sit: t("Мера пива", "Міра пива", "Biermenge", "مقدار البيرة", "مقدار البيرة", "پێوانەی بیرە", "Bira ölçüsü"), fr: "a Seidla", ba: "a Maß / a Hoibe", hd: "Seidla: ein halber Liter. Maß: ein Liter. Hoibe: ein halber Liter.", ru: "Seidla — пол-литра. Maß — литр, Hoibe — пол-литра.", uk: "Seidla — пів літра. Maß — літр, Hoibe — пів літра.", ar: "Seidla نصف لتر. Maß لتر، وHoibe نصف لتر.", sy: "Seidla نص لتر. Maß لتر، وHoibe نص لتر.", ku: "Seidla نیو لیترە. Maß لیترێکە، Hoibe نیو لیترە.", tr: "Seidla yarım litre. Maß bir litre, Hoibe yarım litre." },
+    { id: "dk07", frM: t("Seidla — пол-литра.", "Seidla — пів літра.", "Seidla: ein halber Liter.", "Seidla نصف لتر.", "Seidla نص لتر.", "Seidla نیو لیترە.", "Seidla yarım litre."), baM: t("Maß — литр, Hoibe — пол-литра.", "Maß — літр, Hoibe — пів літра.", "Maß: ein Liter. Hoibe: ein halber Liter.", "Maß لتر، وHoibe نصف لتر.", "Maß لتر، وHoibe نص لتر.", "Maß لیترێکە، Hoibe نیو لیترە.", "Maß bir litre, Hoibe yarım litre."), sit: t("Мера пива", "Міра пива", "Biermenge", "مقدار البيرة", "مقدار البيرة", "پێوانەی بیرە", "Bira ölçüsü"), fr: "a Seidla", ba: "a Maß / a Hoibe", hd: "Seidla: ein halber Liter. Maß: ein Liter. Hoibe: ein halber Liter.", ru: "Seidla — пол-литра. Maß — литр, Hoibe — пол-литра.", uk: "Seidla — пів літра. Maß — літр, Hoibe — пів літра.", ar: "Seidla نصف لتر. Maß لتر، وHoibe نصف لتر.", sy: "Seidla نص لتر. Maß لتر، وHoibe نص لتر.", ku: "Seidla نیو لیترە. Maß لیترێکە، Hoibe نیو لیترە.", tr: "Seidla yarım litre. Maß bir litre, Hoibe yarım litre." },
     { id: "dk08", sit: t("Папа", "Тато", "Vater", "أب", "بابا", "باوک", "Baba"), fr: "der Babba", ba: "da Vadda", hd: "der Papa / der Vater", ru: "папа", uk: "тато", ar: "أبي", sy: "بابا", ku: "باوک", tr: "baba" },
     { id: "dk09", sit: t("Девушка", "Дівчина", "Mädchen", "فتاة", "بنت", "کچ", "Kız"), fr: "a Mädla", ba: "a Madl", hd: "ein Mädchen", ru: "девушка", uk: "дівчина", ar: "فتاة", sy: "بنت", ku: "کچ", tr: "kız" },
     { id: "dk10", sit: t("Парень", "Хлопець", "Junge", "فتى", "شب", "کوڕ", "Erkek çocuk"), fr: "a Bou", ba: "a Bua", hd: "ein Junge", ru: "парень, мальчик", uk: "хлопець", ar: "فتى", sy: "شب", ku: "کوڕ", tr: "oğlan, erkek çocuk" },

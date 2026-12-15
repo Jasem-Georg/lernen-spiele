@@ -140,6 +140,8 @@
       var de = String(row.de || "");
       abbr.forEach(function (a) { de = de.split(a.mark).join(a.mark + " " + a.de); });
       var lines = [line(de, "title", "de")];
+      var many = row.pl && line(row.pl, "body", "de");
+      if (many) lines.push(many);
       LANGS.forEach(function (code) {
         if (code === "de" || !row[code]) return;
         var text = String(row[code]);
@@ -458,6 +460,21 @@
     return best;
   }
 
+  // Близость к запросу: 1 — само слово, 2 — почти, 3 — часть слова, 4 — похоже с опечаткой.
+  function gradeLine(token, item, fit, need) {
+    var best = 5;
+    var list = words(item.text);
+    var only = list.every(function (word) { return need.indexOf(word) >= 0 || SKIP[word]; });
+    var head = item.role === "title" || item.role === "section";
+    list.forEach(function (word) {
+      var n = scoreWord(token, word, "body", fit) % 1000;
+      if (!n) return;
+      var g = n >= 80 ? (head || only ? 1 : 2) : n >= 50 ? (head ? 2 : 3) : n >= 40 ? 3 : 4;
+      if (g < best) best = g;
+    });
+    return best;
+  }
+
   function clip(text, tokens) {
     if (!text) return "";
     if (text.length <= 180) return text;
@@ -508,11 +525,11 @@
   function buildDialekt() {
     var book = root.DIALEKT;
     if (!book) return;
-    function put(row, title) {
+    function put(row, page) {
       if (!row || !row.id) return;
       var lines = [];
-      ["fr", "ba", "de", "ex", "hd"].forEach(function (key) {
-        var item = line(row[key], key === "de" || key === "fr" ? "title" : "body", "de");
+      ["de", "ex", "hd"].forEach(function (key) {
+        var item = line(row[key], key === "de" ? "title" : "body", "de");
         if (item) lines.push(item);
       });
       if (row.sit) LANGS.forEach(function (code) {
@@ -529,16 +546,25 @@
         href: "/lernen/integration/lexikon/index.html#" + row.id,
         kind: "dialekt",
         titleKey: "",
-        titleText: title,
-        page: "dk.h",
+        titleText: row.de,
+        page: page,
         lines: lines,
         field: ""
       });
     }
-    (book.rows || []).forEach(function (row) { put(row, row.fr); });
-    (book.fr || []).forEach(function (row) { put(row, row.de); });
-    (book.ba || []).forEach(function (row) { put(row, row.de); });
-    (book.know || []).forEach(function (row) { put(row, row.fr); });
+    // Строка общей таблицы — две карточки: у каждого диалекта своя.
+    function pair(row) {
+      [["fr", ""], ["ba", "-ba"]].forEach(function (side) {
+        var own = row[side[0] + "M"] || row;
+        var copy = { id: row.id + side[1], de: row[side[0]], sit: row.sit, hd: own.hd || own.de };
+        LANGS.forEach(function (code) { if (code !== "de") copy[code] = own[code]; });
+        put(copy, "dk." + side[0]);
+      });
+    }
+    (book.rows || []).forEach(pair);
+    (book.fr || []).forEach(function (row) { put(row, "dk.fr"); });
+    (book.ba || []).forEach(function (row) { put(row, "dk.ba"); });
+    (book.know || []).forEach(pair);
   }
 
   function search(raw) {
@@ -563,12 +589,15 @@
       var bestLine = null;
       var bestN = 0;
       var ok = true;
+      var grade = 1;
       need.forEach(function (token) {
         var local = 0;
+        var near = 5;
         var localLine = null;
         card.lines.forEach(function (item) {
           if (!lineOn(item, opt)) return;
           hits += mentionsOf(token, item, opt.fit);
+          near = Math.min(near, gradeLine(token, item, opt.fit, need));
           var n = scoreLine(token, item, opt.fit);
           if (n > local) {
             local = n;
@@ -577,13 +606,14 @@
         });
         if (!local) ok = false;
         sum += local;
+        if (near > grade) grade = near;
         if (local > bestN && localLine) {
           bestN = local;
           bestLine = localLine;
         }
       });
       if (!ok || !sum) return;
-      direct.push({ card: card, score: sum, line: bestLine, hits: hits });
+      direct.push({ card: card, score: sum, line: bestLine, hits: hits, grade: Math.min(grade, 4) });
     });
     direct = direct.filter(function (hit) {
       if (hit.card.kind !== "verb" || !hit.line || hit.line.role !== "title") return true;
@@ -593,6 +623,7 @@
     });
     direct.sort(function (a, b) {
       if (opt.order === "mentions" && b.hits !== a.hits) return b.hits - a.hits;
+      if (opt.order !== "mentions" && a.grade !== b.grade) return a.grade - b.grade;
       if (b.score !== a.score) return b.score - a.score;
       var la = a.line ? words(a.line.text).length : 99;
       var lb = b.line ? words(b.line.text).length : 99;
@@ -602,7 +633,7 @@
     var out = [];
     direct.slice(0, 20).forEach(function (hit) {
       shown[hit.card.id] = 1;
-      out.push(packHit(hit.card, hit.line, hit.score, "", need));
+      out.push(packHit(hit.card, hit.line, hit.score, "", need, hit.grade));
     });
     if (direct.length) {
       var near = [];
@@ -628,13 +659,13 @@
         card.lines.some(function (item) {
           if (item.role !== "title" && (item.lang === lang() || item.lang === "de")) { body = item; return item.lang === lang(); }
         });
-        out.push(packHit(card, body, 16, "graph", need));
+        out.push(packHit(card, body, 16, "graph", need, 4));
       });
     }
     return out;
   }
 
-  function packHit(card, lineItem, score, via, tokens) {
+  function packHit(card, lineItem, score, via, tokens, grade) {
     var title = titleOf(card);
     var snippet = "";
     if (lineItem && fold(lineItem.text) !== fold(title)) snippet = clip(lineItem.text, tokens);
@@ -659,7 +690,8 @@
       snippet: snippet,
       page: pageOf(card),
       via: via,
-      score: score
+      score: score,
+      grade: grade
     };
   }
 

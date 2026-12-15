@@ -16,10 +16,10 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261215a">
 	<title data-i18n="lx.h">Активная лексика</title>
 	<meta property="og:title" content="Aktiver Wortschatz">
-	<meta property="og:description" content="Wörter für die Arbeit. Die Suche geht über Deutsch und die Übersetzung, auch mit Tippfehler.">
+	<meta property="og:description" content="Wörter von A1 bis B1. Die Suche geht über Deutsch und die Übersetzung, auch mit Tippfehler.">
 	<meta property="og:locale" content="de_DE">
 	<style>
 		.lx-abc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
@@ -54,16 +54,21 @@
 			border-left: 1px solid rgba(183, 174, 163, 0.35);
 		}
 		.lx-meta { margin-top: 6px; }
+		.lx-lv { margin: 22px 0 8px; font-size: 1.15rem; }
+		.lx-lv small { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+		.ex .lx-ex { margin-top: 6px; font-weight: 400; }
+		.ex .lx-ext { display: block; margin-top: 6px; }
+		.ex .lx-pl { color: var(--muted); font-weight: 400; font-size: 0.92rem; }
 		.lx-exp { color: var(--muted); font-style: italic; font-weight: 400; }
 		@media (max-width: 640px) {
 			.ex { grid-template-columns: 1fr; }
 			.ex .gloss { padding-left: 0; padding-top: 8px; border-left: 0; border-top: 1px solid rgba(183, 174, 163, 0.35); }
 		}
 		html[lang="de"] .ex { grid-template-columns: 1fr; }
-		#dk h2 { margin: 16px 0 8px; font-size: 1.15rem; }
-		#dk .dk-note { margin: 0 0 8px; color: var(--muted); }
-		#dk .vb-table { width: 100%; }
-		#dk .exs { margin-bottom: 8px; }
+		.dk h2 { margin: 16px 0 8px; font-size: 1.15rem; }
+		.dk .dk-note { margin: 0 0 8px; color: var(--muted); }
+		.dk .vb-table { width: 100%; }
+		.dk .exs { margin-bottom: 8px; }
 	</style>
 <script>
 (function(){
@@ -89,22 +94,34 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261215t"></script>
-<script src="/js/ui-lang.js?v=20261215w"></script>
-<script src="/js/ui-more.js?v=20261215w"></script>
+<script src="/js/ui.js?v=20261215zi"></script>
+<script src="/js/ui-lang.js?v=20261215zi"></script>
+<script src="/js/ui-more.js?v=20261215zi"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
-<script src="/js/lex.js?v=20261215t"></script>
-<script src="/js/dialekt.js?v=20261215t"></script>
+<script src="/js/lex.js?v=20261215zj"></script>
+<script src="/js/dialekt.js?v=20261215zd"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/i18n.js?v=20261215w"></script>
+<script src="/js/struktur.js?v=20261215zd"></script>
+<script src="/js/i18n.js?v=20261215zj"></script>
 </head>
 <body>
 	<main class="wrap sheet lv-b1">
 		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><span data-i18n="crumb.lex">Активная лексика</span></p>
 		<h1 id="lx.h" data-i18n="lx.h">Активная лексика</h1>
 		<p class="lead" data-i18n="lx.lead">Слова, которые берём в работу. Поиск идёт по немецкому и по переводу, можно с опечаткой.</p>
-		<div class="lx-abc" id="abc"></div>
 		<p class="vb-query"><input class="vb-find" id="q" type="search" autocomplete="off"></p>
+		<details class="vb-fold" id="abbr-fold">
+			<summary data-i18n="lx.abbr">Сокращения</summary>
+			<div id="abbr"></div>
+		</details>
+		<details class="vb-fold dk" id="dk-fr">
+			<summary data-i18n="dk.fr">Франконский</summary>
+			<div id="dk-fr-body"></div>
+		</details>
+		<details class="vb-fold dk" id="dk-ba">
+			<summary data-i18n="dk.ba">Баварский</summary>
+			<div id="dk-ba-body"></div>
+		</details>
 		<details class="vb-fold" id="fold">
 			<summary data-i18n="lx.filters">Фильтры</summary>
 			<div class="vb-line" id="levels">
@@ -116,18 +133,12 @@
 				<label><input type="checkbox" data-lv="C1" checked> C1</label>
 				<label><input type="checkbox" data-lv="" checked> <span data-i18n="lx.lv.none">без уровня</span></label>
 			</div>
+			<p class="hint" data-i18n="lx.src">Уровень у тем курса взят из списков слов Goethe-Zertifikat A1, A2 и B1. Если слова в них нет, оно стоит без уровня.</p>
 			<div class="vb-line" id="lessons"><b data-i18n="lx.lesson">Раздел</b></div>
 			<div class="vb-line" id="fields"><b data-i18n="lx.field">Тема</b></div>
 			<div class="vb-line" id="books"><b data-i18n="lx.book">Книга</b></div>
 		</details>
-		<details class="vb-fold" id="abbr-fold">
-			<summary data-i18n="lx.abbr">Сокращения</summary>
-			<div id="abbr"></div>
-		</details>
-		<details class="vb-fold" id="dk">
-			<summary data-i18n="dk.h">Франконский и баварский</summary>
-			<div id="dk-body"></div>
-		</details>
+		<div class="lx-abc" id="abc"></div>
 		<p class="vb-meta" id="count"></p>
 		<div class="exs" id="list"></div>
 	</main>
@@ -204,7 +215,7 @@
     list.forEach(function (a) {
       if (String(row.de).indexOf(a.mark) >= 0) extra.push(a.de, a.ru, a.uk, a.ar, a.sy, a.ku, a.tr);
     });
-    var bag = [withAbbr(row.de), row.ru, row.uk, row.ar, row.sy, row.ku, row.tr].concat(extra).join(" ");
+    var bag = [withAbbr(row.de), row.pl, row.ru, row.uk, row.ar, row.sy, row.ku, row.tr].concat(extra).join(" ");
     if (fold(bag).indexOf(query) >= 0) return true;
     if (query.length <= 2) return false;
     return near(query, withAbbr(row.de)) || near(query, row.ru) || near(query, row.uk) || near(query, row.ar) || near(query, row.sy) || near(query, row.ku) || near(query, row.tr);
@@ -249,14 +260,46 @@
     var lang = document.documentElement.lang;
     var rtl = lang === "ar" || lang === "sy" || lang === "ku";
     document.getElementById("count").textContent = tr("lx.n", { n: shown.length });
+    // Слова идут по уровням, внутри уровня в порядке списка.
+    var LV = ["A1", "A2", "B1", "B2", "C1", ""];
+    var sum = {};
+    shown.forEach(function (row) { sum[row.lv || ""] = (sum[row.lv || ""] || 0) + 1; });
+    shown = LV.reduce(function (all, lv) {
+      return all.concat(shown.filter(function (row) { return (row.lv || "") === lv; }));
+    }, []);
+    var last = null;
     document.getElementById("list").innerHTML = shown.length ? shown.map(function (row) {
+      var top = "";
+      if ((row.lv || "") !== last) {
+        last = row.lv || "";
+        top = "<h2 class=\"lx-lv\">" + esc(last || tr("lx.lv.none")) + " <small>" + sum[last] + "</small></h2>";
+      }
+      var many = row.pl ? "<p class=\"lx-pl\"><span>" + esc(tr("lx.pl")) + "</span> <span lang=\"de\" dir=\"ltr\">" + esc(row.pl) + "</span></p>" : "";
       var gloss = "";
+      // ex: предложение и шесть переводов в том же порядке, что и в js/beispiele.js.
+      var ex = row.ex ? "<p class=\"lx-ex\" lang=\"de\" dir=\"ltr\">" + esc(row.ex[0]) + "</p>" : "";
       if (lang !== "de") {
-        gloss = "<p class=\"gloss\" lang=\"" + lang + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">" + esc(row[lang] || row.ru || "") + "</p>";
+        var say = row.ex ? "<span class=\"lx-ext\">" + esc(row.ex[["de", "ru", "uk", "ar", "sy", "ku", "tr"].indexOf(lang)] || row.ex[1]) + "</span>" : "";
+        gloss = "<p class=\"gloss\" lang=\"" + lang + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">" + esc(row[lang] || row.ru || "") + say + "</p>";
       }
       var meta = [row.lv, row.lesson, tr("lx.f." + row.field)].filter(function (x) { return x != null && x !== ""; }).join(" · ");
-      return "<article class=\"ex\" id=\"" + row.id + "\"><div><p class=\"de\" lang=\"de\">" + deHtml(row.de) + "</p><p class=\"vb-meta lx-meta\">" + esc(meta) + "</p></div>" + gloss + "</article>";
+      return top + "<article class=\"ex\" id=\"" + row.id + "\"><div><p class=\"de\" lang=\"de\">" + deHtml(row.de) + "</p>" + many + ex + "<p class=\"vb-meta lx-meta\">" + esc(meta) + "</p></div>" + gloss + "</article>";
     }).join("") : "<p>" + esc(tr("lx.empty")) + "</p>";
+  }
+  // «Все» в начале строки фильтра: снимает и ставит все отметки строки сразу.
+  function allBox(id) {
+    var line = document.getElementById(id);
+    var lab = document.createElement("label");
+    lab.innerHTML = "<input type=\"checkbox\" checked> <span>" + esc(tr("lx.letters")) + "</span>";
+    var all = lab.firstChild;
+    line.querySelector("b").insertAdjacentElement("afterend", lab);
+    line.addEventListener("change", function (e) {
+      var rest = Array.from(line.querySelectorAll("input")).filter(function (el) { return el !== all; });
+      if (e.target === all) rest.forEach(function (el) { el.checked = all.checked; });
+      var on = rest.filter(function (el) { return el.checked; }).length;
+      all.checked = on === rest.length;
+      all.indeterminate = on > 0 && on < rest.length;
+    });
   }
   function boxes(id, items, attr, label) {
     var line = document.getElementById(id);
@@ -281,6 +324,9 @@
       if (books.indexOf(row.book) < 0) books.push(row.book);
     });
     lessons.sort(function (a, b) { return a - b; });
+    // Раньше остальных слушателей строки: они уже считают новые отметки.
+    allBox("levels");
+    allBox("fields");
     boxes("lessons", lessons.map(function (n) { return { value: String(n) }; }), "data-lesson", function (item) { return item.value; });
     boxes("fields", fields.map(function (f) { return { value: f }; }), "data-field", function (item) { return tr("lx.f." + item.value); });
     boxes("books", books.map(function (b) { return { value: b }; }), "data-book", function (item) {
@@ -309,7 +355,8 @@
       try { localStorage.setItem("jasem-lex-abbr", abbrFold.open ? "1" : "0"); } catch (err) {}
     });
     drawAbbr();
-    drawDialekt();
+    drawDialekt("fr");
+    drawDialekt("ba");
     draw();
     if (window.markFound) markFound();
   }
@@ -318,30 +365,25 @@
     var lang = document.documentElement.lang || "ru";
     return bag[lang] || bag.ru || "";
   }
-  function meanOf(row) {
+  function meanOf(row, side) {
     var lang = document.documentElement.lang || "ru";
+    if (side && row[side + "M"]) return tx(row[side + "M"]);
     if (lang === "de") return row.hd || "";
     return row[lang] || row.ru || "";
   }
-  function drawDialekt() {
+  function drawDialekt(side) {
     var book = window.DIALEKT;
-    var body = document.getElementById("dk-body");
-    var fold = document.getElementById("dk");
-    if (!book || !body || !fold) return;
+    var fold = document.getElementById("dk-" + side);
+    if (!book || !fold) return;
+    var fr = side === "fr";
     var lang = document.documentElement.lang || "ru";
     var rtl = lang === "ar" || lang === "sy" || lang === "ku";
     var cols = book.cols;
-    function grid(rows) {
-      var html = "<div class=\"vb-scroll\"><table class=\"vb-table sized\"><thead><tr><th>" + esc(tx(cols.sit)) + "</th><th>" + esc(tx(cols.fr)) + "</th><th>" + esc(tx(cols.ba)) + "</th><th>" + esc(tx(cols.mean)) + "</th></tr></thead><tbody>";
+    // Строки общие для двух диалектов: у баварского блока свои id.
+    function grid(rows, sit) {
+      var html = "<div class=\"vb-scroll\"><table class=\"vb-table sized\"><thead><tr>" + (sit ? "<th>" + esc(tx(cols.sit)) + "</th>" : "") + "<th>" + esc(tx(cols[side])) + "</th><th>" + esc(tx(cols.mean)) + "</th></tr></thead><tbody>";
       rows.forEach(function (row) {
-        html += "<tr id=\"" + esc(row.id) + "\"><th scope=\"row\">" + esc(tx(row.sit)) + "</th><td lang=\"de\">" + esc(row.fr) + "</td><td lang=\"de\">" + esc(row.ba) + "</td><td>" + esc(meanOf(row)) + "</td></tr>";
-      });
-      return html + "</tbody></table></div>";
-    }
-    function know(rows) {
-      var html = "<div class=\"vb-scroll\"><table class=\"vb-table sized\"><thead><tr><th>" + esc(tx(cols.fr)) + "</th><th>" + esc(tx(cols.ba)) + "</th><th>" + esc(tx(cols.mean)) + "</th></tr></thead><tbody>";
-      rows.forEach(function (row) {
-        html += "<tr id=\"" + esc(row.id) + "\"><td lang=\"de\">" + esc(row.fr) + "</td><td lang=\"de\">" + esc(row.ba) + "</td><td>" + esc(meanOf(row)) + "</td></tr>";
+        html += "<tr id=\"" + esc(row.id + (fr ? "" : "-ba")) + "\">" + (sit ? "<th scope=\"row\">" + esc(tx(row.sit)) + "</th>" : "") + "<td lang=\"de\">" + esc(row[side]) + "</td><td>" + esc(meanOf(row, side)) + "</td></tr>";
       });
       return html + "</tbody></table></div>";
     }
@@ -352,17 +394,26 @@
         return "<article class=\"ex\" id=\"" + esc(row.id) + "\"><div><p class=\"de\" lang=\"de\">" + esc(row.de) + "</p>" + ex + "</div>" + gloss + "</article>";
       }).join("") + "</div>";
     }
-    body.innerHTML = "<p class=\"dk-note\">" + esc(tx(book.lead)) + "</p><h2>" + esc(tx(book.compare)) + "</h2>" + grid(book.rows) + "<h2>" + esc(tx(book.frH)) + "</h2><p class=\"dk-note\">" + esc(tx(book.frLead)) + "</p>" + cards(book.fr) + "<h2>" + esc(tx(book.baH)) + "</h2><p class=\"dk-note\">" + esc(tx(book.baLead)) + "</p>" + cards(book.ba) + "<h2>" + esc(tx(book.kaH)) + "</h2><p class=\"dk-note\">" + esc(tx(book.kaLead)) + "</p><h2>" + esc(tx(book.knowH)) + "</h2>" + know(book.know);
+    function head(bag) { return "<h2>" + esc(tx(bag)) + "</h2>"; }
+    function note(text) { return "<p class=\"dk-note\">" + esc(text) + "</p>"; }
+    document.getElementById("dk-" + side + "-body").innerHTML = note(tx(book.lead)) +
+      head(book.compare) + grid(book.rows, true) +
+      head(fr ? book.frH : book.baH) + note(tx(fr ? book.frLead : book.baLead)) + cards(fr ? book.fr : book.ba) +
+      head(fr ? book.kaH : book.kaHBa) + note(tx(book.kaLead) + " " + tx(fr ? book.kaFr : book.kaBa)) +
+      head(book.knowH) + grid(book.know, false);
+    var key = "jasem-lex-dk-" + side;
     var saved = null;
-    try { saved = localStorage.getItem("jasem-lex-dk"); } catch (err) {}
+    try { saved = localStorage.getItem(key); } catch (err) {}
     fold.open = saved === "1";
     var hash = "";
     try { hash = decodeURIComponent(location.hash.slice(1)); } catch (err) { hash = location.hash.slice(1); }
     var target = hash && document.getElementById(hash);
-    if (hash === "dk" || (target && fold.contains(target))) fold.open = true;
+    if (target && fold.contains(target)) fold.open = true;
+    // Старая ссылка на общий блок.
+    if (hash === "dk" && fr) { fold.open = true; fold.scrollIntoView(); }
     fold.querySelector("summary").addEventListener("click", function () {
       setTimeout(function () {
-        try { localStorage.setItem("jasem-lex-dk", fold.open ? "1" : "0"); } catch (err) {}
+        try { localStorage.setItem(key, fold.open ? "1" : "0"); } catch (err) {}
       }, 0);
     });
   }

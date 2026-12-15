@@ -16,7 +16,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../css/portal.css?v=20261213a">
+	<link rel="stylesheet" href="../../css/portal.css?v=20261215a">
 	<title data-i18n="int.h">Интеграционный курс</title>
 	<meta property="og:title" content="Integrationskurs">
 	<meta property="og:description" content="Bayern. Deutsch für die Prüfung.">
@@ -45,20 +45,21 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261215t"></script>
-<script src="/js/ui-lang.js?v=20261215w"></script>
-<script src="/js/ui-more.js?v=20261215w"></script>
+<script src="/js/ui.js?v=20261215zi"></script>
+<script src="/js/ui-lang.js?v=20261215zi"></script>
+<script src="/js/ui-more.js?v=20261215zi"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
-<script src="/js/lex.js?v=20261215t"></script>
+<script src="/js/lex.js?v=20261215zj"></script>
 <script src="/js/rede.js?v=20261215t"></script>
 <script src="/js/verben.js?v=20261215t"></script>
-<script src="/js/karten.js?v=20261215t"></script>
-<script src="/js/dialekt.js?v=20261215t"></script>
-<script src="/js/begriffe.js?v=20261215t"></script>
-<script src="/js/suche.js?v=20261215t"></script>
+<script src="/js/karten.js?v=20261215zd"></script>
+<script src="/js/dialekt.js?v=20261215zd"></script>
+<script src="/js/begriffe.js?v=20261215zd"></script>
+<script src="/js/suche.js?v=20261215zf"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/i18n.js?v=20261215w"></script>
+<script src="/js/struktur.js?v=20261215zd"></script>
+<script src="/js/i18n.js?v=20261215zj"></script>
 </head>
 <body>
 
@@ -69,7 +70,7 @@
 		<p class="vb-meta" id="su-count"></p>
 		<div class="su-hits cards" id="hits"></div>
 		<nav class="cards">
-			<a class="card learn lv-a1" href="regeln/index.html"><span class="kicker" data-i18n="int.rule.k">Грамматика</span><span class="title" data-i18n="int.rule.t">Язык</span><span class="text" data-i18n="int.rule.d">Понятие, если листа нет. Лист, если он есть</span></a>
+			<a class="card learn lv-a1" href="regeln/index.html"><span class="kicker" data-i18n="int.rule.k">Грамматика</span><span class="title" data-i18n="int.rule.t">Язык</span><span class="text" data-i18n="int.rule.d">Буквы, части речи и предложение</span></a>
 			<a class="card learn lv-a1" href="uhr/index.html"><span class="kicker" data-i18n="int.uhr.k">Время</span><span class="title" data-i18n="int.uhr.t">Часы</span><span class="text" data-i18n="int.uhr.d">Который час и как это сказать</span></a>
 			<a class="card learn lv-b1" href="lexikon/index.html"><span class="kicker" data-i18n="int.lex.k">Словарь</span><span class="title" data-i18n="int.lex.t">Активная лексика</span><span class="text" data-i18n="int.lex.d">Слова по уровню, книге и разделу</span></a>
 			<a class="card learn lv-b1" href="rede/index.html"><span class="kicker" data-i18n="int.rede.k">Фраза</span><span class="title" data-i18n="int.rede.t">Речевые средства</span><span class="text" data-i18n="int.rede.d">Фразы из разных отраслей</span></a>
@@ -116,7 +117,7 @@
       var kicker = hit.via === "graph" ? tr("su.near") + " · " + hit.page : hit.page;
       var text = hit.snippet ? "<span class=\"text\">" + mark(hit.snippet, raw) + "</span>" : "";
       var quiet = hit.via === "graph" ? " quiet" : "";
-      return "<a class=\"card learn" + quiet + "\" href=\"" + esc(hit.href) + "\"><span class=\"kicker\">" + esc(kicker) + "</span><span class=\"title\">" + mark(hit.title, raw) + "</span>" + text + "</a>";
+      return "<a class=\"card learn fit-" + (hit.grade || 4) + quiet + "\" href=\"" + esc(hit.href) + "\"><span class=\"kicker\">" + esc(kicker) + "</span><span class=\"title\">" + mark(hit.title, raw) + "</span>" + text + "</a>";
     }).join("");
   }
   function start() {
