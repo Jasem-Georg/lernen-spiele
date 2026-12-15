@@ -1,7 +1,25 @@
 (function () {
-  var CODES = ["uk", "ru", "de", "ar", "sy", "ku"];
+  var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   var APP_NAME = "";
   var APP_COPY = "© 2026 Jasem & Co. All rights reserved";
+  // Турецкий появился позже остальных: скрипт в <head> страниц его не знает и ставит другой язык.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("jasem-lang"); } catch (err) {}
+    var want = saved === "tr";
+    if (CODES.indexOf(saved) < 0) {
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase();
+        if (code.indexOf("tr") === 0) { want = true; break; }
+        if (/^(uk|ua|ru|de|ar|apc|ku|kmr|ckb)/.test(code)) break;
+      }
+    }
+    if (want) {
+      document.documentElement.lang = "tr";
+      document.documentElement.dir = "ltr";
+    }
+  })();
   function rtl(lang) { return lang === "ar" || lang === "sy" || lang === "ku"; }
   var look = document.createElement("style");
   look.textContent = [
@@ -132,13 +150,14 @@
     var forms = window.tr(key).split("|");
     var lang = document.documentElement.lang;
     var index = 2;
-    if (lang === "de" || lang === "ar" || lang === "sy" || lang === "ku") index = n === 1 ? 0 : 1;
+    if (lang === "de" || lang === "ar" || lang === "sy" || lang === "ku" || lang === "tr") index = n === 1 ? 0 : 1;
     else if (n % 10 === 1 && n % 100 !== 11) index = 0;
     else if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) index = 1;
     return forms[Math.min(index, forms.length - 1)];
   };
 
   function applyText() {
+    var turkish = document.documentElement.lang === "tr";
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       var value = pack()[key];
@@ -147,6 +166,12 @@
       if (el.hasAttribute("data-i18n-aria")) el.setAttribute("aria-label", value);
       if (el.hasAttribute("data-i18n-html")) el.innerHTML = value;
       else if (!el.hasAttribute("data-i18n-aria") || !el.children.length) el.textContent = value;
+      // Немецкий термин в турецком: без lang="de" заглавные дают «İMPERATİV».
+      if (turkish && !el.hasAttribute("lang") && window.UI && UI.de && UI.de[key] === value) el.lang = "de";
+    });
+    // Шапка таблицы без ключа перевода — всегда немецкая.
+    if (turkish) document.querySelectorAll("th:not([data-i18n]):not([lang])").forEach(function (el) {
+      if (!el.querySelector("[data-i18n]")) el.lang = "de";
     });
     document.querySelectorAll("[data-i18n-value]").forEach(function (el) {
       el.value = tr(el.getAttribute("data-i18n-value"));
@@ -175,7 +200,7 @@
     document.querySelectorAll(".ru[id]").forEach(function (el) {
       if (!el.dataset.ruHtml) el.dataset.ruHtml = el.innerHTML;
       var row = (window.PACKS && PACKS[el.id]) || {};
-      if (lang === "uk" || lang === "ar" || lang === "sy" || lang === "ku") {
+      if (lang === "uk" || lang === "ar" || lang === "sy" || lang === "ku" || lang === "tr") {
         if (row[lang]) {
           el.innerHTML = row[lang];
           el.lang = lang;
@@ -207,8 +232,11 @@
   }
 
   function applyPacksVisible() {
+    var lang = document.documentElement.lang;
+    // Нет текста на этом языке — показать немецкий, а не пустую страницу.
+    if (!document.querySelector('.langpack[data-lang="' + lang + '"]')) lang = "de";
     document.querySelectorAll(".langpack").forEach(function (el) {
-      el.hidden = el.getAttribute("data-lang") !== document.documentElement.lang;
+      el.hidden = el.getAttribute("data-lang") !== lang;
     });
   }
 
@@ -342,7 +370,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261215a";
+        tag.src = "/js/" + file + "?v=20261215t";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -363,7 +391,7 @@
       });
     }
     function foldQ(text) {
-      return String(text || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+      return String(text || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/\u0307/g, "");
     }
     function loadHist() {
       try {

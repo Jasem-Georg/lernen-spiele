@@ -8,13 +8,15 @@ window.BEGRIFFE = [
     ar: "الاسم",
     sy: "الاسم",
     ku: "ناو",
+    tr: "isim",
     text: {
       de: "Ein Nomen bezeichnet eine Person, ein Ding oder einen Begriff. Es hat ein Genus und wird großgeschrieben.",
       ru: "Существительное обозначает лицо, предмет или понятие. У него есть род, и оно пишется с большой буквы.",
       uk: "Іменник позначає особу, предмет або поняття. У нього є рід, і він пишеться з великої літери.",
       ar: "الاسم يدل على شخص أو شيء أو مفهوم. له جنس ويُكتب بحرف كبير.",
       sy: "الاسم بيدل على شخص أو شي أو مفهوم. إله جنس ومنكتبو بحرف كبير.",
-      ku: "ناو کەس، شت یان چەمکێک دەناسێنێت. ڕەگەزی هەیە و بە پیتی گەورە دەنووسرێت."
+      ku: "ناو کەس، شت یان چەمکێک دەناسێنێت. ڕەگەزی هەیە و بە پیتی گەورە دەنووسرێت.",
+      tr: "İsim bir kişiyi, nesneyi ya da kavramı bildirir. Bir cinsiyeti vardır ve büyük harfle yazılır."
     },
     easy: {
       de: "Ein Nomen ist der Name für einen Menschen, ein Ding oder eine Sache. Man schreibt ihn groß.",
@@ -22,7 +24,8 @@ window.BEGRIFFE = [
       uk: "Це ім’я людини, речі або справи. Його пишуть з великої літери.",
       ar: "هذا اسم لإنسان أو لشيء أو لأمر. يُكتب بحرف كبير.",
       sy: "هاد اسم لإنسان أو لشي أو لأمر. منكتبو بحرف كبير.",
-      ku: "ئەمە ناوی کەسێک، شتێک یان کارێکە. بە پیتی گەورە دەنووسرێت."
+      ku: "ئەمە ناوی کەسێک، شتێک یان کارێکە. بە پیتی گەورە دەنووسرێت.",
+      tr: "Bir insanın, eşyanın ya da işin adıdır. Büyük harfle yazılır."
     },
     ask: {
       de: "Wer? Was?",
@@ -30,11 +33,12 @@ window.BEGRIFFE = [
       uk: "хто? що?",
       ar: "من؟ ما؟",
       sy: "مين؟ شو؟",
-      ku: "کێ؟ چی؟"
+      ku: "کێ؟ چی؟",
+      tr: "kim? ne?"
     },
     ex: [
-      { de: "der Tisch", ru: "стол", uk: "стіл", ar: "الطاولة", sy: "الطاولة", ku: "مێز" },
-      { de: "das Kind", ru: "ребёнок", uk: "дитина", ar: "الطفل", sy: "الطفل", ku: "منداڵ" }
+      { de: "der Tisch", ru: "стол", uk: "стіл", ar: "الطاولة", sy: "الطاولة", ku: "مێز", tr: "masa" },
+      { de: "das Kind", ru: "ребёнок", uk: "дитина", ar: "الطفل", sy: "الطفل", ku: "منداڵ", tr: "çocuk" }
     ]
   },
   {
@@ -46,13 +50,15 @@ window.BEGRIFFE = [
     ar: "الأداة",
     sy: "الأداة",
     ku: "ئارتیکڵ",
+    tr: "artikel",
     text: {
       de: "Der Artikel steht vor dem Nomen und nennt sein Genus. Der bestimmte Artikel ist der, die, das, der unbestimmte ein, eine.",
       ru: "Артикль стоит перед существительным и называет его род. Определённый артикль — der, die, das, неопределённый — ein, eine.",
       uk: "Артикль стоїть перед іменником і називає його рід. Означений артикль — der, die, das, неозначений — ein, eine.",
       ar: "الأداة تقف قبل الاسم وتسمّي جنسه. أداة المعرفة هي der و die و das، وأداة النكرة ein و eine.",
       sy: "الأداة بتقف قبل الاسم وبتسمّي جنسو. المعرفة هي der و die و das، والنكرة ein و eine.",
-      ku: "ئارتیکڵ لە پێش ناو دەوەستێت و ڕەگەزەکەی دەڵێت. دیاریکراو der و die و das ـە، نادیار ein و eine."
+      ku: "ئارتیکڵ لە پێش ناو دەوەستێت و ڕەگەزەکەی دەڵێت. دیاریکراو der و die و das ـە، نادیار ein و eine.",
+      tr: "Artikel ismin önünde durur ve cinsiyetini bildirir. Belirli artikel der, die, das; belirsiz artikel ein, eine’dir."
     },
     easy: {
       de: "Ein kleines Wort vor dem Namen: der, die, das oder ein, eine.",
@@ -60,11 +66,12 @@ window.BEGRIFFE = [
       uk: "Маленьке слово перед іменем: der, die, das або ein, eine.",
       ar: "كلمة صغيرة قبل الاسم: der أو die أو das أو ein أو eine.",
       sy: "كلمة صغيرة قبل الاسم: der أو die أو das أو ein أو eine.",
-      ku: "وشەیەکی بچووک لە پێش ناو: der یان die یان das یان ein یان eine."
+      ku: "وشەیەکی بچووک لە پێش ناو: der یان die یان das یان ein یان eine.",
+      tr: "İsmin önündeki küçük kelime: der, die, das ya da ein, eine."
     },
     ex: [
-      { de: "der Tisch", ru: "стол", uk: "стіл", ar: "الطاولة", sy: "الطاولة", ku: "مێز" },
-      { de: "eine Frau", ru: "какая-то женщина", uk: "якась жінка", ar: "امرأة ما", sy: "ست", ku: "ئافرەتێک" }
+      { de: "der Tisch", ru: "стол", uk: "стіл", ar: "الطاولة", sy: "الطاولة", ku: "مێز", tr: "masa" },
+      { de: "eine Frau", ru: "какая-то женщина", uk: "якась жінка", ar: "امرأة ما", sy: "ست", ku: "ئافرەتێک", tr: "bir kadın" }
     ]
   },
   {
@@ -76,13 +83,15 @@ window.BEGRIFFE = [
     ar: "الصفة",
     sy: "الصفة",
     ku: "ئاوەڵناو",
+    tr: "sıfat",
     text: {
       de: "Ein Adjektiv beschreibt ein Nomen. Es steht vor dem Nomen oder als Ergänzung nach ist.",
       ru: "Прилагательное описывает существительное. Оно стоит перед существительным или как дополнение после ist.",
       uk: "Прикметник описує іменник. Він стоїть перед іменником або як додаток після ist.",
       ar: "الصفة تصف الاسم. تقف قبل الاسم أو تكملةً بعد ist.",
       sy: "الصفة بتوصف الاسم. بتقف قبل الاسم أو تكملة بعد ist.",
-      ku: "ئاوەڵناو ناو وەسف دەکات. لە پێش ناو دەوەستێت یان وەک تەواوکەر دوای ist."
+      ku: "ئاوەڵناو ناو وەسف دەکات. لە پێش ناو دەوەستێت یان وەک تەواوکەر دوای ist.",
+      tr: "Sıfat bir ismi niteler. İsmin önünde ya da ist fiilinden sonra tümleç olarak durur."
     },
     ask: {
       de: "Wie ist etwas?",
@@ -90,7 +99,8 @@ window.BEGRIFFE = [
       uk: "який? яка? яке?",
       ar: "كيف هو؟",
       sy: "كيف؟",
-      ku: "چۆنە؟"
+      ku: "چۆنە؟",
+      tr: "nasıl?"
     },
     easy: {
       de: "Es sagt, wie etwas ist: neu, groß, schnell.",
@@ -98,11 +108,12 @@ window.BEGRIFFE = [
       uk: "Каже, яке це: новий, великий, швидкий.",
       ar: "تقول كيف الشيء: جديد، كبير، سريع.",
       sy: "بتقول كيف الشي: جديد، كبير، سريع.",
-      ku: "دەڵێت شتەکە چۆنە: نوێ، گەورە، خێرا."
+      ku: "دەڵێت شتەکە چۆنە: نوێ، گەورە، خێرا.",
+      tr: "Bir şeyin nasıl olduğunu söyler: yeni, büyük, hızlı."
     },
     ex: [
-      { de: "ein neuer Tisch", ru: "новый стол", uk: "новий стіл", ar: "طاولة جديدة", sy: "طاولة جديدة", ku: "مێزێکی نوێ" },
-      { de: "Der Tisch ist neu.", ru: "Стол новый.", uk: "Стіл новий.", ar: "الطاولة جديدة.", sy: "الطاولة جديدة.", ku: "مێزەکە نوێیە." }
+      { de: "ein neuer Tisch", ru: "новый стол", uk: "новий стіл", ar: "طاولة جديدة", sy: "طاولة جديدة", ku: "مێزێکی نوێ", tr: "yeni bir masa" },
+      { de: "Der Tisch ist neu.", ru: "Стол новый.", uk: "Стіл новий.", ar: "الطاولة جديدة.", sy: "الطاولة جديدة.", ku: "مێزەکە نوێیە.", tr: "Masa yeni." }
     ]
   },
   {
@@ -114,6 +125,7 @@ window.BEGRIFFE = [
     ar: "الفعل",
     sy: "الفعل",
     ku: "کردار",
+    tr: "fiil",
     href: "/lernen/integration/regeln/konjugation/index.html",
     ask: {
       de: "Was tut jemand?",
@@ -121,7 +133,8 @@ window.BEGRIFFE = [
       uk: "що робить? що робити?",
       ar: "ماذا يفعل؟",
       sy: "شو بيعمل؟",
-      ku: "چی دەکات؟"
+      ku: "چی دەکات؟",
+      tr: "ne yapıyor?"
     },
     text: {
       de: "Ein Verb bezeichnet eine Handlung oder einen Zustand und richtet sich im Satz nach der Person.",
@@ -129,7 +142,8 @@ window.BEGRIFFE = [
       uk: "Дієслово позначає дію або стан і в реченні узгоджується з особою.",
       ar: "الفعل يدل على عمل أو حال ويتوافق في الجملة مع الشخص.",
       sy: "الفعل بيدل على عمل أو حالة وبالجملة بيتوافق مع الشخص.",
-      ku: "کردار کارێک یان دۆخێک دەناسێنێت و لە ڕستەدا لەگەڵ کەس دەگونجێت."
+      ku: "کردار کارێک یان دۆخێک دەناسێنێت و لە ڕستەدا لەگەڵ کەس دەگونجێت.",
+      tr: "Fiil bir eylemi ya da durumu bildirir ve cümlede kişiye uyar."
     },
     easy: {
       de: "Das Wort dafür, was jemand tut oder ist: lesen, kommen, sein.",
@@ -137,11 +151,12 @@ window.BEGRIFFE = [
       uk: "Слово про те, що хтось робить або чим є: читати, приходити, бути.",
       ar: "الكلمة لما يفعله أحد أو لما يكونه: يقرأ، يأتي، يكون.",
       sy: "الكلمة للي حد بيعملو أو للي هو ياه: يقرأ، يجي، يكون.",
-      ku: "وشە بۆ ئەوەی کەسێک دەیکات یان ئەوەی کە هەیە: خوێندنەوە، هاتن، بوون."
+      ku: "وشە بۆ ئەوەی کەسێک دەیکات یان ئەوەی کە هەیە: خوێندنەوە، هاتن، بوون.",
+      tr: "Birinin ne yaptığını ya da ne olduğunu anlatan kelime: okumak, gelmek, olmak."
     },
     ex: [
-      { de: "Ich lese.", ru: "Я читаю.", uk: "Я читаю.", ar: "أقرأ.", sy: "عم اقرأ.", ku: "دەخوێنمەوە." },
-      { de: "Die Frau kommt.", ru: "Женщина приходит.", uk: "Жінка приходить.", ar: "المرأة تأتي.", sy: "الست جاية.", ku: "ئافرەتەکە دێت." }
+      { de: "Ich lese.", ru: "Я читаю.", uk: "Я читаю.", ar: "أقرأ.", sy: "عم اقرأ.", ku: "دەخوێنمەوە.", tr: "Okuyorum." },
+      { de: "Die Frau kommt.", ru: "Женщина приходит.", uk: "Жінка приходить.", ar: "المرأة تأتي.", sy: "الست جاية.", ku: "ئافرەتەکە دێت.", tr: "Kadın geliyor." }
     ]
   },
   {
@@ -153,13 +168,15 @@ window.BEGRIFFE = [
     ar: "الظرف",
     sy: "الظرف",
     ku: "ئاوەڵکار",
+    tr: "zarf",
     text: {
       de: "Ein Adverb bestimmt ein Verb, ein Adjektiv oder einen Satz näher und wird nicht gebeugt.",
       ru: "Наречие уточняет глагол, прилагательное или предложение и не изменяется.",
       uk: "Прислівник уточнює дієслово, прикметник або речення і не змінюється.",
       ar: "الظرف يحدد الفعل أو الصفة أو الجملة ولا يُصرَّف.",
       sy: "الظرف بيحدد الفعل أو الصفة أو الجملة وما بيتصرّف.",
-      ku: "ئاوەڵکار کردار، ئاوەڵناو یان ڕستە ورد دەکاتەوە و ناگۆڕێت."
+      ku: "ئاوەڵکار کردار، ئاوەڵناو یان ڕستە ورد دەکاتەوە و ناگۆڕێت.",
+      tr: "Zarf bir fiili, sıfatı ya da cümleyi belirginleştirir ve çekilmez."
     },
     ask: {
       de: "Wie? Wo? Wann?",
@@ -167,7 +184,8 @@ window.BEGRIFFE = [
       uk: "як? де? коли?",
       ar: "كيف؟ أين؟ متى؟",
       sy: "كيف؟ وين؟ إيمتى؟",
-      ku: "چۆن؟ لە کوێ؟ کەی؟"
+      ku: "چۆن؟ لە کوێ؟ کەی؟",
+      tr: "nasıl? nerede? ne zaman?"
     },
     easy: {
       de: "Es sagt, wie, wo, wann oder wie viel, und bleibt, wie es ist.",
@@ -175,11 +193,12 @@ window.BEGRIFFE = [
       uk: "Каже як, де, коли або скільки, і саме не змінюється.",
       ar: "يقول كيف أو أين أو متى أو كم، وهو نفسه لا يتغيّر.",
       sy: "بيقول كيف أو وين أو إيمتى أو قديش، وهو نفسه ما بيتغيّر.",
-      ku: "دەڵێت چۆن، لە کوێ، کەی یان چەند، و خۆی ناگۆڕێت."
+      ku: "دەڵێت چۆن، لە کوێ، کەی یان چەند، و خۆی ناگۆڕێت.",
+      tr: "Nasıl, nerede, ne zaman ya da ne kadar olduğunu söyler ve kendisi değişmez."
     },
     ex: [
-      { de: "Er liest schnell.", ru: "Он читает быстро.", uk: "Він читає швидко.", ar: "يقرأ بسرعة.", sy: "عم يقرأ بسرعة.", ku: "ئەو بە خێرایی دەخوێنێتەوە." },
-      { de: "Sie kommt heute.", ru: "Она приходит сегодня.", uk: "Вона приходить сьогодні.", ar: "تأتي اليوم.", sy: "هي جاية اليوم.", ku: "ئەو ئەمڕۆ دێت." }
+      { de: "Er liest schnell.", ru: "Он читает быстро.", uk: "Він читає швидко.", ar: "يقرأ بسرعة.", sy: "عم يقرأ بسرعة.", ku: "ئەو بە خێرایی دەخوێنێتەوە.", tr: "Hızlı okuyor." },
+      { de: "Sie kommt heute.", ru: "Она приходит сегодня.", uk: "Вона приходить сьогодні.", ar: "تأتي اليوم.", sy: "هي جاية اليوم.", ku: "ئەو ئەمڕۆ دێت.", tr: "Bugün geliyor." }
     ]
   },
   {
@@ -191,6 +210,7 @@ window.BEGRIFFE = [
     ar: "الضمير",
     sy: "الضمير",
     ku: "جێناو",
+    tr: "zamir",
     href: "/lernen/integration/regeln/pronomen.html",
     ask: {
       de: "Wer? Was? Wessen?",
@@ -198,7 +218,8 @@ window.BEGRIFFE = [
       uk: "хто? що? чий?",
       ar: "من؟ ما؟ لمن؟",
       sy: "مين؟ شو؟ لمين؟",
-      ku: "کێ؟ چی؟ هی کێ؟"
+      ku: "کێ؟ چی؟ هی کێ؟",
+      tr: "kim? ne? kimin?"
     },
     text: {
       de: "Ein Pronomen vertritt ein Nomen oder nennt den Besitzer.",
@@ -206,7 +227,8 @@ window.BEGRIFFE = [
       uk: "Займенник замінює іменник або називає власника.",
       ar: "الضمير يحل محل الاسم أو يسمّي صاحب الشيء.",
       sy: "الضمير بحل محل الاسم أو بيسمّي صاحب الشي.",
-      ku: "جێناو لە جیاتی ناو دەوەستێت یان خاوەنی شتەکە دەڵێت."
+      ku: "جێناو لە جیاتی ناو دەوەستێت یان خاوەنی شتەکە دەڵێت.",
+      tr: "Zamir bir ismin yerini tutar ya da sahibini bildirir."
     },
     easy: {
       de: "Statt eines Namens, oder wem etwas gehört: ich, mein.",
@@ -214,11 +236,12 @@ window.BEGRIFFE = [
       uk: "Замість імені, або чиє це: я, мій.",
       ar: "بدل الاسم، أو لمن الشيء: أنا، لي.",
       sy: "بدل الاسم، أو لمين الشي: أنا، إلي.",
-      ku: "لە جیاتی ناو، یان هی کێیە: من، هی من."
+      ku: "لە جیاتی ناو، یان هی کێیە: من، هی من.",
+      tr: "Adın yerine geçer ya da bir şeyin kimin olduğunu söyler: ben, benim."
     },
     ex: [
-      { de: "Ich lese.", ru: "Я читаю.", uk: "Я читаю.", ar: "أقرأ.", sy: "عم اقرأ.", ku: "دەخوێنمەوە." },
-      { de: "Das ist mein Tisch.", ru: "Это мой стол.", uk: "Це мій стіл.", ar: "هذه طاولتي.", sy: "هاي طاولتي.", ku: "ئەمە مێزەکەی منە." }
+      { de: "Ich lese.", ru: "Я читаю.", uk: "Я читаю.", ar: "أقرأ.", sy: "عم اقرأ.", ku: "دەخوێنمەوە.", tr: "Okuyorum." },
+      { de: "Das ist mein Tisch.", ru: "Это мой стол.", uk: "Це мій стіл.", ar: "هذه طاولتي.", sy: "هاي طاولتي.", ku: "ئەمە مێزەکەی منە.", tr: "Bu benim masam." }
     ]
   },
   {
@@ -230,6 +253,7 @@ window.BEGRIFFE = [
     ar: "حرف الجر",
     sy: "حرف الجر",
     ku: "پێشەکی",
+    tr: "edat",
     href: "/lernen/integration/regeln/praepositionen.html",
     ask: {
       de: "Wo? Wohin? Wann? Mit wem?",
@@ -237,7 +261,8 @@ window.BEGRIFFE = [
       uk: "де? куди? коли? з ким?",
       ar: "أين؟ إلى أين؟ متى؟ مع من؟",
       sy: "وين؟ لوين؟ إيمتى؟ مع مين؟",
-      ku: "لە کوێ؟ بۆ کوێ؟ کەی؟ لەگەڵ کێ؟"
+      ku: "لە کوێ؟ بۆ کوێ؟ کەی؟ لەگەڵ کێ؟",
+      tr: "nerede? nereye? ne zaman? kiminle?"
     },
     text: {
       de: "Eine Präposition steht vor einer Wortgruppe und fordert einen bestimmten Kasus.",
@@ -245,7 +270,8 @@ window.BEGRIFFE = [
       uk: "Прийменник стоїть перед групою слів і вимагає певний відмінок.",
       ar: "حرف الجر يقف قبل مجموعة كلمات ويطلب حالة إعراب معيّنة.",
       sy: "حرف الجر بيقف قبل مجموعة كلمات وبيطلب حالة معيّنة.",
-      ku: "پێشەکی لە پێش کۆمەڵە وشەیەک دەوەستێت و حاڵەتێکی دیاریکراو دەخوازێت."
+      ku: "پێشەکی لە پێش کۆمەڵە وشەیەک دەوەستێت و حاڵەتێکی دیاریکراو دەخوازێت.",
+      tr: "Edat bir sözcük öbeğinin önünde durur ve belirli bir hâl ister."
     },
     easy: {
       de: "Ein kleines Wort wie auf, mit oder in. Es sagt, wo, wohin, wann oder mit wem.",
@@ -253,11 +279,12 @@ window.BEGRIFFE = [
       uk: "Маленьке слово на зразок auf, mit або in. Каже де, куди, коли або з ким.",
       ar: "كلمة صغيرة مثل auf أو mit أو in. تقول أين أو إلى أين أو متى أو مع من.",
       sy: "كلمة صغيرة متل auf أو mit أو in. بتقول وين أو لوين أو إيمتى أو مع مين.",
-      ku: "وشەیەکی بچووک وەک auf یان mit یان in. دەڵێت لە کوێ، بۆ کوێ، کەی یان لەگەڵ کێ."
+      ku: "وشەیەکی بچووک وەک auf یان mit یان in. دەڵێت لە کوێ، بۆ کوێ، کەی یان لەگەڵ کێ.",
+      tr: "auf, mit ya da in gibi küçük bir kelime. Nerede, nereye, ne zaman ya da kiminle olduğunu söyler."
     },
     ex: [
-      { de: "auf dem Tisch", ru: "на столе", uk: "на столі", ar: "على الطاولة", sy: "عالطاولة", ku: "لەسەر مێز" },
-      { de: "mit der Frau", ru: "с женщиной", uk: "з жінкою", ar: "مع المرأة", sy: "مع الست", ku: "لەگەڵ ئافرەتەکە" }
+      { de: "auf dem Tisch", ru: "на столе", uk: "на столі", ar: "على الطاولة", sy: "عالطاولة", ku: "لەسەر مێز", tr: "masanın üstünde" },
+      { de: "mit der Frau", ru: "с женщиной", uk: "з жінкою", ar: "مع المرأة", sy: "مع الست", ku: "لەگەڵ ئافرەتەکە", tr: "kadınla" }
     ]
   },
   {
@@ -269,13 +296,15 @@ window.BEGRIFFE = [
     ar: "أداة الربط",
     sy: "حرف الربط",
     ku: "پێکەوەبەستەر",
+    tr: "bağlaç",
     text: {
       de: "Eine Konjunktion verbindet Wörter, Wortgruppen oder Sätze miteinander.",
       ru: "Союз соединяет друг с другом слова, группы слов или предложения.",
       uk: "Сполучник з’єднує між собою слова, групи слів або речення.",
       ar: "أداة الربط تصل الكلمات أو مجموعات الكلمات أو الجمل بعضها ببعض.",
       sy: "حرف الربط بيوصل الكلمات أو مجموعات الكلمات أو الجمل ببعض.",
-      ku: "پێکەوەبەستەر وشە، کۆمەڵە وشە یان ڕستە بە یەکەوە دەبەستێت."
+      ku: "پێکەوەبەستەر وشە، کۆمەڵە وشە یان ڕستە بە یەکەوە دەبەستێت.",
+      tr: "Bağlaç kelimeleri, sözcük öbeklerini ya da cümleleri birbirine bağlar."
     },
     easy: {
       de: "Ein Wort wie und oder weil. Es hält zwei Teile fest.",
@@ -283,11 +312,12 @@ window.BEGRIFFE = [
       uk: "Слово на зразок und або weil. Воно тримає два шматки разом.",
       ar: "كلمة مثل und أو weil. تمسك قطعتين معًا.",
       sy: "كلمة متل und أو weil. بتمسك قطعتين مع بعض.",
-      ku: "وشەیەک وەک und یان weil. دوو پارچە پێکەوە دەگرێت."
+      ku: "وشەیەک وەک und یان weil. دوو پارچە پێکەوە دەگرێت.",
+      tr: "und ya da weil gibi bir kelime. İki parçayı bir arada tutar."
     },
     ex: [
-      { de: "Tee und Kaffee.", ru: "Чай и кофе.", uk: "Чай і кава.", ar: "شاي وقهوة.", sy: "شاي وقهوة.", ku: "چا و قاوە." },
-      { de: "Ich bleibe, weil es regnet.", ru: "Я остаюсь, потому что идёт дождь.", uk: "Я лишаюся, бо йде дощ.", ar: "أبقى لأن المطر ينزل.", sy: "بضل لأنو عم تشتي.", ku: "دەمێنمەوە چونکە باران دەبارێت." }
+      { de: "Tee und Kaffee.", ru: "Чай и кофе.", uk: "Чай і кава.", ar: "شاي وقهوة.", sy: "شاي وقهوة.", ku: "چا و قاوە.", tr: "Çay ve kahve." },
+      { de: "Ich bleibe, weil es regnet.", ru: "Я остаюсь, потому что идёт дождь.", uk: "Я лишаюся, бо йде дощ.", ar: "أبقى لأن المطر ينزل.", sy: "بضل لأنو عم تشتي.", ku: "دەمێنمەوە چونکە باران دەبارێت.", tr: "Yağmur yağdığı için kalıyorum." }
     ]
   },
   {
@@ -299,13 +329,15 @@ window.BEGRIFFE = [
     ar: "العدد",
     sy: "العدد",
     ku: "ژمارە",
+    tr: "sayı sözcüğü",
     text: {
       de: "Ein Numerale nennt eine Menge oder eine Stelle in einer Reihe.",
       ru: "Числительное называет количество или место в ряду.",
       uk: "Числівник називає кількість або місце в ряді.",
       ar: "العدد يسمّي كمية أو موضعًا في سلسلة.",
       sy: "العدد بيسمّي كمية أو محل بسلسلة.",
-      ku: "ژمارە بڕێک یان شوێنێک لە ڕیزێکدا دەناسێنێت."
+      ku: "ژمارە بڕێک یان شوێنێک لە ڕیزێکدا دەناسێنێت.",
+      tr: "Sayı sözcüğü bir miktarı ya da sıradaki yeri bildirir."
     },
     ask: {
       de: "Wie viele? Der wievielte?",
@@ -313,7 +345,8 @@ window.BEGRIFFE = [
       uk: "скільки? котрий?",
       ar: "كم؟ أي ترتيب؟",
       sy: "قديش؟ أي واحد؟",
-      ku: "چەند؟ کامیان؟"
+      ku: "چەند؟ کامیان؟",
+      tr: "kaç? kaçıncı?"
     },
     easy: {
       de: "Ein Wort für eine Zahl: zwei oder der erste.",
@@ -321,11 +354,12 @@ window.BEGRIFFE = [
       uk: "Слово для числа: два або перший.",
       ar: "كلمة لرقم: اثنان أو الأول.",
       sy: "كلمة لرقم: تنين أو أول واحد.",
-      ku: "وشە بۆ ژمارەیەک: دوو یان یەکەم."
+      ku: "وشە بۆ ژمارەیەک: دوو یان یەکەم.",
+      tr: "Bir sayının kelimesi: iki ya da birinci."
     },
     ex: [
-      { de: "zwei Tische", ru: "два стола", uk: "два столи", ar: "طاولتان", sy: "طاولاتين", ku: "دوو مێز" },
-      { de: "der erste Tag", ru: "первый день", uk: "перший день", ar: "اليوم الأول", sy: "أول يوم", ku: "یەکەم ڕۆژ" }
+      { de: "zwei Tische", ru: "два стола", uk: "два столи", ar: "طاولتان", sy: "طاولاتين", ku: "دوو مێز", tr: "iki masa" },
+      { de: "der erste Tag", ru: "первый день", uk: "перший день", ar: "اليوم الأول", sy: "أول يوم", ku: "یەکەم ڕۆژ", tr: "birinci gün" }
     ]
   },
   {
@@ -337,13 +371,15 @@ window.BEGRIFFE = [
     ar: "التعجب",
     sy: "التعجب",
     ku: "هاوارەوشە",
+    tr: "ünlem",
     text: {
       de: "Eine Interjektion ist ein Ausruf. Sie steht außerhalb des Satzgefüges.",
       ru: "Междометие — это возглас. Оно стоит вне строя предложения.",
       uk: "Вигук — це оклик. Він стоїть поза будовою речення.",
       ar: "التعجب صيحة. يقف خارج بناء الجملة.",
       sy: "التعجب صيحة. بيقف برّا تركيب الجملة.",
-      ku: "هاوارەوشە هاوارێکە. لە دەرەوەی پێکهاتەی ڕستە دەوەستێت."
+      ku: "هاوارەوشە هاوارێکە. لە دەرەوەی پێکهاتەی ڕستە دەوەستێت.",
+      tr: "Ünlem bir seslenmedir. Cümle yapısının dışında durur."
     },
     easy: {
       de: "Ein kurzer Laut für sich: oh oder hallo.",
@@ -351,11 +387,12 @@ window.BEGRIFFE = [
       uk: "Короткий звук сам по собі: ой або привіт.",
       ar: "صوت قصير وحده: آه أو مرحبًا.",
       sy: "صوت قصير لحاله: آه أو مرحبا.",
-      ku: "دەنگێکی کورت بە تەنها: ئۆه یان سڵاو."
+      ku: "دەنگێکی کورت بە تەنها: ئۆه یان سڵاو.",
+      tr: "Tek başına kısa bir ses: ah ya da merhaba."
     },
     ex: [
-      { de: "Oh!", ru: "Ой!", uk: "Ой!", ar: "آه!", sy: "آه!", ku: "ئۆه!" },
-      { de: "Hallo!", ru: "Привет!", uk: "Привіт!", ar: "مرحبًا!", sy: "مرحبا!", ku: "سڵاو!" }
+      { de: "Oh!", ru: "Ой!", uk: "Ой!", ar: "آه!", sy: "آه!", ku: "ئۆه!", tr: "Ah!" },
+      { de: "Hallo!", ru: "Привет!", uk: "Привіт!", ar: "مرحبًا!", sy: "مرحبا!", ku: "سڵاو!", tr: "Merhaba!" }
     ]
   }
 ];
@@ -372,7 +409,7 @@ window.BEGRIFFE = [
     if (terms) return terms;
     var list = [];
     (root.BEGRIFFE || []).forEach(function (row) {
-      ["de", "ru", "uk", "ar", "sy", "ku"].forEach(function (code) {
+      ["de", "ru", "uk", "ar", "sy", "ku", "tr"].forEach(function (code) {
         var raw = String(row[code] || "").trim();
         if (raw.length < 3) return;
         list.push({ id: row.id, low: raw.toLowerCase() });
@@ -470,7 +507,7 @@ window.BEGRIFFE = [
 
   function headLang() {
     var l = document.documentElement.lang;
-    return l === "uk" || l === "ru" || l === "de" || l === "ar" || l === "sy" || l === "ku" ? l : "ru";
+    return l === "uk" || l === "ru" || l === "de" || l === "ar" || l === "sy" || l === "ku" || l === "tr" ? l : "ru";
   }
 
   function headPick(row) {

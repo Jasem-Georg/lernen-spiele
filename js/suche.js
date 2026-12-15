@@ -1,5 +1,5 @@
 (function (root) {
-  var LANGS = ["ru", "uk", "de", "ar", "sy", "ku"];
+  var LANGS = ["ru", "uk", "de", "ar", "sy", "ku", "tr"];
   var SKIP = { der: 1, die: 1, das: 1, ein: 1, eine: 1, und: 1, oder: 1 };
   var STOP = {
     der: 1, die: 1, das: 1, den: 1, dem: 1, des: 1, ein: 1, eine: 1, einen: 1, einem: 1, einer: 1,
@@ -53,7 +53,7 @@
 
   function fold(s) {
     return String(s || "").toLowerCase()
-      .replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+      .replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/\u0307/g, "");
   }
 
   function words(s) {

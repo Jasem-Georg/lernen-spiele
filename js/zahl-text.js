@@ -4,7 +4,7 @@
  *
  *   ZahlText.parse("1 000", "10^6", "1e9", "1.000.000") -> "1000" | null
  *   ZahlText.de(digits)          -> [{de, kind: "main" | "alt" | "name"}]
- *   ZahlText.say(lang, digits)   -> строка на ru / uk / ar / sy / ku (sy — литературный арабский), иначе null
+ *   ZahlText.say(lang, digits)   -> строка на ru / uk / ar / sy / ku / tr (sy — литературный арабский), иначе null
  *   ZahlText.deScale(g)          -> "tausend", "Million", "Milliarde" … для 10^(3g)
  *   ZahlText.scale(lang, g)      -> то же на языке интерфейса
  *   ZahlText.group(digits, sep)  -> "1 000 000"
@@ -317,11 +317,52 @@
     return parts.join(" و ");
   }
 
+  // ---------- турецкий ----------
+  var TR = {
+    u: ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"],
+    t: ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"],
+    th: "bin",
+    big: ["milyon", "milyar", "trilyon", "katrilyon", "kentilyon", "sekstilyon", "septilyon", "oktilyon",
+      "nonilyon", "desilyon", "undesilyon", "dodesilyon", "tredesilyon", "katordesilyon", "kendesilyon",
+      "seksdesilyon", "septendesilyon", "oktodesilyon", "novemdesilyon", "vigintilyon", "unvigintilyon",
+      "dovigintilyon", "trevigintilyon", "katorvigintilyon", "kenvigintilyon", "seksvigintilyon",
+      "septenvigintilyon", "oktovigintilyon", "novemvigintilyon", "trigintilyon", "untrigintilyon", "dotrigintilyon"],
+    googol: "googol"
+  };
+
+  function tr999(n) {
+    var h = Math.floor(n / 100), t = Math.floor(n / 10) % 10, u = n % 10, out = [];
+    if (h) out.push(h === 1 ? "yüz" : TR.u[h] + " yüz");
+    if (t) out.push(TR.t[t]);
+    if (u) out.push(TR.u[u]);
+    return out.join(" ");
+  }
+
+  function trScale(g) {
+    return g === 1 ? TR.th : TR.big[g - 2];
+  }
+
+  // 1000 — bin, не «bir bin»; но 1 000 000 — bir milyon.
+  function trSay(d) {
+    if (d === "0") return TR.u[0];
+    if (d === GOOGOL) return "on " + trScale(MAX_G);
+    var gs = groups(d), parts = [];
+    for (var g = gs.length - 1; g >= 0; g--) {
+      var c = gs[g];
+      if (!c) continue;
+      if (g === 0) parts.push(tr999(c));
+      else if (c === 1 && g === 1) parts.push(TR.th);
+      else parts.push(tr999(c) + " " + trScale(g));
+    }
+    return parts.join(" ");
+  }
+
   // ---------- общее ----------
   function say(lang, d) {
     if (lang === "ru" || lang === "uk") return slavSay(SLAV[lang], d);
     if (lang === "ar" || lang === "sy") return arSay(d);
     if (lang === "ku") return kuSay(d);
+    if (lang === "tr") return trSay(d);
     return null;
   }
 
@@ -330,11 +371,13 @@
       if (lang === "ru" || lang === "uk") return SLAV[lang].googol;
       if (lang === "ar" || lang === "sy") return AR.googol;
       if (lang === "ku") return KU.googol;
+      if (lang === "tr") return TR.googol;
       return "Googol";
     }
     if (lang === "ru" || lang === "uk") return g === 1 ? SLAV[lang].th[0] : SLAV[lang].big[g - 2];
     if (lang === "ar" || lang === "sy") return arForms(g)[0];
     if (lang === "ku") return kuScale(g);
+    if (lang === "tr") return trScale(g);
     return deScale(g);
   }
 

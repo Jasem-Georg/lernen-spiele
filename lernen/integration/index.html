@@ -42,20 +42,20 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261215a"></script>
-<script src="/js/ui-lang.js?v=20261215a"></script>
-<script src="/js/ui-more.js?v=20261215a"></script>
-<script src="/js/gloss.js?v=20261211b"></script>
-<script src="/js/gloss-sheets.js?v=20261211b"></script>
-<script src="/js/lex.js?v=20261211b"></script>
-<script src="/js/rede.js?v=20261211b"></script>
-<script src="/js/verben.js?v=20261211b"></script>
-<script src="/js/karten.js?v=20261215a"></script>
-<script src="/js/dialekt.js?v=20261212a"></script>
-<script src="/js/begriffe.js?v=20261213b"></script>
-<script src="/js/suche.js?v=20261213b"></script>
-<script src="/js/letters.js?v=20261210w"></script>
-<script src="/js/i18n.js?v=20261213b"></script>
+<script src="/js/ui.js?v=20261215t"></script>
+<script src="/js/ui-lang.js?v=20261215t"></script>
+<script src="/js/ui-more.js?v=20261215t"></script>
+<script src="/js/gloss.js?v=20261215t"></script>
+<script src="/js/gloss-sheets.js?v=20261215t"></script>
+<script src="/js/lex.js?v=20261215t"></script>
+<script src="/js/rede.js?v=20261215t"></script>
+<script src="/js/verben.js?v=20261215t"></script>
+<script src="/js/karten.js?v=20261215t"></script>
+<script src="/js/dialekt.js?v=20261215t"></script>
+<script src="/js/begriffe.js?v=20261215t"></script>
+<script src="/js/suche.js?v=20261215t"></script>
+<script src="/js/letters.js?v=20261215t"></script>
+<script src="/js/i18n.js?v=20261215v"></script>
 </head>
 <body>
 
@@ -84,7 +84,7 @@
     });
   }
   function fold(s) {
-    return String(s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+    return String(s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/\u0307/g, "");
   }
   function words(s) {
     return fold(s).split(/[^a-z0-9\u0400-\u04ff\u0600-\u06ff\u0750-\u077f]+/).filter(function (w) { return w.length >= 2; });

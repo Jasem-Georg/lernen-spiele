@@ -86,14 +86,14 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261215a"></script>
-<script src="/js/ui-lang.js?v=20261215a"></script>
-<script src="/js/ui-more.js?v=20261215a"></script>
-<script src="/js/gloss.js?v=20261210w"></script>
-<script src="/js/lex.js?v=20261210w"></script>
-<script src="/js/dialekt.js?v=20261212a"></script>
-<script src="/js/letters.js?v=20261210v"></script>
-<script src="/js/i18n.js?v=20261212f"></script>
+<script src="/js/ui.js?v=20261215t"></script>
+<script src="/js/ui-lang.js?v=20261215t"></script>
+<script src="/js/ui-more.js?v=20261215t"></script>
+<script src="/js/gloss.js?v=20261215t"></script>
+<script src="/js/lex.js?v=20261215t"></script>
+<script src="/js/dialekt.js?v=20261215t"></script>
+<script src="/js/letters.js?v=20261215t"></script>
+<script src="/js/i18n.js?v=20261215v"></script>
 </head>
 <body>
 	<main class="wrap sheet lv-b1">
@@ -138,7 +138,7 @@
     });
   }
   function fold(s) {
-    return String(s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+    return String(s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/\u0307/g, "");
   }
   function bare(de) {
     var s = String(de);
@@ -199,12 +199,12 @@
     var extra = [];
     var list = (window.LEX && window.LEX.abbr) || [];
     list.forEach(function (a) {
-      if (String(row.de).indexOf(a.mark) >= 0) extra.push(a.de, a.ru, a.uk, a.ar, a.sy, a.ku);
+      if (String(row.de).indexOf(a.mark) >= 0) extra.push(a.de, a.ru, a.uk, a.ar, a.sy, a.ku, a.tr);
     });
-    var bag = [withAbbr(row.de), row.ru, row.uk, row.ar, row.sy, row.ku].concat(extra).join(" ");
+    var bag = [withAbbr(row.de), row.ru, row.uk, row.ar, row.sy, row.ku, row.tr].concat(extra).join(" ");
     if (fold(bag).indexOf(query) >= 0) return true;
     if (query.length <= 2) return false;
-    return near(query, withAbbr(row.de)) || near(query, row.ru) || near(query, row.uk) || near(query, row.ar) || near(query, row.sy) || near(query, row.ku);
+    return near(query, withAbbr(row.de)) || near(query, row.ru) || near(query, row.uk) || near(query, row.ar) || near(query, row.sy) || near(query, row.ku) || near(query, row.tr);
   }
   function checked(sel, attr) {
     var out = {};

@@ -6,7 +6,8 @@ window.REDE = [
     uk: "Ви могли б працювати фахівцем з електроніки.",
     ar: "يمكنكم العمل فني إلكترونيات.",
     sy: "فيك تشتغل فنّي إلكترونيات.",
-    ku: "دەتوانیت وەک تەکنیکاری ئەلیکترۆنی کار بکەیت."
+    ku: "دەتوانیت وەک تەکنیکاری ئەلیکترۆنی کار بکەیت.",
+    tr: "Elektronik teknisyeni olarak çalışabilirsiniz."
   },
   {
     id: "rd02", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "make",
@@ -15,7 +16,8 @@ window.REDE = [
     uk: "Чому б вам не працювати в супермаркеті?",
     ar: "لماذا لا تعملون في سوبرماركت؟",
     sy: "ليش ما تشتغل بسوبرماركت؟",
-    ku: "بۆچی لە سوپەرمارکێت کار ناکەیت؟"
+    ku: "بۆچی لە سوپەرمارکێت کار ناکەیت؟",
+    tr: "Neden bir süpermarkette çalışmıyorsunuz?"
   },
   {
     id: "rd03", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "make",
@@ -24,7 +26,8 @@ window.REDE = [
     uk: "Ви могли б стати прибиральником.",
     ar: "يمكنكم أن تصبحوا عامل نظافة.",
     sy: "فيك تصير عامل نظافة.",
-    ku: "دەتوانیت ببیتە کارمەندی خاوێنی."
+    ku: "دەتوانیت ببیتە کارمەندی خاوێنی.",
+    tr: "Temizlik görevlisi olabilirsiniz."
   },
   {
     id: "rd04", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "yes",
@@ -33,7 +36,8 @@ window.REDE = [
     uk: "Це гарна ідея.",
     ar: "هذه فكرة جيدة.",
     sy: "هي فكرة منيحة.",
-    ku: "ئەمە بیرۆکەیەکی باشە."
+    ku: "ئەمە بیرۆکەیەکی باشە.",
+    tr: "Bu iyi bir fikir."
   },
   {
     id: "rd05", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "yes",
@@ -42,7 +46,8 @@ window.REDE = [
     uk: "Звучить добре.",
     ar: "هذا يبدو جيدًا.",
     sy: "هيك منيح.",
-    ku: "باش دەردەکەوێت."
+    ku: "باش دەردەکەوێت.",
+    tr: "Kulağa hoş geliyor."
   },
   {
     id: "rd06", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "yes",
@@ -51,7 +56,8 @@ window.REDE = [
     uk: "Так, чому б ні?",
     ar: "نعم، لمَ لا؟",
     sy: "إي، ليش لأ؟",
-    ku: "بەڵێ، بۆچی نا؟"
+    ku: "بەڵێ، بۆچی نا؟",
+    tr: "Evet, neden olmasın?"
   },
   {
     id: "rd07", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "no",
@@ -60,7 +66,8 @@ window.REDE = [
     uk: "Ні, гадаю, це не для мене.",
     ar: "لا، أظن أن هذا لا يناسبني.",
     sy: "لأ، بظن هاد مو إلي.",
-    ku: "نەخێر، پێم وایە ئەمە بۆ من نییە."
+    ku: "نەخێر، پێم وایە ئەمە بۆ من نییە.",
+    tr: "Hayır, sanırım bu bana göre değil."
   },
   {
     id: "rd08", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "no",
@@ -69,7 +76,8 @@ window.REDE = [
     uk: "Гадаю, для мене це занадто…",
     ar: "أظن أن هذا أكثر مما ينبغي لي…",
     sy: "بظن هاد كتير عليي…",
-    ku: "پێم وایە ئەمە بۆ من زۆرە…"
+    ku: "پێم وایە ئەمە بۆ من زۆرە…",
+    tr: "Sanırım bu benim için fazla …"
   },
   {
     id: "rd09", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "no",
@@ -78,7 +86,8 @@ window.REDE = [
     uk: "Ні, я не вважаю це гарною ідеєю.",
     ar: "لا، لا أرى هذه فكرة جيدة.",
     sy: "لأ، ما بعتبرها فكرة منيحة.",
-    ku: "نەخێر، بە بیرۆکەیەکی باشیم نازانم."
+    ku: "نەخێر، بە بیرۆکەیەکی باشیم نازانم.",
+    tr: "Hayır, bunun iyi bir fikir olduğunu düşünmüyorum."
   },
   {
     id: "rd10", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -87,7 +96,8 @@ window.REDE = [
     uk: "Можете показати мені кілька ідей щодо мого професійного майбутнього? Я хотів би розвиватися у професії.",
     ar: "هل يمكنكم أن تعرضوا لي بعض الأفكار لمستقبلي المهني؟ أود أن أتطور في مهنتي.",
     sy: "فيك تعرضلي كم فكرة لمستقبلي بالشغل؟ بدي تطور بشغلي.",
-    ku: "دەتوانیت چەند بیرۆکەیەکم پیشان بدەیت بۆ داهاتووی پیشەیی؟ دەمەوێت لە پیشەکەمدا پێش بکەوم."
+    ku: "دەتوانیت چەند بیرۆکەیەکم پیشان بدەیت بۆ داهاتووی پیشەیی؟ دەمەوێت لە پیشەکەمدا پێش بکەوم.",
+    tr: "Meslek geleceğim için bana birkaç fikir verebilir misiniz? Mesleğimde ilerlemek istiyorum."
   },
   {
     id: "rd11", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -96,7 +106,8 @@ window.REDE = [
     uk: "Мене цікавить навчання або курси на спеціальність… Дайте відповідь, будь ласка, на кілька запитань.",
     ar: "أهتم بالتدريب أو بالدورة في تخصص… هل تجيبون عن بعض الأسئلة من فضلكم؟",
     sy: "مهتم بالتكوين أو الدورة كـ… فيك تجاوبني عكم سؤال لو سمحت؟",
-    ku: "حەزم لە خوێندن یان خولی …یە. تکایە وەڵامی چەند پرسیارێک بدەرەوە."
+    ku: "حەزم لە خوێندن یان خولی …یە. تکایە وەڵامی چەند پرسیارێک بدەرەوە.",
+    tr: "… eğitimiyle/kursuyla ilgileniyorum. Birkaç sorumu yanıtlayabilir misiniz lütfen?"
   },
   {
     id: "rd12", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -105,7 +116,8 @@ window.REDE = [
     uk: "Я хотів би знати, як проходить навчання в Німеччині.",
     ar: "أود أن أعرف كيف يسير التدريب المهني في ألمانيا.",
     sy: "بدي اعرف كيف بيمشي التكوين بألمانيا.",
-    ku: "دەمەوێت بزانم خوێندنی پیشەیی لە ئەڵمانیا چۆن دەڕوات."
+    ku: "دەمەوێت بزانم خوێندنی پیشەیی لە ئەڵمانیا چۆن دەڕوات.",
+    tr: "Almanya’da mesleki eğitimin nasıl yürüdüğünü öğrenmek istiyorum."
   },
   {
     id: "rd13", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -114,7 +126,8 @@ window.REDE = [
     uk: "Чи можете дати основну інформацію про це навчання або ці курси?",
     ar: "هل يمكنكم إعطائي معلومات أساسية عن هذا التدريب أو هذه الدورة؟",
     sy: "فيك تعطيني معلومات أساسية عن هالتكوين أو هالدورة؟",
-    ku: "دەتوانیت زانیاریی سەرەکی لەسەر ئەم خوێندنە یان ئەم خولەم بدەیتێ؟"
+    ku: "دەتوانیت زانیاریی سەرەکی لەسەر ئەم خوێندنە یان ئەم خولەم بدەیتێ؟",
+    tr: "Bu eğitim ya da kurs hakkında bana temel bilgileri verebilir misiniz?"
   },
   {
     id: "rd14", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -123,7 +136,8 @@ window.REDE = [
     uk: "Скільки зазвичай триває це навчання?",
     ar: "كم يستغرق هذا التدريب عادة؟",
     sy: "قديش عادة بيضل هالتكوين؟",
-    ku: "ئەم خوێندنە بە گشتی چەند دەخایەنێت؟"
+    ku: "ئەم خوێندنە بە گشتی چەند دەخایەنێت؟",
+    tr: "Bu eğitim normalde ne kadar sürüyor?"
   },
   {
     id: "rd15", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -132,7 +146,8 @@ window.REDE = [
     uk: "Коли мені треба обрати напрям?",
     ar: "متى يجب أن أختار التخصص؟",
     sy: "إيمتى لازم اختار الاختصاص؟",
-    ku: "کەی دەبێت پسپۆڕییەکە هەڵبژێرم؟"
+    ku: "کەی دەبێت پسپۆڕییەکە هەڵبژێرم؟",
+    tr: "Uzmanlık alanını ne zaman seçmem gerekiyor?"
   },
   {
     id: "rd16", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -141,7 +156,8 @@ window.REDE = [
     uk: "На навчанні вже платять?",
     ar: "هل يتقاضى المرء أجرًا أثناء التدريب؟",
     sy: "بياخدوا مصاري وقت التكوين؟",
-    ku: "لە کاتی خوێندندا پارە وەردەگرن؟"
+    ku: "لە کاتی خوێندندا پارە وەردەگرن؟",
+    tr: "Eğitim sırasında para alınıyor mu?"
   },
   {
     id: "rd17", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "want",
@@ -150,7 +166,8 @@ window.REDE = [
     uk: "Я хотів би постійне місце як…",
     ar: "أود وظيفة ثابتة كـ…",
     sy: "بدي وظيفة ثابتة كـ…",
-    ku: "حەزم لە شوێنی کارێکی جێگیرە وەک…"
+    ku: "حەزم لە شوێنی کارێکی جێگیرە وەک…",
+    tr: "… olarak sürekli bir iş istiyorum."
   },
   {
     id: "rd18", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "want",
@@ -159,7 +176,8 @@ window.REDE = [
     uk: "Я не хочу цілий день працювати в офісі. Я люблю працювати надворі.",
     ar: "لا أريد العمل في المكتب طوال اليوم. أحب العمل في الخارج.",
     sy: "ما بدي اشتغل كل النهار بالمكتب. بحب اشتغل برّا.",
-    ku: "نامەوێت تەواوی ڕۆژ لە ئۆفیس کار بکەم. حەزم لە کارکردنە لە دەرەوە."
+    ku: "نامەوێت تەواوی ڕۆژ لە ئۆفیس کار بکەم. حەزم لە کارکردنە لە دەرەوە.",
+    tr: "Bütün gün ofiste çalışmak istemiyorum. Dışarıda çalışmayı severim."
   },
   {
     id: "rd19", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "want",
@@ -168,7 +186,8 @@ window.REDE = [
     uk: "Я добре уявляю собі роботу як…",
     ar: "أستطيع أن أتخيل العمل كـ… جيدًا.",
     sy: "فيني تخيل الشغل كـ… منيح.",
-    ku: "دەتوانم کارەکە وەک… باش ببینم."
+    ku: "دەتوانم کارەکە وەک… باش ببینم.",
+    tr: "… olarak çalışmayı gözümde canlandırabiliyorum."
   },
   {
     id: "rd20", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "want",
@@ -177,7 +196,8 @@ window.REDE = [
     uk: "Свою роботу як… я вважаю доволі нудною.",
     ar: "أجد عملي كـ… مملًا إلى حد ما.",
     sy: "شغلي كـ… بلاقيه ممل شوي.",
-    ku: "کارەکەم وەک… تا ڕادەیەک بێزارکەرە."
+    ku: "کارەکەم وەک… تا ڕادەیەک بێزارکەرە.",
+    tr: "… olarak yaptığım işi oldukça sıkıcı buluyorum."
   },
   {
     id: "rd21", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "need",
@@ -186,7 +206,8 @@ window.REDE = [
     uk: "Які вимоги є для роботи як…?",
     ar: "ما الشروط المطلوبة للعمل كـ…؟",
     sy: "شو الشروط للشغل كـ…؟",
-    ku: "بۆ کارکردن وەک… چ مەرجێک هەیە؟"
+    ku: "بۆ کارکردن وەک… چ مەرجێک هەیە؟",
+    tr: "… olarak çalışmak için hangi koşullar aranıyor?"
   },
   {
     id: "rd22", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "need",
@@ -195,7 +216,8 @@ window.REDE = [
     uk: "Який шкільний атестат потрібен для навчання як…?",
     ar: "أي شهادة مدرسية تلزم للتدريب كـ…؟",
     sy: "أي شهادة مدرسة لازمة للتكوين كـ…؟",
-    ku: "بۆ خوێندن وەک… کام بڕوانامەی قوتابخانە پێویستە؟"
+    ku: "بۆ خوێندن وەک… کام بڕوانامەی قوتابخانە پێویستە؟",
+    tr: "… eğitimi için hangi okul diploması gerekiyor?"
   },
   {
     id: "rd23", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -204,7 +226,8 @@ window.REDE = [
     uk: "Що бажаєте?",
     ar: "ماذا تريد؟",
     sy: "شو بدك؟",
-    ku: "چیت دەوێت؟"
+    ku: "چیت دەوێت؟",
+    tr: "Ne arzu edersiniz?"
   },
   {
     id: "rd24", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -213,7 +236,8 @@ window.REDE = [
     uk: "Вам ще щось?",
     ar: "هل تريدون شيئًا آخر؟",
     sy: "بدك شي تاني؟",
-    ku: "شتێکی دیکەشت دەوێت؟"
+    ku: "شتێکی دیکەشت دەوێت؟",
+    tr: "Başka bir isteğiniz var mı?"
   },
   {
     id: "rd25", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -222,7 +246,8 @@ window.REDE = [
     uk: "Це все.",
     ar: "هذا كل شيء.",
     sy: "هيك خلص.",
-    ku: "ئەمە هەموویە."
+    ku: "ئەمە هەموویە.",
+    tr: "Bu kadar."
   },
   {
     id: "rd26", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -231,7 +256,8 @@ window.REDE = [
     uk: "Скільки з мене?",
     ar: "كم الحساب؟",
     sy: "قديش الحساب؟",
-    ku: "ئەمە چەند دەبێت؟"
+    ku: "ئەمە چەند دەبێت؟",
+    tr: "Ne kadar tutuyor?"
   },
   {
     id: "rd27", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -240,7 +266,8 @@ window.REDE = [
     uk: "Передавайте … вітання від мене.",
     ar: "سلّموا لي على…",
     sy: "سلّملي عـ…",
-    ku: "سڵاوم لێ بگەیەنە…"
+    ku: "سڵاوم لێ بگەیەنە…",
+    tr: "… benden selam söyleyin."
   },
   {
     id: "rd28", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -249,6 +276,7 @@ window.REDE = [
     uk: "Нічого дивного!",
     ar: "لا عجب!",
     sy: "مو غريب!",
-    ku: "سەیر نییە!"
+    ku: "سەیر نییە!",
+    tr: "Hiç şaşırmadım!"
   }
 ];
