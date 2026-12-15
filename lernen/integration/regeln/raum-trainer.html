@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261213b">
+	<title data-i18n="rm.h">Где и куда: тренажёр</title>
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261215a"></script>
+<script src="/js/ui-lang.js?v=20261215a"></script>
+<script src="/js/ui-more.js?v=20261215a"></script>
+<script src="/js/gloss.js?v=20261211b"></script>
+<script src="/js/gloss-sheets.js?v=20261211b"></script>
+<script src="/js/letters.js?v=20261210y"></script>
+<script src="/js/i18n.js?v=20261213b"></script>
+<script src="/js/raum.js?v=20261215b"></script>
+<style>
+.rm-seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rm button{font:600 1rem/1.25 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;touch-action:manipulation;min-height:44px;padding:6px 12px}
+.rm button:hover:not(:disabled){border-color:var(--link)}
+.rm button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.rm button:disabled{opacity:.45;cursor:default}
+.rm button[aria-pressed="true"],.rm button[aria-pressed="true"]:disabled{border-color:var(--link);background:color-mix(in srgb,var(--link) 22%,var(--card));opacity:1}
+.rm-grid{display:grid;gap:14px}
+.rm-grid>*{min-width:0}
+.rm .rm-stage{display:block;width:100%;padding:0;overflow:hidden;border-radius:12px;background:#33475a}
+.rm-stage svg{display:block;width:100%;height:auto}
+.rm-say{margin:10px 0 2px;font:600 1.35rem/1.4 var(--serif);color:var(--ink);direction:ltr;text-align:center}
+.rm-say .prep{color:#ffd978}
+.rm-say .dat{color:#8fc4f7}
+.rm-say .akk{color:#f5a3c7}
+.rm-say .gap{display:inline-block;min-width:2.6em;border-bottom:2px dashed var(--muted)}
+.rm-tr{margin:0;min-height:1.5em;color:var(--muted);text-align:center}
+.rm-case{margin:4px 0 0;min-height:1.5em;font-size:.92rem;color:var(--muted);text-align:center}
+.rm-case b.dat{color:#8fc4f7}
+.rm-case b.akk{color:#f5a3c7}
+.rm-ask{margin:0 0 8px;font-weight:600}
+.rm-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr));gap:6px}
+.rm-words.quiz{grid-template-columns:1fr 1fr}
+.rm .rm-words button{display:grid;align-content:center;gap:1px;padding:6px 4px;text-align:center}
+.rm-words bdi{overflow-wrap:anywhere}
+.rm-words small{font-weight:400;font-size:.8rem;line-height:1.25;color:var(--muted)}
+.rm .rm-words button.ok{border-color:#62b97b;background:color-mix(in srgb,#62b97b 28%,var(--card));opacity:1}
+.rm .rm-words button.bad{border-color:#e0605a;text-decoration:line-through}
+.rm-res{min-height:1.5em;margin:8px 0}
+.rm-res.ok{color:#8fd6a3}
+.rm-res.bad{color:#f09a95}
+.rm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.rm-foot p{margin:0;color:var(--muted)}
+html .rm p.rm-say[lang="de"],html .rm .rm-words button bdi[lang="de"]{text-align:center!important}
+html[lang="de"] .rm-tr{display:none}
+@media (min-width:860px){.rm-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet lv-a1">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Правила</a><span aria-hidden="true">/</span><a href="praepositionen.html" data-i18n="pp.h">Предлоги</a><span aria-hidden="true">/</span><span data-i18n="rm.h">Где и куда: тренажёр</span></p>
+		<div class="sheet-head">
+			<h1 id="rm.h" data-i18n="rm.h">Где и куда: тренажёр</h1>
+			<button type="button" class="mark-btn info-mark" aria-expanded="false" aria-controls="rm-info"><span aria-hidden="true">i</span></button>
+		</div>
+		<div id="rm-info" class="sheet-info" hidden>
+			<p class="lead" data-i18n="rm.lead">Предлоги места и движения с анимацией: auf, in, unter, links, durch и другие.</p>
+			<p class="hint" data-i18n="rm.note">«Смотреть» — нажми на слово и увидишь сцену. «Предлог» — угадай слово по сцене. «Артикль» — выбери dem или den. Нажатие на сцену повторяет её.</p>
+		</div>
+		<div class="rm">
+			<div class="rm-seg" id="rm-mode" role="group" data-i18n="rm.mode" data-i18n-aria aria-label="Режим">
+				<button type="button" data-m="look" data-i18n="rm.m.look">Смотреть</button>
+				<button type="button" data-m="prep" data-i18n="rm.m.prep">Предлог</button>
+				<button type="button" data-m="art" data-i18n="rm.m.art">Артикль</button>
+			</div>
+			<div class="rm-grid">
+				<div>
+					<button type="button" class="rm-stage" id="rm-stage" data-i18n="rm.stage" data-i18n-aria aria-label="Сцена: нажми, чтобы повторить"><svg viewBox="0 0 400 250" aria-hidden="true" focusable="false"></svg></button>
+					<div aria-live="polite">
+						<p class="rm-say" id="rm-say" lang="de"></p>
+						<p class="rm-tr" id="rm-tr"></p>
+						<p class="rm-case" id="rm-case"></p>
+					</div>
+				</div>
+				<div>
+					<div class="rm-seg" id="rm-kind">
+						<button type="button" data-k="wo" data-i18n="rm.wo">Где? Стоит</button>
+						<button type="button" data-k="move" data-i18n="rm.move">Движется</button>
+					</div>
+					<p class="rm-ask" id="rm-ask" hidden></p>
+					<div class="rm-words" id="rm-words"></div>
+					<p class="rm-res" id="rm-res" aria-live="polite"></p>
+					<div class="rm-foot">
+						<button type="button" id="rm-again" data-i18n="rm.again">Ещё раз</button>
+						<p id="rm-score" hidden></p>
+						<button type="button" id="rm-next" data-i18n="rm.next" hidden>Дальше</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+	<script>
+	(function () {
+		var lang = document.documentElement.lang;
+		var $ = function (id) { return document.getElementById("rm-" + id); };
+		var stage = Raum.mount($("stage").querySelector("svg"));
+		var mode = "look", kind = "move", cur = null, solved = true, missed = false;
+		var score = {prep: [0, 0], art: [0, 0]}, bag = {prep: [], art: []};
+		function t(k) { return typeof window.tr === "function" ? window.tr(k) : k; }
+		function shuffle(a) {
+			for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+			return a;
+		}
+		function statesOf(id) { return Raum.STATES.filter(function (s) { return s.w === id; }); }
+		function has(id, k) { return statesOf(id).filter(function (s) { return (s.q === "wo") === (k === "wo"); }); }
+		function labelOf(w, s) {
+			if (w.id === "links" || w.id === "rechts") return s.q === "wo" ? w.id + " von" : "nach " + w.id;
+			return w.de;
+		}
+		function say(s) {
+			var box = $("say");
+			box.textContent = "";
+			Raum.parts(s).forEach(function (p) {
+				var el = document.createElement("span");
+				var gap = !solved && p.k === mode;
+				el.textContent = gap ? "\u00a0" : p.t;
+				el.className = gap ? "gap" : p.k === "prep" ? "prep" : p.k === "art" ? (s.c || "") : "";
+				box.appendChild(el);
+			});
+			$("tr").textContent = solved || mode === "art" ? Raum.pick(s.tr, lang) : "";
+			var c = $("case");
+			c.textContent = "";
+			if (solved && s.c) {
+				var b = document.createElement("b");
+				b.className = s.c;
+				b.textContent = t("rm." + s.c);
+				c.appendChild(b);
+				var both = !s.only && s.w !== "links" && s.w !== "rechts";
+				c.appendChild(document.createTextNode(" · " + t(!both ? "rm.only" : s.q === "wo" ? "rm.rule.wo" : "rm.rule.wohin")));
+			}
+		}
+		function button(label, small) {
+			var b = document.createElement("button");
+			b.type = "button";
+			var d = document.createElement("bdi");
+			d.lang = "de";
+			d.textContent = label;
+			b.appendChild(d);
+			if (small) {
+				var m = document.createElement("small");
+				m.textContent = small;
+				b.appendChild(m);
+			}
+			$("words").appendChild(b);
+			return b;
+		}
+		function show(s) { cur = s; say(s); stage.play(s); }
+
+		// Смотреть
+		function look(id, next) {
+			var list = has(id, kind);
+			if (!list.length) { kind = kind === "wo" ? "move" : "wo"; list = has(id, kind); }
+			var i = next && cur ? list.indexOf(cur) + 1 : 0;
+			show(list[i % list.length]);
+			$("words").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.w === id)); });
+			$("kind").querySelectorAll("button").forEach(function (b) {
+				b.setAttribute("aria-pressed", String(b.dataset.k === kind));
+				b.disabled = !has(id, b.dataset.k).length;
+			});
+			var url = new URL(location.href);
+			url.searchParams.set("w", id);
+			url.searchParams.set("k", kind);
+			history.replaceState(null, "", url);
+		}
+
+		// Угадывать
+		function options(s) {
+			if (mode === "art") return shuffle([Raum.parts(s).filter(function (p) { return p.k === "art"; })[0].t, s.alt]);
+			var me = Raum.word(s.w);
+			var rest = Raum.WORDS.filter(function (w) { return w !== me && me.no.indexOf(w.id) < 0 && w.no.indexOf(me.id) < 0; });
+			return shuffle(shuffle(rest).slice(0, 3).concat(me)).map(function (w) { return labelOf(w, s); });
+		}
+		function ask() {
+			var b = bag[mode];
+			if (!b.length) {
+				shuffle(Raum.STATES.filter(function (s) { return mode === "prep" || s.alt; })).forEach(function (s) { b.push(s); });
+				if (b.length > 1 && b[b.length - 1] === cur) b.unshift(b.pop());
+			}
+			var s = b.pop();
+			solved = false;
+			missed = false;
+			$("words").textContent = "";
+			$("res").textContent = "";
+			$("res").className = "rm-res";
+			$("next").disabled = true;
+			var right = mode === "art" ? Raum.parts(s).filter(function (p) { return p.k === "art"; })[0].t : labelOf(Raum.word(s.w), s);
+			options(s).forEach(function (o) {
+				var btn = button(o);
+				btn.addEventListener("click", function () { answer(btn, o === right); });
+			});
+			show(s);
+		}
+		function answer(btn, ok) {
+			if (solved) return;
+			$("res").className = "rm-res " + (ok ? "ok" : "bad");
+			$("res").textContent = (ok ? "✓ " : "✗ ") + t(ok ? "rm.ok" : "rm.no");
+			if (!ok) { missed = true; btn.classList.add("bad"); btn.disabled = true; return; }
+			solved = true;
+			score[mode][1]++;
+			if (!missed) score[mode][0]++;
+			btn.classList.add("ok");
+			say(cur);
+			tally();
+			$("next").disabled = false;
+			$("next").focus({preventScroll: true});
+			$("words").querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+		}
+		function tally() { $("score").textContent = t("rm.score") + ": \u2068" + score[mode][0] + " / " + score[mode][1] + "\u2069"; }
+
+		function setMode(m) {
+			mode = m;
+			var quiz = m !== "look";
+			$("mode").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.m === m)); });
+			$("kind").hidden = quiz;
+			$("kind").style.display = quiz ? "none" : "";
+			$("ask").hidden = $("score").hidden = $("next").hidden = !quiz;
+			$("words").className = "rm-words" + (quiz ? " quiz" : "");
+			$("words").textContent = "";
+			$("res").textContent = "";
+			$("res").hidden = !quiz;
+			if (quiz) { $("ask").textContent = t("rm.q." + m); tally(); ask(); return; }
+			solved = true;
+			Raum.WORDS.forEach(function (w) {
+				var b = button(w.de, Raum.pick(w.g, lang));
+				b.dataset.w = w.id;
+				b.addEventListener("click", function () { look(w.id, cur && cur.w === w.id); });
+			});
+			look(cur ? cur.w : "auf");
+		}
+		$("mode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.dataset.m !== mode) setMode(b.dataset.m); });
+		$("kind").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { kind = b.dataset.k; look(cur.w); } });
+		$("stage").addEventListener("click", function () { stage.replay(); });
+		$("again").addEventListener("click", function () { stage.replay(); });
+		$("next").addEventListener("click", ask);
+		document.addEventListener("keydown", function (e) {
+			if (mode === "look" || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+			var b = /^[1-4]$/.test(e.key) && $("words").children[e.key - 1];
+			if (b && !b.disabled) b.click();
+		});
+		var q = new URLSearchParams(location.search);
+		if (q.get("k") === "wo") kind = "wo";
+		if (Raum.word(q.get("w"))) cur = statesOf(q.get("w"))[0];
+		setMode("look");
+	})();
+	</script>
+</body>
+</html>

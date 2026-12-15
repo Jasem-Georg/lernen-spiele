@@ -583,6 +583,16 @@ window.KARTEN = [
     ]
   },
   {
+    id: "rm.h", kind: "rule", title: "rm.h", page: "pp.h",
+    href: "/lernen/integration/regeln/raum-trainer.html",
+    near: ["pp.two", "pp.acc", "pp.dat"],
+    keys: ["rm.card", "rm.lead"],
+    bits: [
+      ["Präpositionen üben Wechselpräpositionen wo wohin Dativ Akkusativ auf in unter über vor hinter neben zwischen an"],
+      ["links rechts durch um vorbei entlang aus von zu gegen", "pp.durch", "pp.umher", "pp.zwischen"]
+    ]
+  },
+  {
     id: "zl.tr", kind: "rule", title: "zl.tr.h", page: "zl.h",
     href: "/lernen/integration/regeln/zahlen-trainer.html",
     near: ["zl.big", "zl.base"],
