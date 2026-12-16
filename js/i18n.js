@@ -1,4 +1,7 @@
 (function () {
+  // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
+  var VERSION = "1.0.0";
+
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   var APP_NAME = "";
   var APP_COPY = "© 2026 Jasem & Co. All rights reserved";
@@ -108,6 +111,7 @@
     ".hitbar{margin:0;padding:10px 18px;color:var(--muted,#b7aea3);font-size:.82rem;font-style:italic;text-align:center}",
     ".site-foot:empty{min-height:0;margin:0;padding:0}",
     "body>main{padding-top:14px;padding-bottom:32px}",
+    ".site-version{white-space:nowrap;font-variant-numeric:tabular-nums}",
     ".site-status{margin:0;padding:10px 14px;text-align:center;font-size:.78rem;color:var(--muted,#b7aea3);border-top:1px solid var(--line,#3c362f)}",
     ".vb-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}",
     ".vb-card{flex:1 1 100%;width:auto;max-width:100%;min-width:0;overflow-x:auto}",
@@ -890,7 +894,12 @@
     foot.className = "site-foot";
     var status = document.createElement("p");
     status.className = "site-status";
-    status.textContent = "© 2026 Jasem & Co. All rights reserved";
+    status.dir = "ltr";
+    status.textContent = "© 2026 Jasem & Co. All rights reserved · ";
+    var ver = document.createElement("span");
+    ver.className = "site-version";
+    ver.textContent = "v" + VERSION;
+    status.appendChild(ver);
     tail.appendChild(foot);
     tail.appendChild(status);
     document.body.appendChild(tail);
