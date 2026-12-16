@@ -6,7 +6,7 @@
  * Группа: id, t (ключ названия), sub.
  * Лист:   h (адрес от /lernen/integration/), t (ключ названия), k (ключ надписи
  *         над названием) или de (немецкий термин вместо неё), d (ключ пояснения),
- *         lv (уровень), sub (вложенные листы), parts (заголовки листа для карты),
+ *         lv (уровень; нет в немецкой программе — не ставить), sub (вложенные листы), parts (заголовки листа для карты),
  *         off (лист открывается по адресу, но в списках не стоит,
  *         act (тренажёр или схема: карточка повторяется в разделе «Тренажёры и схемы»),
  *         tab (на листе есть таблицы: они видны и в разделе «Таблицы»;
@@ -73,8 +73,9 @@
       idea("konjunktion", "die Konjunktion", "a2"),
       idea("numerale", "das Numerale", "a1", [
         { h: "regeln/zahlen.html", tab: 1, t: "rule.zl.t", k: "pos.numerale", d: "rule.zl.d", lv: "a1",
-          parts: [["#zl.base", "zl.base"], ["#zl.build", "zl.build"], ["#zl.big", "zl.big"]], sub: [
-            { h: "regeln/zahlen-trainer.html", act: 1, t: "zl.tr.h", k: "rule.zl.k", d: "zl.tr.card", lv: "a1" }
+          parts: [["#zl.base", "zl.base"], ["#zl.build", "zl.build"], ["#zl.say", "zl.say"], ["#zl.read", "zl.read"], ["#zl.ord", "zl.ord"], ["#zl.big", "zl.big"]], sub: [
+            { h: "regeln/zahlen-trainer.html", act: 1, t: "zl.tr.h", k: "rule.zl.k", d: "zl.tr.card", lv: "a1" },
+            { h: "regeln/zahlen-schreiben.html", act: 1, t: "zw.h", k: "rule.zl.k", d: "zw.card", lv: "a1" }
           ] }
       ]),
       idea("interjektion", "die Interjektion", "a1")
@@ -85,7 +86,9 @@
       { h: "regeln/fragen.html", tab: 1, t: "rule.qw.t", k: "rule.qw.k", d: "rule.qw.d", lv: "a1",
         parts: [["#qw.w", "qw.w"], ["#qw.not", "qw.not"]] },
       { h: "regeln/folge.html", tab: 1, t: "rule.fo.t", k: "rule.fo.k", d: "rule.fo.d", lv: "b1",
-        parts: [["#fo.so", "fo.so"], ["#fo.des", "fo.des"], ["#fo.cmp", "fo.cmp"], ["#fo.err", "fo.err"]] }
+        parts: [["#fo.so", "fo.so"], ["#fo.des", "fo.des"], ["#fo.cmp", "fo.cmp"], ["#fo.err", "fo.err"]] },
+      { h: "regeln/satzzeichen.html", tab: 1, t: "sz.h", k: "rule.ws.k", d: "rule.sz.d",
+        parts: [["#sz.names", "sz.names"], ["#sz.end", "sz.end"], ["#sz.yes", "sz.yes"], ["#sz.no", "sz.no"], ["#sz.inf", "sz.inf"], ["#sz.rede", "sz.rede"], ["#sz.num", "sz.num"], ["#sz.bind", "sz.bind"], ["#sz.brief", "sz.brief"], ["#sz.err", "sz.err"]] }
     ] }
   ];
 
@@ -153,7 +156,7 @@
   }
 
   function card(node) {
-    return "<a class=\"card learn" + (node.de ? " is-idea" : "") + " lv-" + node.lv + "\" href=\"" + BASE + node.h + "\">" +
+    return "<a class=\"card learn" + (node.de ? " is-idea" : "") + (node.lv ? " lv-" + node.lv : "") + "\" href=\"" + BASE + node.h + "\">" +
       "<span class=\"kicker\"" + (node.de ? " lang=\"de\">" + node.de : text(node.k)) + "</span>" +
       "<span class=\"title\"" + text(node.t) + "</span><span class=\"text\"" + text(node.d) + "</span></a>";
   }

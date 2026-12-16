@@ -45,16 +45,24 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261215zm"></script>
-<script src="/js/ui-lang.js?v=20261215zm"></script>
-<script src="/js/ui-more.js?v=20261215zm"></script>
+<script src="/js/ui.js?v=20261215zn"></script>
+<script src="/js/ui-lang.js?v=20261215zn"></script>
+<script src="/js/ui-more.js?v=20261215zn"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/struktur.js?v=20261215zl"></script>
-<script src="/js/i18n.js?v=20261215zm"></script>
+<script src="/js/struktur.js?v=20261215zn"></script>
+<script src="/js/i18n.js?v=20261215zn"></script>
 <script src="/js/zahl-text.js?v=20261215u"></script>
+<script src="/js/stimme.js?v=20261216a"></script>
 <style>
+.vb-scroll .vb-table.fv-t{width:100%}
+.vb-scroll .vb-table.fv-t th,.vb-scroll .vb-table.fv-t td{font-size:15px;padding:5px 8px;text-transform:none;letter-spacing:0;white-space:normal;vertical-align:top;overflow-wrap:break-word}
+.vb-scroll .vb-table.zl-say tbody th{width:3.6rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vb-scroll .vb-table.zl-rd tbody th{width:6rem}
+.zl-say [lang="de"]{unicode-bidi:isolate}
+.zl-ipa{display:block;color:var(--muted);font-size:.9em;unicode-bidi:isolate;text-align:start}
+html[dir="rtl"] .zl-say td[data-i18n]{direction:rtl;text-align:right}
 .zl-go{color:var(--link);text-decoration:none}
 .zl-go:hover,.zl-go:focus-visible{text-decoration:none;color:var(--ink)}
 .zl-pow tbody tr{cursor:pointer}
@@ -85,8 +93,11 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 		<nav class="sheet-nav" data-i18n="pr.nav" data-i18n-aria aria-label="Разделы">
 			<a href="#zl.base" data-i18n="zl.base">0–20, 100, 1000</a>
 			<a href="#zl.build" data-i18n="zl.build">Как собрать</a>
+			<a href="#zl.say" data-i18n="zl.say">Как произносить</a>
+			<a href="#zl.read" data-i18n="zl.read">Как читать</a>
+			<a href="#zl.ord" data-i18n="zl.ord">Порядковые числа</a>
 			<a href="#zl.big" data-i18n="zl.big">Большие числа</a>
-			<a href="#zl.tr" data-i18n="zl.tr.h">Тренажёр чисел</a>
+			<a href="#zl.tr" data-i18n="zl.trs">Тренажёры</a>
 		</nav>
 		<span class="nav-edge prev" hidden aria-hidden="true">‹</span>
 		<span class="nav-edge next" hidden aria-hidden="true">›</span>
@@ -131,6 +142,86 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 		<section class="sheet-screen">
 		<div class="card-head"><h2 id="zl.build" data-i18n="zl.build">Как собрать</h2></div>
 		<p class="prose" data-i18n="zl.build.p" data-i18n-html>Единицы стоят перед десятками, через <i>und</i>: <i>einundzwanzig</i> — 21, <i>zweiunddreißig</i> — 32. Десятки: <i>zwanzig, dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig</i>. До миллиона число пишут одним словом: <i>dreitausendvierhundertzwölf</i>. С миллиона — раздельно: <i>zwei Millionen dreihunderttausend</i>.</p>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="zl.say" data-i18n="zl.say">Как произносить</h2></div>
+		<p class="prose" data-i18n="zl.say.p">Числа слышны чаще, чем видны: цена, время, номер кабинета. Здесь звуки, на которых чаще всего ошибаются. Кнопка ▶ читает слово вслух, если на устройстве есть немецкий голос.</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t zl-say">
+			<thead><tr><th scope="col" data-i18n="zl.num">Число</th><th scope="col" data-i18n="zl.de">По-немецки</th><th scope="col" data-i18n="zl.c.ear">На что смотреть</th></tr></thead>
+			<tbody>
+				<tr><th scope="row" dir="ltr">2</th><td><span lang="de">zwei</span> <button type="button" class="say" data-say="zwei" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[t͡svaɪ̯]</span></td><td data-i18n="zl.s.2">z = [ts], w = [v], ei = [aɪ]</td></tr>
+				<tr><th scope="row" dir="ltr">2</th><td><span lang="de">zwo</span> <button type="button" class="say" data-say="zwo" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[t͡svoː]</span></td><td data-i18n="zl.s.zwo">По телефону вместо zwei, чтобы не спутать с drei</td></tr>
+				<tr><th scope="row" dir="ltr">4</th><td><span lang="de">vier</span> <button type="button" class="say" data-say="vier" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[fiːɐ̯]</span></td><td data-i18n="zl.s.4">v читается [f], звук i долгий</td></tr>
+				<tr><th scope="row" dir="ltr">5</th><td><span lang="de">fünf</span> <button type="button" class="say" data-say="fünf" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[fʏnf]</span></td><td data-i18n="zl.s.5">ü: губы как для [u], язык как для [i]</td></tr>
+				<tr><th scope="row" dir="ltr">6</th><td><span lang="de">sechs</span> <button type="button" class="say" data-say="sechs" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[zɛks]</span></td><td data-i18n="zl.s.6">chs = [ks], первая s звонкая: [z]</td></tr>
+				<tr><th scope="row" dir="ltr">8</th><td><span lang="de">acht</span> <button type="button" class="say" data-say="acht" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[axt]</span></td><td data-i18n="zl.s.8">После a буква ch глубокая: [x]</td></tr>
+				<tr><th scope="row" dir="ltr">12</th><td><span lang="de">zwölf</span> <button type="button" class="say" data-say="zwölf" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[t͡svœlf]</span></td><td data-i18n="zl.s.12">z = [ts], ö: губы как для [o], язык как для [e]</td></tr>
+				<tr><th scope="row" dir="ltr">13</th><td><span lang="de">dreizehn</span> <button type="button" class="say" data-say="dreizehn" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[ˈdʁaɪ̯t͡seːn]</span></td><td data-i18n="zl.s.13">-zehn: долгое [eː]. Не спутай с dreißig</td></tr>
+				<tr><th scope="row" dir="ltr">14</th><td><span lang="de">vierzehn</span> <button type="button" class="say" data-say="vierzehn" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[ˈfɪʁt͡seːn]</span></td><td data-i18n="zl.s.14">Здесь i уже короткий. Так же в vierzig</td></tr>
+				<tr><th scope="row" dir="ltr">16</th><td><span lang="de">sechzehn</span> <button type="button" class="say" data-say="sechzehn" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[ˈzɛçt͡seːn]</span></td><td data-i18n="zl.s.16">s исчезает, ch мягкий: [ç]. Так же в sechzig</td></tr>
+				<tr><th scope="row" dir="ltr">17</th><td><span lang="de">siebzehn</span> <button type="button" class="say" data-say="siebzehn" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[ˈziːpt͡seːn]</span></td><td data-i18n="zl.s.17">-en исчезает, b звучит как [p]. Так же в siebzig</td></tr>
+				<tr><th scope="row" dir="ltr">20</th><td><span lang="de">zwanzig</span> <button type="button" class="say" data-say="zwanzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[ˈt͡svant͡sɪç]</span></td><td data-i18n="zl.s.20">-ig = [ɪç]. На юге, в Австрии и Швейцарии говорят [ɪk]</td></tr>
+				<tr><th scope="row" dir="ltr">21</th><td><span lang="de">einundzwanzig</span> <button type="button" class="say" data-say="einundzwanzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[ˈaɪ̯nʊntˌt͡svant͡sɪç]</span></td><td data-i18n="zl.s.21">Одно слово без паузы, d в und звучит как [t]</td></tr>
+				<tr><th scope="row" dir="ltr">30</th><td><span lang="de">dreißig</span> <button type="button" class="say" data-say="dreißig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[ˈdʁaɪ̯sɪç]</span></td><td data-i18n="zl.s.30">ß = [s], здесь нет [ts]. Конец короткий: [ɪç]</td></tr>
+				<tr><th scope="row" dir="ltr">100</th><td><span lang="de">hundert</span> <button type="button" class="say" data-say="hundert" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[ˈhʊndɐt]</span></td><td data-i18n="zl.s.100">u короткое, -ert в конце — [ɐt], r не слышно</td></tr>
+				<tr><th scope="row" dir="ltr">1000</th><td><span lang="de">tausend</span> <button type="button" class="say" data-say="tausend" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[ˈtaʊ̯zn̩t]</span></td><td data-i18n="zl.s.1000">s = [z], d в конце звучит как [t]</td></tr>
+				<tr><th scope="row" dir="ltr">10⁶</th><td><span lang="de">Million</span> <button type="button" class="say" data-say="Million" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[mɪˈli̯oːn]</span></td><td data-i18n="zl.s.mio">Ударение в конце: Millión</td></tr>
+				<tr><th scope="row" dir="ltr">10⁹</th><td><span lang="de">Milliarde</span> <button type="button" class="say" data-say="Milliarde" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[mɪˈli̯aʁdə]</span></td><td data-i18n="zl.s.mrd">Ударение на -ar-: Milliárde</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="zl.read" data-i18n="zl.read">Как читать</h2></div>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t zl-say zl-rd">
+			<thead><tr><th scope="col" data-i18n="zl.c.wr">Написано</th><th scope="col" data-i18n="zl.c.rd">Читают</th><th scope="col" data-i18n="zl.c.wh">Что это</th></tr></thead>
+			<tbody>
+				<tr><th scope="row" dir="ltr" lang="de">0170 234</th><td><span lang="de" dir="ltr">null eins sieben null zwei drei vier</span> <button type="button" class="say" data-say="null eins sieben null zwei drei vier" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.tel">Телефон: по одной цифре</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">1989</th><td><span lang="de" dir="ltr">neunzehn&shy;hundert&shy;neunund&shy;achtzig</span> <button type="button" class="say" data-say="neunzehnhundertneunundachtzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.j19">Год до 1999: сотнями</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">2026</th><td><span lang="de" dir="ltr">zweitausend&shy;sechsund&shy;zwanzig</span> <button type="button" class="say" data-say="zweitausendsechsundzwanzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.j20">Год с 2000: как обычное число</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">3,25</th><td><span lang="de" dir="ltr">drei Komma zwei fünf</span> <button type="button" class="say" data-say="drei Komma zwei fünf" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.kom">Дробь: Komma и цифры по одной</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">2,99 €</th><td><span lang="de" dir="ltr">zwei Euro neunund&shy;neunzig</span> <button type="button" class="say" data-say="zwei Euro neunundneunzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.eur">Цена: Euro в середине</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">10 %</th><td><span lang="de" dir="ltr">zehn Prozent</span> <button type="button" class="say" data-say="zehn Prozent" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.pro">Проценты</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">−5 °C</th><td><span lang="de" dir="ltr">minus fünf Grad</span> <button type="button" class="say" data-say="minus fünf Grad" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.gra">Температура</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">½ · ¼ · 1½</th><td><span lang="de" dir="ltr">ein halb · ein Viertel · eineinhalb</span> <button type="button" class="say" data-say="ein halb, ein Viertel, eineinhalb" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.bru">Половина, четверть, полтора</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">2 + 3 = 5</th><td><span lang="de" dir="ltr">zwei plus drei ist fünf</span> <button type="button" class="say" data-say="zwei plus drei ist fünf" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.mat">Счёт</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">7 − 4 = 3</th><td><span lang="de" dir="ltr">sieben minus vier ist drei</span> <button type="button" class="say" data-say="sieben minus vier ist drei" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.mat">Счёт</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">2 · 3 = 6</th><td><span lang="de" dir="ltr">zwei mal drei ist sechs</span> <button type="button" class="say" data-say="zwei mal drei ist sechs" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.mat">Счёт</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">8 : 2 = 4</th><td><span lang="de" dir="ltr">acht geteilt durch zwei ist vier</span> <button type="button" class="say" data-say="acht geteilt durch zwei ist vier" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.mat">Счёт</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">am 3. Mai</th><td><span lang="de" dir="ltr">am dritten Mai</span> <button type="button" class="say" data-say="am dritten Mai" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.dat">Дата: порядковое число</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">im 2. Stock</th><td><span lang="de" dir="ltr">im zweiten Stock</span> <button type="button" class="say" data-say="im zweiten Stock" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.stk">Этаж</td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="zl.ord" data-i18n="zl.ord">Порядковые числа</h2></div>
+		<p class="prose" data-i18n="zl.ord.p" data-i18n-html>До 19 добавь <i>-te</i>, с 20 — <i>-ste</i>: <i>der vierte, der zwanzigste</i>. Запомни четыре: <i>erste, dritte, siebte, achte</i>. Смотрят на конец числа: 101 — <i>hunderterste</i>, 121 — <i>hunderteinundzwanzigste</i>. Цифрами ставят точку: <i>3.</i> Окончание меняется как у прилагательного: <i>der dritte Tag, am dritten Mai, im ersten Stock</i>.</p>
+		<div class="vb-scroll">
+		<table class="vb-table de fv-t zl-say zl-or">
+			<thead><tr><th scope="col" data-i18n="zl.num">Число</th><th scope="col" data-i18n="zl.de">По-немецки</th></tr></thead>
+			<tbody>
+				<tr><th scope="row" dir="ltr">1.</th><td><span lang="de">der erste</span> <button type="button" class="say" data-say="der erste" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">2.</th><td><span lang="de">der zweite</span> <button type="button" class="say" data-say="der zweite" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">3.</th><td><span lang="de">der dritte</span> <button type="button" class="say" data-say="der dritte" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">4.</th><td><span lang="de">der vierte</span> <button type="button" class="say" data-say="der vierte" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">7.</th><td><span lang="de">der siebte</span> <button type="button" class="say" data-say="der siebte" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">8.</th><td><span lang="de">der achte</span> <button type="button" class="say" data-say="der achte" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">12.</th><td><span lang="de">der zwölfte</span> <button type="button" class="say" data-say="der zwölfte" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">19.</th><td><span lang="de">der neunzehnte</span> <button type="button" class="say" data-say="der neunzehnte" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">20.</th><td><span lang="de">der zwanzigste</span> <button type="button" class="say" data-say="der zwanzigste" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">21.</th><td><span lang="de">der einundzwanzigste</span> <button type="button" class="say" data-say="der einundzwanzigste" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">100.</th><td><span lang="de">der hundertste</span> <button type="button" class="say" data-say="der hundertste" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">101.</th><td><span lang="de">der hunderterste</span> <button type="button" class="say" data-say="der hunderterste" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+				<tr><th scope="row" dir="ltr">1000.</th><td><span lang="de">der tausendste</span> <button type="button" class="say" data-say="der tausendste" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td></tr>
+			</tbody>
+		</table>
+		</div>
 		</section>
 
 		<section class="sheet-screen">
@@ -180,10 +271,8 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 		</section>
 
 		<section class="sheet-screen">
-		<div class="card-head"><h2 id="zl.tr" data-i18n="zl.tr.h">Тренажёр чисел</h2></div>
-		<nav class="cards">
-			<a class="card learn lv-a1" href="zahlen-trainer.html"><span class="kicker" data-i18n="rule.zl.k">Числа</span><span class="title" data-i18n="zl.tr.h">Тренажёр чисел</span><span class="text" data-i18n="zl.tr.card">Введи число — увидишь его словами</span></a>
-		</nav>
+		<div class="card-head"><h2 id="zl.tr" data-i18n="zl.trs">Тренажёры</h2></div>
+		<nav class="cards" data-struktur="sub"></nav>
 		</section>
 
 		</div>

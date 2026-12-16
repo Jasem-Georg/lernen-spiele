@@ -43,7 +43,7 @@
 
   function section(sheet) {
     var out = document.createElement("section");
-    out.className = "sheet-screen lv-" + sheet.lv;
+    out.className = "sheet-screen" + (sheet.lv ? " lv-" + sheet.lv : "");
     var id = idOf(sheet.href);
     out.innerHTML = "<div class=\"card-head\"><h2 id=\"" + id + "\" data-i18n=\"" + sheet.t + "\"></h2></div>" +
       "<p class=\"hint\"><a href=\"" + sheet.href + "\" data-i18n=\"tb.rule\"></a></p>";

@@ -1,5 +1,75 @@
 window.KARTEN = [
   {
+    id: "sz.names", kind: "table", title: "sz.names", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.names",
+    near: ["sz.yes", "sz.end"], keys: ["sz.lead", "sz.s.pkt", "sz.s.kom", "sz.s.fra", "sz.s.aus", "sz.s.dop", "sz.s.sem", "sz.s.anf", "sz.s.bin", "sz.s.ged", "sz.s.kla", "sz.s.apo", "sz.s.sch"], bits: [["Punkt Komma Fragezeichen Ausrufezeichen Doppelpunkt Semikolon Strichpunkt Anführungszeichen Bindestrich Gedankenstrich Klammern Apostroph Schrägstrich"], ["Zeichensetzung Interpunktion Satzzeichen"]]
+  },
+  {
+    id: "sz.end", kind: "rule", title: "sz.end", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.end",
+    near: ["sz.yes"], keys: ["sz.end.st", "sz.end.q", "sz.end.i", "sz.end.b", "sz.end.a", "sz.end.u"], bits: [["Punkt Fragezeichen Ausrufezeichen"]]
+  },
+  {
+    id: "sz.yes", kind: "rule", title: "sz.yes", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.yes",
+    near: ["sz.no", "sz.inf"], keys: ["sz.y.neb", "sz.y.vor", "sz.y.rel", "sz.y.abe", "sz.y.auf", "sz.y.ja", "sz.y.anr", "sz.y.app", "sz.y.dat", "sz.yes.p"], bits: [["Kommaregeln"], ["Komma vor dass weil wenn ob aber denn sondern"]]
+  },
+  {
+    id: "sz.no", kind: "rule", title: "sz.no", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.no",
+    near: ["sz.yes"], keys: ["sz.n.und", "sz.n.hs", "sz.n.zeit", "sz.n.leid", "sz.n.als", "sz.n.ent", "sz.no.p"], bits: [["kein Komma und oder als wie"]]
+  },
+  {
+    id: "sz.inf", kind: "rule", title: "sz.inf", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.inf",
+    near: ["sz.yes"], keys: ["sz.i.um", "sz.i.erw", "sz.i.nur", "sz.i.br", "sz.inf.p"], bits: [["um zu ohne zu statt zu Infinitivgruppe"]]
+  },
+  {
+    id: "sz.rede", kind: "rule", title: "sz.rede", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.rede",
+    near: ["sz.yes"], keys: ["sz.r.vor", "sz.r.nach", "sz.r.fra", "sz.r.mit", "sz.rede.p"], bits: [["Anführungszeichen direkte Rede"]]
+  },
+  {
+    id: "sz.num", kind: "rule", title: "sz.num", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.num",
+    near: ["zl.read", "zl.ord"], keys: ["sz.z.kom", "sz.z.tau", "sz.z.ord", "sz.z.uhr", "sz.z.abk", "sz.z.ohn", "sz.num.p"], bits: [["Dezimalzahl z. B. usw. bzw."]]
+  },
+  {
+    id: "sz.bind", kind: "rule", title: "sz.bind", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.bind",
+    near: ["sz.names"], keys: ["sz.b.wrt", "sz.b.erg", "sz.b.bis", "sz.b.gen", "sz.b.apo", "sz.b.es"], bits: [["Bindestrich Apostroph Gedankenstrich"]]
+  },
+  {
+    id: "sz.brief", kind: "rule", title: "sz.brief", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.brief",
+    near: ["sz.yes"], keys: ["sz.l.anr", "sz.l.txt", "sz.l.gru", "sz.brief.p"], bits: [["Sehr geehrte Damen und Herren"], ["Mit freundlichen Grüßen"]]
+  },
+  {
+    id: "sz.err", kind: "rule", title: "sz.err", page: "sz.h",
+    href: "/lernen/integration/regeln/satzzeichen.html#sz.err",
+    near: ["sz.yes", "sz.no"], keys: [], bits: [["Linas Auto"]]
+  },
+  {
+    id: "zl.say", kind: "table", title: "zl.say", page: "zl.h",
+    href: "/lernen/integration/regeln/zahlen.html#zl.say",
+    near: ["zl.read", "zl.base"], keys: ["zl.say.p", "zl.s.2", "zl.s.zwo", "zl.s.4", "zl.s.14", "zl.s.5", "zl.s.6", "zl.s.16", "zl.s.17", "zl.s.8", "zl.s.12", "zl.s.13", "zl.s.30", "zl.s.20", "zl.s.21", "zl.s.100", "zl.s.1000", "zl.s.mio", "zl.s.mrd"], bits: [["Aussprache Zahlen"], ["zwo"]]
+  },
+  {
+    id: "zl.read", kind: "table", title: "zl.read", page: "zl.h",
+    href: "/lernen/integration/regeln/zahlen.html#zl.read",
+    near: ["zl.ord", "sz.num"], keys: ["zl.r.tel", "zl.r.j19", "zl.r.j20", "zl.r.kom", "zl.r.eur", "zl.r.pro", "zl.r.gra", "zl.r.bru", "zl.r.mat", "zl.r.dat", "zl.r.stk"], bits: [["Komma Prozent Grad plus minus mal geteilt durch Viertel halb eineinhalb"]]
+  },
+  {
+    id: "zl.ord", kind: "table", title: "zl.ord", page: "zl.h",
+    href: "/lernen/integration/regeln/zahlen.html#zl.ord",
+    near: ["zl.read"], keys: ["zl.ord.p"], bits: [["erste zweite dritte vierte siebte achte zwanzigste Ordnungszahlen"]]
+  },
+  {
+    id: "zw.h", kind: "rule", title: "zw.h", page: "zl.h",
+    href: "/lernen/integration/regeln/zahlen-schreiben.html",
+    near: ["zl.tr", "zl.build"], keys: ["zw.card"], bits: [["Zahlen schreiben"]]
+  },
+  {
     id: "ia.h", kind: "rule", title: "ia.h", page: "ia.h",
     href: "/lernen/integration/trainer/index.html",
     near: [], keys: ["ia.d"], bits: []

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<script>
+		if (location.hostname === "jasem.tastevault.online") {
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=GTM-K9Z57FX9";
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "GTM-K9Z57FX9");
+		}
+	</script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261215a">
+	<title data-i18n="zw.h">Напиши число словом</title>
+	<meta property="og:title" content="Zahlen schreiben">
+	<meta property="og:description" content="Deutsche Zahlen als Wort schreiben – mit Erklärung zu jedem Fehler.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261215zn"></script>
+<script src="/js/ui-lang.js?v=20261215zn"></script>
+<script src="/js/ui-more.js?v=20261215zn"></script>
+<script src="/js/gloss.js?v=20261215t"></script>
+<script src="/js/gloss-sheets.js?v=20261215t"></script>
+<script src="/js/letters.js?v=20261215t"></script>
+<script src="/js/struktur.js?v=20261215zn"></script>
+<script src="/js/i18n.js?v=20261215zn"></script>
+<script src="/js/zahl-text.js?v=20261215u"></script>
+<script src="/js/zahl-pruef.js?v=20261216a"></script>
+<script src="/js/stimme.js?v=20261216a"></script>
+<style>
+.zw-modes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zw-modes button,.zw-keys button,.zw-act button{min-height:40px;padding:0 12px;font:600 .95rem var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;touch-action:manipulation}
+.zw-modes button[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 18%,var(--card))}
+.zw-modes bdi{unicode-bidi:isolate}
+html:not(.has-voice) #zw-ear{display:none}
+.zw-num{display:flex;align-items:center;justify-content:center;gap:10px;min-height:92px;margin:12px 0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.zw-num b{font:700 clamp(1.8rem,9vw,3rem)/1.2 var(--sans);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.zw-num .say{min-width:48px;height:48px;font-size:1.1rem}
+.zw-in label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:4px}
+.zw-in input{box-sizing:border-box;width:100%;padding:10px 12px;font:600 1.15rem/1.3 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;direction:ltr;text-align:left}
+.zw-in input:focus{outline:2px solid var(--link);outline-offset:1px}
+.zw-keys,.zw-act{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.zw-keys button{min-width:44px;text-transform:none}
+.zw-act #zw-go{border-color:var(--link);background:color-mix(in srgb,var(--link) 22%,var(--card))}
+.zw-res{margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-inline-start-width:4px;border-radius:10px;background:var(--card)}
+.zw-res p{margin:4px 0}
+.zw-res.ok{border-inline-start-color:#7dcea0}
+.zw-res.no{border-inline-start-color:#e0605a}
+.zw-res i{direction:ltr;unicode-bidi:isolate}
+.zw-word{font:600 1.25rem/1.4 var(--serif);overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.zw-word .u{color:#8eb7e8}.zw-word .t{color:#e0c48a}.zw-word .h{color:#7dcea0}
+.zw-you{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.zw-score{color:var(--muted)}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet lv-a1">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.rules">Язык</a><span aria-hidden="true">/</span><a href="zahlen.html" data-i18n="zl.h">Числа</a><span aria-hidden="true">/</span><span data-i18n="zw.h">Напиши число словом</span></p>
+		<div class="sheet-head">
+			<h1 id="zw.h" data-i18n="zw.h">Напиши число словом</h1>
+			<button type="button" class="mark-btn info-mark" aria-expanded="false" aria-controls="zt-info"><span aria-hidden="true">i</span></button>
+		</div>
+		<div id="zt-info" class="sheet-info" hidden>
+			<p class="lead" data-i18n="zw.lead">Напиши число по-немецки. Если есть ошибка, тренажёр покажет, какое правило нарушено, и вернёт это число позже.</p>
+		</div>
+		<div class="zw-modes" id="zw-modes" role="group" data-i18n="zl.num" data-i18n-aria aria-label="Число">
+			<button type="button" data-m="a"><bdi>0–20</bdi></button>
+			<button type="button" data-m="b"><bdi>21–99</bdi></button>
+			<button type="button" data-m="c"><bdi>100–999</bdi></button>
+			<button type="button" data-m="d"><bdi>1000–999 999</bdi></button>
+			<button type="button" data-m="m" data-i18n="zw.r.mio">Миллионы</button>
+			<button type="button" data-m="j" data-i18n="zw.r.jahr">Годы</button>
+			<button type="button" data-m="o" data-i18n="zw.r.ord">Порядковые</button>
+			<button type="button" id="zw-ear" aria-pressed="false" data-i18n="zw.ear">На слух</button>
+		</div>
+		<div class="zw-num" id="zw-num" aria-live="polite"></div>
+		<form id="zw-form" novalidate>
+			<div class="zw-in">
+				<label for="zw-n" data-i18n="zw.in">Словом, по-немецки</label>
+				<input id="zw-n" type="text" lang="de" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+			</div>
+			<div class="zw-keys" id="zw-keys" dir="ltr"><button type="button">ä</button><button type="button">ö</button><button type="button">ü</button><button type="button">ß</button></div>
+			<div class="zw-act">
+				<button type="submit" id="zw-go">Проверить</button>
+				<button type="button" id="zw-skip" data-i18n="zw.skip">Показать ответ</button>
+			</div>
+		</form>
+		<div id="zw-res" aria-live="polite"></div>
+		<p class="zw-score" id="zw-score"></p>
+	</main>
+	<script>
+	(function () {
+		var MODES = "abcdmjo";
+		function $(id) { return document.getElementById(id); }
+		function t(k, v) { return typeof window.tr === "function" ? window.tr(k, v) : k; }
+		function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+		function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+		var input = $("zw-n"), res = $("zw-res"), go = $("zw-go");
+		var mode = new URLSearchParams(location.search).get("m") || "a";
+		if (mode.length !== 1 || MODES.indexOf(mode) < 0) mode = "a";
+		var ear = false, done = false, cur = null, last = [], again = [], right = 0, all = 0;
+		function kind() { return mode === "j" ? "jahr" : mode === "o" ? "ord" : "card"; }
+		// Круглые числа и единица в конце попадаются чаще: на них больше правил.
+		function make() {
+			if (mode === "a") return rnd(0, 20);
+			if (mode === "b") return Math.random() < 0.2 ? 10 * rnd(3, 9) : rnd(21, 99);
+			if (mode === "c") return Math.random() < 0.2 ? 100 * rnd(1, 9) + rnd(0, 12) : rnd(101, 999);
+			if (mode === "d") return Math.random() < 0.6 ? rnd(1000, 9999) : 1000 * rnd(10, 999) + (Math.random() < 0.5 ? 0 : rnd(1, 999));
+			if (mode === "m") return (Math.random() < 0.15 ? 1000 : 1) * 1e6 * (Math.random() < 0.3 ? 1 : rnd(2, 40)) + (Math.random() < 0.5 ? 0 : 1000 * rnd(1, 9) * 100);
+			if (mode === "j") return Math.random() < 0.65 ? rnd(1850, 1999) : rnd(2000, 2035);
+			return Math.random() < 0.8 ? rnd(1, 31) : [40, 50, 100, 101, 103, 200, 1000][rnd(0, 6)];
+		}
+		function pick() {
+			if (again.length && again[0].at <= all) return again.shift().n;
+			var n;
+			do n = String(make()); while (last.indexOf(n) >= 0);
+			last.push(n);
+			if (last.length > 8) last.shift();
+			return n;
+		}
+		function spoken() { return (mode === "o" ? "der " : "") + ZahlPruef.words(cur, kind())[0]; }
+		function play(cls) {
+			return "<button type=\"button\" class=\"say" + (cls || "") + "\" data-say=\"" + spoken() + "\" aria-label=\"" + esc(t("zl.listen")) + "\"><span aria-hidden=\"true\">▶</span></button>";
+		}
+		function head() {
+			var dig = mode === "j" ? cur : ZahlText.group(cur, " ") + (mode === "o" ? "." : "");
+			$("zw-num").innerHTML = ear && !done ? play() : "<b>" + dig + "</b>" + (done ? play() : "");
+		}
+		function score() { $("zw-score").textContent = all ? t("zw.score", { a: right, b: all }) : ""; }
+		function next() {
+			cur = pick();
+			done = false;
+			input.value = "";
+			input.readOnly = false;
+			res.innerHTML = "";
+			go.textContent = t("zw.check");
+			$("zw-skip").hidden = false;
+			head();
+			if (ear) STIMME.say(spoken());
+		}
+		function word(w) {
+			return "<span class=\"zw-word\" lang=\"de\">" + ZahlPruef.split(w).map(function (x) {
+				return x[1] ? "<span class=\"" + x[1] + "\">" + x[0] + "</span>" : x[0];
+			}).join("") + "</span>";
+		}
+		function finish(r, text) {
+			done = true;
+			all++;
+			if (r.ok) right++;
+			else again.push({ n: cur, at: all + 3 });
+			var html = "<p><b>" + esc(t(r.ok ? "zw.ok" : text ? "zw.no" : "zw.ans")) + "</b></p>";
+			if (!r.ok && text) html += "<p>" + esc(t("zw.you")) + ": <span class=\"zw-you\" lang=\"de\">" + esc(text) + "</span></p>";
+			if (text || r.ok) r.notes.forEach(function (k) { html += "<p>" + t("zw.e." + k) + "</p>"; });
+			html += "<p>" + (r.ok || !text ? "" : esc(t("zw.ans")) + ": ") + word(r.words[0]) + "</p>";
+			if (r.words[1]) html += "<p>" + esc(t("zw.also")) + ": <span class=\"zw-you\" lang=\"de\">" + r.words[1] + "</span></p>";
+			res.innerHTML = "<div class=\"zw-res " + (r.ok ? "ok" : "no") + "\">" + html + "</div>";
+			input.readOnly = true;
+			go.textContent = t("zw.next");
+			$("zw-skip").hidden = true;
+			head();
+			score();
+		}
+		function modes() {
+			document.querySelectorAll("#zw-modes [data-m]").forEach(function (b) {
+				b.setAttribute("aria-pressed", b.getAttribute("data-m") === mode ? "true" : "false");
+			});
+			$("zw-ear").setAttribute("aria-pressed", ear ? "true" : "false");
+		}
+		$("zw-modes").addEventListener("click", function (e) {
+			var b = e.target.closest("button");
+			if (!b) return;
+			if (b.id === "zw-ear") ear = !ear;
+			else {
+				mode = b.getAttribute("data-m");
+				var url = new URL(location.href);
+				url.searchParams.set("m", mode);
+				history.replaceState(null, "", url);
+				last = []; again = []; right = all = 0;
+			}
+			modes();
+			score();
+			next();
+		});
+		$("zw-form").addEventListener("submit", function (e) {
+			e.preventDefault();
+			if (done) { next(); input.focus(); return; }
+			var text = input.value.trim();
+			if (!text) { input.focus(); return; }
+			finish(ZahlPruef.check(text, cur, kind()), text);
+		});
+		$("zw-skip").addEventListener("click", function () {
+			finish({ ok: false, notes: [], words: ZahlPruef.words(cur, kind()) }, "");
+		});
+		// Кнопка буквы не забирает фокус: клавиатура телефона не прячется.
+		$("zw-keys").addEventListener("mousedown", function (e) { e.preventDefault(); });
+		$("zw-keys").addEventListener("click", function (e) {
+			var b = e.target.closest("button");
+			if (!b || done) return;
+			var a = input.selectionStart, z = input.selectionEnd;
+			input.setRangeText(b.textContent, a, z, "end");
+			input.focus();
+		});
+		modes();
+		next();
+	})();
+	</script>
+</body>
+</html>
