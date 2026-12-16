@@ -1373,7 +1373,14 @@ window.LEX = [
   { id: "lx1348", book: "kurs", field: "arzt", pos: "v", de: "jucken", ru: "чесаться, зудеть", uk: "свербіти", ar: "يحكّ", sy: "يحكّ", ku: "دەخورێت", tr: "kaşınmak" },
   { id: "lx1349", lv: "B1", book: "kurs", field: "arzt", pos: "v", de: "schwitzen", ru: "потеть", uk: "пітніти", ar: "يتعرّق", sy: "يعرق", ku: "ئارەقە دەکات", tr: "terlemek" },
   { id: "lx1350", lv: "B1", book: "kurs", field: "arzt", pos: "v", de: "behandeln", ru: "лечить, обращаться", uk: "лікувати, поводитися", ar: "يعالج، يعامل", sy: "يعالج، يعامل", ku: "چارەسەر دەکات، مامەڵە دەکات", tr: "tedavi etmek, davranmak" },
-  { id: "lx1351", book: "kurs", field: "arzt", pos: "v", de: "krankschreiben", ru: "выписать больничный", uk: "виписати лікарняний", ar: "يعطي إجازة مرضية", sy: "يعطي استراحة مرضية", ku: "مۆڵەتی نەخۆشی دەداتێ", tr: "rapor vermek (iş için)" }
+  { id: "lx1351", book: "kurs", field: "arzt", pos: "v", de: "krankschreiben", ru: "выписать больничный", uk: "виписати лікарняний", ar: "يعطي إجازة مرضية", sy: "يعطي استراحة مرضية", ku: "مۆڵەتی نەخۆشی دەداتێ", tr: "rapor vermek (iş için)" },
+  { id: "lx1352", book: "kurs", field: "familie", pos: "n", de: "die Urgroßeltern", ru: "прадедушка и прабабушка", uk: "прадідусь і прабабуся", ar: "أجداد الوالدين", sy: "أجداد الأهل", ku: "باپیر و داپیری دایک و باوک", tr: "büyük dede ve büyük nine" },
+  { id: "lx1353", book: "kurs", field: "familie", pos: "n", de: "der Urgroßvater", pl: "die Urgroßväter", ru: "прадедушка", uk: "прадідусь", ar: "جد الأب أو الأم", sy: "جد الأب أو الأم", ku: "باپیری باوک یان دایک", tr: "büyük dede" },
+  { id: "lx1354", book: "kurs", field: "familie", pos: "n", de: "die Urgroßmutter", pl: "die Urgroßmütter", ru: "прабабушка", uk: "прабабуся", ar: "جدة الأب أو الأم", sy: "ستّ الأب أو الأم", ku: "داپیری باوک یان دایک", tr: "büyük nine" },
+  { id: "lx1355", book: "kurs", field: "familie", pos: "n", de: "der Ururgroßvater", pl: "die Ururgroßväter", ru: "прапрадедушка", uk: "прапрадідусь", ar: "والد جد الأب أو الأم", sy: "أبو جد الأب أو الأم", ku: "باوکی باپیری باوک یان دایک", tr: "dedenin dedesi" },
+  { id: "lx1356", book: "kurs", field: "familie", pos: "n", de: "die Ururgroßmutter", pl: "die Ururgroßmütter", ru: "прапрабабушка", uk: "прапрабабуся", ar: "والدة جد الأب أو الأم", sy: "أم جد الأب أو الأم", ku: "دایکی باپیری باوک یان دایک", tr: "dedenin ninesi" },
+  { id: "lx1357", book: "kurs", field: "familie", pos: "n", de: "der Urenkel", pl: "die Urenkel", ru: "правнук", uk: "правнук", ar: "ابن الحفيد أو الحفيدة", sy: "ابن الحفيد أو الحفيدة", ku: "کوڕی نەوە", tr: "torunun oğlu" },
+  { id: "lx1358", book: "kurs", field: "familie", pos: "n", de: "die Urenkelin", pl: "die Urenkelinnen", ru: "правнучка", uk: "правнучка", ar: "ابنة الحفيد أو الحفيدة", sy: "بنت الحفيد أو الحفيدة", ku: "کچی نەوە", tr: "torunun kızı" }
 ];
 
 window.LEX.abbr = [

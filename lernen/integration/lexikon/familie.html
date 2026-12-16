@@ -45,15 +45,15 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261215zl"></script>
-<script src="/js/ui-lang.js?v=20261215zl"></script>
-<script src="/js/ui-more.js?v=20261215zl"></script>
+<script src="/js/ui.js?v=20261215zm"></script>
+<script src="/js/ui-lang.js?v=20261215zm"></script>
+<script src="/js/ui-more.js?v=20261215zm"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
 <script src="/js/struktur.js?v=20261215zl"></script>
-<script src="/js/i18n.js?v=20261215zl"></script>
-<script src="/js/verwandt.js?v=20261215a"></script>
+<script src="/js/i18n.js?v=20261215zm"></script>
+<script src="/js/verwandt.js?v=20261216a"></script>
 <style>
 .vw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .vw-chips button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
@@ -67,7 +67,8 @@
 .vw-chips button[data-l="3"]::before,.vw-chips button[data-l="4"]::before{border-top-style:var(--ks)}
 .vw-about{min-height:1.5em;margin:4px 0 10px;color:var(--muted);font-size:.95rem}
 .vw-about b{color:var(--ink)}
-.vw-map{position:relative;margin:0 0 14px}
+.vw-view{overflow-x:auto;margin:0 0 14px;padding:5px;margin-inline:-5px}
+.vw-map{position:relative}
 .vw-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .vw-map line,.vw-map polyline{fill:none;stroke-width:2;opacity:.5;stroke-linejoin:round}
 .vw-map .blood{stroke:#e8857c}.vw-map .wed{stroke:#7eb0e6}
@@ -106,7 +107,8 @@
 			<button type="button" data-l="4" aria-pressed="false" data-i18n="vw.l4">Без своего слова</button>
 		</div>
 		<p class="vw-about" id="vw-about"></p>
-		<div class="vw-map" id="vw-map" dir="ltr"></div>
+		<p class="hint" id="vw-old" data-i18n="vw.old" hidden>Листай схему вбок: слева прадеды и прапрадеды.</p>
+		<div class="vw-view" id="vw-view" dir="ltr"><div class="vw-map" id="vw-map"></div></div>
 		<div class="vw-card" id="vw-card" aria-live="polite"></div>
 	</main>
 <script>
@@ -115,6 +117,7 @@
   var P = V.people;
   var ids = Object.keys(P);
   var map = document.getElementById("vw-map");
+  var view = document.getElementById("vw-view");
   var card = document.getElementById("vw-card");
   var about = document.getElementById("vw-about");
   var me = "anna";
@@ -128,24 +131,39 @@
   function lang() { return document.documentElement.lang || "ru"; }
   // Длинное слово переносится по составу, а не где придётся.
   function soft(de) {
-    return esc(de).replace(/(Schwieger|Schwipp|Groß)(?=[a-zäöü])/g, "$1\u00ad");
+    return esc(de).replace(/(Schwieger|Schwipp|Ururgroß|Urgroß|Groß|Urur|Ur)(?=[a-zäöü])/g, "$1\u00ad");
   }
   function own(words) { return lang() === "de" ? "" : words[lang()] || words.ru; }
 
-  // Широкий экран: поколения сверху вниз, как на бумаге. Телефон: слева направо,
-  // поэтому все тринадцать человек видны без прокрутки вбок.
+  // Широкий экран: поколения сверху вниз, как на бумаге. Телефон: слева направо.
+  // На телефон входят три поколения, к прадедам схема листается вбок внутри себя.
+  var ROWS = 5;
   var box;
   function measure() {
-    var w = map.clientWidth;
+    var w = view.clientWidth - 10;
     var wide = w >= 860;
     if (wide) {
-      box = { wide: true, A: (w - 5 * 34) / 6, G: 126, ga: 34, gg: 62 };
-      map.style.height = 3 * box.G + 2 * box.gg + "px";
+      var A = (w - 5 * 34) / 6;
+      box = { wide: true, A: A, G: A > 150 ? 108 : 140, ga: 34, gg: 36 };
+      map.style.width = w + "px";
+      map.style.height = ROWS * box.G + (ROWS - 1) * box.gg + "px";
     } else {
       box = { wide: false, A: 108, G: (w - 2 * 24) / 3, ga: 12, gg: 24 };
+      map.style.width = ROWS * box.G + (ROWS - 1) * box.gg + "px";
       map.style.height = 6 * box.A + 5 * box.ga + "px";
     }
     map.classList.toggle("vw-wide", wide);
+    document.getElementById("vw-old").hidden = wide;
+  }
+  // Подвинуть схему вбок, чтобы человек был виден целиком.
+  function show(id, smooth) {
+    var el = map.querySelector("[data-id=\"" + id + "\"]");
+    var left = el.offsetLeft;
+    var right = left + el.offsetWidth + 10;
+    var to = view.scrollLeft;
+    if (left < to) to = left;
+    if (right > to + view.clientWidth) to = right - view.clientWidth;
+    if (to !== view.scrollLeft) view.scrollTo({ left: to, behavior: smooth ? "smooth" : "auto" });
   }
   function along(a) { return a * (box.A + box.ga) + box.A / 2; }
   function deep(g) { return g * (box.G + box.gg) + box.G / 2; }
@@ -238,6 +256,7 @@
       }).join("") + "</span></p>";
     }
     var note = k.code === "SBS" ? "vw.n.sbs" : k.code === "PP" || k.code === "CC" ? "vw.n.oma" :
+      /^(PPPP?|CCCC?)$/.test(k.code) ? "vw.n.ur" :
       k.code === "PBS" || k.code === "SBC" ? "vw.n.same" : k.level === 4 ? "vw.n.long" : "";
     if (note) html += "<p class=\"vw-note\">" + tr(note) + "</p>";
     card.innerHTML = html + "<button type=\"button\" id=\"vw-turn\">" + esc(tr("vw.turn", { n: P[pick].n })) + "</button>";
@@ -259,6 +278,7 @@
 
   function start() {
     draw();
+    view.scrollLeft = view.scrollWidth;
     map.addEventListener("click", function (e) {
       var el = e.target.closest(".vw-p");
       if (!el) return;
@@ -268,6 +288,7 @@
       focus(id);
       // Ответ подъезжает снизу, но нажатый человек остаётся на экране.
       if (!pick) return;
+      show(id, true);
       var low = card.getBoundingClientRect().bottom + 12 - window.innerHeight;
       var room = map.querySelector(".pick").getBoundingClientRect().top - 76;
       if (low > 0 && room > 0) window.scrollBy({ top: Math.min(low, room), behavior: "smooth" });
@@ -278,6 +299,7 @@
       me = pick;
       pick = old;
       draw();
+      show(me, true);
       document.getElementById("vw-turn").focus({ preventScroll: true });
     });
     document.getElementById("vw-chips").addEventListener("click", function (e) {
@@ -288,13 +310,14 @@
       draw();
     });
     var wait;
-    var was = map.clientWidth;
+    var was = view.clientWidth;
     window.addEventListener("resize", function () {
       clearTimeout(wait);
       wait = setTimeout(function () {
-        if (map.clientWidth === was) return;
-        was = map.clientWidth;
+        if (view.clientWidth === was) return;
+        was = view.clientWidth;
         draw();
+        show(me);
       }, 120);
     });
   }

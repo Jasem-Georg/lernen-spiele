@@ -13,28 +13,42 @@
 (function (root) {
   // a — место в ряду, g — поколение, f — ветка семьи (цвет карточки).
   var PEOPLE = {
-    karl:   { n: "Karl",   s: "m", a: 0,   g: 0, f: 1 },
-    peter:  { n: "Peter",  s: "m", a: 1,   g: 0, f: 1 },
-    helga:  { n: "Helga",  s: "f", a: 2,   g: 0, f: 1 },
-    hans:   { n: "Hans",   s: "m", a: 3,   g: 0, f: 2 },
-    renate: { n: "Renate", s: "f", a: 4,   g: 0, f: 2 },
-    dieter: { n: "Dieter", s: "m", a: 5,   g: 0, f: 2 },
-    lina:   { n: "Lina",   s: "f", a: 1,   g: 1, f: 1 },
-    markus: { n: "Markus", s: "m", a: 2,   g: 1, f: 1 },
-    anna:   { n: "Anna",   s: "f", a: 3,   g: 1, f: 2 },
-    julia:  { n: "Julia",  s: "f", a: 4,   g: 1, f: 2 },
-    thomas: { n: "Thomas", s: "m", a: 5,   g: 1, f: 3 },
-    leon:   { n: "Leon",   s: "m", a: 2.5, g: 2, f: 4 },
-    mia:    { n: "Mia",    s: "f", a: 4.5, g: 2, f: 5 }
+    wilhelm: { n: "Wilhelm", s: "m", a: 0, g: 0, f: 1 },
+    frieda:  { n: "Frieda", s: "f", a: 1, g: 0, f: 1 },
+    august:  { n: "August", s: "m", a: 4, g: 0, f: 2 },
+    berta:   { n: "Berta", s: "f", a: 5, g: 0, f: 2 },
+    otto:    { n: "Otto", s: "m", a: 0, g: 1, f: 1 },
+    emma:    { n: "Emma", s: "f", a: 1, g: 1, f: 1 },
+    fritz:   { n: "Fritz", s: "m", a: 4, g: 1, f: 2 },
+    klara:   { n: "Klara", s: "f", a: 5, g: 1, f: 2 },
+    karl:   { n: "Karl",   s: "m", a: 0,   g: 2, f: 1 },
+    peter:  { n: "Peter",  s: "m", a: 1,   g: 2, f: 1 },
+    helga:  { n: "Helga",  s: "f", a: 2,   g: 2, f: 1 },
+    hans:   { n: "Hans",   s: "m", a: 3,   g: 2, f: 2 },
+    renate: { n: "Renate", s: "f", a: 4,   g: 2, f: 2 },
+    dieter: { n: "Dieter", s: "m", a: 5,   g: 2, f: 2 },
+    lina:   { n: "Lina",   s: "f", a: 1,   g: 3, f: 1 },
+    markus: { n: "Markus", s: "m", a: 2,   g: 3, f: 1 },
+    anna:   { n: "Anna",   s: "f", a: 3,   g: 3, f: 2 },
+    julia:  { n: "Julia",  s: "f", a: 4,   g: 3, f: 2 },
+    thomas: { n: "Thomas", s: "m", a: 5,   g: 3, f: 3 },
+    leon:   { n: "Leon",   s: "m", a: 2.5, g: 4, f: 4 },
+    mia:    { n: "Mia",    s: "f", a: 4.5, g: 4, f: 5 }
   };
-  // Пары и их дети; последние две строки — братья и сёстры, чьих родителей на схеме нет.
+  // Пары и их дети. Дальние предки показаны по одной линии в каждой семье:
+  // все восемь прадедов и шестнадцать прапрадедов на экран не влезут.
   var COUPLES = [
+    ["wilhelm", "frieda", ["otto"]],
+    ["august", "berta", ["klara"]],
+    ["otto", "emma", ["karl", "peter"]],
+    ["fritz", "klara", ["renate", "dieter"]],
     ["peter", "helga", ["lina", "markus"]],
     ["hans", "renate", ["anna", "julia"]],
     ["markus", "anna", ["leon"]],
     ["julia", "thomas", ["mia"]]
   ];
-  var SIBS = [["karl", "peter"], ["renate", "dieter"]];
+  // Братья и сёстры, чьих родителей на схеме нет.
+  var SIBS = [];
 
   var WORDS = {
     "S.m": "der Ehemann | муж | чоловік | الزوج | الجوز | مێرد | koca, eş",
@@ -51,6 +65,22 @@
     "PP.f.f": "die Großmutter | бабушка | бабуся | الجدة | الستّ | داپیر | anneanne",
     "CC.m.m": "der Enkel | внук | онук | الحفيد | الحفيد | کوڕەزا | torun",
     "CC.m.f": "der Enkel | внук | онук | الحفيد | الحفيد | کچەزا | torun",
+    "CC.f.m": "die Enkelin | внучка | онучка | الحفيدة | الحفيدة | کوڕەزا | torun",
+    "PPP.m.m": "der Urgroßvater | прадедушка | прадідусь | جد الأب | جد الأب | باپیری باوک | büyük dede",
+    "PPP.m.f": "der Urgroßvater | прадедушка | прадідусь | جد الأم | جد الأم | باپیری دایک | büyük dede",
+    "PPP.f.m": "die Urgroßmutter | прабабушка | прабабуся | جدة الأب | ستّ الأب | داپیری باوک | büyük nine",
+    "PPP.f.f": "die Urgroßmutter | прабабушка | прабабуся | جدة الأم | ستّ الأم | داپیری دایک | büyük nine",
+    "PPPP.m.m": "der Ururgroßvater | прапрадедушка | прапрадідусь | والد جد الأب | أبو جد الأب | باوکی باپیری باوک | dedenin dedesi",
+    "PPPP.m.f": "der Ururgroßvater | прапрадедушка | прапрадідусь | والد جدة الأم | أبو ستّ الأم | باوکی داپیری دایک | ninenin dedesi",
+    "PPPP.f.m": "die Ururgroßmutter | прапрабабушка | прапрабабуся | والدة جد الأب | أم جد الأب | دایکی باپیری باوک | dedenin ninesi",
+    "PPPP.f.f": "die Ururgroßmutter | прапрабабушка | прапрабабуся | والدة جدة الأم | أم ستّ الأم | دایکی داپیری دایک | ninenin ninesi",
+    "CCC.m.m": "der Urenkel | правнук | правнук | ابن الحفيد | ابن الحفيد | کوڕی نەوە | torunun oğlu",
+    "CCC.m.f": "der Urenkel | правнук | правнук | ابن الحفيدة | ابن الحفيدة | کوڕی نەوە | torunun oğlu",
+    "CCC.f.m": "die Urenkelin | правнучка | правнучка | ابنة الحفيد | بنت الحفيد | کچی نەوە | torunun kızı",
+    "CCC.f.f": "die Urenkelin | правнучка | правнучка | ابنة الحفيدة | بنت الحفيدة | کچی نەوە | torunun kızı",
+    "CCCC.m.m": "der Ururenkel | праправнук | праправнук | حفيد الحفيد | حفيد الحفيد | نەوەی نەوە | torunun torunu",
+    "CCCC.m.f": "der Ururenkel | праправнук | праправнук | حفيد الحفيدة | حفيد الحفيدة | نەوەی نەوە | torunun torunu",
+    "CCCC.f.f": "die Ururenkelin | праправнучка | праправнучка | حفيدة الحفيدة | حفيدة الحفيدة | نەوەی نەوە | torunun torunu",
     "CC.f.f": "die Enkelin | внучка | онучка | الحفيدة | الحفيدة | کچەزا | torun",
     "PB.m.m": "der Onkel | дядя | дядько | العم | العم | مام | amca",
     "PB.m.f": "der Onkel | дядя | дядько | الخال | الخال | خاڵ | dayı",
@@ -91,6 +121,18 @@
     "CSP.f.f": "die Mutter des Schwiegersohns | сватья | сваха | والدة الصهر | أم الصهر | دایکی زاوا | dünür",
     "SPB.m.m": "der Onkel des Ehemanns | дядя мужа | дядько чоловіка | عم الزوج | عم الجوز | مامی مێرد | eşin amcası",
     "SPB.m.f": "der Onkel der Ehefrau | дядя жены | дядько дружини | خال الزوجة | خال المَرَة | خاڵی ژن | eşin dayısı",
+    "SPP.m.m": "der Großvater des Ehemanns | дедушка мужа | дідусь чоловіка | جد الزوج | جد الجوز | باپیری مێرد | eşin dedesi",
+    "SPP.m.f": "der Großvater der Ehefrau | дедушка жены | дідусь дружини | جد الزوجة | جد المَرَة | باپیری ژن | eşin dedesi",
+    "SPP.f.m": "die Großmutter des Ehemanns | бабушка мужа | бабуся чоловіка | جدة الزوج | ستّ الجوز | داپیری مێرد | eşin büyükannesi",
+    "SPP.f.f": "die Großmutter der Ehefrau | бабушка жены | бабуся дружини | جدة الزوجة | ستّ المَرَة | داپیری ژن | eşin büyükannesi",
+    "SPPP.m.m": "der Urgroßvater des Ehemanns | прадедушка мужа | прадідусь чоловіка | والد جد الزوج | أبو جد الجوز | باوکی باپیری مێرد | eşin büyük dedesi",
+    "SPPP.m.f": "der Urgroßvater der Ehefrau | прадедушка жены | прадідусь дружини | والد جدة الزوجة | أبو ستّ المَرَة | باوکی داپیری ژن | eşin büyük dedesi",
+    "SPPP.f.m": "die Urgroßmutter des Ehemanns | прабабушка мужа | прабабуся чоловіка | والدة جد الزوج | أم جد الجوز | دایکی باپیری مێرد | eşin büyük ninesi",
+    "SPPP.f.f": "die Urgroßmutter der Ehefrau | прабабушка жены | прабабуся дружини | والدة جدة الزوجة | أم ستّ المَرَة | دایکی داپیری ژن | eşin büyük ninesi",
+    "CCS.f": "die Ehefrau des Enkels | жена внука | дружина онука | زوجة الحفيد | مرت الحفيد | ژنی نەوە | torunun karısı",
+    "CCS.m": "der Ehemann der Enkelin | муж внучки | чоловік онучки | زوج الحفيدة | جوز الحفيدة | مێردی نەوە | torunun kocası",
+    "CCCS.f": "die Ehefrau des Urenkels | жена правнука | дружина правнука | زوجة ابن الحفيد | مرت ابن الحفيد | ژنی کوڕی نەوە | torunun gelini",
+    "CCCS.m": "der Ehemann der Urenkelin | муж правнучки | чоловік правнучки | زوج ابنة الحفيدة | جوز بنت الحفيدة | مێردی کچی نەوە | torunun damadı",
     "BCS.f": "die Ehefrau des Neffen | жена племянника | дружина племінника | زوجة ابن الأخ | مرت ابن الأخ | ژنی برازا | yeğenin karısı",
     "BCS.m": "der Ehemann der Nichte | муж племянницы | чоловік племінниці | زوج ابنة الأخت | جوز بنت الأخت | مێردی خوشکەزا | yeğenin kocası"
   };
@@ -98,9 +140,10 @@
   // Уровни: 1 кровное, 2 супруги, 3 через брак, 4 немецкий говорит описательно.
   var LEVEL = {
     P: 1, C: 1, B: 1, PP: 1, CC: 1, PB: 1, BC: 1, PBC: 1, PPB: 1, BCC: 1,
+    PPP: 1, PPPP: 1, CCC: 1, CCCC: 1,
     S: 2,
     SP: 3, CS: 3, SB: 3, BS: 3, SBS: 3, PBS: 3, SBC: 3,
-    CSP: 4, SPB: 4, BCS: 4
+    CSP: 4, SPB: 4, BCS: 4, SPP: 4, SPPP: 4, CCS: 4, CCCS: 4
   };
   var LANGS = ["de", "ru", "uk", "ar", "sy", "ku", "tr"];
 
@@ -165,6 +208,8 @@
     var he = PEOPLE[to].n + " ist ";
     var first = PEOPLE[k.steps[0][0]].s;
     var art = PEOPLE[to].s === "m";
+    if (/^SPPP?$/.test(k.code)) return he + k.words.de.replace(/ de[sr] Ehe.*/, "") + " von " + of(me) + " " + (first === "m" ? "Ehemann" : "Ehefrau") + ".";
+    if (/^CCC?S$/.test(k.code)) return he + (art ? "der Ehemann" : "die Ehefrau") + " von " + of(me) + " " + (k.code === "CCS" ? "" : "Ur") + (art ? "enkelin" : "enkel").replace(/^e/, k.code === "CCS" ? "E" : "e") + ".";
     if (k.code === "SPB") return he + "der Onkel von " + of(me) + " " + (first === "m" ? "Ehemann" : "Ehefrau") + ".";
     if (k.code === "CSP") return he + (art ? "der Vater" : "die Mutter") + " von " + of(me) + " " + (first === "m" ? "Schwiegertochter" : "Schwiegersohn") + ".";
     if (k.code === "BCS") return he + (art ? "der Ehemann von " + of(me) + " Nichte." : "die Ehefrau von " + of(me) + " Neffen.");

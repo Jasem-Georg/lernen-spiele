@@ -13,7 +13,7 @@ window.KARTEN = [
     id: "vw.h", kind: "rule", title: "vw.h", page: "vw.h",
     href: "/lernen/integration/lexikon/familie.html",
     near: [], keys: ["vw.card", "vw.l1.d", "vw.l3.d", "vw.l4.d"],
-    bits: [["die Blutsverwandten"], ["die angeheiratete Familie"], ["der Schwippschwager"], ["der Schwager die Schwägerin"]]
+    bits: [["die Blutsverwandten"], ["der Urgroßvater der Ururgroßvater der Ururenkel"], ["die angeheiratete Familie"], ["der Schwippschwager"], ["der Schwager die Schwägerin"]]
   },
   {
     id: "ks.der", kind: "table", title: "ks.der", page: "ks.h",
