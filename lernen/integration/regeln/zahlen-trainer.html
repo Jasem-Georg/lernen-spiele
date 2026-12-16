@@ -45,14 +45,15 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261216e"></script>
-<script src="/js/ui-lang.js?v=20261216e"></script>
-<script src="/js/ui-more.js?v=20261216e"></script>
+<script src="/js/ui.js?v=20261216f"></script>
+<script src="/js/ui-lang.js?v=20261216f"></script>
+<script src="/js/ui-more.js?v=20261216f"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
 <script src="/js/struktur.js?v=20261215zn"></script>
-<script src="/js/i18n.js?v=20261216e"></script>
+<script src="/js/i18n.js?v=20261216f"></script>
+<script src="/js/stimme.js?v=20261216f"></script>
 <script src="/js/zahl-text.js?v=20261215u"></script>
 <style>
 .zt-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
@@ -70,6 +71,10 @@
 .zt-vars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .zt-v{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .zt-v .de{font-family:var(--serif);font-size:1.05rem;color:var(--ink);overflow-wrap:anywhere}
+.zt-v .de{flex:1 1 15rem}
+.zt-v .zt-tag{margin-inline-start:auto}
+.zt-v .say{order:-1;align-self:center;margin:0}
+.zt-v.is-main .say{min-width:44px;height:44px;font-size:1rem}
 .zt-v.is-main{border-color:var(--lv,var(--line));border-width:2px}
 .zt-v.is-main .de{font-size:1.2rem;font-weight:600}
 .zt-tag{font-size:.78rem;line-height:1.4;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
@@ -104,6 +109,7 @@ html[lang="de"] .zt-natbox{display:none}
 			<div class="zt-digits"></div>
 			<div class="zt-sci"></div>
 			<h2 data-i18n="zl.tr.say">Как сказать</h2>
+			<p class="hint say-none" data-i18n="say.none"></p>
 			<ol class="zt-vars" aria-live="polite"></ol>
 			<div class="zt-natbox">
 				<h2 data-i18n="zl.nat">По-русски</h2>
@@ -149,6 +155,13 @@ html[lang="de"] .zt-natbox{display:none}
 				tag.textContent = t(KIND[x.kind]);
 				li.appendChild(de);
 				li.appendChild(tag);
+				var ear = document.createElement("button");
+				ear.type = "button";
+				ear.className = "say";
+				ear.setAttribute("data-say", x.de);
+				ear.setAttribute("aria-label", t("zl.listen") + ": " + x.de);
+				ear.innerHTML = "<span aria-hidden=\"true\">▶</span>";
+				li.appendChild(ear);
 				list.appendChild(li);
 			});
 			var said = ZahlText.say(lang, d);
