@@ -18,6 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Build the sitemap
+        run: python3 .github/sitemap.py
+
       - name: Upload the site
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
@@ -32,8 +35,11 @@ jobs:
             --exclude '.git/' \
             --exclude '.github/' \
             --exclude '.gitattributes' \
+            --exclude '.gitignore' \
             -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
             ./ deploy@209.74.72.125:
 
       - name: Check the live site
-        run: curl -fsS https://jasem.tastevault.online/ | grep -q 'data-i18n="home.h"'
+        run: |
+          curl -fsS https://jasem.tastevault.online/ | grep 'data-i18n="home.h"' > /dev/null
+          curl -fsS https://jasem.tastevault.online/sitemap.xml | grep '<urlset' > /dev/null

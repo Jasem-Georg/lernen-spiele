@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.0.5";
+  var VERSION = "1.0.6";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   var APP_NAME = "";
@@ -164,11 +164,22 @@
     return forms[Math.min(index, forms.length - 1)];
   };
 
+  // Короткое имя страницы: для избранного и имени файла.
+  function pageName() {
+    var el = document.querySelector("title[data-i18n]");
+    return el ? tr(el.getAttribute("data-i18n")) : document.title;
+  }
+
   function applyText() {
     var turkish = document.documentElement.lang === "tr";
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       var value = pack()[key];
+      // Полный русский заголовок из файла нужен поиску Google, короткий ключ его не заменяет.
+      if (el.tagName === "TITLE") {
+        if (!el.dataset.full) el.dataset.full = el.textContent;
+        if (document.documentElement.lang === "ru") value = el.dataset.full;
+      }
       if (value == null) value = ruPack()[key];
       if (value == null) return;
       if (el.hasAttribute("data-i18n-aria")) el.setAttribute("aria-label", value);
@@ -2154,7 +2165,7 @@
 
   function saveArticle(node) {
     var name = (node.querySelector(".title, h1, h2, h3") || {}).textContent;
-    name = (name || document.title || "artikel").trim();
+    name = (name || pageName() || "artikel").trim();
     var clone = articleClone(node);
     var fmt = saveFmt();
     if (fmt === "txt") {
@@ -2209,8 +2220,8 @@
     }
     function titleOf(node) {
       var el = node.querySelector(".title, h1, h2, h3");
-      if (!el) return document.title;
-      return headLabel(el) || document.title;
+      if (!el) return pageName();
+      return headLabel(el) || pageName();
     }
     function favPage(node) {
       if (node.classList.contains("sheet-screen")) {
