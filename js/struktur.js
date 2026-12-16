@@ -60,7 +60,11 @@
         { h: "trennbare/index.html", t: "int.tr.t", k: "lang.verb", d: "int.tr.d", lv: "a2",
           parts: [["#tr.short", "tr.short"], ["#tr.h1", "tr.h1"], ["#tr.h2", "tr.h2"], ["#tr.h3", "tr.h3"]] },
         { h: "perfekt/index.html", t: "int.pf.t", k: "lang.verb", d: "int.pf.d", lv: "a2",
-          parts: [["#pf.short", "pf.short"], ["#pf.h1", "pf.h1"], ["#pf.h2", "pf.h2"], ["#pf.h3", "pf.h3"]] }
+          parts: [["#pf.short", "pf.short"], ["#pf.h1", "pf.h1"], ["#pf.h2", "pf.h2"], ["#pf.h3", "pf.h3"]] },
+        { h: "regeln/konjunktiv.html", tab: 1, t: "rule.kj.t", k: "lang.verb", d: "rule.kj.d",
+          parts: [["#kj.which", "kj.which"], ["#kj.form", "kj.form"], ["#kj.wish", "kj.wish"], ["#kj.ask", "kj.ask"], ["#kj.pos", "kj.pos"], ["#kj.err", "sz.err"]] },
+        { h: "regeln/reflexiv.html", tab: 1, t: "rule.rx.t", k: "lang.verb", d: "rule.rx.d",
+          parts: [["#rx.pron", "rx.pron"], ["#rx.prep", "rx.prep"], ["#rx.ask", "rx.ask"], ["#rx.pos", "rx.pos"], ["#rx.dat", "rx.dat"], ["#rx.err", "sz.err"]] }
       ], "lang.verb"),
       idea("adverb", "das Adverb", "a1", [
         { h: "regeln/zeit.html", tab: 1, t: "rule.zt.t", k: "rule.zt.k", d: "rule.zt.d", lv: "a1",

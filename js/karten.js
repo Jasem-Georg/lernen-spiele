@@ -1,5 +1,65 @@
 window.KARTEN = [
   {
+    id: "kj.which", kind: "rule", title: "kj.which", page: "kj.h",
+    href: "/lernen/integration/regeln/konjunktiv.html#kj.which",
+    near: ["kj.form"], keys: ["kj.lead", "rule.kj.t", "kj.which.p", "kj.w.most"], bits: [["würde Infinitiv sein haben Modalverben Konjunktiv II Konjunktiv 2"]]
+  },
+  {
+    id: "kj.form", kind: "table", title: "kj.form", page: "kj.h",
+    href: "/lernen/integration/regeln/konjunktiv.html#kj.form",
+    near: ["kj.wish"], keys: ["kj.form.p"], bits: [["würde wäre hätte könnte müsste sollte würdest wärst hättest könntest"]]
+  },
+  {
+    id: "kj.wish", kind: "rule", title: "kj.wish", page: "kj.h",
+    href: "/lernen/integration/regeln/konjunktiv.html#kj.wish",
+    near: ["kj.ask"], keys: ["kj.wish.p", "kj.w1", "kj.w2", "kj.w3", "kj.w4"], bits: [["Wunsch Wünsche gern lieber am liebsten ich würde gern ich hätte gern ich wäre gern"]]
+  },
+  {
+    id: "kj.ask", kind: "rule", title: "kj.ask", page: "kj.h",
+    href: "/lernen/integration/regeln/konjunktiv.html#kj.ask",
+    near: ["kj.pos"], keys: ["kj.ask.p"], bits: [["höfliche Bitte höflich bitten Könnten Sie bitte Würden Sie bitte Wäre es möglich Ich hätte gern"]]
+  },
+  {
+    id: "kj.pos", kind: "rule", title: "kj.pos", page: "kj.h",
+    href: "/lernen/integration/regeln/konjunktiv.html#kj.pos",
+    near: ["kj.err"], keys: ["kj.pos.p"], bits: [["Satzklammer Wortstellung würde Infinitiv am Ende"]]
+  },
+  {
+    id: "kj.err", kind: "rule", title: "sz.err", page: "kj.h",
+    href: "/lernen/integration/regeln/konjunktiv.html#kj.err",
+    near: ["kj.which"], keys: ["kj.e1", "kj.e2", "kj.e3"], bits: [["hatte hätte würde haben"]]
+  },
+  {
+    id: "rx.pron", kind: "rule", title: "rx.pron", page: "rx.h",
+    href: "/lernen/integration/regeln/reflexiv.html#rx.pron",
+    near: ["rx.prep"], keys: ["rx.lead", "rule.rx.t", "rx.pron.p"], bits: [["Reflexivpronomen mich dich sich uns euch reflexive Verben"]]
+  },
+  {
+    id: "rx.prep", kind: "table", title: "rx.prep", page: "rx.h",
+    href: "/lernen/integration/regeln/reflexiv.html#rx.prep",
+    near: ["rx.ask"], keys: ["rx.prep.p", "rx.v.int", "rx.v.bes", "rx.v.kum", "rx.v.auf", "rx.v.ueb", "rx.v.bew", "rx.v.vor", "rx.v.eri", "rx.v.gew", "rx.v.aer", "rx.v.bsw", "rx.v.tre"], bits: [["sich interessieren für sich beschäftigen mit sich kümmern um sich freuen auf sich freuen über sich bewerben um sich vorbereiten auf sich erinnern an sich gewöhnen an sich ärgern über sich beschweren über sich treffen mit Verben mit Präpositionen"]]
+  },
+  {
+    id: "rx.ask", kind: "rule", title: "rx.ask", page: "rx.h",
+    href: "/lernen/integration/regeln/reflexiv.html#rx.ask",
+    near: ["rx.pos"], keys: ["rx.ask.p"], bits: [["wofür worum womit worauf woran worüber für wen mit wem um wen"]]
+  },
+  {
+    id: "rx.pos", kind: "rule", title: "rx.pos", page: "rx.h",
+    href: "/lernen/integration/regeln/reflexiv.html#rx.pos",
+    near: ["rx.dat"], keys: ["rx.p.st", "rx.p.q", "rx.p.mod", "rx.p.perf"], bits: [["Wortstellung sich Perfekt haben"]]
+  },
+  {
+    id: "rx.dat", kind: "rule", title: "rx.dat", page: "rx.h",
+    href: "/lernen/integration/regeln/reflexiv.html#rx.dat",
+    near: ["rx.err"], keys: ["rx.dat.p"], bits: [["mir dir Dativ sich die Hände waschen sich etwas merken"]]
+  },
+  {
+    id: "rx.err", kind: "rule", title: "sz.err", page: "rx.h",
+    href: "/lernen/integration/regeln/reflexiv.html#rx.err",
+    near: ["rx.pron"], keys: ["rx.e1", "rx.e2", "rx.e3"], bits: [["für was wofür"]]
+  },
+  {
     id: "um.map", kind: "rule", title: "um.map", page: "um.h",
     href: "/lernen/integration/briefe/umschlag.html#um.map",
     near: ["um.adr", "au.map"], keys: ["um.lead", "um.card", "um.m1", "um.m2", "um.m3"], bits: [["Umschlag Briefumschlag Absender Empfänger Briefmarke"]]
