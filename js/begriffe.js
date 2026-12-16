@@ -401,6 +401,8 @@ window.BEGRIFFE = [
 (function (root) {
   var ART = { der: 1, die: 1, das: 1, ein: 1, eine: 1 };
   var terms = null;
+  // По-турецки и по-арабски «конверт» и «наречие» — одно слово: zarf, ظرف.
+  var envelope = /\/umschlag\.html$/.test(location.pathname);
 
   function isLetter(ch) {
     return /[0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(ch);
@@ -436,6 +438,7 @@ window.BEGRIFFE = [
     var best = null;
     termList().forEach(function (term) {
       if (term.id === skipId || term.low.length < 3) return;
+      if (envelope && term.id === "adverb") return;
       var len = 0;
       if (low.substr(i, term.low.length) === term.low) {
         var end = i + term.low.length;

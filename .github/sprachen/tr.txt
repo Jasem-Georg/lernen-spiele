@@ -1,0 +1,45 @@
+begriffe/index.html | Almancada sözcük türleri: basit anlatım | Almancada sözcük türleri: resmi tanım, basit anlatım ve her kartta iki örnek.
+briefe/aufbau.html | Almanca resmi mektup: DIN 5008'e göre yapı ve örnek | Almanca resmi mektup nasıl yazılır: bölümlerin sırası, konu, hitap, kapanış ve DIN 5008'e göre boşluklar. Hazır örnekle.
+briefe/aufgaben/index.html | Almanca mektup yazma ödevleri, çevirisiyle | Almanca sınavına hazırlık için mektup konuları: kime yazılacak ve mutlaka ne söylenecek. Yaklaşık 40–60 kelime, çeviriyle.
+briefe/index.html | A2 ve B1 sınavı için Almanca mektup | Almanca sınavında mektup yazma: kendi başına çalışmak için ödevler, A2 ve B1 düzeyinde çevirili hazır örnekler.
+briefe/proben/b1.html | B1 düzeyinde Almanca mektup örnekleri, çevirisiyle | B1 düzeyinde altı hazır Almanca mektup, yanında çevirisiyle. Yazılı sınava hazırlık için.
+briefe/proben/index.html | A2 düzeyinde 20 Almanca mektup örneği, çevirisiyle | A2 düzeyinde yirmi hazır Almanca mektup, yanında çevirisiyle. Yazılı sınava hazırlık için.
+briefe/umschlag.html | Almanya'da zarf nasıl yazılır: adres, gönderen, pul | Almanya'da mektup zarfı nasıl yazılır: gönderen ve alıcı nereye, pul nereye, adres satırları hangi sırayla. Örneklerle.
+index.html | Entegrasyon kursu için Almanca A1–B1: dil bilgisi, kelimeler, mektuplar | Entegrasyon kursu için Almanca: tablolarla dil bilgisi, A1–B1 kelimeleri, mektup örnekleri, sözlü sınav ve alıştırmalar. Ücretsiz, Türkçe açıklamalı.
+interview/index.html | Almanca kendini tanıtma: sözlü sınav A1, A2, B1 | Almanca kendini tanıtma ve sınav sorularını yanıtlama: A1, A2 ve B1 için hazır sorular ve yanıtlar, çevirisiyle.
+karte.html | Entegrasyon kursu haritası: bütün Almanca konuları | Bölümün bütün sayfaları tek haritada: dil bilgisi, kelimeler, mektuplar, sözlü sınav ve alıştırmalar.
+lexikon/familie.html | Almanca aile: şemada akrabalar | Akrabalara Almanca ne denir: etkileşimli aile ağacı. Bir kişiye dokun, sana neyin olduğunu gör.
+lexikon/index.html | Konulara göre Almanca kelimeler A1–B1, çeviri ve arama | A1–B1 düzeyinde konulara göre Almanca kelimeler: artikel, çeviri ve Almanca ya da Türkçe arama, yazım hatasıyla bile.
+perfekt/index.html | Almancada Perfekt: haben mi, sein mı? Kurallar ve örnekler | Almancada Perfekt geçmiş zamanı: nasıl kurulur, ne zaman haben, ne zaman sein gerekir, ge- ne zaman gelmez. Örnekler ve çeviriyle.
+rede/index.html | Almanca kalıplar: doktorda, mağazada, işte | Çevirisiyle hazır Almanca cümleler: doktorda, mağazada, kursta ve işte, sınavda birlikte çözüm arama.
+regeln/alphabet.html | Alman alfabesi: harfler ve adları, sesli | Okunuşuyla Alman alfabesi: harflerin adları. Harfe dokun ve dinle.
+regeln/folge.html | Almancada sonuç bildirme: deshalb, sodass ve sözcük sırası | Almancada «bu yüzden» ve «öyle ki» nasıl söylenir: sonuç bildiren sözcükler ve fiilin yeri.
+regeln/fragen.html | Almanca soru sözcükleri ve anlamları | Almanca soru sözcükleri: her sözcüğün anlamı, çevirisi ve bir örnek.
+regeln/imperativ.html | Almancada Imperativ: emir kipi kuralları | Almancada emir kipi: du, ihr ve Sie biçimleri, sein ve haben fiilleri, kibar ricalar ve sık yapılan hatalar.
+regeln/index.html | Almanca dil bilgisi A1–B1: kurallar ve özetler | A1–B1 için konulara göre Almanca dil bilgisi: hâller, fiiller, edatlar, sözcük sırası, sayılar ve noktalama.
+regeln/kasus.html | Almancada hâller: der, ein, kein artikel tablosu | Almancanın dört hâli ve der, ein, kein artikellerinin çekimi: tablolar ve Türkçe açıklama.
+regeln/konjugation/index.html | Almanca fiil çekimi: kurallar, tablolar, sözlük | Almancada fiil çekimi: düzenli ve düzensiz fiiller, sein, haben, modal fiiller, tablolar ve fiil sözlüğü.
+regeln/konjugation/lexikon.html | Almanca fiil sözlüğü: bütün biçimler, çeviri, örnekler | Almanca fiillerde arama: zamanlara göre biçimler, yardımcı fiil, çeviri ve örnekler. Tür ve zamana göre filtre.
+regeln/konjugation/regelmaessig.html | Almancada düzenli fiiller: çekim ve ekler | Almancada düzenli (zayıf) fiiller nasıl çekilir: ekler, kurallar ve örnekler.
+regeln/konjugation/regeln.html | Almanca fiil çekimi kuralları | Almancada düzenli ve düzensiz fiiller nasıl çekilir: kurallar ve şemalar.
+regeln/konjugation/schemen.html | Çekim şemalarına göre Almanca fiiller | Çekim şemalarına göre ayrılmış Almanca fiiller: bir şemayı öğren, bütün grubu çek.
+regeln/konjugation/tafeln.html | Çekim tabloları: sein, haben ve modal fiiller | Almanca fiil çekim tabloları: Präsens, sein, haben ve modal fiiller.
+regeln/konjugation/unregelmaessig.html | Almancada düzensiz fiiller: kurallar ve gruplar | Almancada güçlü ve karma fiiller, modal fiiller, sein, haben ve werden: biçimleri nasıl değişir.
+regeln/konjunktiv.html | Konjunktiv II: würde, hätte, wäre, könnte. Kurallar ve örnekler | Almancada Konjunktiv II: istek bildirme ve kibar rica. würde, wäre, hätte, könnte, müsste biçimleri, sözcük sırası ve sık yapılan hatalar.
+regeln/modalverben.html | Almancada modal fiiller: anlam ve çekim | Modal fiiller können, müssen, dürfen, sollen, wollen, möchten ve mögen: ne anlama gelirler ve cümle nasıl kurulur.
+regeln/praepositionen.html | Dativ ve Akkusativ ile Almanca edatlar | Almancada edatlar: zaman ve yer, Dativ ve Akkusativ isteyen edatlar, «nerede» ve «nereye», artikelle kaynaşma.
+regeln/pronomen.html | Almancada zamirler: hâllere göre tablolar | Almancada kişi, iyelik ve işaret zamirleri: tablolar ve örnekler.
+regeln/raum-trainer.html | Almancada yer edatları: animasyonlu alıştırma | Animasyonla Almanca yer ve hareket edatları: auf, in, unter, durch ve başkaları. Nerede Dativ, nerede Akkusativ, gözünle gör.
+regeln/reflexiv.html | Almancada edatlı dönüşlü fiiller: sich interessieren für | Almancada dönüşlü fiiller: mich, dich, sich, her fiilin edatı ve hâli, wofür ve für wen soruları, sich sözcüğünün yeri.
+regeln/satzzeichen.html | Almancada virgül: noktalama kuralları | Almancada noktalama işaretleri: virgül nereye konur, nereye konmaz. 2024 resmi kurallarına göre, örneklerle.
+regeln/vergleich.html | Almancada karşılaştırma: als, so … wie, am …sten | Almancada karşılaştırma: sıfatların üç derecesi, als, so … wie, am …sten, örnekler ve sık yapılan hata.
+regeln/wortstellung.html | Almancada sözcük sırası: fiilin yeri | Almanca cümlede fiil nerede durur: ikinci yer, fiil çerçevesi, soru, nicht sözcüğünün yeri, und, aber, oder, denn bağlaçları.
+regeln/zahlen-schreiben.html | Almanca sayılar nasıl yazılır: hata açıklamalı alıştırma | Sayıyı Almanca yazıyla yaz. Alıştırma yanıtını denetler ve hangi kuralın bozulduğunu açıklar.
+regeln/zahlen-trainer.html | Almanca sayılar yazıyla: sesli alıştırma | Sayıyı rakamla gir, Almanca nasıl yazılıp okunduğunu öğren: 0'dan googol'e kadar.
+regeln/zahlen.html | Almanca sayılar: kurallar ve okunuş | Sıfırdan googol'e Almanca sayılar: nasıl kurulur, okunur ve yazılır. Sesli.
+regeln/zeit.html | Almanca günler, günün bölümleri ve sıklık | Almancada «ne zaman» ve «ne sıklıkta»: günler, günün bölümleri ve sıklık zarfları, çeviri ve örneklerle.
+tabellen/index.html | Almanca dil bilgisi tabloları | Almanca dil bilgisi tabloları tek sayfada: hâller, artikeller, zamirler, fiil çekimi ve diğerleri.
+trainer/index.html | Çevrim içi Almanca alıştırmaları | Ücretsiz Almanca alıştırmaları: sayılar, saat, yer ve hareket edatları, ayrıca etkileşimli şemalar.
+trennbare/index.html | Almancada ayrılabilen fiiller: kural ve örnekler | Almancada ön eki ayrılan fiiller: ön ek cümlede nereye gider. Çevirili örnekler.
+uhr/index.html | Almanca saatler: saat kaç nasıl söylenir | Almancada saati sorma ve söyleme: resmi ve günlük dilde, halb, Viertel, sabah ve akşam, bölgesel biçimler.
+uhr/trainer.html | Saat alıştırması: Almanca saatler çevrim içi | Saati ibrelerle ayarla ya da rakamla gir, Almanca nasıl söylendiğini gör.

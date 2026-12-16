@@ -1,0 +1,45 @@
+begriffe/index.html | Wortarten im Deutschen einfach erklärt | Wortarten im Deutschen: offizielle Definition, einfache Erklärung und zwei Beispiele auf jeder Karte.
+briefe/aufbau.html | Offiziellen Brief schreiben: Aufbau und Muster nach DIN 5008 | So schreibt man einen offiziellen Brief: Reihenfolge der Teile, Betreff, Anrede, Grußformel und Abstände nach DIN 5008. Mit fertigem Muster.
+briefe/aufgaben/index.html | Aufgaben zum Briefeschreiben für die Deutschprüfung | Themen für Briefe in der Deutschprüfung: an wen man schreibt und was im Brief stehen muss. Umfang etwa 40–60 Wörter.
+briefe/index.html | Briefe schreiben für die Deutschprüfung A2 und B1 | Briefe in der Deutschprüfung: Aufgaben zum Üben, fertige Beispiele für A2 und B1 und die Regeln für Umschlag und Aufbau.
+briefe/proben/b1.html | Musterbriefe B1 für die Deutschprüfung | Sechs fertige Briefe auf dem Niveau B1. Zur Vorbereitung auf die schriftliche Prüfung.
+briefe/proben/index.html | 20 Musterbriefe A2 für die Deutschprüfung | Zwanzig fertige Briefe auf dem Niveau A2. Zur Vorbereitung auf die schriftliche Prüfung.
+briefe/umschlag.html | Briefumschlag richtig beschriften: Absender, Empfänger, Briefmarke | So beschriftet man einen Brief in Deutschland: wo Absender und Empfänger stehen, wohin die Briefmarke kommt und wie die Adresse aussieht. Mit Beispielen.
+index.html | Deutsch im Integrationskurs A1–B1: Grammatik, Wortschatz, Briefe | Deutsch für den Integrationskurs: Grammatik mit Tabellen, Wortschatz A1–B1, Musterbriefe, mündliche Prüfung und Übungen. Kostenlos und in sieben Sprachen.
+interview/index.html | Sich auf Deutsch vorstellen: mündliche Prüfung A1, A2, B1 | Sich vorstellen und Fragen in der mündlichen Prüfung beantworten: fertige Fragen und Antworten für A1, A2 und B1.
+karte.html | Übersicht zum Integrationskurs: alle Themen | Alle Seiten auf einen Blick: Grammatik, Wortschatz, Briefe, mündliche Prüfung und Übungen.
+lexikon/familie.html | Familie auf Deutsch: Verwandte im Stammbaum | Wie heißen die Verwandten auf Deutsch? Interaktiver Stammbaum: Person antippen und sehen, wie man sie nennt.
+lexikon/index.html | Deutscher Wortschatz A1–B1 nach Themen mit Suche | Deutsche Wörter der Niveaus A1–B1 nach Themen: mit Artikel, Plural und Suche, auch bei Tippfehlern.
+perfekt/index.html | Perfekt mit haben oder sein: Regeln und Beispiele | Das Perfekt im Deutschen: Bildung, Perfekt mit haben, Perfekt mit sein und Verben ohne ge-. Mit Beispielen.
+rede/index.html | Redemittel Deutsch: beim Arzt, im Geschäft, bei der Arbeit | Fertige Sätze auf Deutsch: beim Arzt, im Geschäft, im Kurs und bei der Arbeit, dazu die gemeinsame Planung in der Prüfung.
+regeln/alphabet.html | Das deutsche Alphabet: Buchstaben und Namen mit Ton | Das deutsche Alphabet mit Aussprache: So heißen die Buchstaben. Buchstabe antippen und anhören.
+regeln/folge.html | Folge ausdrücken: deshalb, sodass und die Wortstellung | Folgen auf Deutsch ausdrücken mit deshalb, darum, deswegen und sodass: Wo steht das Verb?
+regeln/fragen.html | Fragewörter im Deutschen mit Beispielen | Die deutschen Fragewörter: Bedeutung und ein Beispiel zu jedem Wort.
+regeln/imperativ.html | Imperativ im Deutschen: Formen und Regeln | Der Imperativ mit du, ihr und Sie, die Formen von sein und haben, höfliche Bitten und typische Fehler.
+regeln/index.html | Deutsche Grammatik A1–B1: Regeln und Übersichten | Regeln der deutschen Grammatik für A1–B1 nach Themen: Kasus, Verben, Präpositionen, Wortstellung, Zahlen und Zeichensetzung.
+regeln/kasus.html | Die vier Fälle im Deutschen: Tabelle der, ein, kein | Nominativ, Genitiv, Dativ und Akkusativ: Tabellen zu den Artikeln der, ein und kein mit einfacher Erklärung.
+regeln/konjugation/index.html | Deutsche Verben konjugieren: Regeln, Tabellen, Wörterbuch | Konjugation im Deutschen: regelmäßige und unregelmäßige Verben, sein, haben, Modalverben, Tabellen und Verbwörterbuch.
+regeln/konjugation/lexikon.html | Wörterbuch der deutschen Verben: alle Formen mit Beispielen | Deutsche Verben suchen: Formen nach Zeiten, Hilfsverb und Beispiele. Mit Filter nach Verbtyp und Zeit.
+regeln/konjugation/regelmaessig.html | Regelmäßige Verben im Deutschen: Konjugation und Endungen | So konjugiert man regelmäßige (schwache) Verben: Endungen, Regeln und Beispiele.
+regeln/konjugation/regeln.html | Regeln der Konjugation im Deutschen | So konjugiert man regelmäßige und unregelmäßige Verben im Deutschen: Regeln und Muster.
+regeln/konjugation/schemen.html | Deutsche Verben nach Konjugationsmustern | Deutsche Verben nach Mustern geordnet: ein Muster lernen und die ganze Gruppe konjugieren.
+regeln/konjugation/tafeln.html | Konjugationstabellen: sein, haben und Modalverben | Konjugationstabellen deutscher Verben: Präsens, sein, haben und Modalverben.
+regeln/konjugation/unregelmaessig.html | Unregelmäßige Verben im Deutschen: Regeln und Gruppen | Starke und gemischte Verben, Modalverben, sein, haben und werden: So ändern sich die Formen.
+regeln/konjunktiv.html | Konjunktiv II: würde, hätte, wäre, könnte – Regeln und Beispiele | Konjunktiv II für Wünsche und höfliche Bitten: Formen von würde, wäre, hätte, könnte und müsste, Wortstellung und typische Fehler.
+regeln/modalverben.html | Modalverben im Deutschen: Bedeutung und Konjugation | Die Modalverben können, müssen, dürfen, sollen, wollen, möchten und mögen: Was sie bedeuten und wie der Satz aufgebaut ist.
+regeln/praepositionen.html | Präpositionen mit Dativ und Akkusativ | Deutsche Präpositionen: Zeit und Ort, mit Dativ und Akkusativ, wo und wohin, dazu die Verschmelzung mit dem Artikel.
+regeln/pronomen.html | Pronomen im Deutschen: Tabellen nach Kasus | Personalpronomen, Possessivpronomen und Demonstrativpronomen im Deutschen: Tabellen und Beispiele.
+regeln/raum-trainer.html | Lokale Präpositionen: Übung mit Animation | Präpositionen für Ort und Bewegung mit Animation: auf, in, unter, durch und andere. Anschaulich, wo Dativ und wo Akkusativ steht.
+regeln/reflexiv.html | Reflexive Verben mit Präpositionen: sich interessieren für | Reflexive Verben im Deutschen: mich, dich, sich, Präposition und Kasus zu jedem Verb, Fragen mit wofür und für wen, Stellung von sich.
+regeln/satzzeichen.html | Kommaregeln im Deutschen: Zeichensetzung einfach erklärt | Satzzeichen im Deutschen: wo ein Komma steht und wo nicht. Nach dem amtlichen Regelwerk von 2024, mit Beispielen.
+regeln/vergleich.html | Adjektive steigern: als, so … wie, am …sten | Vergleiche im Deutschen: Komparativ, Superlativ, als, so … wie und am …sten mit Beispielen und einem typischen Fehler.
+regeln/wortstellung.html | Wortstellung im deutschen Satz: Wo steht das Verb? | Wo steht das Verb im deutschen Satz? Platz 2, Satzklammer, Frage, Stellung von nicht und die Konjunktionen und, aber, oder, denn.
+regeln/zahlen-schreiben.html | Zahlen auf Deutsch schreiben: Übung mit Fehleranalyse | Schreib die Zahl als Wort. Die Übung prüft die Antwort und erklärt, welche Regel verletzt ist.
+regeln/zahlen-trainer.html | Zahlen in Worten auf Deutsch: Übung mit Ton | Zahl in Ziffern eingeben und sehen, wie man sie auf Deutsch schreibt und spricht: von 0 bis Googol.
+regeln/zahlen.html | Zahlen auf Deutsch: Regeln und Aussprache | Deutsche Zahlen von null bis Googol: Bildung, Aussprache und Schreibung. Mit Ton.
+regeln/zeit.html | Wochentage, Tageszeiten und Häufigkeit auf Deutsch | Wann und wie oft? Wochentage, Tageszeiten und Adverbien der Häufigkeit auf Deutsch mit Beispielen.
+tabellen/index.html | Tabellen zur deutschen Grammatik | Alle Tabellen zur deutschen Grammatik auf einer Seite: Kasus, Artikel, Pronomen, Konjugation und mehr.
+trainer/index.html | Deutsch üben: kostenlose Übungen online | Kostenlose Übungen für Deutsch: Zahlen, Uhrzeit, Präpositionen für Ort und Bewegung und interaktive Schemata.
+trennbare/index.html | Trennbare Verben im Deutschen: Regel und Beispiele | Verben mit trennbarer Vorsilbe: Wohin geht die Vorsilbe im Satz? Regel und Beispiele.
+uhr/index.html | Uhrzeit auf Deutsch: Wie spät ist es? | Nach der Uhrzeit fragen und sie nennen: offiziell und in der Umgangssprache, halb, Viertel, Tageszeiten und regionale Varianten.
+uhr/trainer.html | Uhrzeit üben: interaktive Uhr auf Deutsch | Stell die Zeiger oder gib die Zeit in Ziffern ein und sieh, wie die Uhrzeit auf Deutsch heißt.

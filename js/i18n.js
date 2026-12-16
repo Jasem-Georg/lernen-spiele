@@ -1,11 +1,11 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.1.8";
+  var VERSION = "1.1.9";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
   // Страницы собирает .github/sprachen.js. На таком адресе язык задан адресом, а не выбором.
-  var OWN = ["uk"];
+  var OWN = ["uk", "de", "tr", "ar"];
   var PART = "/lernen/integration/";
   var FIXED = document.documentElement.getAttribute("data-page-lang") || "";
   // Адрес без языка: по нему сверяются меню, «Дальше», избранное.
@@ -246,6 +246,8 @@
     document.querySelectorAll(".gloss[data-g]").forEach(function (el) {
       var row = (window.GLOSS && GLOSS[el.getAttribute("data-g")]) || {};
       if (lang === "de") {
+        // Стиль подсказки сильнее hidden, поэтому текст убирается совсем.
+        el.textContent = "";
         el.hidden = true;
         return;
       }
@@ -2424,7 +2426,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261215zd";
+    tag.src = "/js/begriffe.js?v=20261217a";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

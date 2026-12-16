@@ -12,6 +12,7 @@ for (const f of ["ui", "ui-lang", "ui-more", "gloss", "gloss-sheets", "letters"]
   vm.runInContext(fs.readFileSync(path.join(ROOT, "js", f + ".js"), "utf8"), box);
 
 const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/;
+const RTL = ["ar", "sy", "ku"];
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escA = s => esc(s).replace(/"/g, "&quot;");
 
@@ -61,7 +62,7 @@ function set(n, name, value) {
 const has = (n, cls) => (attr(n, "class") || "").split(/\s+/).includes(cls);
 
 function build(lang) {
-  const pack = box.UI[lang], ru = box.UI.ru, say = k => pack[k] != null ? pack[k] : ru[k];
+  const rtl = RTL.includes(lang), pack = box.UI[lang], ru = box.UI.ru, say = k => pack[k] != null ? pack[k] : ru[k];
   const seo = {};
   for (const line of fs.readFileSync(path.join(__dirname, "sprachen", lang + ".txt"), "utf8").split(/\r?\n/)) {
     if (!line.trim()) continue;
@@ -84,7 +85,7 @@ function build(lang) {
       if (typeof n === "string") return;
       if (n.tag) {
         const key = attr(n, "data-i18n"), id = attr(n, "id"), name = attr(n, "name"), prop = attr(n, "property");
-        if (n.tag === "html") { set(n, "lang", lang); set(n, "data-page-lang", lang); }
+        if (n.tag === "html") { set(n, "lang", lang); set(n, "data-page-lang", lang); if (rtl) set(n, "dir", "rtl"); }
         if (n.tag === "title") { n.kids = [esc(seo[f].t)]; return; }
         if (n.tag === "meta" && name === "description") set(n, "content", seo[f].d);
         if (n.tag === "meta" && prop === "og:url") set(n, "content", own(attr(n, "content")));
@@ -107,10 +108,15 @@ function build(lang) {
         }
         if (has(n, "gloss") && attr(n, "data-g")) {
           const row = box.GLOSS[attr(n, "data-g")] || {};
-          if (row[lang]) { n.kids = [esc(row[lang])]; set(n, "lang", lang); }
+          // В немецкой версии подсказки с переводом не нужны.
+          if (lang === "de") { n.kids = []; set(n, "hidden", ""); }
+          else if (row[lang]) { n.kids = [esc(row[lang])]; set(n, "lang", lang); if (rtl) set(n, "dir", "rtl"); }
         }
-        if (has(n, "ru") && id && box.PACKS[id] && box.PACKS[id][lang]) { n.kids = [box.PACKS[id][lang]]; set(n, "lang", lang); }
-        if (n.tag === "button" && up && has(up, "letter")) n.kids = [esc(say("show"))];
+        if (has(n, "ru") && id) {
+          if (lang === "de") n.kids = [];
+          else if (box.PACKS[id] && box.PACKS[id][lang]) { n.kids = [box.PACKS[id][lang]]; set(n, "lang", lang); if (rtl) set(n, "dir", "rtl"); }
+        }
+        if (n.tag === "button" && up && has(up, "letter")) { n.kids = [esc(say("show"))]; if (lang === "de") set(n, "hidden", ""); }
         // Из готовых рассказов остаётся только текст на языке страницы.
         const packs = n.kids.filter(k => k.tag && has(k, "langpack"));
         if (packs.some(k => attr(k, "data-lang") === lang)) {
