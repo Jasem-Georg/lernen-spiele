@@ -13,6 +13,9 @@ root = Path(__file__).resolve().parent.parent
 PART = "lernen/integration/"
 urls, bad = [], []
 for page in sorted(root.rglob("*.html")):
+    # Файл подтверждения Search Console: не страница, менять и удалять нельзя.
+    if page.parent == root and re.fullmatch(r"google[0-9a-f]+\.html", page.name):
+        continue
     head = page.read_text(encoding="utf-8").split("</head>")[0]
     if re.search(r'<meta name="robots"[^>]*noindex', head):
         continue
