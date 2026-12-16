@@ -353,7 +353,7 @@
       if (lines.length) addCard({ id: "topic-" + key, href: base + href, kind: "rule", titleKey: key, titleText: "", page: page || key, lines: lines, field: "" });
     }
     [["int.h", "index.html"], ["rule.h", "regeln/index.html"], ["bg.h", "begriffe/index.html"], ["lx.h", "lexikon/index.html"],
-      ["rd.h", "rede/index.html"], ["let.h", "briefe/index.html"], ["samples.h", "briefe/proben/index.html"],
+      ["rd.h", "rede/index.html"], ["let.h", "briefe/index.html"], ["um.h", "briefe/umschlag.html"], ["au.h", "briefe/aufbau.html"], ["samples.h", "briefe/proben/index.html"],
       ["samples.b1.h", "briefe/proben/b1.html"], ["tasks.h", "briefe/aufgaben/index.html"], ["iv.h", "interview/index.html"],
       ["menu.map", "karte.html"]].forEach(function (row) { put(row[0], row[1], "", "section"); });
     [["iv.qa.a1", "iv.qa.a1"], ["iv.mono.a1", "iv.mono.a1"]].forEach(function (row) { put(row[0], "interview/index.html#" + row[1], "iv.h"); });

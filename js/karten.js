@@ -1,5 +1,65 @@
 window.KARTEN = [
   {
+    id: "um.map", kind: "rule", title: "um.map", page: "um.h",
+    href: "/lernen/integration/briefe/umschlag.html#um.map",
+    near: ["um.adr", "au.map"], keys: ["um.lead", "um.card", "um.m1", "um.m2", "um.m3"], bits: [["Umschlag Briefumschlag Absender Empfänger Briefmarke"]]
+  },
+  {
+    id: "um.adr", kind: "table", title: "um.adr", page: "um.h",
+    href: "/lernen/integration/briefe/umschlag.html#um.adr",
+    near: ["um.how", "au.map"], keys: ["um.a.per", "um.a.bei", "um.a.whg", "um.a.fir", "um.a.amt", "um.adr.p"], bits: [["Adresse Anschrift Herrn Frau bei Postfach Hausnummer Postleitzahl Wohnungsnummer"]]
+  },
+  {
+    id: "um.how", kind: "rule", title: "um.how", page: "um.h",
+    href: "/lernen/integration/briefe/umschlag.html#um.how",
+    near: ["um.win", "au.map"], keys: ["um.r1", "um.r2", "um.r3", "um.r4", "um.r5"], bits: [["Druckbuchstaben Brief beschriften"]]
+  },
+  {
+    id: "um.win", kind: "rule", title: "um.win", page: "um.h",
+    href: "/lernen/integration/briefe/umschlag.html#um.win",
+    near: ["um.aus", "au.map"], keys: ["um.win.p"], bits: [["Fensterumschlag Sichtfenster"]]
+  },
+  {
+    id: "um.aus", kind: "rule", title: "um.aus", page: "um.h",
+    href: "/lernen/integration/briefe/umschlag.html#um.aus",
+    near: ["um.w", "au.map"], keys: ["um.aus.p"], bits: [["Ausland Auslandsbrief Österreich"]]
+  },
+  {
+    id: "um.w", kind: "table", title: "um.w", page: "um.h",
+    href: "/lernen/integration/briefe/umschlag.html#um.w",
+    near: ["um.map", "au.map"], keys: ["um.w.abs", "um.w.emp", "um.w.mar", "um.w.ums", "um.w.plz", "um.w.pf", "um.w.ein"], bits: [["Umschlag Absender Empfänger Briefmarke Postleitzahl PLZ Postfach Einschreiben"]]
+  },
+  {
+    id: "au.map", kind: "rule", title: "au.map", page: "au.h",
+    href: "/lernen/integration/briefe/aufbau.html#au.map",
+    near: ["au.parts", "um.map"], keys: ["au.lead", "au.card"], bits: [["Geschäftsbrief formeller Brief Brief an Amt Behörde Vermieter DIN 5008"]]
+  },
+  {
+    id: "au.parts", kind: "table", title: "au.parts", page: "au.h",
+    href: "/lernen/integration/briefe/aufbau.html#au.parts",
+    near: ["au.bet", "um.map"], keys: ["au.p.abs", "au.p.emp", "au.p.dat", "au.p.bet", "au.p.anr", "au.p.txt", "au.p.gru", "au.p.unt", "au.p.anl"], bits: [["Absender Empfänger Datum Betreff Anrede Text Grußformel Unterschrift Anlagen Leerzeilen"]]
+  },
+  {
+    id: "au.bet", kind: "rule", title: "au.bet", page: "au.h",
+    href: "/lernen/integration/briefe/aufbau.html#au.bet",
+    near: ["au.anr", "um.map"], keys: ["au.bet.p", "au.b.kue", "au.b.ant", "au.b.rek", "au.b.ter"], bits: [["Betreff Betreffzeile Kündigung Reklamation Aktenzeichen Kundennummer"]]
+  },
+  {
+    id: "au.anr", kind: "rule", title: "au.anr", page: "au.h",
+    href: "/lernen/integration/briefe/aufbau.html#au.anr",
+    near: ["au.txt", "um.map"], keys: ["au.g.unk", "au.g.fr", "au.g.he", "au.g.bye"], bits: [["Sehr geehrte Damen und Herren"], ["Mit freundlichen Grüßen"]]
+  },
+  {
+    id: "au.txt", kind: "rule", title: "au.txt", page: "au.h",
+    href: "/lernen/integration/briefe/aufbau.html#au.txt",
+    near: ["au.mail", "um.map"], keys: ["au.t1", "au.t2", "au.t3"], bits: [["Einleitung Hauptteil Schluss"]]
+  },
+  {
+    id: "au.mail", kind: "rule", title: "au.mail", page: "au.h",
+    href: "/lernen/integration/briefe/aufbau.html#au.mail",
+    near: ["au.map", "um.map"], keys: ["au.mail.p"], bits: [["E-Mail formell Betreff Signatur"]]
+  },
+  {
     id: "sz.names", kind: "table", title: "sz.names", page: "sz.h",
     href: "/lernen/integration/regeln/satzzeichen.html#sz.names",
     near: ["sz.yes", "sz.end"], keys: ["sz.lead", "sz.s.pkt", "sz.s.kom", "sz.s.fra", "sz.s.aus", "sz.s.dop", "sz.s.sem", "sz.s.anf", "sz.s.bin", "sz.s.ged", "sz.s.kla", "sz.s.apo", "sz.s.sch"], bits: [["Punkt Komma Fragezeichen Ausrufezeichen Doppelpunkt Semikolon Strichpunkt Anführungszeichen Bindestrich Gedankenstrich Klammern Apostroph Schrägstrich"], ["Zeichensetzung Interpunktion Satzzeichen"]]
