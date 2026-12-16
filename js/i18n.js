@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.1.3";
+  var VERSION = "1.1.4";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   var APP_NAME = "";
@@ -171,6 +171,13 @@
     var el = document.querySelector("title[data-i18n]");
     return el ? tr(el.getAttribute("data-i18n")) : document.title;
   }
+
+  // Страница и слово идут после «#», поэтому в журнал сервера не попадают.
+  function feedbackHref(word) {
+    return "/feedback.html#von=" + encodeURIComponent(location.pathname) + (word ? "&wort=" + encodeURIComponent(word) : "");
+  }
+  window.feedbackHref = feedbackHref;
+  window.SITE_VERSION = VERSION;
 
   function applyText() {
     var turkish = document.documentElement.lang === "tr";
@@ -482,7 +489,7 @@
         }).join("");
       }
       if (raw && ready) {
-        if (!found.length) html += "<small>" + esc(tr("su.empty")) + "</small>";
+        if (!found.length) html += "<small>" + esc(tr("su.empty")) + "</small><a class=\"top-more\" href=\"" + esc(feedbackHref(raw)) + "\">" + esc(tr("fb.ask")) + "</a>";
         else {
           html += found.slice(0, 8).map(function (hit) {
             var note = hit.page ? "<small>" + esc(hit.page) + "</small>" : "";
@@ -685,6 +692,7 @@
         die: svg("<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"15.5\" cy=\"8.5\" r=\"1.3\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"15.5\" r=\"1.3\" fill=\"currentColor\"/>"),
         star: svg("<path fill=\"currentColor\" d=\"m12 3.4 2.4 5.2 5.7.6-4.3 3.8 1.2 5.6L12 16.2 7 18.6l1.2-5.6L3.9 9.2l5.7-.6L12 3.4z\"/>"),
         map: svg("<path fill=\"currentColor\" d=\"M4 4h6.5v6.5H4V4zm9.5 0H20v6.5h-6.5V4zM8.75 12.5h6.5V19h-6.5v-6.5z\"/><path fill=\"currentColor\" d=\"M6.8 10.5h1.2V12H6.8zm9.2 0h1.2V12h-1.2zM11.4 10.5h1.2V12.5h-1.2z\"/>"),
+        mail: svg("<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" d=\"M4 5h16v11H10l-4 4v-4H4V5z\"/>"),
         scale: svg("<path fill=\"currentColor\" d=\"M4 5h16v2H4V5zm2 6h12v2H6v-2zm2 6h8v2H8v-2z\"/>"),
         gear: svg("<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z\"/>"),
         down: svg("<path fill=\"currentColor\" d=\"M11 3h2v10.2l3.2-3.2 1.4 1.4L12 17.2 6.4 11.4l1.4-1.4 3.2 3.2V3zM5 19h14v2H5v-2z\"/>")
@@ -808,6 +816,8 @@
       });
       var map = item(ico.map, tr("menu.map"), "a");
       map.href = "/lernen/integration/karte.html";
+      var mail = item(ico.mail, tr("fb.h"), "a");
+      mail.href = feedbackHref();
       var sep = document.createElement("span");
       sep.className = "work-sep";
       sep.setAttribute("role", "separator");
@@ -894,6 +904,7 @@
       nav.appendChild(favBtn);
       nav.appendChild(favPanel);
       nav.appendChild(map);
+      nav.appendChild(mail);
       nav.appendChild(sep);
       nav.appendChild(scale);
       nav.appendChild(setBtn);
@@ -930,7 +941,7 @@
     status.appendChild(ver);
     var legal = document.createElement("p");
     legal.className = "site-legal";
-    [["/impressum.html", "Impressum", "de"], ["/datenschutz.html", tr("dp.h"), ""]].forEach(function (row) {
+    [[feedbackHref(), tr("fb.h"), ""], ["/impressum.html", "Impressum", "de"], ["/datenschutz.html", tr("dp.h"), ""]].forEach(function (row) {
       var a = document.createElement("a");
       a.href = row[0];
       a.textContent = row[1];

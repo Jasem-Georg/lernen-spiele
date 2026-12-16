@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="/css/portal.css?v=20261216e">
+	<title data-i18n="fb.h">Обратная связь</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Сообщить об ошибке, предложить слово или тему.">
+	<link rel="canonical" href="https://jasem.tastevault.online/feedback.html">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jasem.tastevault.online/feedback.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Feedback">
+	<meta property="og:description" content="Fehler melden, ein Wort oder Thema vorschlagen.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261216n"></script>
+<script src="/js/ui-lang.js?v=20261216n"></script>
+<script src="/js/ui-more.js?v=20261216n"></script>
+<script src="/js/gloss.js?v=20261210q"></script>
+<script src="/js/letters.js?v=20261210q"></script>
+<script src="/js/i18n.js?v=20261216n"></script>
+<style>
+.fb label,.fb legend{display:block;margin:0 0 6px;padding:0;font-weight:600}
+.fb fieldset{margin:0 0 20px;padding:0;border:0;min-width:0}
+.fb .fb-kinds{display:flex;flex-wrap:wrap;gap:8px}
+.fb .fb-kinds label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:6px 14px;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:400;cursor:pointer}
+.fb .fb-kinds label:has(:checked){border-color:var(--link)}
+.fb .fb-kinds input{width:18px;height:18px;margin:0;accent-color:var(--link)}
+.fb .fb-field{margin:0 0 20px}
+.fb textarea,.fb input[type=text]{display:block;width:100%;box-sizing:border-box;padding:12px 14px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px}
+.fb textarea{min-height:9rem;resize:vertical}
+.fb :focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.fb .fb-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fb small,.fb-note{color:var(--muted)}
+.fb button,.fb-done button{min-height:48px;padding:10px 24px;font:inherit;font-weight:600;color:var(--bg);background:var(--link);border:0;border-radius:12px;cursor:pointer}
+.fb button:disabled{opacity:.6;cursor:default}
+.fb-msg{min-height:1.6em;margin:12px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+	<main class="wrap sheet" data-no-tools>
+		<p class="crumb"><a href="/" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><span data-i18n="fb.h">Обратная связь</span></p>
+		<h1 data-i18n="fb.h">Обратная связь</h1>
+		<p class="lead" data-i18n="fb.lead">Нашли ошибку? Не хватает слова или темы? Напишите: предложения читаю сам, подходящие добавляю на сайт.</p>
+		<form class="fb" id="fb" novalidate>
+			<fieldset>
+				<legend data-i18n="fb.kind">О чём сообщение</legend>
+				<div class="fb-kinds">
+					<label><input type="radio" name="kind" value="word" checked> <span data-i18n="fb.word">Не хватает слова</span></label>
+					<label><input type="radio" name="kind" value="topic"> <span data-i18n="fb.topic">Не хватает темы</span></label>
+					<label><input type="radio" name="kind" value="error"> <span data-i18n="fb.error">Ошибка на сайте</span></label>
+					<label><input type="radio" name="kind" value="other"> <span data-i18n="fb.other">Другое</span></label>
+				</div>
+			</fieldset>
+			<div class="fb-field">
+				<label for="fb-text" data-i18n="fb.text">Сообщение</label>
+				<textarea id="fb-text" maxlength="1000" dir="auto" aria-describedby="fb-left fb-msg"></textarea>
+				<small id="fb-left" dir="ltr">0 / 1000</small>
+			</div>
+			<div class="fb-field">
+				<label for="fb-contact" data-i18n="fb.contact">Почта или Telegram, если нужен ответ (необязательно)</label>
+				<input type="text" id="fb-contact" maxlength="120" dir="auto" autocomplete="email" autocapitalize="none" spellcheck="false">
+			</div>
+			<div class="fb-trap" aria-hidden="true"><input type="text" id="fb-website" tabindex="-1" autocomplete="off"></div>
+			<p class="fb-note" id="fb-from" hidden><span data-i18n="fb.page">Страница</span>: <span id="fb-page" dir="ltr"></span></p>
+			<button type="submit" id="fb-go" data-i18n="fb.send">Отправить</button>
+			<p class="fb-msg" id="fb-msg" role="status"></p>
+			<p class="fb-note"><span data-i18n="fb.note">Сообщение приходит мне через Telegram. Подробнее:</span> <a href="/datenschutz.html" data-i18n="dp.h">Защита данных</a></p>
+		</form>
+		<div class="fb-done" id="fb-done" tabindex="-1" hidden>
+			<p data-i18n="fb.ok">Спасибо! Сообщение отправлено.</p>
+			<p><button type="button" id="fb-more" data-i18n="fb.more">Написать ещё</button></p>
+		</div>
+	</main>
+<script src="/js/feedback.js?v=20261216a"></script>
+</body>
+</html>
