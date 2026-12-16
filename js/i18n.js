@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.0.2";
+  var VERSION = "1.0.3";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   var APP_NAME = "";
@@ -379,7 +379,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261215zn";
+        tag.src = "/js/" + file + "?v=20261216d";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);

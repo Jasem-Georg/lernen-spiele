@@ -53,11 +53,21 @@
 
   function fold(s) {
     return String(s || "").toLowerCase()
-      .replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/\u0307/g, "");
+      .replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/\u0307/g, "").replace(/ё/g, "е")
+      // Арабское письмо: без огласовок, один алеф, одна йа и один каф — как набирают на телефоне.
+      .replace(/[\u0640\u064b-\u065f\u0670]/g, "").replace(/[أإآٱ]/g, "ا").replace(/[ىي]/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ه");
   }
 
+  // Арабский артикль ال не мешает: «جد» находит «الجد».
   function words(s) {
-    return fold(s).split(/[^a-z0-9\u0400-\u04ff\u0600-\u06ff\u0750-\u077f]+/).filter(Boolean);
+    return fold(s).split(/[^a-z0-9\u0400-\u04ff\u0600-\u06ff\u0750-\u077f]+/).filter(Boolean).map(function (word) {
+      return word.length > 3 ? word.replace(/^و?ال(?=..)/, "") : word;
+    });
+  }
+
+  // Слова строки разбираются один раз, повторный поиск берёт готовое.
+  function wordsOf(item) {
+    return item.w || (item.w = words(item.text));
   }
 
   function dist(a, b) {
@@ -334,6 +344,30 @@
     });
   }
 
+  // Разделы курса и их темы: страница находится по своему названию.
+  // Темы лексики берутся из словаря сами; новый раздел другой страницы добавляется сюда.
+  function buildTopics() {
+    var base = "/lernen/integration/";
+    function put(key, href, page, role) {
+      var lines = allPacks(key).map(function (item) { item.role = role || "title"; return item; });
+      if (lines.length) addCard({ id: "topic-" + key, href: base + href, kind: "rule", titleKey: key, titleText: "", page: page || key, lines: lines, field: "" });
+    }
+    [["int.h", "index.html"], ["rule.h", "regeln/index.html"], ["bg.h", "begriffe/index.html"], ["lx.h", "lexikon/index.html"],
+      ["rd.h", "rede/index.html"], ["let.h", "briefe/index.html"], ["samples.h", "briefe/proben/index.html"],
+      ["samples.b1.h", "briefe/proben/b1.html"], ["tasks.h", "briefe/aufgaben/index.html"], ["iv.h", "interview/index.html"],
+      ["menu.map", "karte.html"]].forEach(function (row) { put(row[0], row[1], "", "section"); });
+    [["iv.qa.a1", "iv.qa.a1"], ["iv.mono.a1", "iv.mono.a1"]].forEach(function (row) { put(row[0], "interview/index.html#" + row[1], "iv.h"); });
+    [["dk.fr", "dk-fr"], ["dk.ba", "dk-ba"]].forEach(function (row) { put(row[0], "lexikon/index.html#" + row[1], "lx.h"); });
+    ["rd.sol", "rd.make", "rd.yes", "rd.no", "rd.edu", "rd.ask", "rd.want", "rd.need", "rd.shop",
+      "rd.arzt", "rd.arzt1", "rd.arzt2", "rd.arzt3", "rd.arzt4"].forEach(function (key) { put(key, "rede/index.html#" + key, "rd.h"); });
+    var seen = {};
+    (root.LEX || []).forEach(function (row) {
+      if (!row || !row.field || seen[row.field]) return;
+      seen[row.field] = 1;
+      put("lx.f." + row.field, "lexikon/index.html?f=" + row.field, "lx.h");
+    });
+  }
+
   function buildPages() {
     var home = { "vb.h": "/lernen/integration/regeln/konjugation/index.html" };
     var titled = {};
@@ -390,7 +424,7 @@
       var seen = {};
       card.lines.forEach(function (item) {
         if (item.lang && item.lang !== "de") return;
-        words(item.text).forEach(function (word) {
+        wordsOf(item).forEach(function (word) {
           if (word.length < 5 || STOP[word] || seen[word]) return;
           seen[word] = 1;
           (bag[word] || (bag[word] = [])).push(card.id);
@@ -417,6 +451,7 @@
     buildBegriffe();
     buildVerbs();
     buildLetters();
+    buildTopics();
     buildPages();
     fieldLinks();
     wordLinks();
@@ -429,7 +464,8 @@
     var n = 0;
     if (token === word) n = head ? 120 : 80;
     else if (fit !== "word") {
-      var prefix = token.length >= 3 && word.indexOf(token) === 0;
+      // Арабское слово пишется короче: без артикля от «الجملة» после трёх букв остаётся две.
+      var prefix = token.length >= (/[\u0600-\u06ff]/.test(token) ? 2 : 3) && word.indexOf(token) === 0;
       var inside = word.indexOf(token) >= 0;
       if (fit === "start") {
         if (prefix) n = head ? 64 : 50;
@@ -437,9 +473,8 @@
         if (prefix) n = head ? 64 : 50;
         else if (token.length >= 4 && inside) n = 40;
       } else {
-        var latin = /^[a-z]+$/.test(token);
-        if (prefix && (latin || token.length >= 5)) n = head ? 64 : 50;
-        else if (token.length >= 5 && inside) n = 40;
+        if (prefix) n = token.length < 3 ? 40 : head ? 64 : 50;
+        else if (token.length >= 4 && inside) n = 40;
         else if (token.length >= 4 && token.charAt(0) === word.charAt(0) && Math.abs(token.length - word.length) <= 1) {
           var limit = token.length >= 8 && token.length === word.length ? 2 : 1;
           if (dist(token, word) <= limit) n = head ? 36 : 28;
@@ -453,7 +488,7 @@
 
   function scoreLine(token, item, fit) {
     var best = 0;
-    words(item.text).forEach(function (word) {
+    wordsOf(item).forEach(function (word) {
       var n = scoreWord(token, word, item.role, fit);
       if (n > best) best = n;
     });
@@ -463,7 +498,7 @@
   // Близость к запросу: 1 — само слово, 2 — почти, 3 — часть слова, 4 — похоже с опечаткой.
   function gradeLine(token, item, fit, need) {
     var best = 5;
-    var list = words(item.text);
+    var list = wordsOf(item);
     var only = list.every(function (word) { return need.indexOf(word) >= 0 || SKIP[word]; });
     var head = item.role === "title" || item.role === "section";
     list.forEach(function (word) {
@@ -578,7 +613,7 @@
     function mentionsOf(token, item, fit) {
       if (item.lang && item.lang !== "de" && item.lang !== lang()) return 0;
       var n = 0;
-      words(item.text).forEach(function (word) {
+      wordsOf(item).forEach(function (word) {
         if (scoreWord(token, word, "body", fit)) n += 1;
       });
       return n;
@@ -621,9 +656,15 @@
         return other !== hit && other.card.kind !== "verb" && fold(titleOf(other.card)) === fold(hit.card.titleText || "");
       });
     });
+    function own(hit) {
+      var code = hit.line && hit.line.lang;
+      return !code || code === "de" || code === lang() ? 1 : 0;
+    }
     direct.sort(function (a, b) {
       if (opt.order === "mentions" && b.hits !== a.hits) return b.hits - a.hits;
       if (opt.order !== "mentions" && a.grade !== b.grade) return a.grade - b.grade;
+      // Совпадение на выбранном языке или по-немецки выше, чем на чужом.
+      if (own(a) !== own(b)) return own(b) - own(a);
       if (b.score !== a.score) return b.score - a.score;
       var la = a.line ? words(a.line.text).length : 99;
       var lb = b.line ? words(b.line.text).length : 99;
