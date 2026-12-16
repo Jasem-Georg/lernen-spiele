@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.0.6";
+  var VERSION = "1.1.0";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   var APP_NAME = "";
@@ -113,6 +113,8 @@
     ".site-foot:empty{min-height:0;margin:0;padding:0}",
     "body>main{padding-top:14px;padding-bottom:32px}",
     ".site-version{white-space:nowrap;font-variant-numeric:tabular-nums}",
+    ".site-legal{margin:0;padding:4px 14px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;font-size:.85rem}",
+    ".site-legal a{display:inline-flex;align-items:center;min-height:44px;color:var(--link,#9ec5ef)}",
     ".site-status{margin:0;padding:10px 14px;text-align:center;font-size:.78rem;color:var(--muted,#b7aea3);border-top:1px solid var(--line,#3c362f)}",
     ".vb-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}",
     ".vb-card{flex:1 1 100%;width:auto;max-width:100%;min-width:0;overflow-x:auto}",
@@ -926,7 +928,17 @@
     ver.className = "site-version";
     ver.textContent = "v" + VERSION;
     status.appendChild(ver);
+    var legal = document.createElement("p");
+    legal.className = "site-legal";
+    [["/impressum.html", "Impressum", "de"], ["/datenschutz.html", tr("dp.h"), ""]].forEach(function (row) {
+      var a = document.createElement("a");
+      a.href = row[0];
+      a.textContent = row[1];
+      if (row[2]) a.lang = row[2];
+      legal.appendChild(a);
+    });
     tail.appendChild(foot);
+    tail.appendChild(legal);
     tail.appendChild(status);
     document.body.appendChild(tail);
   }
@@ -2236,6 +2248,8 @@
       return links.length ? links[links.length - 1].textContent.trim() : "";
     }
     roots.forEach(function (node) {
+      // data-no-tools: служебные страницы без «Скачать» и «Избранное».
+      if (node.hasAttribute("data-no-tools")) return;
       var ownTools = node.classList.contains("sheet-screen") ? node.querySelector(".art-tools") : node.querySelector(":scope > .art-tools");
       if (ownTools) return;
       var anchor = node.classList.contains("sheet-screen")
@@ -2368,20 +2382,16 @@
     if (foot) foot.appendChild(bar);
     else document.body.appendChild(bar);
     var pub = location.hostname === "jasem.tastevault.online";
-    var id = "";
-    if (pub) {
-      try { id = localStorage.getItem("jasem-hit") || ""; } catch (err) {}
-    }
-    var opt = { method: pub ? "POST" : "GET", headers: { "Content-Type": "application/json" }, credentials: "same-origin" };
-    if (opt.method === "POST") opt.body = JSON.stringify({ id: id });
+    // Старый номер посетителя больше не нужен.
+    try { localStorage.removeItem("jasem-hit"); } catch (err) {}
+    var opt = { method: pub ? "POST" : "GET", headers: { "Content-Type": "application/json" }, credentials: "omit" };
+    // Номер один на всех: без него сервер выдаёт каждому свой. omit не даёт сохранить куку.
+    if (pub) opt.body = JSON.stringify({ id: "00000000" });
     fetch((pub ? "" : "https://jasem.tastevault.online") + "/api/hit", opt).then(function (res) {
       return res.ok ? res.json() : null;
     }).then(function (data) {
       if (!data || data.total == null) return;
-      if (pub && data.id) {
-        try { localStorage.setItem("jasem-hit", data.id); } catch (err) {}
-      }
-      bar.textContent = tr("hit.line", { n: data.total, u: data.unique, t: data.today });
+      bar.textContent = tr("hit.line", { n: data.total, t: data.today });
       bar.hidden = false;
       fitScreenRow();
     }).catch(function () {});
