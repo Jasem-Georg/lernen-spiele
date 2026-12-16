@@ -386,6 +386,13 @@ html[lang="de"] .ex { grid-template-columns: 1fr; }
 .vb-line b { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .vb-line label { display: inline-flex; align-items: center; gap: 6px; }
 .vb-query { margin: 0 0 14px; }
+/* Прямая ссылка из статьи в словарь глаголов, уже с фильтром. */
+.wrap .vb-jump { margin: 8px 0 14px; padding: 0; }
+.vb-go { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-height: 40px; padding: 8px 14px; box-sizing: border-box; border: 1px solid var(--link); border-radius: 10px; background: none; color: var(--link); font: inherit; text-align: start; text-decoration: none; cursor: pointer; }
+.vb-go b { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.vb-go:hover, .vb-go:focus-visible { background: color-mix(in srgb, var(--link) 16%, transparent); }
+.vb-only { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0; }
+.vb-only[hidden] { display: none; }
 .vb-find {
   width: min(100%, 48rem);
   font: inherit;

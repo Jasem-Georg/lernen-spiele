@@ -16,8 +16,8 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="/css/portal.css?v=20261215a">
-	<title data-i18n="vb.nav.dict">Словарь</title>
+	<link rel="stylesheet" href="/css/portal.css?v=20261216e">
+	<title data-i18n="vb.nav.dict">Словарь глаголов</title>
 	<meta property="og:title" content="Wörterbuch">
 	<meta property="og:description" content="Deutsche Verben mit allen Formen, Übersetzung und Beispielen.">
 	<meta property="og:locale" content="de_DE">
@@ -45,11 +45,11 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261216d"></script>
-<script src="/js/ui-lang.js?v=20261216d"></script>
-<script src="/js/ui-more.js?v=20261216d"></script>
+<script src="/js/ui.js?v=20261216e"></script>
+<script src="/js/ui-lang.js?v=20261216e"></script>
+<script src="/js/ui-more.js?v=20261216e"></script>
 <script src="/js/struktur.js?v=20261215zn"></script>
-<script src="/js/i18n.js?v=20261216d"></script>
+<script src="/js/i18n.js?v=20261216e"></script>
 <script src="/js/verben.js?v=20261215t"></script>
 <style>
 .vb-guess{margin:6px 0 10px;padding:8px 12px;border:1px solid #e0a84a;border-radius:10px;background:color-mix(in srgb,#e0a84a 16%,var(--card));color:var(--ink);font-size:.95rem;line-height:1.45}
@@ -57,8 +57,8 @@
 </head>
 <body>
 	<main class="wrap wide lv-a1">
-		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.rules">Язык</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="vb.h">Спряжение</a><span aria-hidden="true">/</span><span data-i18n="vb.nav.dict">Словарь</span></p>
-		<h1 id="vb.nav.dict" data-i18n="vb.nav.dict">Словарь</h1>
+		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.rules">Язык</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="vb.h">Спряжение</a><span aria-hidden="true">/</span><span data-i18n="vb.nav.dict">Словарь глаголов</span></p>
+		<h1 id="vb.nav.dict" data-i18n="vb.nav.dict">Словарь глаголов</h1>
 		<section id="lexikon">
 		<p class="hint" data-i18n="vb.hint.find">Поиск смотрит инфинитив и примеры внутри выбранного набора и фильтров. Хотя бы одна форма остаётся отмеченной.</p>
 		<p class="vb-query"><input class="vb-find" id="q" type="search" autocomplete="off"></p>
@@ -96,10 +96,16 @@
 			<label><input type="checkbox" data-px="s" checked> <span data-i18n="vb.p.s">отделяемые</span></label>
 			<label><input type="checkbox" data-px="i" checked> <span data-i18n="vb.p.i">неотделяемые</span></label>
 		</div>
+		<div class="vb-line" id="auxes">
+			<b data-i18n="vb.t.perf">Perfekt</b>
+			<label><input type="checkbox" data-aux="haben" checked> <span lang="de">haben</span></label>
+			<label><input type="checkbox" data-aux="sein" checked> <span lang="de">sein</span></label>
+		</div>
 		<div class="vb-line" id="schemes">
 			<b data-i18n="vb.sch">Схемы</b>
 		</div>
 		</details>
+		<p class="vb-only" id="only" hidden></p>
 		<p class="vb-meta" id="count"></p>
 		<div class="vb-grid" id="grid"></div>
 		</section>
@@ -184,6 +190,7 @@
     var prefs = onMap("[data-px]", "data-px");
     var refl = onMap("[data-rx]", "data-rx");
     var schemes = onMap("[data-sch]", "data-sch");
+    var auxes = onMap("[data-aux]", "data-aux");
     var raw = q.value.trim();
     var tight = raw.toLowerCase().replace(/\s+/g, "");
     var found = VERBEN.list.filter(function (v) {
@@ -193,6 +200,8 @@
       if (!prefs[v.kind]) return false;
       if (!refl[v.refl || ""]) return false;
       if (!schemes[String(v.sch)]) return false;
+      if (!auxes.haben && String(v.aux).indexOf("sein") < 0) return false;
+      if (!auxes.sein && String(v.aux).indexOf("haben") < 0) return false;
       return true;
     });
     if (raw && raw.indexOf(" ") < 0 && /^[a-zäöüß]+$/.test(tight)) {
@@ -206,8 +215,48 @@
       }
     }
     found.sort(function (a, b) { return a.inf < b.inf ? -1 : a.inf > b.inf ? 1 : 0; });
+    drawOnly(raw);
     document.getElementById("count").textContent = tr("vb.n", { n: found.length });
     document.getElementById("grid").innerHTML = found.length ? found.map(card).join("") : "<p>" + esc(tr("vb.empty")) + "</p>";
+  }
+
+  var GROUPS = ["rx", "kind", "px", "aux", "sch"];
+
+  // Что сейчас отобрано: свёрнутый фильтр не должен прятать глаголы молча.
+  function drawOnly(raw) {
+    var box = document.getElementById("only");
+    var names = [];
+    GROUPS.forEach(function (key) {
+      var all = Array.from(document.querySelectorAll("[data-" + key + "]"));
+      var on = all.filter(function (el) { return el.checked; });
+      if (on.length === all.length) return;
+      names.push((key === "aux" ? tr("vb.t.perf") + ": " : "") + on.map(function (el) { return el.parentNode.querySelector("span").textContent; }).join(", "));
+    });
+    box.hidden = !names.length || !!raw;
+    box.innerHTML = "<span>" + esc(tr("vb.filters")) + ": <strong>" + esc(names.join(" · ")) + "</strong></span> <button type=\"button\" class=\"vb-go\">" + esc(tr("vb.reset")) + "</button>";
+  }
+  document.getElementById("only").addEventListener("click", function (e) {
+    if (!e.target.closest("button")) return;
+    GROUPS.forEach(function (key) {
+      document.querySelectorAll("[data-" + key + "]").forEach(function (el) { el.checked = true; });
+    });
+    draw();
+  });
+
+  // Прямые ссылки из статей: ?kind=s,m · ?px=s · ?aux=sein · ?rx=1 · ?sch=7 · ?t=pres,perf · ?lv=b.
+  function preset(params) {
+    function pick(key, list) {
+      var all = Array.from(document.querySelectorAll("[data-" + key + "]"));
+      var hit = all.filter(function (el) { return list.indexOf(el.getAttribute("data-" + key)) >= 0; });
+      if (hit.length) all.forEach(function (el) { el.checked = hit.indexOf(el) >= 0; });
+    }
+    GROUPS.forEach(function (key) {
+      var value = params.get(key);
+      if (value) pick(key, key === "rx" && value === "1" ? ["a", "d"] : value.split(","));
+    });
+    if (params.get("t")) pick("tense", params.get("t").split(","));
+    var lv = params.get("lv") || (params.get("rx") ? "b" : "");
+    document.querySelectorAll("input[name=lv]").forEach(function (el) { if (el.value === lv) el.checked = true; });
   }
 
   function schemeBoxes() {
@@ -228,6 +277,7 @@
   });
   document.getElementById("kinds").addEventListener("change", draw);
   document.getElementById("prefs").addEventListener("change", draw);
+  document.getElementById("auxes").addEventListener("change", draw);
   document.getElementById("refl").addEventListener("change", draw);
   document.getElementById("schemes").addEventListener("change", draw);
   document.querySelectorAll("input[name=lv]").forEach(function (el) { el.addEventListener("change", draw); });
@@ -241,23 +291,7 @@
     fold.open = false;
     try { localStorage.removeItem("jasem-vb-filters"); } catch (err) {}
     schemeBoxes();
-    var sch = params.get("sch");
-    if (params.get("rx")) {
-      document.querySelectorAll("[data-rx]").forEach(function (el) {
-        el.checked = el.getAttribute("data-rx") !== "";
-      });
-      var wide = document.querySelector("input[name=lv][value=b]");
-      if (wide) wide.checked = true;
-    }
-    if (sch) {
-      var boxes = document.querySelectorAll("input[data-sch]");
-      var hit = false;
-      boxes.forEach(function (el) { if (el.getAttribute("data-sch") === sch) hit = true; });
-      if (hit) {
-        boxes.forEach(function (el) { el.checked = el.getAttribute("data-sch") === sch; });
-        fold.open = true;
-      }
-    }
+    preset(params);
     draw();
     if (window.markFound) markFound();
   }

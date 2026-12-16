@@ -889,6 +889,24 @@ window.KARTEN = [
     ]
   },
   {
+    id: "vb.dict", kind: "rule", title: "vb.nav.dict", page: "vb.h",
+    href: "/lernen/integration/regeln/konjugation/lexikon.html",
+    near: ["vb.reg", "vb.irr"],
+    keys: ["vb.card.dict"]
+  },
+  {
+    id: "vb.sch", kind: "rule", title: "vb.rules", page: "vb.h",
+    href: "/lernen/integration/regeln/konjugation/schemen.html",
+    near: ["vb.reg", "vb.irr"],
+    keys: ["vb.card.sch"]
+  },
+  {
+    id: "vb.sheets", kind: "rule", title: "vb.sheet.h", page: "vb.h",
+    href: "/lernen/integration/regeln/konjugation/tafeln.html",
+    near: ["vb.sheet.pres", "vb.mod"],
+    keys: ["vb.card.sheet"]
+  },
+  {
     id: "vb.reg", kind: "rule", title: "vb.reg.h", page: "vb.h",
     href: "/lernen/integration/regeln/konjugation/regelmaessig.html#vb.reg.h",
     near: ["sch1", "sch2", "sch3", "vb.ex.reg", "vb.irr"],
