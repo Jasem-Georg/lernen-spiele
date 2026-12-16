@@ -1,17 +1,23 @@
 """Собирает sitemap.xml из страниц сайта. Запускается при публикации.
 
+В Google идёт только раздел PART, его главная страница там считается началом сайта.
+Остальные страницы открыты людям, но закрыты от поиска через noindex.
 Адрес берётся из rel="canonical". Страница с noindex в карту не попадает.
-Без описания или основного адреса публикация останавливается.
+Без описания, основного адреса или noindex вне раздела публикация останавливается.
 """
 import re
 import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
+PART = "lernen/integration/"
 urls, bad = [], []
 for page in sorted(root.rglob("*.html")):
     head = page.read_text(encoding="utf-8").split("</head>")[0]
     if re.search(r'<meta name="robots"[^>]*noindex', head):
+        continue
+    if not page.relative_to(root).as_posix().startswith(PART):
+        bad.append(f"{page.relative_to(root)} (нужен noindex)")
         continue
     url = re.search(r'<link rel="canonical" href="([^"]+)"', head)
     if not url or '<meta name="description"' not in head:
@@ -22,7 +28,7 @@ for page in sorted(root.rglob("*.html")):
 if len(set(urls)) != len(urls):
     bad += sorted({u for u in urls if urls.count(u) > 1})
 if bad:
-    sys.exit("Нет описания или основного адреса, либо адрес повторяется:\n" + "\n".join(bad))
+    sys.exit("Нет описания, основного адреса или noindex, либо адрес повторяется:\n" + "\n".join(bad))
 
 body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in sorted(urls))
 (root / "sitemap.xml").write_text(
