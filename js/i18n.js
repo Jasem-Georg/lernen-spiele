@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.0.0";
+  var VERSION = "1.0.1";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   var APP_NAME = "";
@@ -729,7 +729,7 @@
       nav.className = "work-nav";
       nav.setAttribute("aria-label", tr("menu"));
       var home = item(ico.home, tr("menu.home"), "a");
-      home.href = "/";
+      home.href = "/lernen/integration/index.html";
       // То же, что «Назад» в браузере: на первой странице вкладки возвращаться некуда.
       var back = item(ico.back, tr("menu.back"));
       back.classList.add("work-back");
