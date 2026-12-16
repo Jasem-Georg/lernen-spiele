@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.0.1";
+  var VERSION = "1.0.2";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   var APP_NAME = "";
@@ -93,6 +93,7 @@
     ".langpick-list button:hover{background:rgba(126,176,230,.12)}",
     ".nav-drawer:not([hidden]){display:block}.nav-drawer{position:fixed;top:60px;inset-inline-start:10px;z-index:60;width:max-content;max-width:min(22rem,calc(100vw - 20px));max-height:calc(100dvh - 72px);overflow:auto;background:var(--bg,#141210);border:1px solid var(--line,#3c362f);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}",
     ".nav-sheet{width:max-content;max-width:100%;height:auto;display:flex;flex-direction:column;background:transparent;box-shadow:none}",
+    ".work-start span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".nav-drawer .work-item,.nav-drawer .work-scale{width:auto}",
     ".nav-head{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border-bottom:1px solid var(--line,#3c362f)}",
     ".nav-title{flex:1 1 auto;font-family:var(--serif,Georgia,serif);font-size:1.15rem}",
@@ -729,7 +730,20 @@
       nav.className = "work-nav";
       nav.setAttribute("aria-label", tr("menu"));
       var home = item(ico.home, tr("menu.home"), "a");
-      home.href = "/lernen/integration/index.html";
+      home.href = "/";
+      // Начало раздела, в котором открыта страница. На главной раздела нет.
+      var part = [
+        ["/lernen/integration/", "crumb.course"], ["/lernen/grundschule/", "crumb.school"],
+        ["/lernen/gymnasium/", "crumb.gym"], ["/lernen/", "crumb.learn"],
+        ["/spiele/", "crumb.game"], ["/bulls_cows", "crumb.game", "/spiele/"]
+      ].filter(function (row) { return location.pathname.indexOf(row[0]) === 0; })[0];
+      var start = null;
+      if (part) {
+        start = item(ico.home, tr("menu.start", { n: tr(part[1]) }), "a");
+        start.classList.add("work-start");
+        start.title = tr(part[1]);
+        start.href = (part[2] || part[0]) + "index.html";
+      }
       // То же, что «Назад» в браузере: на первой странице вкладки возвращаться некуда.
       var back = item(ico.back, tr("menu.back"));
       back.classList.add("work-back");
@@ -861,6 +875,7 @@
         setBtn.setAttribute("aria-expanded", "true");
       });
       nav.appendChild(home);
+      if (start) nav.appendChild(start);
       nav.appendChild(back);
       nav.appendChild(rand);
       nav.appendChild(favBtn);

@@ -6,6 +6,7 @@ window.UI = {
     "menu.close": "Закрыть",
     "menu.open": "Открыть",
     "menu.home": "Начальная страница",
+    "menu.start": "Начало: {n}",
     "menu.back": "Назад",
     "menu.random": "Случайная статья",
     "menu.fav": "Избранные статьи",
