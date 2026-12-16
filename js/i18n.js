@@ -1,12 +1,45 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.1.7";
+  var VERSION = "1.1.8";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
+  // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
+  // Страницы собирает .github/sprachen.js. На таком адресе язык задан адресом, а не выбором.
+  var OWN = ["uk"];
+  var PART = "/lernen/integration/";
+  var FIXED = document.documentElement.getAttribute("data-page-lang") || "";
+  // Адрес без языка: по нему сверяются меню, «Дальше», избранное.
+  function plain(path) { return path.replace(/^\/[a-z]{2}(?=\/lernen\/integration(\/|$))/, ""); }
+  function inLang(path, lang) {
+    path = plain(path);
+    return OWN.indexOf(lang) >= 0 && path.indexOf(PART) === 0 ? "/" + lang + path : path;
+  }
+  function ownHref(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || a.hasAttribute("hreflang") || a.host !== location.host) return;
+    var to = inLang(a.pathname, document.documentElement.lang);
+    if (to !== a.pathname && plain(a.pathname) === a.pathname) a.setAttribute("href", to + a.search + a.hash);
+  }
+  // Ссылки, которые ставят скрипты, ведут на русский адрес: здесь они переводятся на язык страницы.
+  function watchLinks() {
+    if (OWN.indexOf(document.documentElement.lang) < 0) return;
+    document.querySelectorAll("a[href]").forEach(ownHref);
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        if (m.type === "attributes") { if (m.target.tagName === "A") ownHref(m.target); return; }
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === "A") ownHref(n);
+          n.querySelectorAll("a[href]").forEach(ownHref);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+  }
   var APP_NAME = "";
   var APP_COPY = "© 2026 Jasem & Co. All rights reserved";
   // Турецкий появился позже остальных: скрипт в <head> страниц его не знает и ставит другой язык.
   (function () {
+    if (FIXED) return;
     var saved = null;
     try { saved = localStorage.getItem("jasem-lang"); } catch (err) {}
     var want = saved === "tr";
@@ -74,7 +107,7 @@
     ".top-lab{display:block;padding:4px 10px 2px;color:var(--muted,#b7aea3);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}",
     ".top-fit{margin-top:4px;padding-top:6px;border-top:1px solid color-mix(in srgb, var(--ink,#f4efe6) 18%, transparent)}",
     ".top-fit .top-lab{padding-inline:2px}",
-    ".top-q:focus-visible,.top-gear:focus-visible,.top-x:focus-visible,.top-hist:focus-visible,.menu-btn:focus-visible,.langpick-btn:focus-visible,.langpick-list button:focus-visible,.nav-row a:focus-visible,.nav-go:focus-visible,.nav-back:focus-visible,.nav-x:focus-visible{outline:2px solid var(--link,#9ec5ef);outline-offset:2px}",
+    ".top-q:focus-visible,.top-gear:focus-visible,.top-x:focus-visible,.top-hist:focus-visible,.menu-btn:focus-visible,.langpick-btn:focus-visible,.langpick-list button:focus-visible,.langpick-list a:focus-visible,.nav-row a:focus-visible,.nav-go:focus-visible,.nav-back:focus-visible,.nav-x:focus-visible{outline:2px solid var(--link,#9ec5ef);outline-offset:2px}",
     ".top-hits{position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:5;max-height:min(70vh,26rem);overflow:auto;margin:0;padding:6px;list-style:none;background:var(--card,#221f1b);border:1px solid var(--line,#3c362f);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}",
     ".top-hits a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none}",
     ".top-hits a.top-hit + a.top-hit{border-top:1px solid color-mix(in srgb, var(--ink,#f4efe6) 18%, transparent);border-radius:0}",
@@ -88,9 +121,9 @@
     ".langpick-btn{min-width:44px;height:44px;padding:0 10px;font:inherit;font-size:.82rem;letter-spacing:.06em;color:var(--ink,#f4efe6);background:transparent;border:1px solid var(--line,#3c362f);border-radius:10px;cursor:pointer}",
     ".langpick-btn[aria-expanded=true]{border-color:var(--link,#9ec5ef);background:rgba(126,176,230,.16)}",
     ".langpick-list{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:6;min-width:4.6rem;margin:0;padding:4px;list-style:none;background:var(--card,#221f1b);border:1px solid var(--line,#3c362f);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}",
-    ".langpick-list button{display:block;width:100%;padding:8px 10px;font:inherit;font-size:.95rem;letter-spacing:.06em;color:var(--ink,#f4efe6);background:transparent;border:0;border-radius:8px;cursor:pointer}",
-    ".langpick-list button[aria-selected=true]{background:rgba(126,176,230,.16)}",
-    ".langpick-list button:hover{background:rgba(126,176,230,.12)}",
+    ".langpick-list button,.langpick-list a{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;padding:8px 10px;font:inherit;font-size:.95rem;letter-spacing:.06em;color:var(--ink,#f4efe6);background:transparent;border:0;border-radius:8px;cursor:pointer}",
+    ".langpick-list [aria-selected=true]{background:rgba(126,176,230,.16)}",
+    ".langpick-list button:hover,.langpick-list a:hover{background:rgba(126,176,230,.12)}",
     ".nav-drawer:not([hidden]){display:block}.nav-drawer{position:fixed;top:60px;inset-inline-start:10px;z-index:60;width:max-content;max-width:min(22rem,calc(100vw - 20px));max-height:calc(100dvh - 72px);overflow:auto;background:var(--bg,#141210);border:1px solid var(--line,#3c362f);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}",
     ".nav-sheet{width:max-content;max-width:100%;height:auto;display:flex;flex-direction:column;background:transparent;box-shadow:none}",
     ".work-start span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
@@ -187,7 +220,7 @@
       // Полный русский заголовок из файла нужен поиску Google, короткий ключ его не заменяет.
       if (el.tagName === "TITLE") {
         if (!el.dataset.full) el.dataset.full = el.textContent;
-        if (document.documentElement.lang === "ru") value = el.dataset.full;
+        if (FIXED || document.documentElement.lang === "ru") value = el.dataset.full;
       }
       if (value == null) value = ruPack()[key];
       if (value == null) return;
@@ -274,11 +307,13 @@
 
   function chooseLang(code) {
     try { localStorage.setItem("jasem-lang", code); } catch (err) {}
-    location.reload();
+    var to = inLang(location.pathname, code);
+    if (to === location.pathname) location.reload();
+    else location.href = to + location.search + location.hash;
   }
 
   function herePath() {
-    var path = location.pathname.replace(/\/index\.html$/, "/");
+    var path = plain(location.pathname).replace(/\/index\.html$/, "/");
     if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
     return path || "/";
   }
@@ -339,13 +374,22 @@
     list.setAttribute("aria-label", tr("lang.switch"));
     CODES.forEach(function (code) {
       var item = document.createElement("li");
-      var btn = document.createElement("button");
-      btn.type = "button";
+      // Языки со своим адресом стоят ссылками: так их находит и поиск.
+      var link = plain(location.pathname).indexOf(PART) === 0 && (code === "ru" || OWN.indexOf(code) >= 0);
+      var btn = document.createElement(link ? "a" : "button");
+      if (link) {
+        btn.href = inLang(location.pathname, code);
+        btn.hreflang = code;
+      } else btn.type = "button";
       btn.textContent = codeLabel(code);
       btn.title = tr("lang." + code);
       btn.setAttribute("role", "option");
       btn.setAttribute("aria-selected", document.documentElement.lang === code ? "true" : "false");
-      btn.addEventListener("click", function () { chooseLang(code); });
+      btn.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        chooseLang(code);
+      });
       item.appendChild(btn);
       list.appendChild(item);
     });
@@ -399,7 +443,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261216i";
+        tag.src = "/js/" + file + "?v=20261216j";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -649,7 +693,8 @@
       remember(raw);
       loadSearch().then(function () {
         var found = (window.SUCHE && SUCHE.search(raw)) || [];
-        location.href = found[0] ? found[0].href : "/lernen/integration/index.html?q=" + encodeURIComponent(raw);
+        var go = new URL(found[0] ? found[0].href : PART + "index.html?q=" + encodeURIComponent(raw), location.origin);
+        location.href = inLang(go.pathname, document.documentElement.lang) + go.search + go.hash;
       });
     });
     syncClear();
@@ -757,7 +802,7 @@
         ["/lernen/integration/", "crumb.course"], ["/lernen/grundschule/", "crumb.school"],
         ["/lernen/gymnasium/", "crumb.gym"], ["/lernen/", "crumb.learn"],
         ["/spiele/", "crumb.game"], ["/bulls_cows", "crumb.game", "/spiele/"]
-      ].filter(function (row) { return location.pathname.indexOf(row[0]) === 0; })[0];
+      ].filter(function (row) { return plain(location.pathname).indexOf(row[0]) === 0; })[0];
       var start = null;
       if (part) {
         start = item(ico.home, tr("menu.start", { n: tr(part[1]) }), "a");
@@ -772,11 +817,11 @@
       back.addEventListener("click", function () { history.back(); });
       var rand = item(ico.die, tr("menu.random"));
       rand.addEventListener("click", function () {
-        var here = location.pathname + location.hash;
+        var here = plain(location.pathname) + location.hash;
         loadOne("struktur.js").then(function () {
           if (!window.STRUKTUR) return;
           var bag = STRUKTUR.chain().map(function (row) { return row[0]; }).filter(function (href) { return href !== here; });
-          location.href = bag[Math.floor(Math.random() * bag.length)];
+          location.href = inLang(bag[Math.floor(Math.random() * bag.length)], document.documentElement.lang);
         });
       });
       var favBtn = item(ico.star, tr("menu.fav"));
@@ -2234,12 +2279,12 @@
       } catch (e) { return []; }
     }
     function hrefOf(node) {
-      if (node.classList.contains("bg-card") && node.id) return location.pathname + "#" + node.id;
+      if (node.classList.contains("bg-card") && node.id) return plain(location.pathname) + "#" + node.id;
       if (node.classList.contains("sheet-screen")) {
         var idEl = node.querySelector("[id]");
-        return location.pathname + (idEl ? "#" + idEl.id : "");
+        return plain(location.pathname) + (idEl ? "#" + idEl.id : "");
       }
-      return location.pathname;
+      return plain(location.pathname);
     }
     function titleOf(node) {
       var el = node.querySelector(".title, h1, h2, h3");
@@ -2322,7 +2367,7 @@
       if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
       return path || "/";
     }
-    var path = bare(location.pathname);
+    var path = bare(plain(location.pathname));
     var full = path + location.hash;
     var at = -1;
     var pathAt = -1;
@@ -2356,6 +2401,7 @@
   }
 
   function apply() {
+    watchLinks();
     applyText();
     trimCrumb();
     mountLooseScreens();

@@ -142,7 +142,8 @@
 
   // Предки листа от темы до него самого. Группа в путь не входит.
   function trail(path) {
-    var want = bare(path);
+    // У /uk/… и других языков структура та же.
+    var want = bare(path.replace(/^\/[a-z]{2}(?=\/lernen\/integration\/)/, ""));
     var found = null;
     (function walk(list, up) {
       list.forEach(function (node) {

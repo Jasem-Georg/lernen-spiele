@@ -18,6 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Build the language pages
+        run: node .github/sprachen.js
+
       - name: Build the sitemap
         run: python3 .github/sitemap.py
 
@@ -43,3 +46,4 @@ jobs:
         run: |
           curl -fsS https://jasem.tastevault.online/ | grep 'data-i18n="home.h"' > /dev/null
           curl -fsS https://jasem.tastevault.online/sitemap.xml | grep '<urlset' > /dev/null
+          curl -fsS https://jasem.tastevault.online/uk/lernen/integration/ | grep 'data-page-lang="uk"' > /dev/null
