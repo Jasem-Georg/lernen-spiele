@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.2.0";
+  var VERSION = "1.3.0";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -454,7 +454,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261216j";
+        tag.src = "/js/" + file + "?v=20261217g";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -831,7 +831,7 @@
         var here = plain(location.pathname) + location.hash;
         loadOne("struktur.js").then(function () {
           if (!window.STRUKTUR) return;
-          var bag = STRUKTUR.chain().map(function (row) { return row[0]; }).filter(function (href) { return href !== here; });
+          var bag = STRUKTUR.chain().filter(function (row) { return !row[2]; }).map(function (row) { return row[0]; }).filter(function (href) { return href !== here; });
           location.href = inLang(bag[Math.floor(Math.random() * bag.length)], document.documentElement.lang);
         });
       });

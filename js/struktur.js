@@ -1,8 +1,13 @@
 /*
- * Структура раздела «Язык». Единственное место, где она записана.
- * Отсюда строятся карточки, крошки, карта, «Дальше» и «Случайная статья».
- * Новый лист добавляется сюда одной записью внутрь своей темы.
+ * Структура «Интеграционного курса». Единственное место, где она записана.
+ * Отсюда строятся карточки грамматики, крошки, карта, «Дальше», «Таблицы»,
+ * «Тренажёры и схемы» и «Случайная статья».
+ * Новая страница добавляется сюда одной записью внутрь своего раздела (COURSE)
+ * или своей темы грамматики (GRAMMAR).
  *
+ * Раздел: h, t, sub; hub (страница-раздел: в «Дальше» есть, в «Случайной статье» нет),
+ *         tool (инструмент: показывает тот же материал по-другому, в «Дальше» не стоит).
+ * Ссылка: ref (лист живёт в другом разделе, здесь только виден; крошки ведут к основному месту).
  * Группа: id, t (ключ названия), sub.
  * Лист:   h (адрес от /lernen/integration/), t (ключ названия), k (ключ надписи
  *         над названием) или de (немецкий термин вместо неё), d (ключ пояснения),
@@ -22,7 +27,7 @@
     return { h: "begriffe/index.html#" + id, t: key || "pos." + id, de: de, d: "lang.idea", lv: lv, sub: sub || [] };
   }
 
-  var TREE = [
+  var GRAMMAR = [
     { id: "g-laut", t: "lang.g.laut", sub: [
       { h: "regeln/alphabet.html", t: "rule.ab.t", k: "rule.ab.k", d: "rule.ab.d", lv: "a1",
         parts: [["#ab.main", "ab.main"], ["#ab.extra", "ab.extra"], ["#ab.spell", "ab.spell"]] }
@@ -96,6 +101,43 @@
     ] }
   ];
 
+  var COURSE = [
+    { h: "regeln/index.html", t: "int.rule.t", hub: 1, sub: GRAMMAR },
+    { h: "zahlen-zeit/index.html", t: "int.zz.t", hub: 1, sub: [
+      { h: "regeln/zahlen.html", ref: 1, t: "rule.zl.t", k: "kind.rule", d: "rule.zl.d", lv: "a1" },
+      { h: "regeln/zahlen-trainer.html", ref: 1, t: "zl.tr.h", k: "kind.trainer", d: "zl.tr.card", lv: "a1" },
+      { h: "regeln/zahlen-schreiben.html", ref: 1, t: "zw.h", k: "kind.trainer", d: "zw.card", lv: "a1" },
+      { h: "uhr/index.html", tab: 1, t: "int.uhr.t", k: "kind.rule", d: "int.uhr.d", lv: "a1",
+        parts: [["#uh.main", "uh.main", [["#uh.ask", "uh.ask"], ["#uh.two", "uh.two"], ["#uh.halb", "uh.halb"], ["#uh.uhr", "uh.uhr"], ["#uh.dur", "uh.dur"], ["#uh.prep", "uh.prep"]]],
+          ["#uh.off", "uh.off"], ["#uh.col", "uh.col"], ["#uh.day", "uh.day"], ["#uh.reg", "uh.reg"]], sub: [
+          { h: "uhr/trainer.html", act: 1, t: "uh.tr.h", k: "uh.h", d: "uh.tr.card", lv: "a1" }
+        ] },
+      { h: "regeln/zeit.html", ref: 1, t: "rule.zt.t", k: "kind.rule", d: "rule.zt.d", lv: "a1" }
+    ] },
+    { h: "lexikon/index.html", t: "int.lex.t", hub: 1,
+      parts: [["#abbr-fold", "lx.abbr"], ["#dk-fr", "dk.fr"], ["#dk-ba", "dk.ba"]], sub: [
+        { h: "lexikon/familie.html", act: 1, t: "vw.h", k: "vw.k", d: "vw.card", lv: "a1" }
+      ] },
+    { h: "rede/index.html", t: "int.rede.t",
+      parts: [["#rd.sol", "rd.sol", [["#rd.make", "rd.make"], ["#rd.yes", "rd.yes"], ["#rd.no", "rd.no"]]],
+        ["#rd.edu", "rd.edu", [["#rd.ask", "rd.ask"], ["#rd.want", "rd.want"], ["#rd.need", "rd.need"]]],
+        ["#rd.shop", "rd.shop"], ["#rd.arzt", "rd.arzt"]] },
+    { h: "interview/index.html", t: "int.iv.t",
+      parts: [["#iv.qa.a1", "iv.qa.a1"], ["#iv.mono.a1", "iv.mono.a1"], ["#iv.qa", "iv.qa"], ["#iv.mono", "iv.mono"], ["#iv.qa.b1", "iv.qa.b1"], ["#iv.mono.b1", "iv.mono.b1"]] },
+    { h: "briefe/index.html", t: "int.let.t", hub: 1, sub: [
+      { h: "briefe/umschlag.html", t: "um.h",
+        parts: [["#um.map", "um.map"], ["#um.adr", "um.adr"], ["#um.how", "um.how"], ["#um.win", "um.win"], ["#um.aus", "um.aus"], ["#um.w", "um.w"]] },
+      { h: "briefe/aufbau.html", t: "au.h",
+        parts: [["#au.map", "au.map"], ["#au.parts", "au.parts"], ["#au.bet", "au.bet"], ["#au.anr", "au.anr"], ["#au.txt", "au.txt"], ["#au.mail", "au.mail"]] },
+      { h: "briefe/proben/index.html", t: "let.samples.t" },
+      { h: "briefe/proben/b1.html", t: "let.b1.t" },
+      { h: "briefe/aufgaben/index.html", t: "let.tasks.t" }
+    ] },
+    { h: "tabellen/index.html", t: "tb.h", tool: 1 },
+    { h: "trainer/index.html", t: "ia.h", tool: 1 },
+    { h: "karte.html", t: "menu.map", tool: 1, off: true }
+  ];
+
   // Перекрёстные ссылки «По теме». Тема: ключ заголовка и список листов.
   // Лист: [адрес от /lernen/integration/, ключ названия, ключ надписи над ним].
   // Лист с якорем привязывает к теме и свою страницу; адрес с «?» — только ссылка.
@@ -167,63 +209,65 @@
     return out;
   }
 
-  // Все листы подряд в порядке чтения: [адрес, ключ названия].
+  // Все страницы курса подряд в порядке чтения: [адрес, ключ названия, раздел ли это].
+  // Ссылки и инструменты в цепочку не входят: у каждой страницы одно место.
   function chain() {
     var out = [];
     (function walk(list) {
       list.forEach(function (node) {
-        if (node.h && !node.off) out.push([BASE + node.h, node.t]);
+        if (node.ref || node.tool) return;
+        if (node.h && !node.off) out.push([BASE + node.h, node.t, !!node.hub]);
         walk(node.sub || []);
       });
-    })(TREE);
+    })(COURSE);
     return out;
   }
 
-  // Листы с таблицами в порядке чтения. «Часы» стоят в курсе отдельным разделом.
+  // Обход всех настоящих мест страниц (без ссылок).
+  function each(fn) {
+    (function walk(list) {
+      list.forEach(function (node) {
+        if (node.ref) return;
+        fn(node);
+        walk(node.sub || []);
+      });
+    })(COURSE);
+  }
+
+  // Листы с таблицами в порядке чтения (отметка tab).
   function tables() {
     var out = [];
-    (function walk(list) {
-      list.forEach(function (node) {
-        if (node.tab) out.push({ href: BASE + node.h, t: node.tab === 1 ? node.t : node.tab, lv: node.lv });
-        walk(node.sub || []);
-      });
-    })(TREE);
-    out.push({ href: BASE + "uhr/index.html", t: "int.uhr.t", lv: "a1" });
+    each(function (node) {
+      if (node.tab) out.push({ href: BASE + node.h, t: node.tab === 1 ? node.t : node.tab, lv: node.lv });
+    });
     return out;
   }
 
-  // Тренажёры и схемы: из «Языка» по отметке act, остальные разделы — списком здесь.
+  // Тренажёры и схемы со всего курса (отметка act).
   function acts() {
     var out = [];
-    (function walk(list) {
-      list.forEach(function (node) {
-        if (node.act) out.push(node);
-        walk(node.sub || []);
-      });
-    })(TREE);
-    return out.concat([
-      { h: "uhr/trainer.html", t: "uh.tr.h", k: "uh.h", d: "uh.tr.card", lv: "a1" },
-      { h: "lexikon/familie.html", t: "vw.h", k: "vw.k", d: "vw.card", lv: "a1" }
-    ]);
+    each(function (node) { if (node.act) out.push(node); });
+    return out;
   }
 
   function bare(path) {
     return path.replace(/index\.html$/, "").replace(/\/$/, "");
   }
 
-  // Предки листа от темы до него самого. Группа в путь не входит.
+  // Предки страницы от раздела курса до неё самой. Группа в путь не входит,
+  // ссылки (ref) не считаются: крошки ведут к основному месту страницы.
   function trail(path) {
     // У /uk/… и других языков структура та же.
     var want = bare(path.replace(/^\/[a-z]{2}(?=\/lernen\/integration\/)/, ""));
     var found = null;
     (function walk(list, up) {
       list.forEach(function (node) {
-        if (found) return;
+        if (found || node.ref) return;
         var line = node.h ? up.concat(node) : up;
         if (node.h && node.h.indexOf("#") < 0 && bare(BASE + node.h) === want) { found = line; return; }
         walk(node.sub || [], line);
       });
-    })(TREE, []);
+    })(COURSE, []);
     return found;
   }
 
@@ -260,14 +304,15 @@
     }).join("");
   }
 
+  // Крошки: всё между «Интеграционный курс» и названием страницы строится по дереву.
   function crumb() {
     var line = trail(location.pathname);
     var box = document.querySelector(".crumb");
     if (!line || !box) return;
-    var rules = box.querySelector("[data-i18n=\"crumb.rules\"]");
+    var course = box.querySelector("[data-i18n=\"crumb.course\"]");
     var last = box.lastElementChild;
-    if (!rules || !last || rules === last) return;
-    while (rules.nextSibling && rules.nextSibling !== last) box.removeChild(rules.nextSibling);
+    if (!course || !last || course === last) return;
+    while (course.nextSibling && course.nextSibling !== last) box.removeChild(course.nextSibling);
     var gap = "<span aria-hidden=\"true\">/</span>";
     last.insertAdjacentHTML("beforebegin", gap + line.slice(0, -1).map(function (node) {
       return "<a href=\"" + BASE + node.h + "\"" + text(node.t) + "</a>" + gap;
@@ -280,13 +325,13 @@
     document.querySelectorAll("[data-struktur]").forEach(function (box) {
       var kind = box.getAttribute("data-struktur");
       if (kind === "cards") {
-        box.innerHTML = TREE.map(function (group) {
+        box.innerHTML = GRAMMAR.map(function (group) {
           return "<h2 id=\"" + group.id + "\"" + text(group.t) + "</h2><nav class=\"cards lang-pos\">" + cards(group.sub) + "</nav>";
         }).join("");
       } else if (kind === "acts") {
         box.innerHTML = acts().map(card).join("");
       } else if (kind === "map") {
-        box.innerHTML = map(TREE);
+        box.innerHTML = map(COURSE);
       } else if (kind === "sub") {
         var line = trail(location.pathname);
         if (line) box.insertAdjacentHTML("afterbegin", cards(line[line.length - 1].sub || []));
@@ -295,7 +340,7 @@
     crumb();
   }
 
-  window.STRUKTUR = { tree: TREE, chain: chain, trail: trail, tables: tables, related: related };
+  window.STRUKTUR = { course: COURSE, grammar: GRAMMAR, chain: chain, trail: trail, tables: tables, related: related };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill);
   else fill();
