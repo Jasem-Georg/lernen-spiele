@@ -96,6 +96,77 @@
     ] }
   ];
 
+  // Перекрёстные ссылки «По теме». Тема: ключ заголовка и список листов.
+  // Лист: [адрес от /lernen/integration/, ключ названия, ключ надписи над ним].
+  // Лист с якорем привязывает к теме и свою страницу; адрес с «?» — только ссылка.
+  var TOPICS = [
+    ["pp.time", [
+      ["regeln/zeit.html", "rule.zt.t"], ["uhr/index.html", "int.uhr.t"], ["uhr/trainer.html", "uh.tr.h"],
+      ["regeln/praepositionen.html#pp.time", "pp.time", "rule.pp.t"], ["regeln/zahlen.html", "rule.zl.t"]]],
+    ["rule.zl.t", [
+      ["regeln/zahlen.html", "rule.zl.t"], ["regeln/zahlen-trainer.html", "zl.tr.h"], ["regeln/zahlen-schreiben.html", "zw.h"],
+      ["uhr/index.html", "int.uhr.t"], ["regeln/satzzeichen.html#sz.num", "sz.num", "sz.h"]]],
+    ["ab.spell", [
+      ["regeln/alphabet.html#ab.spell", "ab.spell", "rule.ab.t"], ["interview/index.html", "iv.h"]]],
+    ["pp.two", [
+      ["regeln/praepositionen.html", "rule.pp.t"], ["regeln/raum-trainer.html", "rm.h"], ["regeln/kasus.html", "rule.ks.t"],
+      ["regeln/pronomen.html", "rule.pr.t"], ["regeln/reflexiv.html#rx.prep", "rx.prep", "rule.rx.t"]]],
+    ["see.verb", [
+      ["regeln/konjugation/index.html", "rule.kon.t"], ["regeln/konjugation/tafeln.html", "vb.nav.sheet", "rule.kon.t"],
+      ["regeln/konjugation/lexikon.html", "vb.nav.dict"], ["regeln/modalverben.html", "rule.mv.t"], ["regeln/imperativ.html", "rule.im.t"],
+      ["perfekt/index.html", "int.pf.t"], ["regeln/konjunktiv.html", "rule.kj.t"], ["regeln/reflexiv.html", "rule.rx.t"]]],
+    ["rule.kon.t", [
+      ["regeln/konjugation/index.html", "rule.kon.t"], ["regeln/konjugation/regelmaessig.html", "vb.reg.h"],
+      ["regeln/konjugation/unregelmaessig.html", "vb.irr.h"], ["regeln/konjugation/schemen.html", "vb.rules"],
+      ["regeln/konjugation/tafeln.html", "vb.nav.sheet", "rule.kon.t"], ["regeln/konjugation/lexikon.html", "vb.nav.dict"],
+      ["perfekt/index.html", "int.pf.t"]]],
+    ["see.satz", [
+      ["regeln/wortstellung.html", "rule.ws.t"], ["trennbare/index.html", "int.tr.t"], ["regeln/modalverben.html#mv.sb", "mv.sb", "rule.mv.t"],
+      ["perfekt/index.html", "int.pf.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/satzzeichen.html", "sz.h"]]],
+    ["see.ask", [
+      ["regeln/fragen.html", "rule.qw.t"], ["regeln/wortstellung.html#ws.q", "ws.q", "rule.ws.t"],
+      ["interview/index.html", "iv.h"], ["rede/index.html#rd.ask", "rd.ask", "rd.h"]]],
+    ["mv.pol", [
+      ["regeln/konjunktiv.html#kj.ask", "kj.ask", "rule.kj.t"], ["regeln/modalverben.html#mv.pol", "mv.pol", "rule.mv.t"],
+      ["regeln/imperativ.html#im.soft", "im.soft", "rule.im.t"], ["rede/index.html", "rd.h"], ["briefe/aufbau.html", "au.h"]]],
+    ["let.h", [
+      ["briefe/index.html", "let.h"], ["briefe/aufbau.html", "au.h"], ["briefe/umschlag.html", "um.h"],
+      ["briefe/proben/index.html", "samples.h"], ["briefe/proben/b1.html", "samples.b1.h"], ["briefe/aufgaben/index.html", "tasks.h"],
+      ["regeln/satzzeichen.html#sz.brief", "sz.brief", "sz.h"], ["lexikon/index.html?f=medien", "lx.f.medien", "lx.h"],
+      ["lexikon/index.html?f=amt", "lx.f.amt", "lx.h"]]],
+    ["lx.f.familie", [
+      ["lexikon/familie.html", "vw.h"], ["lexikon/index.html?f=familie", "lx.f.familie", "lx.h"],
+      ["regeln/pronomen.html#pr.pos", "pr.pos", "rule.pr.t"], ["interview/index.html", "iv.h"]]],
+    ["rule.vg.t", [
+      ["regeln/vergleich.html", "rule.vg.t"], ["lexikon/index.html?f=adjektive", "lx.f.adjektive", "lx.h"]]],
+    ["rd.arzt", [
+      ["rede/index.html#rd.arzt", "rd.arzt", "rd.h"], ["lexikon/index.html?f=arzt", "lx.f.arzt", "lx.h"],
+      ["lexikon/index.html?f=krank", "lx.f.krank", "lx.h"], ["lexikon/index.html?f=koerper", "lx.f.koerper", "lx.h"]]],
+    ["rd.shop", [
+      ["rede/index.html#rd.shop", "rd.shop", "rd.h"], ["lexikon/index.html?f=einkauf", "lx.f.einkauf", "lx.h"],
+      ["regeln/zahlen.html", "rule.zl.t"]]]
+  ];
+
+  // Темы, к которым относится страница, и ссылки из них на другие страницы.
+  // Ссылка, что уже стоит в теме выше, второй раз не повторяется.
+  function related(path) {
+    var here = bare(path.replace(/^\/[a-z]{2}(?=\/lernen\/integration\/)/, ""));
+    var seen = {};
+    var out = [];
+    TOPICS.forEach(function (topic) {
+      var mine = topic[1].some(function (row) { return row[0].indexOf("?") < 0 && bare(BASE + row[0].split("#")[0]) === here; });
+      if (!mine) return;
+      var links = topic[1].filter(function (row) {
+        if (bare(BASE + row[0].split(/[#?]/)[0]) === here && row[0].indexOf("?") < 0) return false;
+        if (seen[row[0]]) return false;
+        seen[row[0]] = 1;
+        return true;
+      }).map(function (row) { return { href: BASE + row[0], t: row[1], k: row[2] }; });
+      if (links.length) out.push({ t: topic[0], links: links });
+    });
+    return out;
+  }
+
   // Все листы подряд в порядке чтения: [адрес, ключ названия].
   function chain() {
     var out = [];
@@ -224,7 +295,7 @@
     crumb();
   }
 
-  window.STRUKTUR = { tree: TREE, chain: chain, trail: trail, tables: tables };
+  window.STRUKTUR = { tree: TREE, chain: chain, trail: trail, tables: tables, related: related };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill);
   else fill();

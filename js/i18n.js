@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.1.10";
+  var VERSION = "1.1.11";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -2369,6 +2369,60 @@
     });
   }
 
+  // «По теме»: ссылки на связанные листы других страниц (список в struktur.js).
+  function mountSee() {
+    if (document.querySelector(".see-also")) return;
+    if (!window.STRUKTUR || !STRUKTUR.related) return;
+    var main = document.querySelector("main");
+    if (!main) return;
+    var topics = STRUKTUR.related(location.pathname);
+    if (!topics.length) return;
+    var box = document.createElement("section");
+    box.className = "see-also";
+    box.id = "see";
+    var head = document.createElement("h2");
+    head.textContent = tr("see.h");
+    box.appendChild(head);
+    topics.forEach(function (topic) {
+      var row = document.createElement("div");
+      row.className = "see-row";
+      var name = document.createElement("b");
+      name.textContent = tr(topic.t);
+      row.appendChild(name);
+      var list = document.createElement("nav");
+      list.setAttribute("aria-label", tr(topic.t));
+      topic.links.forEach(function (item) {
+        var link = document.createElement("a");
+        link.href = item.href;
+        if (item.k) {
+          var up = document.createElement("small");
+          up.textContent = tr(item.k);
+          link.appendChild(up);
+        }
+        link.appendChild(document.createTextNode(tr(item.t)));
+        list.appendChild(link);
+      });
+      row.appendChild(list);
+      box.appendChild(row);
+    });
+    main.appendChild(box);
+    // Быстрый переход вниз, к этим ссылкам.
+    var top = main.querySelector(".lead") || main.querySelector("h1");
+    if (top) {
+      var jump = document.createElement("p");
+      jump.className = "see-jump";
+      var go = document.createElement("a");
+      go.href = "#see";
+      go.textContent = tr("see.h") + " ↓";
+      go.addEventListener("click", function (e) {
+        e.preventDefault();
+        box.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      jump.appendChild(go);
+      top.after(jump);
+    }
+  }
+
   function mountFollow() {
     if (document.querySelector(".sheet-follow")) return;
     if (!window.STRUKTUR) return;
@@ -2423,6 +2477,7 @@
     applyPacksVisible();
     shell();
     mountArticles();
+    mountSee();
     mountFollow();
     visits();
     markFound();
@@ -2435,7 +2490,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261217a";
+    tag.src = "/js/begriffe.js?v=20261217b";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

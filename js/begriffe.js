@@ -495,7 +495,7 @@ window.BEGRIFFE = [
     if (!el || el.nodeType !== 1) return;
     var tag = el.tagName;
     if (tag === "A" || tag === "BUTTON" || tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return;
-    if (el.classList && (el.classList.contains("title") || el.classList.contains("kicker") || el.classList.contains("crumb") || el.classList.contains("bg-sheet") || el.classList.contains("bg-kind"))) return;
+    if (el.classList && (el.classList.contains("title") || el.classList.contains("kicker") || el.classList.contains("crumb") || el.classList.contains("bg-sheet") || el.classList.contains("bg-kind") || el.classList.contains("see-also"))) return;
     if (el.classList && el.classList.contains("bg-head")) skipId = el.getAttribute("data-begriff") || skipId;
     var next = el.classList && el.classList.contains("bg-card") ? el.id : skipId;
     [].slice.call(el.childNodes).forEach(function (node) {
