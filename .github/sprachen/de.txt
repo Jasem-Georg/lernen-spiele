@@ -42,4 +42,5 @@ tabellen/index.html | Tabellen zur deutschen Grammatik | Alle Tabellen zur deuts
 trainer/index.html | Deutsch üben: kostenlose Übungen online | Kostenlose Übungen für Deutsch: Zahlen, Uhrzeit, Präpositionen für Ort und Bewegung und interaktive Schemata.
 trennbare/index.html | Trennbare Verben im Deutschen: Regel und Beispiele | Verben mit trennbarer Vorsilbe: Wohin geht die Vorsilbe im Satz? Regel und Beispiele.
 uhr/index.html | Uhrzeit auf Deutsch: Wie spät ist es? | Nach der Uhrzeit fragen und sie nennen: offiziell und in der Umgangssprache, halb, Viertel, Tageszeiten und regionale Varianten.
+zahlen-zeit/index.html | Zahlen und Uhrzeit auf Deutsch: zählen, Uhr, Wochentage | Zahlen, Uhrzeit, Wochentage und Tageszeiten auf Deutsch: Regeln, Tabellen und Übungen mit Ton für Niveau A1.
 uhr/trainer.html | Uhrzeit üben: interaktive Uhr auf Deutsch | Stell die Zeiger oder gib die Zeit in Ziffern ein und sieh, wie die Uhrzeit auf Deutsch heißt.

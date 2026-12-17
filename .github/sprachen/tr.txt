@@ -42,4 +42,5 @@ tabellen/index.html | Almanca dil bilgisi tabloları | Almanca dil bilgisi tablo
 trainer/index.html | Çevrim içi Almanca alıştırmaları | Ücretsiz Almanca alıştırmaları: sayılar, saat, yer ve hareket edatları, ayrıca etkileşimli şemalar.
 trennbare/index.html | Almancada ayrılabilen fiiller: kural ve örnekler | Almancada ön eki ayrılan fiiller: ön ek cümlede nereye gider. Çevirili örnekler.
 uhr/index.html | Almanca saatler: saat kaç nasıl söylenir | Almancada saati sorma ve söyleme: resmi ve günlük dilde, halb, Viertel, sabah ve akşam, bölgesel biçimler.
+zahlen-zeit/index.html | Almancada sayılar ve zaman: saymak, saat, haftanın günleri | Almanca sayılar, saat, haftanın günleri ve günün bölümleri: A1 seviyesi için kurallar, tablolar ve sesli alıştırmalar.
 uhr/trainer.html | Saat alıştırması: Almanca saatler çevrim içi | Saati ibrelerle ayarla ya da rakamla gir, Almanca nasıl söylendiğini gör.
