@@ -14,12 +14,13 @@ PART = "lernen/integration/"
 # Собраны sprachen.js: /uk/lernen/integration/… Связь языков (hreflang) идёт через карту сайта.
 LANGS = sorted(p.stem for p in (root / ".github/sprachen").glob("*.txt"))
 SITE = "https://jasem.tastevault.online/"
-urls, bad = [], []
+urls, bad, pics = [], [], {}
 for page in sorted(root.rglob("*.html")):
     # Файл подтверждения Search Console: не страница, менять и удалять нельзя.
     if page.parent == root and re.fullmatch(r"google[0-9a-f]+\.html", page.name):
         continue
-    head = page.read_text(encoding="utf-8").split("</head>")[0]
+    text = page.read_text(encoding="utf-8")
+    head = text.split("</head>")[0]
     if re.search(r'<meta name="robots"[^>]*noindex', head):
         continue
     if not re.sub(rf"^({'|'.join(LANGS)})/", "", page.relative_to(root).as_posix()).startswith(PART):
@@ -30,6 +31,8 @@ for page in sorted(root.rglob("*.html")):
         bad.append(str(page.relative_to(root)))
         continue
     urls.append(url.group(1))
+    pics[url.group(1)] = re.findall(r'<img src="/(img/[^"]+)"', text)
+    bad += [f"{page.relative_to(root)}: нет файла {p}" for p in pics[url.group(1)] if not (root / p).exists()]
 
 if len(set(urls)) != len(urls):
     bad += sorted({u for u in urls if urls.count(u) > 1})
@@ -46,9 +49,14 @@ def links(url):
     return "".join(f'<xhtml:link rel="alternate" hreflang="{g}" href="{u}"/>' for g, u in pairs)
 
 
-body = "".join(f"  <url><loc>{u}</loc>{links(u)}</url>\n" for u in sorted(urls))
+
+def images(url):
+    return "".join(f"<image:image><image:loc>{SITE}{p}</image:loc></image:image>" for p in pics[url])
+
+
+body = "".join(f"  <url><loc>{u}</loc>{links(u)}{images(u)}</url>\n" for u in sorted(urls))
 (root / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + body + "</urlset>\n",
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + body + "</urlset>\n",
     encoding="utf-8", newline="\n")
 print(f"sitemap.xml: {len(urls)}")

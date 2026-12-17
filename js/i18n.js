@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.1.9";
+  var VERSION = "1.1.10";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -236,6 +236,15 @@
     });
     document.querySelectorAll("[data-i18n-value]").forEach(function (el) {
       el.value = tr(el.getAttribute("data-i18n-value"));
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      el.alt = tr(el.getAttribute("data-i18n-alt"));
+    });
+    // Картинка с переводом: у каждого языка свой файл.
+    ["src", "href"].forEach(function (name) {
+      document.querySelectorAll("[data-lang-" + name + "]").forEach(function (el) {
+        el.setAttribute(name, el.getAttribute("data-lang-" + name).replace("{}", document.documentElement.lang));
+      });
     });
     var title = document.querySelector("title[data-i18n]");
     if (title) document.title = title.textContent;

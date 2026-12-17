@@ -99,6 +99,8 @@ function build(lang) {
           const u = new URL(v.replace(/&amp;/g, "&"), here);
           if (!u.pathname.startsWith("/" + PART)) set(n, a, u.pathname + u.search + u.hash);
         }
+        if (attr(n, "data-i18n-alt") !== null) set(n, "alt", say(attr(n, "data-i18n-alt")));
+        for (const a of ["src", "href"]) if (attr(n, "data-lang-" + a) !== null) set(n, a, attr(n, "data-lang-" + a).replace("{}", lang));
         if (key !== null && say(key) != null) {
           const aria = attr(n, "data-i18n-aria") !== null;
           if (aria) set(n, "aria-label", say(key));
