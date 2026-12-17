@@ -1392,7 +1392,11 @@ window.LEX = [
   { id: "lx1357", book: "kurs", field: "familie", pos: "n", de: "der Urenkel", pl: "die Urenkel", ru: "правнук", uk: "правнук", ar: "ابن الحفيد أو الحفيدة", sy: "ابن الحفيد أو الحفيدة", ku: "کوڕی نەوە", tr: "torunun oğlu" },
   { id: "lx1358", book: "kurs", field: "familie", pos: "n", de: "die Urenkelin", pl: "die Urenkelinnen", ru: "правнучка", uk: "правнучка", ar: "ابنة الحفيد أو الحفيدة", sy: "بنت الحفيد أو الحفيدة", ku: "کچی نەوە", tr: "torunun kızı" },
   { id: "lx1359", book: "kurs", field: "familie", pos: "n", de: "die Mama", pl: "die Mamas", ru: "мама", uk: "мама", ar: "ماما", sy: "ماما", ku: "دایە", tr: "anne" },
-  { id: "lx1360", book: "kurs", field: "familie", pos: "n", de: "der Papa", pl: "die Papas", ru: "папа", uk: "тато", ar: "بابا", sy: "بابا", ku: "باوە", tr: "baba" }
+  { id: "lx1360", book: "kurs", field: "familie", pos: "n", de: "der Papa", pl: "die Papas", ru: "папа", uk: "тато", ar: "بابا", sy: "بابا", ku: "باوە", tr: "baba" },
+  { id: "lx1371", book: "kurs", field: "branchen", pos: "n", de: "der Klempner", pl: "die Klempner", ru: "сантехник", uk: "сантехнік", ar: "السبّاك", sy: "السنكري", ku: "وەستای بۆری", tr: "tesisatçı" },
+  { id: "lx1372", book: "kurs", field: "branchen", pos: "n", de: "der Tischler", pl: "die Tischler", ru: "столяр", uk: "столяр", ar: "النجّار", sy: "النجّار", ku: "دارتاش", tr: "marangoz" },
+  { id: "lx1373", lv: "B1", book: "kurs", field: "ziele", pos: "n", de: "die Zukunft", ru: "будущее", uk: "майбутнє", ar: "المستقبل", sy: "المستقبل", ku: "داهاتوو", tr: "gelecek" },
+  { id: "lx1374", lv: "B1", book: "kurs", field: "adjektive", pos: "adj", de: "erforderlich", ru: "необходимый, требуемый", uk: "необхідний, потрібний", ar: "ضروري، مطلوب", sy: "لازم، مطلوب", ku: "پێویست", tr: "gerekli" }
 ];
 
 window.LEX.abbr = [
