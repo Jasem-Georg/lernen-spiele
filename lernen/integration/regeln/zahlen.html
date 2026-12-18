@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../../css/portal.css?v=20261218b">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261218c">
 	<title data-i18n="zl.h">Числа на немецком: правила и произношение</title>
 	<meta name="description" content="Немецкие числа от нуля до гугола: как они строятся, произносятся и пишутся. С озвучкой.">
 	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/regeln/zahlen.html">
@@ -41,14 +41,14 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261218b"></script>
-<script src="/js/ui-lang.js?v=20261218b"></script>
-<script src="/js/ui-more.js?v=20261218b"></script>
+<script src="/js/ui.js?v=20261218c"></script>
+<script src="/js/ui-lang.js?v=20261218c"></script>
+<script src="/js/ui-more.js?v=20261218c"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/struktur.js?v=20261218b"></script>
-<script src="/js/i18n.js?v=20261218b"></script>
+<script src="/js/struktur.js?v=20261218c"></script>
+<script src="/js/i18n.js?v=20261218c"></script>
 <script src="/js/zahl-text.js?v=20261215u"></script>
 <script src="/js/stimme.js?v=20261216f"></script>
 <style>
@@ -103,7 +103,7 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 		<section class="sheet-screen">
 		<div class="card-head"><h2 id="zl.base" data-i18n="zl.base">0–20, 100, 1000</h2></div>
 		<div class="vb-scroll">
-		<table class="vb-table de fit zl-base">
+		<table class="vb-table de fit zl-base" data-ue="off">
 			<thead><tr><th scope="col" data-i18n="zl.num">Число</th><th scope="col" data-i18n="zl.de">По-немецки</th></tr></thead>
 			<tbody>
 			<tr><th scope="row" dir="ltr">0</th><td><a class="zl-go" href="zahlen-trainer.html?n=0" lang="de">null</a></td></tr>
@@ -144,7 +144,7 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 		<div class="card-head"><h2 id="zl.say" data-i18n="zl.say">Как произносить</h2></div>
 		<p class="prose" data-i18n="zl.say.p">Числа слышны чаще, чем видны: цена, время, номер кабинета. Здесь звуки, на которых чаще всего ошибаются. Кнопка ▶ читает слово вслух, если на устройстве есть немецкий голос.</p>
 		<div class="vb-scroll">
-		<table class="vb-table de fv-t zl-say">
+		<table class="vb-table de fv-t zl-say" data-ue="off">
 			<thead><tr><th scope="col" data-i18n="zl.num">Число</th><th scope="col" data-i18n="zl.de">По-немецки</th><th scope="col" data-i18n="zl.c.ear">На что смотреть</th></tr></thead>
 			<tbody>
 				<tr><th scope="row" dir="ltr">2</th><td><span lang="de">zwei</span> <button type="button" class="say" data-say="zwei" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button><span class="zl-ipa" dir="ltr">[t͡svaɪ̯]</span></td><td data-i18n="zl.s.2">z = [ts], w = [v], ei = [aɪ]</td></tr>
@@ -176,10 +176,10 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 		<table class="vb-table de fv-t zl-say zl-rd">
 			<thead><tr><th scope="col" data-i18n="zl.c.wr">Написано</th><th scope="col" data-i18n="zl.c.rd">Читают</th><th scope="col" data-i18n="zl.c.wh">Что это</th></tr></thead>
 			<tbody>
-				<tr><th scope="row" dir="ltr" lang="de">0170 234</th><td><span lang="de" dir="ltr">null eins sieben null zwei drei vier</span> <button type="button" class="say" data-say="null eins sieben null zwei drei vier" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.tel">Телефон: по одной цифре</td></tr>
-				<tr><th scope="row" dir="ltr" lang="de">1989</th><td><span lang="de" dir="ltr">neunzehn&shy;hundert&shy;neunund&shy;achtzig</span> <button type="button" class="say" data-say="neunzehnhundertneunundachtzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.j19">Год до 1999: сотнями</td></tr>
-				<tr><th scope="row" dir="ltr" lang="de">2026</th><td><span lang="de" dir="ltr">zweitausend&shy;sechsund&shy;zwanzig</span> <button type="button" class="say" data-say="zweitausendsechsundzwanzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.j20">Год с 2000: как обычное число</td></tr>
-				<tr><th scope="row" dir="ltr" lang="de">3,25</th><td><span lang="de" dir="ltr">drei Komma zwei fünf</span> <button type="button" class="say" data-say="drei Komma zwei fünf" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.kom">Дробь: Komma и цифры по одной</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">0170 234</th><td data-ue="off"><span lang="de" dir="ltr">null eins sieben null zwei drei vier</span> <button type="button" class="say" data-say="null eins sieben null zwei drei vier" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.tel">Телефон: по одной цифре</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">1989</th><td data-ue="off"><span lang="de" dir="ltr">neunzehn&shy;hundert&shy;neunund&shy;achtzig</span> <button type="button" class="say" data-say="neunzehnhundertneunundachtzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.j19">Год до 1999: сотнями</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">2026</th><td data-ue="off"><span lang="de" dir="ltr">zweitausend&shy;sechsund&shy;zwanzig</span> <button type="button" class="say" data-say="zweitausendsechsundzwanzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.j20">Год с 2000: как обычное число</td></tr>
+				<tr><th scope="row" dir="ltr" lang="de">3,25</th><td data-ue="off"><span lang="de" dir="ltr">drei Komma zwei fünf</span> <button type="button" class="say" data-say="drei Komma zwei fünf" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.kom">Дробь: Komma и цифры по одной</td></tr>
 				<tr><th scope="row" dir="ltr" lang="de">2,99 €</th><td><span lang="de" dir="ltr">zwei Euro neunund&shy;neunzig</span> <button type="button" class="say" data-say="zwei Euro neunundneunzig" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.eur">Цена: Euro в середине</td></tr>
 				<tr><th scope="row" dir="ltr" lang="de">10 %</th><td><span lang="de" dir="ltr">zehn Prozent</span> <button type="button" class="say" data-say="zehn Prozent" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.pro">Проценты</td></tr>
 				<tr><th scope="row" dir="ltr" lang="de">−5 °C</th><td><span lang="de" dir="ltr">minus fünf Grad</span> <button type="button" class="say" data-say="minus fünf Grad" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></td><td data-i18n="zl.r.gra">Температура</td></tr>
@@ -224,7 +224,7 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 		<div class="card-head"><h2 id="zl.big" data-i18n="zl.big">Большие числа</h2></div>
 		<p class="prose" data-i18n="zl.big.n" data-i18n-html>Немецкий счёт длинный: <i>Milliarde</i> — 10⁹, а <i>Billion</i> — 10¹², то есть наш триллион. Нажми на строку — увидишь название по-русски.</p>
 		<div class="vb-scroll">
-		<table class="vb-table de zl-pow">
+		<table class="vb-table de zl-pow" data-ue="off">
 			<thead><tr><th scope="col" data-i18n="zl.num">Число</th><th scope="col" data-i18n="zl.pow">Степень</th><th scope="col" data-i18n="zl.de">По-немецки</th><th scope="col" class="nat" data-i18n="zl.nat">По-русски</th></tr></thead>
 			<tbody>
 			<tr data-g="1"><td class="zl-n" dir="ltr">1 000</td><td class="zl-p" dir="ltr">10³</td><td><a class="zl-go" href="zahlen-trainer.html?n=10^3" lang="de">tausend</a><span class="nat-in"></span></td><td class="nat"></td></tr>

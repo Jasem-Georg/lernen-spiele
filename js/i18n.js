@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.5.0";
+  var VERSION = "1.6.0";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -277,7 +277,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261218b";
+    tag.src = "/js/ue.js?v=20261218c";
     document.head.appendChild(tag);
   }
 
@@ -469,7 +469,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261218b";
+        tag.src = "/js/" + file + "?v=20261218c";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -2168,7 +2168,7 @@
   function articleClone(node) {
     var clone = node.cloneNode(true);
     stampFace(node, clone);
-    clone.querySelectorAll(".art-tools, .work-nav, .crumb, .sheet-nav-box, .card-tools, .bsp, script, style").forEach(function (el) { el.remove(); });
+    clone.querySelectorAll(".art-tools, .work-nav, .crumb, .sheet-nav-box, .card-tools, .bsp, .ue-btn, script, style").forEach(function (el) { el.remove(); });
     paintFace(clone);
     clone.querySelectorAll("[src]").forEach(function (el) {
       var src = el.getAttribute("src");
