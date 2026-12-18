@@ -410,7 +410,7 @@ html[lang="de"] .ex { grid-template-columns: 1fr; }
 .vb-table th, .vb-table td {
   text-align: start;
   font-weight: 400;
-  font-size: 0.95rem;
+  font-size: 15px;
   line-height: 1.45;
   padding: 0 0.9rem 0 0;
   white-space: nowrap;
@@ -506,6 +506,14 @@ html.col-drag, html.col-drag * { cursor: col-resize !important; }
 .see-jump a { color: var(--link); text-decoration: none; }
 .see-also { margin: 28px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); scroll-margin-top: 120px; }
 .see-also h2 { margin: 0 0 6px; }
+/* Правило строкой-заголовком, под ним примеры: одна колонка, текст переносится. */
+.vb-table.rule-ex { width: 100%; }
+.vb-scroll .vb-table.rule-ex th { white-space: normal; font-weight: 600; color: var(--ink); padding-top: 14px; }
+.vb-scroll .vb-table.rule-ex td, .vb-scroll .vb-table.rule-ex.ue-on td { white-space: normal; }
+.pr-how { margin-top: 14px; }
+.vb-table.other-t { width: 100%; }
+.vb-scroll .vb-table.other-t td { white-space: normal; }
+html[dir="rtl"] .vb-table.rule-ex th { direction: rtl; text-align: right; }
 /* Разделы страницы списком внизу — вместо прокрутки меню вбок. */
 .page-toc { margin: 26px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .page-toc-h { margin: 0 0 6px; font-weight: 600; }
@@ -563,12 +571,7 @@ html:not(.sheet-split) .sheet-nav-box.split-nav { display: none; }
   .vb-scroll.snap { scroll-snap-type: x mandatory; scroll-padding-inline-start: var(--stub, 0px); overscroll-behavior-x: contain; }
   .vb-table.fit .snap-at { scroll-snap-align: start; }
 }
-@media (min-width: 1100px) {
-  .vb-scroll .vb-table.fit th, .vb-scroll .vb-table.fit td, .vb-table.fit thead th, .vb-scroll .vb-table.fit thead th { font-size: 20px; padding: 7px 10px; }
-}
-@media (min-width: 1600px) {
-  .vb-scroll .vb-table.fit th, .vb-scroll .vb-table.fit td, .vb-table.fit thead th, .vb-scroll .vb-table.fit thead th { font-size: 22px; padding: 8px 12px; }
-}
+/* Таблицы с подгонкой ширины на широком экране не крупнее остальных: шрифт таблиц везде один. */
 .fit-turn { font: inherit; font-size: 0.92rem; color: var(--link); background: transparent; border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 6px 12px; cursor: pointer; margin: 0 0 8px; }
 .fit-turn:hover { border-color: var(--link); }
 .fit-turn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }

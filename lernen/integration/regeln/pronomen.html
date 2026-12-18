@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../../css/portal.css?v=20261218e">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261218f">
 	<title data-i18n="pr.h">Местоимения в немецком языке: таблицы по падежам</title>
 	<meta name="description" content="Личные, притяжательные и указательные местоимения в немецком языке: таблицы и примеры.">
 	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/regeln/pronomen.html">
@@ -42,14 +42,14 @@
 })();
 </script>
 <script src="/js/begriffe.js?v=20261217b"></script>
-<script src="/js/ui.js?v=20261218e"></script>
-<script src="/js/ui-lang.js?v=20261218e"></script>
-<script src="/js/ui-more.js?v=20261218e"></script>
+<script src="/js/ui.js?v=20261218f"></script>
+<script src="/js/ui-lang.js?v=20261218f"></script>
+<script src="/js/ui-more.js?v=20261218f"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/struktur.js?v=20261218e"></script>
-<script src="/js/i18n.js?v=20261218e"></script>
+<script src="/js/struktur.js?v=20261218f"></script>
+<script src="/js/i18n.js?v=20261218f"></script>
 <script src="/js/bsp-pronomen.js?v=20261215a"></script>
 <script src="/js/beispiele.js?v=20261215d"></script>
 </head>
@@ -71,6 +71,7 @@
 			<a href="#pr.pos" data-i18n="pr.pos">Притяжательные</a>
 			<a href="#pr.dem" data-i18n="pr.dem">Указательные</a>
 			<a href="#pr.other" data-i18n="pr.other">Другие</a>
+			<a href="#pr.it" data-i18n="pr.it">Это: es, das или er/sie</a>
 		</nav>
 		<span class="nav-edge prev" hidden aria-hidden="true">‹</span>
 		<span class="nav-edge next" hidden aria-hidden="true">›</span>
@@ -83,7 +84,7 @@
 		</div>
 		<p class="hint" data-i18n="bsp.tap">Нажми на слово, откроются примеры.</p>
 		<div class="vb-scroll">
-			<table class="vb-table de fit" data-flip="1">
+			<table data-ue="off" class="vb-table de fit" data-flip="1">
 				<thead>
 					<tr>
 						<th></th>
@@ -128,7 +129,7 @@
 		<p class="hint" data-i18n="pr.pos.t">Окончания те же, что у ein, и во множественном те же, что у kein. Основа euer теряет e: eure, eurem.</p>
 		</div>
 		<div class="vb-scroll">
-			<table class="vb-table de fit" data-flip="1">
+			<table data-ue="off" class="vb-table de fit" data-flip="1">
 				<thead>
 					<tr>
 						<th>ich</th><th>du</th><th>er / es</th><th>sie<span class="gloss" data-g="pn3f">она</span></th>
@@ -159,7 +160,7 @@
 		<p class="hint" data-i18n="pr.dem.t">На листе только именительный. jener и solcher берут окончания dieser. derselbe и derjenige склоняются как der. solch чаще стоит так: solch ein, so ein.</p>
 		</div>
 		<div class="vb-scroll">
-			<table class="vb-table de fit" data-flip="1">
+			<table data-ue="off" class="vb-table de fit" data-flip="1">
 				<thead>
 					<tr>
 						<th></th>
@@ -183,7 +184,7 @@
 		<div class="card-tools"></div>
 		</div>
 		<div class="vb-scroll">
-			<table class="vb-table de fit" data-flip="1">
+			<table data-ue="off" class="vb-table de fit" data-flip="1">
 				<thead>
 					<tr>
 						<th>dieser</th>
@@ -205,7 +206,7 @@
 		<section class="sheet-screen">
 		<h2 id="pr.other" data-i18n="pr.other">Другие</h2>
 		<div class="vb-scroll">
-			<table class="vb-table de fit">
+			<table data-ue="off" class="vb-table de other-t">
 				<tbody>
 					<tr><th scope="row" data-b="oth.das">das<span class="gloss" data-g="pr.das">это</span></th><td class="prose" data-i18n="pr.das.t">Указательное «это», можно заменить на dies.</td></tr>
 					<tr><th scope="row" data-b="oth.es">es<span class="gloss" data-g="pr.es">оно, это</span></th><td class="prose" data-i18n="pr.es.t">Личное «оно» и формальное «это»: Es regnet.</td></tr>
@@ -213,6 +214,52 @@
 				</tbody>
 			</table>
 		</div>
+		<p class="hint"><a href="#pr.it" data-i18n="pr.it.see">Когда es, а когда das — в разборе ниже ↓</a></p>
+		</section>
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="pr.it" data-i18n="pr.it">Это: es, das или er/sie</h2></div>
+		<p class="hint" data-i18n="pr.it.t">По-русски «это» годится для всего. По-немецки сначала реши: ты говоришь об одном предмете — или о целой мысли, ситуации? От этого зависит слово.</p>
+		<div class="vb-scroll">
+			<table class="vb-table de rule-ex">
+				<tbody>
+					<tr><th scope="col" data-i18n="pr.it.r1">О предмете, который уже назван, — er, sie, es по роду слова. Как русские «он, она, оно».</th></tr>
+					<tr><td lang="de">Wie ist der Film? — Er ist gut.</td></tr>
+					<tr><td lang="de">Ich kaufe die Jacke. Sie ist warm.</td></tr>
+					<tr><td lang="de">Wo ist das Handy? — Es liegt auf dem Tisch.</td></tr>
+					<tr><th scope="col" data-i18n="pr.it.r2">Хочется показать на этот предмет, выделить его, — der, die, das. Так часто говорят в разговоре.</th></tr>
+					<tr><td lang="de">Der Film? Den kenne ich schon.</td></tr>
+					<tr><td lang="de">Die Jacke ist schön. Die nehme ich.</td></tr>
+					<tr><td lang="de">Kennst du Herrn Berger? — Ja, der wohnt nebenan.</td></tr>
+					<tr><th scope="col" data-i18n="pr.it.r3">Представляешь, называешь, что перед тобой, — das ist, das sind. Для любого рода и для множественного.</th></tr>
+					<tr><td lang="de">Das ist mein Bruder.</td></tr>
+					<tr><td lang="de">Das ist meine Frau.</td></tr>
+					<tr><td lang="de">Das sind meine Kinder.</td></tr>
+					<tr><td lang="de">Was ist das? — Das ist ein Schlüssel.</td></tr>
+					<tr><th scope="col" data-i18n="pr.it.r4">О целой мысли или ситуации, которую только что сказали, — das. Чаще всего в начале предложения.</th></tr>
+					<tr><td lang="de">Er kommt heute nicht. Das finde ich schade.</td></tr>
+					<tr><td lang="de">Das stimmt.</td></tr>
+					<tr><td lang="de">Das weiß ich nicht.</td></tr>
+					<tr><td lang="de">Das ist eine gute Idee.</td></tr>
+					<tr><th scope="col" data-i18n="pr.it.r5">Мысль ещё впереди, после неё идёт dass, zu или wenn, — es. Это «заглушка», сам смысл — дальше.</th></tr>
+					<tr><td lang="de">Ich finde es schade, dass er nicht kommt.</td></tr>
+					<tr><td lang="de">Es freut mich, dass du da bist.</td></tr>
+					<tr><td lang="de">Es ist wichtig, pünktlich zu sein.</td></tr>
+					<tr><td lang="de">Ich mag es, wenn die Sonne scheint.</td></tr>
+					<tr><th scope="col" data-i18n="pr.it.r6">Никакого предмета нет: погода, время, самочувствие, es gibt — только es.</th></tr>
+					<tr><td lang="de">Es regnet.</td></tr>
+					<tr><td lang="de">Es ist schon spät.</td></tr>
+					<tr><td lang="de">Wie geht es Ihnen?</td></tr>
+					<tr><td lang="de">Es gibt hier keinen Parkplatz.</td></tr>
+					<tr><th scope="col" data-i18n="pr.it.r7">Уже сказанная мысль после глагола, без ударения, — можно es. На первом месте как дополнение es не встаёт — там das.</th></tr>
+					<tr><td lang="de">Ich weiß es nicht.</td></tr>
+					<tr><td lang="de">Kannst du es mir erklären?</td></tr>
+					<tr><td lang="de">Ich habe es vergessen.</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="prose pr-how" data-i18n="pr.it.how" data-i18n-html><b>Как выбрать</b><br>1. Погода, время, es gibt — <i>es</i>.<br>2. Названный предмет — <i>er</i>, <i>sie</i>, <i>es</i> по роду.<br>3. Целая мысль — <i>das</i> в начале предложения, <i>es</i> после глагола или перед <i>dass</i>.</p>
+		<h3 id="pr.it.err" data-i18n="sz.err">Частая ошибка</h3>
+		<p class="prose" data-i18n="pr.it.err" data-i18n-html>❌ <i>Ich kaufe die Jacke. Das ist warm.</i> ✅ <i>Ich kaufe die Jacke. Sie ist warm.</i><br>❌ <i>Es weiß ich nicht.</i> ✅ <i>Das weiß ich nicht.</i> ✅ <i>Ich weiß es nicht.</i><br>❌ <i>Ich finde schade, dass er nicht kommt.</i> ✅ <i>Ich finde es schade, dass er nicht kommt.</i></p>
 		</section>
 		</div>
 	</main>

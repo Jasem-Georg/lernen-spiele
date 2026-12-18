@@ -39,7 +39,7 @@
           parts: [["#ks.der", "ks.der"], ["#ks.ein", "ks.ein"], ["#ks.kein", "ks.kein"], ["#ks.null", "ks.null"], ["#ks.noun", "ks.noun"], ["#ks.err", "sz.err"]] }
       ]),
       { h: "regeln/pronomen.html", tab: 1, t: "rule.pr.t", de: "das Pronomen", d: "rule.pr.d", lv: "a1",
-        parts: [["#pr.per", "pr.per"], ["#pr.pos", "pr.pos"], ["#pr.dem", "pr.dem", [["#pr.dem.cases", "pr.dem.cases"]]], ["#pr.other", "pr.other"]] },
+        parts: [["#pr.per", "pr.per"], ["#pr.pos", "pr.pos"], ["#pr.dem", "pr.dem", [["#pr.dem.cases", "pr.dem.cases"]]], ["#pr.other", "pr.other"], ["#pr.it", "pr.it"]] },
       idea("adjektiv", "das Adjektiv", "a1", [
         { h: "regeln/adjektiv.html", tab: 1, t: "rule.aj.t", k: "pos.adjektiv", d: "rule.aj.d",
           parts: [["#aj.order", "aj.order"], ["#aj.der", "aj.der"], ["#aj.ein", "aj.ein"], ["#aj.null", "aj.null"], ["#aj.how", "aj.how"], ["#aj.err", "sz.err"]] },

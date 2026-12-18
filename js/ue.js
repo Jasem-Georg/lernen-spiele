@@ -31,9 +31,10 @@
     "regeln/zahlen.html": "zahlen",
     "uhr/index.html": "uhr",
     "regeln/alphabet.html": "alphabet",
-    "regeln/praepositionen.html": "praepositionen"
+    "regeln/praepositionen.html": "praepositionen",
+    "regeln/pronomen.html": "pronomen"
   };
-  var VERSION = "20261218e";
+  var VERSION = "20261218f";
   var dict = {};
   var pop = null;
 
