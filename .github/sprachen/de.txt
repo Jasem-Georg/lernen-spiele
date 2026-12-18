@@ -14,6 +14,7 @@ perfekt/index.html | Perfekt mit haben oder sein: Regeln und Beispiele | Das Per
 praxis/folge.html | Übungen zu deshalb, darum, deswegen und sodass mit Kontrolle | 25 Übungen: zwei deutsche Sätze mit deshalb, darum, deswegen, sodass oder so … dass verbinden. Sofortige Kontrolle, auf Wunsch mit KI.
 praxis/index.html | Deutsch üben: Übungen mit Kontrolle | Übungen zu den Themen des Integrationskurses: Sie schreiben die Antwort, die Seite prüft. Briefe für die Prüfung kann die KI prüfen.
 rede/index.html | Redemittel Deutsch: beim Arzt, im Geschäft, bei der Arbeit | Fertige Sätze auf Deutsch: beim Arzt, im Geschäft, im Kurs und bei der Arbeit, dazu die gemeinsame Planung in der Prüfung.
+regeln/adjektiv.html | Adjektiv vor dem Nomen: Wortstellung und Endungen | Warum der Artikel vor dem Adjektiv steht (der ideale Beruf) und welche Endung das Adjektiv nach der, ein und ohne Artikel bekommt.
 regeln/alphabet.html | Das deutsche Alphabet: Buchstaben und Namen mit Ton | Das deutsche Alphabet mit Aussprache: So heißen die Buchstaben. Buchstabe antippen und anhören.
 regeln/folge.html | Folge ausdrücken: deshalb, sodass und die Wortstellung | Folgen auf Deutsch ausdrücken mit deshalb, darum, deswegen und sodass: Wo steht das Verb?
 regeln/fragen.html | Fragewörter im Deutschen mit Beispielen | Die deutschen Fragewörter: Bedeutung und ein Beispiel zu jedem Wort.

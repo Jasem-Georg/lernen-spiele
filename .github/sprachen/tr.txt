@@ -14,6 +14,7 @@ perfekt/index.html | Almancada Perfekt: haben mi, sein mı? Kurallar ve örnekle
 praxis/folge.html | deshalb, darum, deswegen ve sodass alıştırmaları | 25 alıştırma: iki Almanca cümleyi deshalb, darum, deswegen, sodass ya da so … dass ile birleştirin. Cevap hemen kontrol edilir, isterseniz yapay zekâ ile.
 praxis/index.html | Almanca pratik: kontrollü alıştırmalar | Uyum kursu konularına göre alıştırmalar: cevabı siz yazarsınız, site kontrol eder. Sınav mektuplarını yapay zekâ kontrol edebilir.
 rede/index.html | Almanca kalıplar: doktorda, mağazada, işte | Çevirisiyle hazır Almanca cümleler: doktorda, mağazada, kursta ve işte, sınavda birlikte çözüm arama.
+regeln/adjektiv.html | İsimden önce sıfat: kelime sırası ve ekler | Almancada artikel neden sıfattan önce gelir (der ideale Beruf) ve sıfat der, ein ve artikelsiz durumda hangi eki alır.
 regeln/alphabet.html | Alman alfabesi: harfler ve adları, sesli | Okunuşuyla Alman alfabesi: harflerin adları. Harfe dokun ve dinle.
 regeln/folge.html | Almancada sonuç bildirme: deshalb, sodass ve sözcük sırası | Almancada «bu yüzden» ve «öyle ki» nasıl söylenir: sonuç bildiren sözcükler ve fiilin yeri.
 regeln/fragen.html | Almanca soru sözcükleri ve anlamları | Almanca soru sözcükleri: her sözcüğün anlamı, çevirisi ve bir örnek.

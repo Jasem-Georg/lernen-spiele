@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.4.0";
+  var VERSION = "1.5.0";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -271,6 +271,16 @@
     });
   }
 
+  // Переводы немецких примеров: js/ue.js и словарь листа в js/ue/.
+  function applyUe() {
+    if (window.UE) { UE.apply(); return; }
+    if (!/\/lernen\/integration\//.test(location.pathname)) return;
+    if (document.querySelector('script[src*="/js/ue.js"]')) return;
+    var tag = document.createElement("script");
+    tag.src = "/js/ue.js?v=20261218b";
+    document.head.appendChild(tag);
+  }
+
   function applyPacks() {
     var lang = document.documentElement.lang;
     document.querySelectorAll(".ru[id]").forEach(function (el) {
@@ -459,7 +469,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261218a";
+        tag.src = "/js/" + file + "?v=20261218b";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -1599,7 +1609,7 @@
 
   function headLabel(head) {
     var clone = head.cloneNode(true);
-    clone.querySelectorAll(".gloss").forEach(function (el) { el.remove(); });
+    clone.querySelectorAll(".gloss, .ue-tr, .ue-row").forEach(function (el) { el.remove(); });
     return clone.textContent.replace(/\s+/g, " ").trim();
   }
 
@@ -2499,6 +2509,7 @@
     mountLooseScreens();
     applySplit();
     applyGloss();
+    applyUe();
     applyPacks();
     applyLetters();
     applyPacksVisible();

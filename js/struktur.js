@@ -41,6 +41,8 @@
       { h: "regeln/pronomen.html", tab: 1, t: "rule.pr.t", de: "das Pronomen", d: "rule.pr.d", lv: "a1",
         parts: [["#pr.per", "pr.per"], ["#pr.pos", "pr.pos"], ["#pr.dem", "pr.dem", [["#pr.dem.cases", "pr.dem.cases"]]], ["#pr.other", "pr.other"]] },
       idea("adjektiv", "das Adjektiv", "a1", [
+        { h: "regeln/adjektiv.html", tab: 1, t: "rule.aj.t", k: "pos.adjektiv", d: "rule.aj.d",
+          parts: [["#aj.order", "aj.order"], ["#aj.der", "aj.der"], ["#aj.ein", "aj.ein"], ["#aj.null", "aj.null"], ["#aj.how", "aj.how"], ["#aj.err", "sz.err"]] },
         { h: "regeln/vergleich.html", tab: 1, t: "rule.vg.t", k: "rule.vg.k", d: "rule.vg.d", lv: "a2",
           parts: [["#vg.forms", "vg.forms"], ["#vg.als", "vg.als"], ["#vg.wie", "vg.wie"], ["#vg.am", "vg.am"], ["#vg.err", "vg.err"]] }
       ]),
