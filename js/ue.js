@@ -33,7 +33,7 @@
     "regeln/alphabet.html": "alphabet",
     "regeln/praepositionen.html": "praepositionen"
   };
-  var VERSION = "20261218d";
+  var VERSION = "20261218e";
   var dict = {};
   var pop = null;
 

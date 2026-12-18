@@ -506,6 +506,13 @@ html.col-drag, html.col-drag * { cursor: col-resize !important; }
 .see-jump a { color: var(--link); text-decoration: none; }
 .see-also { margin: 28px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); scroll-margin-top: 120px; }
 .see-also h2 { margin: 0 0 6px; }
+/* Разделы страницы списком внизу — вместо прокрутки меню вбок. */
+.page-toc { margin: 26px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.page-toc-h { margin: 0 0 6px; font-weight: 600; }
+.page-toc ol { margin: 0; padding-inline-start: 1.6em; columns: 2 16em; column-gap: 2em; }
+.page-toc li { break-inside: avoid; padding: 2px 0; }
+.page-toc a { display: inline-block; min-height: 32px; padding: 4px 0; color: var(--link); text-decoration: none; line-height: 1.35; }
+.page-toc a:hover, .page-toc a:focus-visible { text-decoration: underline; }
 .see-row { display: grid; grid-template-columns: minmax(8em, 12em) minmax(0, 1fr); gap: 6px 14px; align-items: start; padding: 8px 0; }
 .see-row + .see-row { border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
 .see-row > b { padding-top: 6px; font-weight: 600; }

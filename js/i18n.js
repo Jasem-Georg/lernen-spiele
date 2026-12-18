@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.7.0";
+  var VERSION = "1.7.1";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -277,7 +277,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261218d";
+    tag.src = "/js/ue.js?v=20261218e";
     document.head.appendChild(tag);
   }
 
@@ -469,7 +469,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261218d";
+        tag.src = "/js/" + file + "?v=20261218e";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -1104,7 +1104,7 @@
       acceptNode: function (node) {
         var up = node.parentElement;
         if (!up || !/[\p{L}\p{N}]/u.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
-        if (up.closest("script, style, textarea, input, mark, .hl-via, .crumb, nav.sheet-nav, .sheet-nav-box, .top-hits, .col-grip")) return NodeFilter.FILTER_REJECT;
+        if (up.closest("script, style, textarea, input, mark, .hl-via, .crumb, nav.sheet-nav, .sheet-nav-box, .page-toc, .top-hits, .col-grip")) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -2285,7 +2285,7 @@
   function articleClone(node) {
     var clone = node.cloneNode(true);
     stampFace(node, clone);
-    clone.querySelectorAll(".art-tools, .work-nav, .crumb, .sheet-nav-box, .card-tools, .bsp, .ue-btn, script, style").forEach(function (el) { el.remove(); });
+    clone.querySelectorAll(".art-tools, .work-nav, .crumb, .sheet-nav-box, .page-toc, .card-tools, .bsp, .ue-btn, script, style").forEach(function (el) { el.remove(); });
     paintFace(clone);
     clone.querySelectorAll("[src]").forEach(function (el) {
       var src = el.getAttribute("src");
@@ -2577,6 +2577,39 @@
     }
   }
 
+  // Внизу страницы — те же разделы, что в прокручиваемом меню, списком: его не надо листать вбок.
+  function mountNavList() {
+    var nav = document.querySelector("main .sheet-nav-box:not(.split-nav) .sheet-nav, main > .sheet-nav, main .sheet > .sheet-nav");
+    var main = document.querySelector("main");
+    if (!nav || !main || main.querySelector(".page-toc")) return;
+    var links = nav.querySelectorAll("a:not(.sheet-next)");
+    if (links.length < 3) return;
+    var box = document.createElement("nav");
+    box.className = "page-toc";
+    box.setAttribute("aria-label", tr("pr.nav"));
+    var head = document.createElement("p");
+    head.className = "page-toc-h";
+    head.setAttribute("data-i18n", "pr.nav");
+    head.textContent = tr("pr.nav");
+    box.appendChild(head);
+    var list = document.createElement("ol");
+    links.forEach(function (a) {
+      var item = document.createElement("li");
+      var link = a.cloneNode(true);
+      link.removeAttribute("aria-current");
+      link.addEventListener("click", function (event) {
+        var id = (link.getAttribute("href") || "").replace(/^#/, "");
+        if (!id || !goScreen(id)) return;
+        event.preventDefault();
+        try { history.replaceState(null, "", "#" + id); } catch (err) {}
+      });
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+    main.appendChild(box);
+  }
+
   function mountFollow() {
     if (document.querySelector(".sheet-follow")) return;
     if (!window.STRUKTUR) return;
@@ -2632,6 +2665,7 @@
     applyPacksVisible();
     shell();
     mountArticles();
+    mountNavList();
     mountSee();
     mountFollow();
     visits();
