@@ -30,9 +30,10 @@
     "regeln/grund.html": "grund",
     "regeln/zahlen.html": "zahlen",
     "uhr/index.html": "uhr",
-    "regeln/alphabet.html": "alphabet"
+    "regeln/alphabet.html": "alphabet",
+    "regeln/praepositionen.html": "praepositionen"
   };
-  var VERSION = "20261218c";
+  var VERSION = "20261218d";
   var dict = {};
   var pop = null;
 

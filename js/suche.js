@@ -700,13 +700,13 @@
         card.lines.some(function (item) {
           if (item.role !== "title" && (item.lang === lang() || item.lang === "de")) { body = item; return item.lang === lang(); }
         });
-        out.push(packHit(card, body, 16, "graph", need, 4));
+        out.push(packHit(card, body, 16, "graph", need, 4, titleOf(direct[0].card)));
       });
     }
     return out;
   }
 
-  function packHit(card, lineItem, score, via, tokens, grade) {
+  function packHit(card, lineItem, score, via, tokens, grade, from) {
     var title = titleOf(card);
     var snippet = "";
     if (lineItem && fold(lineItem.text) !== fold(title)) snippet = clip(lineItem.text, tokens);
@@ -731,6 +731,7 @@
       snippet: snippet,
       page: pageOf(card),
       via: via,
+      from: from || "",
       score: score,
       grade: grade
     };

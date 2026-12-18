@@ -628,5 +628,145 @@ window.REDE = [
     sy: "فيك تكتبلي ياها لو سمحت؟",
     ku: "تکایە دەتوانیت ئەوەم بۆ بنووسیت؟",
     tr: "Bunu bana yazabilir misiniz lütfen?"
+  },
+  {
+    id: "rd64", lv: "A1", book: "kurs", field: "telefon", act: "tel1",
+    de: "Guten Tag, hier spricht Markus Berger.",
+    ru: "Здравствуйте, это Маркус Бергер.",
+    uk: "Добрий день, це Маркус Бергер.",
+    ar: "مرحبًا، معك ماركوس بيرغر.",
+    sy: "مرحبا، معك ماركوس بيرغر.",
+    ku: "ڕۆژباش، من مارکوس بێرگەرم.",
+    tr: "İyi günler, ben Markus Berger."
+  },
+  {
+    id: "rd65", book: "kurs", field: "telefon", act: "tel1",
+    de: "Ich rufe wegen meines Termins an.",
+    ru: "Я звоню по поводу своей записи.",
+    uk: "Я телефоную щодо свого запису.",
+    ar: "أتصل بخصوص موعدي.",
+    sy: "عم اتصل بخصوص موعدي.",
+    ku: "سەبارەت بە کاتەکەم تەلەفۆن دەکەم.",
+    tr: "Randevum için arıyorum."
+  },
+  {
+    id: "rd66", book: "kurs", field: "telefon", act: "tel1",
+    de: "Wäre es möglich, den Termin zu verschieben?",
+    ru: "Можно ли перенести встречу?",
+    uk: "Чи можна перенести зустріч?",
+    ar: "هل يمكن تأجيل الموعد؟",
+    sy: "فيني أجّل الموعد؟",
+    ku: "دەکرێت کاتەکە دوابخرێت؟",
+    tr: "Randevuyu ertelemek mümkün mü?"
+  },
+  {
+    id: "rd67", book: "kurs", field: "telefon", act: "tel1",
+    de: "Wäre es möglich, heute noch vorbeizukommen?",
+    ru: "Можно ли зайти ещё сегодня?",
+    uk: "Чи можна зайти ще сьогодні?",
+    ar: "هل يمكنني المجيء اليوم؟",
+    sy: "فيني إجي اليوم؟",
+    ku: "دەکرێت هەر ئەمڕۆ سەردان بکەم؟",
+    tr: "Bugün uğramam mümkün mü?"
+  },
+  {
+    id: "rd68", book: "kurs", field: "telefon", act: "tel1",
+    de: "Können Sie mich bitte mit Frau Keller verbinden?",
+    ru: "Соедините меня, пожалуйста, с госпожой Келлер.",
+    uk: "З'єднайте мене, будь ласка, з пані Келлер.",
+    ar: "هل يمكنك أن توصلني بالسيدة كيلر من فضلك؟",
+    sy: "فيك توصلني مع مدام كيلر لو سمحت؟",
+    ku: "تکایە دەتوانیت بە خاتوو کێلەرم بگەیەنیت؟",
+    tr: "Beni Bayan Keller'e bağlayabilir misiniz lütfen?"
+  },
+  {
+    id: "rd69", book: "kurs", field: "telefon", act: "tel2",
+    de: "Frau Keller ist gerade nicht da.",
+    ru: "Госпожи Келлер сейчас нет.",
+    uk: "Пані Келлер зараз немає.",
+    ar: "السيدة كيلر غير موجودة الآن.",
+    sy: "مدام كيلر مو موجودة هلأ.",
+    ku: "خاتوو کێلەر ئێستا لێرە نییە.",
+    tr: "Bayan Keller şu anda burada değil."
+  },
+  {
+    id: "rd70", book: "kurs", field: "telefon", act: "tel2",
+    de: "Kann ich eine Nachricht hinterlassen?",
+    ru: "Можно оставить сообщение?",
+    uk: "Можна залишити повідомлення?",
+    ar: "هل يمكنني ترك رسالة؟",
+    sy: "فيني اترك رسالة؟",
+    ku: "دەتوانم پەیامێک بەجێ بهێڵم؟",
+    tr: "Mesaj bırakabilir miyim?"
+  },
+  {
+    id: "rd71", book: "kurs", field: "telefon", act: "tel2",
+    de: "Können Sie bitte ausrichten, dass ich angerufen habe?",
+    ru: "Передайте, пожалуйста, что я звонил(а).",
+    uk: "Перекажіть, будь ласка, що я телефонував(ла).",
+    ar: "هل يمكنك أن تبلّغ أنني اتصلت؟",
+    sy: "فيك تقول إني اتصلت؟",
+    ku: "تکایە دەتوانیت بڵێیت کە تەلەفۆنم کردووە؟",
+    tr: "Aradığımı iletebilir misiniz lütfen?"
+  },
+  {
+    id: "rd72", book: "kurs", field: "telefon", act: "tel2",
+    de: "Können Sie ihr bitte ausrichten, dass ich später zurückrufe?",
+    ru: "Передайте ей, пожалуйста, что я перезвоню позже.",
+    uk: "Перекажіть їй, будь ласка, що я передзвоню пізніше.",
+    ar: "هل يمكنك أن تبلّغها أنني سأعاود الاتصال لاحقًا؟",
+    sy: "فيك تقلّها إني رح ارجع اتصل بعدين؟",
+    ku: "تکایە دەتوانیت پێی بڵێیت کە دواتر دووبارە تەلەفۆن دەکەمەوە؟",
+    tr: "Ona daha sonra tekrar arayacağımı iletebilir misiniz lütfen?"
+  },
+  {
+    id: "rd73", book: "kurs", field: "telefon", act: "tel2",
+    de: "Ich kann sie leider nicht erreichen.",
+    ru: "К сожалению, не могу до неё дозвониться.",
+    uk: "На жаль, не можу до неї додзвонитися.",
+    ar: "للأسف لا أستطيع الوصول إليها.",
+    sy: "للأسف ما عم اقدر اتواصل معها.",
+    ku: "بەداخەوە ناتوانم پەیوەندی پێوە بکەم.",
+    tr: "Maalesef ona ulaşamıyorum."
+  },
+  {
+    id: "rd74", book: "kurs", field: "telefon", act: "tel2",
+    de: "Unter welcher Nummer kann ich Sie erreichen?",
+    ru: "По какому номеру с вами можно связаться?",
+    uk: "За яким номером з вами можна зв'язатися?",
+    ar: "على أي رقم يمكنني الاتصال بكم؟",
+    sy: "على أي رقم فيني اتواصل معك؟",
+    ku: "بە چ ژمارەیەک دەتوانم پەیوەندیت پێوە بکەم؟",
+    tr: "Size hangi numaradan ulaşabilirim?"
+  },
+  {
+    id: "rd75", book: "kurs", field: "telefon", act: "tel3",
+    de: "Vielen Dank für Ihre Hilfe.",
+    ru: "Большое спасибо за помощь.",
+    uk: "Щиро дякую за допомогу.",
+    ar: "شكرًا جزيلًا على مساعدتك.",
+    sy: "شكرًا كتير على مساعدتك.",
+    ku: "زۆر سوپاس بۆ یارمەتییەکەت.",
+    tr: "Yardımınız için çok teşekkürler."
+  },
+  {
+    id: "rd76", lv: "A1", book: "kurs", field: "telefon", act: "tel3",
+    de: "Auf Wiedersehen!",
+    ru: "До свидания!",
+    uk: "До побачення!",
+    ar: "إلى اللقاء!",
+    sy: "مع السلامة!",
+    ku: "خوات لەگەڵ!",
+    tr: "Hoşça kalın!"
+  },
+  {
+    id: "rd77", lv: "A2", book: "kurs", field: "telefon", act: "tel3",
+    de: "Auf Wiederhören!",
+    ru: "До свидания! (по телефону)",
+    uk: "До побачення! (по телефону)",
+    ar: "إلى اللقاء! (في الهاتف)",
+    sy: "مع السلامة! (عالتلفون)",
+    ku: "خوات لەگەڵ! (لە تەلەفۆندا)",
+    tr: "Hoşça kalın! (telefonda)"
   }
 ];

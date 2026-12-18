@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.6.0";
+  var VERSION = "1.7.0";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -277,7 +277,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261218c";
+    tag.src = "/js/ue.js?v=20261218d";
     document.head.appendChild(tag);
   }
 
@@ -469,7 +469,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261218c";
+        tag.src = "/js/" + file + "?v=20261218d";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -564,7 +564,7 @@
           html += found.slice(0, 8).map(function (hit) {
             var note = hit.page ? "<small>" + esc(hit.page) + "</small>" : "";
             var snip = hit.snippet ? "<small>" + esc(hit.snippet) + "</small>" : "";
-            return "<a class=\"top-hit top-pick fit-" + (hit.grade || 4) + "\" href=\"" + esc(hit.href) + "\">" + esc(hit.title) + note + snip + "</a>";
+            return "<a class=\"top-hit top-pick fit-" + (hit.grade || 4) + "\" href=\"" + esc(hitHref(hit, raw)) + "\">" + esc(hit.title) + note + snip + "</a>";
           }).join("");
           html += "<a class=\"top-more\" href=\"/lernen/integration/index.html?q=" + encodeURIComponent(raw) + "\">" + esc(tr("su.n", { n: found.length })) + "</a>";
         }
@@ -719,7 +719,7 @@
       remember(raw);
       loadSearch().then(function () {
         var found = (window.SUCHE && SUCHE.search(raw)) || [];
-        var go = new URL(found[0] ? found[0].href : PART + "index.html?q=" + encodeURIComponent(raw), location.origin);
+        var go = new URL(found[0] ? hitHref(found[0], raw) : PART + "index.html?q=" + encodeURIComponent(raw), location.origin);
         location.href = inLang(go.pathname, document.documentElement.lang) + go.search + go.hash;
       });
     });
@@ -1034,21 +1034,138 @@
     document.body.appendChild(tail);
   }
 
+  // Ссылка из результата поиска несёт запрос (hl) и, для находки через связь, тему, с которой связано (hv).
+  function hitHref(hit, raw) {
+    var url = new URL(hit.href, location.origin);
+    url.searchParams.set("hl", raw);
+    if (hit.from) url.searchParams.set("hv", hit.from);
+    return url.pathname + url.search + url.hash;
+  }
+  window.hitHref = hitHref;
+
+  // Подсветка запроса на странице, куда привёл поиск.
+  // Совпала часть слова — эта часть ярче, остаток слова светлее; слово целиком или с опечаткой — всё слово ярко.
+  function hlFold(s) {
+    return String(s || "").toLowerCase()
+      .replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/\u0307/g, "").replace(/ё/g, "е")
+      .replace(/[\u0640\u064b-\u065f\u0670]/g, "").replace(/[أإآٱ]/g, "ا").replace(/[ىي]/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ه");
+  }
+  function hlDist(a, b) {
+    var prev = [];
+    for (var j = 0; j <= b.length; j++) prev[j] = j;
+    for (var i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (var k = 1; k <= b.length; k++) {
+        cur[k] = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + (a.charAt(i - 1) === b.charAt(k - 1) ? 0 : 1));
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  // Где в слове совпадение: [начало, конец] или null; whole — подсветить всё слово.
+  function hlMatch(word, tokens) {
+    var low = hlFold(word);
+    var bare = low.length > 3 ? low.replace(/^و?ال(?=..)/, "") : low;
+    var same = low.length === word.length;
+    for (var n = 0; n < tokens.length; n++) {
+      var t = tokens[n];
+      if (bare === t || low === t) return { whole: true };
+      var at = low.indexOf(t);
+      var ok = at === 0 ? t.length >= (/[\u0600-\u06ff]/.test(t) ? 2 : 3) : at > 0 && t.length >= 4;
+      if (at < 0 && bare !== low && bare.indexOf(t) === 0 && t.length >= 2) return { whole: true };
+      if (ok) return same ? { from: at, to: at + t.length } : { whole: true };
+      if (t.length >= 4 && t.charAt(0) === low.charAt(0) && Math.abs(t.length - low.length) <= 1) {
+        var limit = t.length >= 8 && t.length === low.length ? 2 : 1;
+        if (hlDist(t, low) <= limit) return { whole: true };
+      }
+    }
+    return null;
+  }
+  function paintHits(again) {
+    var params = new URLSearchParams(location.search);
+    var raw = params.get("hl");
+    if (!raw) return;
+    var tokens = hlFold(raw).split(/[^a-z0-9\u0400-\u04ff\u0600-\u06ff\u0750-\u077f]+/).filter(function (t) { return t.length >= 2; });
+    var root = document.querySelector("main .found") || document.querySelector("main") || document.body;
+    var from = params.get("hv");
+    if (from) {
+      // Страница может дорисоваться после первого прохода: строка встаёт к найденной записи заново.
+      var via = document.querySelector(".hl-via") || document.createElement("p");
+      via.className = "hl-via";
+      via.textContent = hlFold(from) === hlFold(raw) ? tr("su.via1", { t: from }) : tr("su.via", { t: from, q: raw });
+      var head = root.tagName === "MAIN" && root.querySelector(".sheet-head, h1");
+      if (head) head.after(via);
+      else if (root.matches("article, .ex, .vb-rule, .letter, li, tr")) root.before(via);
+      else root.insertBefore(via, root.firstChild);
+      if (!again) setTimeout(function () { via.scrollIntoView({ block: "center" }); }, 60);
+    }
+    if (!tokens.length) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var up = node.parentElement;
+        if (!up || !/[\p{L}\p{N}]/u.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        if (up.closest("script, style, textarea, input, mark, .hl-via, .crumb, nav.sheet-nav, .sheet-nav-box, .top-hits, .col-grip")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    var first = null;
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var re = /[\p{L}\p{N}\u064b-\u065f\u0670]+/gu;
+      var parts = [];
+      var last = 0;
+      var m;
+      while ((m = re.exec(text))) {
+        var hit = hlMatch(m[0], tokens);
+        if (!hit) continue;
+        if (m.index > last) parts.push(document.createTextNode(text.slice(last, m.index)));
+        var word = m[0];
+        var span = function (cls, str) {
+          var mark = document.createElement("mark");
+          mark.className = cls;
+          mark.textContent = str;
+          return mark;
+        };
+        if (hit.whole) parts.push(span("hl", word));
+        else {
+          if (hit.from > 0) parts.push(span("hl-rest", word.slice(0, hit.from)));
+          parts.push(span("hl", word.slice(hit.from, hit.to)));
+          if (hit.to < word.length) parts.push(span("hl-rest", word.slice(hit.to)));
+        }
+        last = m.index + word.length;
+      }
+      if (!parts.length) return;
+      if (last < text.length) parts.push(document.createTextNode(text.slice(last)));
+      var box = document.createDocumentFragment();
+      parts.forEach(function (part) { box.appendChild(part); });
+      if (!first) first = parts.filter(function (part) { return part.nodeType === 1; })[0];
+      node.parentNode.replaceChild(box, node);
+    });
+    if (!again && first && root.tagName === "MAIN" && !location.hash) {
+      first.scrollIntoView({ block: "center" });
+    }
+  }
+
   function markFound() {
+    placeFound();
+    paintHits(false);
+    // Переводы примеров приходят позже страницы: второй проход подсвечивает и их.
+    setTimeout(function () { paintHits(true); }, 1500);
+  }
+
+  function placeFound() {
     var raw = location.hash.slice(1);
     if (!raw) return;
     var id = raw;
     try { id = decodeURIComponent(raw); } catch (err) {}
     var el = document.getElementById(id);
     if (!el || el.closest(".found")) return;
-    if (el.matches("article, .vb-rule, .ex, .letter")) {
+    // Отдельная запись встаёт в середину экрана: сверху её закрыли бы шапка и меню разделов.
+    if (el.matches("article, .vb-rule, .ex, .letter") || !/^H[1-6]$/.test(el.tagName)) {
       el.classList.add("found");
-      el.scrollIntoView({ block: "start" });
-      return;
-    }
-    if (!/^H[1-6]$/.test(el.tagName)) {
-      el.classList.add("found");
-      el.scrollIntoView({ block: "start" });
+      el.scrollIntoView({ block: "center" });
       return;
     }
     var level = Number(el.tagName.charAt(1));

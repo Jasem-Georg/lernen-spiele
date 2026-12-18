@@ -78,7 +78,7 @@
           parts: [["#zt.days", "zt.days"], ["#zt.rel", "zt.rel"], ["#zt.parts", "zt.parts"], ["#zt.freq", "zt.freq"], ["#zt.err", "sz.err"]] }
       ]),
       { h: "regeln/praepositionen.html", tab: 1, t: "rule.pp.t", de: "die Präposition", d: "rule.pp.d", lv: "a1",
-        parts: [["#pp.time", "pp.time"], ["#pp.place", "pp.place"], ["#pp.dat", "pp.dat"], ["#pp.acc", "pp.acc"], ["#pp.two", "pp.two"], ["#pp.con", "pp.con"], ["#pp.err", "sz.err"]], sub: [
+        parts: [["#pp.time", "pp.time"], ["#pp.place", "pp.place"], ["#pp.dat", "pp.dat"], ["#pp.acc", "pp.acc"], ["#pp.adv", "pp.adv"], ["#pp.two", "pp.two"], ["#pp.con", "pp.con"], ["#pp.err", "sz.err"]], sub: [
           { h: "regeln/raum-trainer.html", act: 1, t: "rm.h", k: "rule.pp.k", d: "rm.card", lv: "a1" }
         ] },
       idea("konjunktion", "die Konjunktion", "a2"),
@@ -125,7 +125,8 @@
     { h: "rede/index.html", t: "int.rede.t",
       parts: [["#rd.sol", "rd.sol", [["#rd.make", "rd.make"], ["#rd.yes", "rd.yes"], ["#rd.no", "rd.no"]]],
         ["#rd.edu", "rd.edu", [["#rd.ask", "rd.ask"], ["#rd.want", "rd.want"], ["#rd.need", "rd.need"]]],
-        ["#rd.shop", "rd.shop"], ["#rd.arzt", "rd.arzt"]] },
+        ["#rd.shop", "rd.shop"], ["#rd.arzt", "rd.arzt"],
+        ["#rd.tel", "rd.tel", [["#rd.tel1", "rd.tel1"], ["#rd.tel2", "rd.tel2"], ["#rd.tel3", "rd.tel3"]]]] },
     { h: "interview/index.html", t: "int.iv.t",
       parts: [["#iv.qa.a1", "iv.qa.a1"], ["#iv.mono.a1", "iv.mono.a1"], ["#iv.qa", "iv.qa"], ["#iv.mono", "iv.mono"], ["#iv.qa.b1", "iv.qa.b1"], ["#iv.mono.b1", "iv.mono.b1"]] },
     { h: "briefe/index.html", t: "int.let.t", hub: 1, sub: [
@@ -200,7 +201,10 @@
       ["lexikon/index.html?f=krank", "lx.f.krank", "lx.h"], ["lexikon/index.html?f=koerper", "lx.f.koerper", "lx.h"]]],
     ["rd.shop", [
       ["rede/index.html#rd.shop", "rd.shop", "rd.h"], ["lexikon/index.html?f=einkauf", "lx.f.einkauf", "lx.h"],
-      ["regeln/zahlen.html", "rule.zl.t"]]]
+      ["regeln/zahlen.html", "rule.zl.t"]]],
+    ["rd.tel", [
+      ["rede/index.html#rd.tel", "rd.tel", "rd.h"], ["lexikon/index.html?f=medien", "lx.f.medien", "lx.h"],
+      ["uhr/index.html", "uh.h"]]]
   ];
 
   // Темы, к которым относится страница, и ссылки из них на другие страницы.
