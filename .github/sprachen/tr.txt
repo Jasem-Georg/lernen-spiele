@@ -11,10 +11,13 @@ karte.html | Entegrasyon kursu haritası: bütün Almanca konuları | Bölümün
 lexikon/familie.html | Almanca aile: şemada akrabalar | Akrabalara Almanca ne denir: etkileşimli aile ağacı. Bir kişiye dokun, sana neyin olduğunu gör.
 lexikon/index.html | Konulara göre Almanca kelimeler A1–B1, çeviri ve arama | A1–B1 düzeyinde konulara göre Almanca kelimeler: artikel, çeviri ve Almanca ya da Türkçe arama, yazım hatasıyla bile.
 perfekt/index.html | Almancada Perfekt: haben mi, sein mı? Kurallar ve örnekler | Almancada Perfekt geçmiş zamanı: nasıl kurulur, ne zaman haben, ne zaman sein gerekir, ge- ne zaman gelmez. Örnekler ve çeviriyle.
+praxis/folge.html | deshalb, darum, deswegen ve sodass alıştırmaları | 25 alıştırma: iki Almanca cümleyi deshalb, darum, deswegen, sodass ya da so … dass ile birleştirin. Cevap hemen kontrol edilir, isterseniz yapay zekâ ile.
+praxis/index.html | Almanca pratik: kontrollü alıştırmalar | Uyum kursu konularına göre alıştırmalar: cevabı siz yazarsınız, site kontrol eder. Sınav mektuplarını yapay zekâ kontrol edebilir.
 rede/index.html | Almanca kalıplar: doktorda, mağazada, işte | Çevirisiyle hazır Almanca cümleler: doktorda, mağazada, kursta ve işte, sınavda birlikte çözüm arama.
 regeln/alphabet.html | Alman alfabesi: harfler ve adları, sesli | Okunuşuyla Alman alfabesi: harflerin adları. Harfe dokun ve dinle.
 regeln/folge.html | Almancada sonuç bildirme: deshalb, sodass ve sözcük sırası | Almancada «bu yüzden» ve «öyle ki» nasıl söylenir: sonuç bildiren sözcükler ve fiilin yeri.
 regeln/fragen.html | Almanca soru sözcükleri ve anlamları | Almanca soru sözcükleri: her sözcüğün anlamı, çevirisi ve bir örnek.
+regeln/grund.html | Almancada sebep: weil, da, denn ve weil ile deshalb farkı | Almancada «çünkü» nasıl söylenir: weil, da ve denn, fiilin yeri ve weil ile deshalb arasındaki fark.
 regeln/imperativ.html | Almancada Imperativ: emir kipi kuralları | Almancada emir kipi: du, ihr ve Sie biçimleri, sein ve haben fiilleri, kibar ricalar ve sık yapılan hatalar.
 regeln/index.html | Almanca dil bilgisi A1–B1: kurallar ve özetler | A1–B1 için konulara göre Almanca dil bilgisi: hâller, fiiller, edatlar, sözcük sırası, sayılar ve noktalama.
 regeln/kasus.html | Almancada hâller: der, ein, kein artikel tablosu | Almancanın dört hâli ve der, ein, kein artikellerinin çekimi: tablolar ve Türkçe açıklama.
@@ -42,5 +45,5 @@ tabellen/index.html | Almanca dil bilgisi tabloları | Almanca dil bilgisi tablo
 trainer/index.html | Çevrim içi Almanca alıştırmaları | Ücretsiz Almanca alıştırmaları: sayılar, saat, yer ve hareket edatları, ayrıca etkileşimli şemalar.
 trennbare/index.html | Almancada ayrılabilen fiiller: kural ve örnekler | Almancada ön eki ayrılan fiiller: ön ek cümlede nereye gider. Çevirili örnekler.
 uhr/index.html | Almanca saatler: saat kaç nasıl söylenir | Almancada saati sorma ve söyleme: resmi ve günlük dilde, halb, Viertel, sabah ve akşam, bölgesel biçimler.
-zahlen-zeit/index.html | Almancada sayılar ve zaman: saymak, saat, haftanın günleri | Almanca sayılar, saat, haftanın günleri ve günün bölümleri: A1 seviyesi için kurallar, tablolar ve sesli alıştırmalar.
 uhr/trainer.html | Saat alıştırması: Almanca saatler çevrim içi | Saati ibrelerle ayarla ya da rakamla gir, Almanca nasıl söylendiğini gör.
+zahlen-zeit/index.html | Almancada sayılar ve zaman: saymak, saat, haftanın günleri | Almanca sayılar, saat, haftanın günleri ve günün bölümleri: A1 seviyesi için kurallar, tablolar ve sesli alıştırmalar.

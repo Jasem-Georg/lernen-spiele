@@ -11,10 +11,13 @@ karte.html | Übersicht zum Integrationskurs: alle Themen | Alle Seiten auf eine
 lexikon/familie.html | Familie auf Deutsch: Verwandte im Stammbaum | Wie heißen die Verwandten auf Deutsch? Interaktiver Stammbaum: Person antippen und sehen, wie man sie nennt.
 lexikon/index.html | Deutscher Wortschatz A1–B1 nach Themen mit Suche | Deutsche Wörter der Niveaus A1–B1 nach Themen: mit Artikel, Plural und Suche, auch bei Tippfehlern.
 perfekt/index.html | Perfekt mit haben oder sein: Regeln und Beispiele | Das Perfekt im Deutschen: Bildung, Perfekt mit haben, Perfekt mit sein und Verben ohne ge-. Mit Beispielen.
+praxis/folge.html | Übungen zu deshalb, darum, deswegen und sodass mit Kontrolle | 25 Übungen: zwei deutsche Sätze mit deshalb, darum, deswegen, sodass oder so … dass verbinden. Sofortige Kontrolle, auf Wunsch mit KI.
+praxis/index.html | Deutsch üben: Übungen mit Kontrolle | Übungen zu den Themen des Integrationskurses: Sie schreiben die Antwort, die Seite prüft. Briefe für die Prüfung kann die KI prüfen.
 rede/index.html | Redemittel Deutsch: beim Arzt, im Geschäft, bei der Arbeit | Fertige Sätze auf Deutsch: beim Arzt, im Geschäft, im Kurs und bei der Arbeit, dazu die gemeinsame Planung in der Prüfung.
 regeln/alphabet.html | Das deutsche Alphabet: Buchstaben und Namen mit Ton | Das deutsche Alphabet mit Aussprache: So heißen die Buchstaben. Buchstabe antippen und anhören.
 regeln/folge.html | Folge ausdrücken: deshalb, sodass und die Wortstellung | Folgen auf Deutsch ausdrücken mit deshalb, darum, deswegen und sodass: Wo steht das Verb?
 regeln/fragen.html | Fragewörter im Deutschen mit Beispielen | Die deutschen Fragewörter: Bedeutung und ein Beispiel zu jedem Wort.
+regeln/grund.html | Grund ausdrücken: weil, da, denn – und der Unterschied zu deshalb | So nennt man auf Deutsch einen Grund: weil, da und denn, die Stellung des Verbs und der Unterschied zwischen weil und deshalb.
 regeln/imperativ.html | Imperativ im Deutschen: Formen und Regeln | Der Imperativ mit du, ihr und Sie, die Formen von sein und haben, höfliche Bitten und typische Fehler.
 regeln/index.html | Deutsche Grammatik A1–B1: Regeln und Übersichten | Regeln der deutschen Grammatik für A1–B1 nach Themen: Kasus, Verben, Präpositionen, Wortstellung, Zahlen und Zeichensetzung.
 regeln/kasus.html | Die vier Fälle im Deutschen: Tabelle der, ein, kein | Nominativ, Genitiv, Dativ und Akkusativ: Tabellen zu den Artikeln der, ein und kein mit einfacher Erklärung.
@@ -42,5 +45,5 @@ tabellen/index.html | Tabellen zur deutschen Grammatik | Alle Tabellen zur deuts
 trainer/index.html | Deutsch üben: kostenlose Übungen online | Kostenlose Übungen für Deutsch: Zahlen, Uhrzeit, Präpositionen für Ort und Bewegung und interaktive Schemata.
 trennbare/index.html | Trennbare Verben im Deutschen: Regel und Beispiele | Verben mit trennbarer Vorsilbe: Wohin geht die Vorsilbe im Satz? Regel und Beispiele.
 uhr/index.html | Uhrzeit auf Deutsch: Wie spät ist es? | Nach der Uhrzeit fragen und sie nennen: offiziell und in der Umgangssprache, halb, Viertel, Tageszeiten und regionale Varianten.
-zahlen-zeit/index.html | Zahlen und Uhrzeit auf Deutsch: zählen, Uhr, Wochentage | Zahlen, Uhrzeit, Wochentage und Tageszeiten auf Deutsch: Regeln, Tabellen und Übungen mit Ton für Niveau A1.
 uhr/trainer.html | Uhrzeit üben: interaktive Uhr auf Deutsch | Stell die Zeiger oder gib die Zeit in Ziffern ein und sieh, wie die Uhrzeit auf Deutsch heißt.
+zahlen-zeit/index.html | Zahlen und Uhrzeit auf Deutsch: zählen, Uhr, Wochentage | Zahlen, Uhrzeit, Wochentage und Tageszeiten auf Deutsch: Regeln, Tabellen und Übungen mit Ton für Niveau A1.

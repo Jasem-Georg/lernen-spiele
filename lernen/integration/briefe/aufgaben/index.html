@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../../../css/portal.css?v=20261217e">
+	<link rel="stylesheet" href="../../../../css/portal.css?v=20261218a">
 	<title data-i18n="tasks.h">Задания к письмам на немецком с переводом</title>
 	<meta name="description" content="Темы писем для подготовки к экзамену по немецкому: кому писать и что обязательно сказать. Объём — около 40–60 слов, задания с переводом.">
 	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/briefe/aufgaben/">
@@ -110,19 +110,46 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261217e"></script>
-<script src="/js/ui-lang.js?v=20261217e"></script>
-<script src="/js/ui-more.js?v=20261217e"></script>
+<script src="/js/ui.js?v=20261218a"></script>
+<script src="/js/ui-lang.js?v=20261218a"></script>
+<script src="/js/ui-more.js?v=20261218a"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/struktur.js?v=20261217c"></script>
-<script src="/js/i18n.js?v=20261217g"></script>
+<script src="/js/struktur.js?v=20261218a"></script>
+<script src="/js/i18n.js?v=20261218a"></script>
+<script src="/js/ki.js?v=20261218a"></script>
 </head>
 <body>
 	<main class="wrap wide lv-a2">
 		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.letters">Написание писем</a><span aria-hidden="true">/</span><span data-i18n="crumb.tasks">Задания</span></p>
-		<h1 id="tasks.h" data-i18n="tasks.h">Задания</h1>
+		<div class="sheet-head">
+			<h1 id="tasks.h" data-i18n="tasks.h">Задания</h1>
+		</div>
 		<p class="lead" data-i18n="tasks.lead">Здесь только условие: кому писать и что обязательно сказать. Письмо пишешь сам, около 40–60 слов. Кнопка «Перевод» ставит задание слева, а русский текст справа. На телефоне перевод идёт под заданием.</p>
+		<div class="sheet-nav-box">
+		<nav class="sheet-nav" data-i18n="pr.nav" data-i18n-aria aria-label="Разделы">
+			<a href="#z1.h" data-i18n="z1.h">1. Кино в пятницу</a>
+			<a href="#z2.h" data-i18n="z2.h">2. Кто присмотрит за кошкой</a>
+			<a href="#z3.h" data-i18n="z3.h">3. Спасибо за ужин</a>
+			<a href="#z4.h" data-i18n="z4.h">4. Поезд опаздывает</a>
+			<a href="#z5.h" data-i18n="z5.h">5. Запись в спортклуб</a>
+			<a href="#z6.h" data-i18n="z6.h">6. Просьба сделать тише</a>
+			<a href="#z7.h" data-i18n="z7.h">7. У подруги болеет сын</a>
+			<a href="#z8.h" data-i18n="z8.h">8. Пикник у озера</a>
+			<a href="#z9.h" data-i18n="z9.h">9. Попросить рецепт</a>
+			<a href="#z10.h" data-i18n="z10.h">10. Завтра не выйду на работу</a>
+			<a href="#z11.h" data-i18n="z11.h">11. Стиральная машина стоит</a>
+			<a href="#z12.h" data-i18n="z12.h">12. Отдам диван</a>
+			<a href="#z13.h" data-i18n="z13.h">13. Учить немецкий вместе</a>
+			<a href="#z14.h" data-i18n="z14.h">14. Спасибо за курс</a>
+			<a href="#z15.h" data-i18n="z15.h">15. Чей велосипед во дворе</a>
+			<a href="#z16.h" data-i18n="z16.h">16. Билеты на футбол</a>
+			<a href="#z17.h" data-i18n="z17.h">17. Тандем переносится</a>
+			<a href="#z18.h" data-i18n="z18.h">18. В кафе потерян кошелёк</a>
+		</nav>
+		<span class="nav-edge prev" hidden aria-hidden="true">‹</span>
+		<span class="nav-edge next" hidden aria-hidden="true">›</span>
+		</div>
 
 		<article class="letter" id="z1">
 			<h2 id="z1.h" data-i18n="z1.h">1. Кино в пятницу</h2>
@@ -638,6 +665,7 @@
 				btn.setAttribute('aria-expanded', String(open));
 			});
 		});
+		KI.mountLetters();
 	</script>
 </body>
 </html>

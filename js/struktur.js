@@ -36,7 +36,7 @@
       idea("nomen", "das Nomen", "a1"),
       idea("artikel", "der Artikel", "a1", [
         { h: "regeln/kasus.html", tab: 1, t: "rule.ks.t", k: "rule.ks.k", d: "rule.ks.d", lv: "a1",
-          parts: [["#ks.der", "ks.der"], ["#ks.ein", "ks.ein"], ["#ks.kein", "ks.kein"], ["#ks.null", "ks.null"], ["#ks.noun", "ks.noun"]] }
+          parts: [["#ks.der", "ks.der"], ["#ks.ein", "ks.ein"], ["#ks.kein", "ks.kein"], ["#ks.null", "ks.null"], ["#ks.noun", "ks.noun"], ["#ks.err", "sz.err"]] }
       ]),
       { h: "regeln/pronomen.html", tab: 1, t: "rule.pr.t", de: "das Pronomen", d: "rule.pr.d", lv: "a1",
         parts: [["#pr.per", "pr.per"], ["#pr.pos", "pr.pos"], ["#pr.dem", "pr.dem", [["#pr.dem.cases", "pr.dem.cases"]]], ["#pr.other", "pr.other"]] },
@@ -63,9 +63,9 @@
         { h: "regeln/imperativ.html", tab: 1, t: "rule.im.t", k: "rule.im.k", d: "rule.im.d", lv: "a1",
           parts: [["#im.du", "im.du"], ["#im.ihr", "im.ihr"], ["#im.sie", "im.sie"], ["#im.sep", "im.sep"], ["#im.sein", "im.sein"], ["#im.soft", "im.soft"], ["#im.err", "im.err"]] },
         { h: "trennbare/index.html", t: "int.tr.t", k: "lang.verb", d: "int.tr.d", lv: "a2",
-          parts: [["#tr.short", "tr.short"], ["#tr.h1", "tr.h1"], ["#tr.h2", "tr.h2"], ["#tr.h3", "tr.h3"]] },
+          parts: [["#tr.short", "tr.short"], ["#tr.h1", "tr.h1"], ["#tr.h2", "tr.h2"], ["#tr.h3", "tr.h3"], ["#tr.err", "sz.err"]] },
         { h: "perfekt/index.html", t: "int.pf.t", k: "lang.verb", d: "int.pf.d", lv: "a2",
-          parts: [["#pf.short", "pf.short"], ["#pf.h1", "pf.h1"], ["#pf.h2", "pf.h2"], ["#pf.h3", "pf.h3"]] },
+          parts: [["#pf.short", "pf.short"], ["#pf.h1", "pf.h1"], ["#pf.h2", "pf.h2"], ["#pf.h3", "pf.h3"], ["#pf.err", "sz.err"]] },
         { h: "regeln/konjunktiv.html", tab: 1, t: "rule.kj.t", k: "lang.verb", d: "rule.kj.d",
           parts: [["#kj.which", "kj.which"], ["#kj.form", "kj.form"], ["#kj.wish", "kj.wish"], ["#kj.ask", "kj.ask"], ["#kj.pos", "kj.pos"], ["#kj.err", "sz.err"]] },
         { h: "regeln/reflexiv.html", tab: 1, t: "rule.rx.t", k: "lang.verb", d: "rule.rx.d",
@@ -73,10 +73,10 @@
       ], "lang.verb"),
       idea("adverb", "das Adverb", "a1", [
         { h: "regeln/zeit.html", tab: 1, t: "rule.zt.t", k: "rule.zt.k", d: "rule.zt.d", lv: "a1",
-          parts: [["#zt.days", "zt.days"], ["#zt.rel", "zt.rel"], ["#zt.parts", "zt.parts"], ["#zt.freq", "zt.freq"]] }
+          parts: [["#zt.days", "zt.days"], ["#zt.rel", "zt.rel"], ["#zt.parts", "zt.parts"], ["#zt.freq", "zt.freq"], ["#zt.err", "sz.err"]] }
       ]),
       { h: "regeln/praepositionen.html", tab: 1, t: "rule.pp.t", de: "die Präposition", d: "rule.pp.d", lv: "a1",
-        parts: [["#pp.time", "pp.time"], ["#pp.place", "pp.place"], ["#pp.dat", "pp.dat"], ["#pp.acc", "pp.acc"], ["#pp.two", "pp.two"], ["#pp.con", "pp.con"]], sub: [
+        parts: [["#pp.time", "pp.time"], ["#pp.place", "pp.place"], ["#pp.dat", "pp.dat"], ["#pp.acc", "pp.acc"], ["#pp.two", "pp.two"], ["#pp.con", "pp.con"], ["#pp.err", "sz.err"]], sub: [
           { h: "regeln/raum-trainer.html", act: 1, t: "rm.h", k: "rule.pp.k", d: "rm.card", lv: "a1" }
         ] },
       idea("konjunktion", "die Konjunktion", "a2"),
@@ -96,6 +96,8 @@
         parts: [["#qw.w", "qw.w"], ["#qw.not", "qw.not"]] },
       { h: "regeln/folge.html", tab: 1, t: "rule.fo.t", k: "rule.fo.k", d: "rule.fo.d", lv: "b1",
         parts: [["#fo.so", "fo.so"], ["#fo.des", "fo.des"], ["#fo.cmp", "fo.cmp"], ["#fo.err", "fo.err"]] },
+      { h: "regeln/grund.html", tab: 1, t: "rule.gr.t", k: "rule.fo.k", d: "rule.gr.d", lv: "a2",
+        parts: [["#gr.weil", "gr.weil"], ["#gr.denn", "gr.denn"], ["#gr.cmp", "gr.cmp"], ["#gr.err", "sz.err"]] },
       { h: "regeln/satzzeichen.html", tab: 1, t: "sz.h", k: "rule.ws.k", d: "rule.sz.d",
         parts: [["#sz.names", "sz.names"], ["#sz.end", "sz.end"], ["#sz.yes", "sz.yes"], ["#sz.no", "sz.no"], ["#sz.inf", "sz.inf"], ["#sz.rede", "sz.rede"], ["#sz.num", "sz.num"], ["#sz.bind", "sz.bind"], ["#sz.brief", "sz.brief"], ["#sz.err", "sz.err"]] }
     ] }
@@ -133,6 +135,14 @@
       { h: "briefe/proben/b1.html", t: "let.b1.t" },
       { h: "briefe/aufgaben/index.html", t: "let.tasks.t" }
     ] },
+    { h: "praxis/index.html", t: "px.h", hub: 1, sub: [
+      { h: "praxis/folge.html", t: "fx.h", k: "px.k", d: "fx.card", lv: "b1",
+        parts: [["#fx.des", "fx.des"], ["#fx.dar", "fx.dar"], ["#fx.dew", "fx.dew"], ["#fx.sod", "fx.sod"], ["#fx.so", "fx.so"]] },
+      { h: "briefe/aufgaben/index.html", ref: 1, t: "px.let.t", k: "let.tasks.k", d: "px.let.d", lv: "a2" },
+      { h: "regeln/zahlen-schreiben.html", ref: 1, t: "zw.h", k: "kind.trainer", d: "zw.card", lv: "a1" },
+      { h: "uhr/trainer.html", ref: 1, t: "uh.tr.h", k: "kind.trainer", d: "uh.tr.card", lv: "a1" },
+      { h: "regeln/raum-trainer.html", ref: 1, t: "rm.h", k: "kind.trainer", d: "rm.card", lv: "a1" }
+    ] },
     { h: "tabellen/index.html", t: "tb.h", tool: 1 },
     { h: "trainer/index.html", t: "ia.h", tool: 1 },
     { h: "karte.html", t: "menu.map", tool: 1, off: true }
@@ -164,7 +174,9 @@
       ["perfekt/index.html", "int.pf.t"]]],
     ["see.satz", [
       ["regeln/wortstellung.html", "rule.ws.t"], ["trennbare/index.html", "int.tr.t"], ["regeln/modalverben.html#mv.sb", "mv.sb", "rule.mv.t"],
-      ["perfekt/index.html", "int.pf.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/satzzeichen.html", "sz.h"]]],
+      ["perfekt/index.html", "int.pf.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/grund.html", "rule.gr.t"], ["regeln/satzzeichen.html", "sz.h"]]],
+    ["gr.cmp", [
+      ["regeln/grund.html", "rule.gr.t"], ["regeln/folge.html", "rule.fo.t"], ["praxis/folge.html", "fx.h"]]],
     ["see.ask", [
       ["regeln/fragen.html", "rule.qw.t"], ["regeln/wortstellung.html#ws.q", "ws.q", "rule.ws.t"],
       ["interview/index.html", "iv.h"], ["rede/index.html#rd.ask", "rd.ask", "rd.h"]]],

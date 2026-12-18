@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.3.0";
+  var VERSION = "1.4.0";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -86,6 +86,10 @@
     ".work-fav a.top-hit + a.top-hit{border-top:1px solid color-mix(in srgb,var(--ink,#f4efe6) 18%,transparent)}",
     ".work-fav a.top-hit small{display:block;color:var(--muted,#b7aea3);font-size:.78rem}",
     ".art-tools{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0 8px}",
+    // У разделов листа — только значки: подписи «Скачать» и «Избранное» один раз в шапке.
+    ".art-tools.mini{flex:none;flex-wrap:nowrap;gap:2px;margin:0 0 0 auto}",
+    ".art-tools.mini button{min-width:32px;min-height:32px;justify-content:center}",
+    ".art-tools.mini button>span:not(.work-ico){display:none}",
     ".art-tools button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0;font:inherit;font-size:.92rem;color:var(--link,#9ec5ef);background:transparent;border:0;cursor:pointer}",
     ".art-tools svg{width:16px;height:16px;display:block}",
     ".top-find{position:relative;flex:1 1 auto;min-width:0}",
@@ -448,13 +452,14 @@
         (file === "dialekt.js" && window.DIALEKT) ||
         (file === "begriffe.js" && window.BEGRIFFE) ||
         (file === "struktur.js" && window.STRUKTUR) ||
+        (file === "ki.js" && window.KI) ||
         (file === "suche.js" && window.SUCHE);
     }
     function loadOne(file) {
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261217g";
+        tag.src = "/js/" + file + "?v=20261218a";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -940,6 +945,15 @@
         applySplit();
       });
       setPanel.appendChild(splitLab);
+      var kiBtn = document.createElement("button");
+      kiBtn.type = "button";
+      kiBtn.className = "work-reset work-ki";
+      kiBtn.textContent = tr("menu.ki");
+      kiBtn.addEventListener("click", function () {
+        closePanels();
+        loadOne("ki.js").then(function () { if (window.KI) KI.open(); });
+      });
+      setPanel.appendChild(kiBtn);
       var resetBtn = document.createElement("button");
       resetBtn.type = "button";
       resetBtn.className = "work-reset";
@@ -1914,7 +1928,7 @@
       text.className = "reset-title";
       text.textContent = tr("menu.reset");
       dlg.appendChild(text);
-      ["cols", "hist", "fav"].forEach(function (key) {
+      ["cols", "hist", "fav", "ki"].forEach(function (key) {
         var label = document.createElement("label");
         var box = document.createElement("input");
         box.type = "checkbox";
@@ -1937,7 +1951,7 @@
       yes.className = "turn-yes";
       yes.textContent = tr("view.turn.yes");
       yes.addEventListener("click", function () {
-        var keys = { cols: "jasem-cols", hist: "jasem-find-hist", fav: "jasem-fav" };
+        var keys = { cols: "jasem-cols", hist: "jasem-find-hist", fav: "jasem-fav", ki: "jasem-ki" };
         var cleared = false;
         dlg.querySelectorAll("input").forEach(function (box) {
           if (!box.checked || !keys[box.value]) return;
@@ -1957,7 +1971,7 @@
   }
 
   function turnDialog() {
-    var dlg = document.querySelector(".turn-ask");
+    var dlg = document.querySelector(".turn-ask:not(.reset-ask):not(.ki-ask)");
     if (dlg) return dlg;
     dlg = document.createElement("dialog");
     dlg.className = "turn-ask";
@@ -2271,7 +2285,11 @@
       var parent = nav.parentElement;
       if (!parent) return;
       var head = parent.querySelector(".sheet-head");
-      if (head && head.nextElementSibling !== nav) head.after(nav);
+      if (!head) return;
+      // Под заголовком — видимая строка пояснения, затем меню разделов.
+      var after = head;
+      while (after.nextElementSibling && after.nextElementSibling !== nav && after.nextElementSibling.classList.contains("lead")) after = after.nextElementSibling;
+      if (after.nextElementSibling !== nav) after.after(nav);
     });
     var roots = Array.prototype.slice.call(document.querySelectorAll("article.bg-card"));
     if (!roots.length) {
@@ -2365,6 +2383,15 @@
       });
       bar.appendChild(down);
       bar.appendChild(star);
+      if (node.classList.contains("sheet-screen") && document.querySelector("main.sheet")) {
+        bar.classList.add("mini");
+        [down, star].forEach(function (btn) {
+          var name = btn.lastChild.textContent;
+          btn.title = name;
+          btn.setAttribute("aria-label", name);
+        });
+        if (anchor.classList.contains("card-head")) { anchor.appendChild(bar); return; }
+      }
       anchor.after(bar);
     });
   }
