@@ -194,7 +194,7 @@
     V("spinnen", "c", "s", 1, "", "", "haben", "gesponnen", "spann", "", "spänne"),
     V("backen", "b", "s", 4, "", "", "haben", "gebacken", "buk", "bäck", "büke"),
     V("braten", "b", "s", 4, "", "", "haben", "gebraten", "briet", "brät", "briete"),
-    V("blasen", "c", "s", 4, "", "", "haben", "geblasen", "blies", "bläst", "bliese"),
+    V("blasen", "c", "s", 4, "", "", "haben", "geblasen", "blies", "bläs", "bliese"),
     V("fangen", "b", "s", 4, "", "", "haben", "gefangen", "fing", "fäng", "finge"),
     V("wachsen", "b", "s", 4, "", "", "sein", "gewachsen", "wuchs", "wächs", "wüchse"),
     V("schlagen", "b", "s", 4, "", "", "haben", "geschlagen", "schlug", "schläg", "schlüge"),
@@ -1038,7 +1038,92 @@
     return v && v.gen ? v : null;
   }
 
-  root.VERBEN = { list: verbs, conjugate: conjugate, examples: examples, regular: regular, meaning: meaning, matches: matches, family: family, fromRoot: fromRoot };
+  function vesc(s) {
+    return String(s).replace(/[&<>"]/g, function (ch) {
+      return ch === "&" ? "&amp;" : ch === "<" ? "&lt;" : ch === ">" ? "&gt;" : "&quot;";
+    });
+  }
+  // Подсветка: окончание — .pat, смена гласной — .pat2, как в опорных таблицах.
+  var VOW = /^[aeiouäöüy]+/i;
+  function vstem(v) {
+    var w = v.inf.replace(/^sich /, "");
+    if (v.sep && w.indexOf(v.sep) === 0) w = w.slice(v.sep.length);
+    return w.replace(/e?n$/, "");
+  }
+  function vdiff(a, b) {
+    var p = 0;
+    while (p < a.length && p < b.length && a.charAt(p) === b.charAt(p)) p++;
+    if (p >= a.length || p >= b.length) return null;
+    if (p === 0 && !(VOW.test(a.charAt(0)) && VOW.test(b.charAt(0)))) return null;
+    var m = a.slice(p).match(VOW);
+    return m ? { at: p, len: m[0].length } : null;
+  }
+  function paint(word, end, diff) {
+    var body = end ? word.slice(0, word.length - end.length) : word;
+    var h = diff && diff.at + diff.len <= body.length
+      ? vesc(body.slice(0, diff.at)) + "<span class=\"pat2\">" + vesc(body.substr(diff.at, diff.len)) + "</span>" + vesc(body.slice(diff.at + diff.len))
+      : vesc(body);
+    return h + (end ? "<span class=\"pat\">" + vesc(end) + "</span>" : "");
+  }
+  function pick(word, list) {
+    for (var k = 0; k < list.length; k++) {
+      var e = list[k];
+      if (word.length > e.length + 1 && word.slice(-e.length) === e) return e;
+    }
+    return "";
+  }
+  function presEnd(v, word, i) {
+    var st = vstem(v);
+    if (i === 0) return pick(word, ["e"]);
+    if (i === 1) return pick(word, /[sßzx]$/.test(st) ? ["t"] : ["est", "st"]);
+    if (i === 2 || i === 4) return pick(word, ["et", "t"]);
+    return pick(word, ["en", "n"]);
+  }
+  function rest(parts, from) {
+    return parts.length > from ? " " + vesc(parts.slice(from).join(" ")) : "";
+  }
+  function markCell(v, c, key, i, text) {
+    if (!text || text === "—") return vesc(text);
+    var parts = text.split(" ");
+    var w = parts[0];
+    var st = vstem(v);
+    if (key === "pres") {
+      var e = presEnd(v, w, i);
+      var d = i === 1 || i === 2 ? vdiff(w.slice(0, w.length - e.length), st) : null;
+      return paint(w, e, d) + rest(parts, 1);
+    }
+    if (key === "praet" || (key === "k2" && !/^würd/.test(w))) {
+      var base = c[key][0].split(" ")[0];
+      var end = w.indexOf(base) === 0 ? w.slice(base.length) : "";
+      var ref = key === "praet" ? st : c.praet[0].split(" ")[0];
+      return paint(w, end, vdiff(base, ref)) + rest(parts, 1);
+    }
+    if (key === "k2") {
+      var m = w.match(/^(w)(ü)(rd)(e|est|en|et)$/);
+      return m ? "w<span class=\"pat2\">ü</span>rd<span class=\"pat\">" + m[4] + "</span>" + rest(parts, 1) : vesc(text);
+    }
+    if (key === "perf") {
+      var p = parts[parts.length - 1], pre = "";
+      if (v.sep && p.indexOf(v.sep) === 0) { pre = v.sep; p = p.slice(v.sep.length); }
+      var ge = "";
+      if (v.kind !== "i" && p.indexOf("ge") === 0 && (st.indexOf("ge") !== 0 || p.indexOf("gege") === 0)) { ge = "ge"; p = p.slice(2); }
+      var pe = /t$/.test(p) ? "t" : /en$/.test(p) ? "en" : /n$/.test(p) ? "n" : "";
+      var part = vesc(pre) + (ge ? "<span class=\"pat\">ge</span>" : "") + paint(p, pe, null);
+      return vesc(parts.slice(0, -1).join(" ")) + " " + part;
+    }
+    if (key === "imp") {
+      var out;
+      if (i === 0) out = paint(w, /e$/.test(w) && !/e$/.test(st) && w.length > st.length ? "e" : "", vdiff(w, st));
+      else if (i === 1) out = paint(w, pick(w, ["et", "t"]), null);
+      else out = paint(w, pick(w, ["en", "n"]), null);
+      return out + parts.slice(1).map(function (x) {
+        return " " + (x === "Sie" ? "<span class=\"pat\">Sie</span>" : vesc(x));
+      }).join("");
+    }
+    return vesc(text);
+  }
+
+  root.VERBEN = { list: verbs, conjugate: conjugate, examples: examples, regular: regular, meaning: meaning, matches: matches, family: family, fromRoot: fromRoot, mark: markCell };
 
   if (typeof module !== "undefined" && module.exports) module.exports = root.VERBEN;
 })(typeof window !== "undefined" ? window : globalThis);

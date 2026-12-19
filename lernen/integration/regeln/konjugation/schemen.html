@@ -8,7 +8,7 @@
 	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="/css/portal.css?v=20261219e">
+	<link rel="stylesheet" href="/css/portal.css?v=20261220c">
 	<title data-i18n="vb.rules">Немецкие глаголы по схемам спряжения</title>
 	<meta name="description" content="Немецкие глаголы, разложенные по схемам спряжения: выучите схему и спрягайте всю группу.">
 	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/regeln/konjugation/schemen.html">
@@ -45,12 +45,12 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261219e"></script>
-<script src="/js/ui-lang.js?v=20261219e"></script>
-<script src="/js/ui-more.js?v=20261219e"></script>
-<script src="/js/struktur.js?v=20261219e"></script>
-<script src="/js/i18n.js?v=20261219e"></script>
-<script src="/js/verben.js?v=20261215t"></script>
+<script src="/js/ui.js?v=20261220c"></script>
+<script src="/js/ui-lang.js?v=20261220c"></script>
+<script src="/js/ui-more.js?v=20261220c"></script>
+<script src="/js/struktur.js?v=20261220c"></script>
+<script src="/js/i18n.js?v=20261220c"></script>
+<script src="/js/verben.js?v=20261220b"></script>
 </head>
 <body>
 	<main class="wrap wide lv-a1">
@@ -59,6 +59,7 @@
 			<h1 id="vb.rules" data-i18n="vb.rules">Схемы</h1>
 		</div>
 		<p class="hint" data-i18n="vb.hint.rule">Карточка схемы открывает словарь только с этими глаголами.</p>
+		<p class="hint" data-i18n="pat.legend" data-i18n-html>Цвета: <span class="pat">розовым</span> — окончание, <span class="pat2">жёлтым</span> — смена гласной.</p>
 		<div class="vb-schemes" id="rules"></div>
 	</main>
 <script>
@@ -77,8 +78,8 @@
       });
       var ex = "";
       if (sample) {
-        var p = VERBEN.conjugate(sample).pres;
-        ex = "<p class=\"de vb-ex\">" + esc(sample.inf) + ": " + esc(p[0]) + ", " + esc(p[1]) + ", " + esc(p[2]) + "</p>";
+        var c = VERBEN.conjugate(sample), p = c.pres;
+        ex = "<p class=\"de vb-ex\">" + esc(sample.inf) + ": " + [0, 1, 2].map(function (k) { return VERBEN.mark(sample, c, "pres", k, p[k]); }).join(", ") + "</p>";
       }
       html += "<a class=\"vb-rule sch-" + i + "\" id=\"sch-" + i + "\" href=\"lexikon.html?sch=" + i + "\"><strong>" + esc(tr("sch" + i + ".n")) + "</strong><p>" + esc(tr("sch" + i + ".d")) + "</p>" + ex + "</a>";
     }
