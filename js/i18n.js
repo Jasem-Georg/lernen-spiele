@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.8.0";
+  var VERSION = "1.9.0";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -56,6 +56,12 @@
       document.documentElement.dir = "ltr";
     }
   })();
+  // Ветки с двумя языками (русский и украинский): <html data-langs="ru uk">. Другой язык здесь не ставится.
+  var PAGE_LANGS = (document.documentElement.getAttribute("data-langs") || "").split(/\s+/).filter(Boolean);
+  if (PAGE_LANGS.length && PAGE_LANGS.indexOf(document.documentElement.lang) < 0) {
+    document.documentElement.lang = PAGE_LANGS[0];
+    document.documentElement.dir = "ltr";
+  }
   function rtl(lang) { return lang === "ar" || lang === "sy" || lang === "ku"; }
   var look = document.createElement("style");
   look.textContent = [
@@ -72,6 +78,7 @@
     ".work-sep{flex:none;height:1px;margin:8px 10px;background:color-mix(in srgb,var(--ink,#f4efe6) 18%,transparent)}",
     ".work-scale button{min-width:2.4rem;min-height:32px;padding:2px 6px;font:inherit;color:inherit;background:transparent;border:0;border-radius:8px;cursor:pointer}",
     ".work-scale{flex-wrap:wrap}",
+    ".work-hint{margin:-2px 0 6px;padding-inline-start:26px;max-width:16rem;color:var(--muted,#b7aea3);font-size:.8rem;line-height:1.35}",
     ".work-scale button[aria-pressed=true],.art-fav[aria-pressed=true]{color:var(--link,#9ec5ef)}",
     "@keyframes art-pop{0%{transform:scale(1)}32%{transform:scale(2.8)}100%{transform:scale(1)}}",
     "@keyframes art-drop{0%{transform:translateY(0) scale(1)}38%{transform:translateY(18px) scale(2.6)}100%{transform:translateY(0) scale(1)}}",
@@ -133,7 +140,7 @@
     ".work-start span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".nav-drawer .work-item,.nav-drawer .work-scale{width:auto}",
     ".nav-head{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px;border-bottom:1px solid var(--line,#3c362f)}",
-    ".nav-title{flex:1 1 auto;font-family:var(--serif,Georgia,serif);font-size:1.15rem}",
+    ".nav-title{flex:1 1 auto;display:flex;align-items:center;gap:8px;font-family:var(--serif,Georgia,serif);font-size:1.15rem}.nav-logo{flex:none;width:24px;height:24px;display:block}",
     ".nav-back,.nav-x{flex:none;min-height:40px;padding:6px 10px;font:inherit;color:var(--ink,#f4efe6);background:transparent;border:1px solid var(--line,#3c362f);border-radius:10px;cursor:pointer}",
     ".nav-drawer[hidden]{display:none !important}",
     ".nav-x{width:40px;padding:0;border:0;font-size:1.75rem;line-height:1}",
@@ -397,7 +404,7 @@
     list.hidden = true;
     list.setAttribute("role", "listbox");
     list.setAttribute("aria-label", tr("lang.switch"));
-    CODES.forEach(function (code) {
+    (PAGE_LANGS.length ? PAGE_LANGS : CODES).forEach(function (code) {
       var item = document.createElement("li");
       // Языки со своим адресом стоят ссылками: так их находит и поиск.
       var link = plain(location.pathname).indexOf(PART) === 0 && (code === "ru" || OWN.indexOf(code) >= 0);
@@ -808,7 +815,13 @@
       head.className = "nav-head";
       var title = document.createElement("span");
       title.className = "nav-title";
-      title.textContent = tr("menu");
+      var logo = document.createElement("img");
+      logo.className = "nav-logo";
+      logo.src = "/img/logo.svg";
+      logo.alt = "";
+      logo.width = logo.height = 24;
+      title.appendChild(logo);
+      title.appendChild(document.createTextNode(tr("menu")));
       var shut = document.createElement("button");
       shut.type = "button";
       shut.className = "nav-x";
@@ -826,7 +839,8 @@
       // Начало раздела, в котором открыта страница. На главной раздела нет.
       var part = [
         ["/lernen/integration/", "crumb.course"], ["/lernen/grundschule/", "crumb.school"],
-        ["/lernen/gymnasium/", "crumb.gym"], ["/lernen/", "crumb.learn"],
+        ["/lernen/gymnasium/", "crumb.gym"], ["/lernen/russisch/", "crumb.rus"],
+        ["/lernen/ukrainisch/", "crumb.ukr"], ["/lernen/", "crumb.learn"],
         ["/spiele/", "crumb.game"], ["/bulls_cows", "crumb.game", "/spiele/"]
       ].filter(function (row) { return plain(location.pathname).indexOf(row[0]) === 0; })[0];
       var start = null;
@@ -979,6 +993,10 @@
         applySplit();
       });
       setPanel.appendChild(splitLab);
+      var splitHint = document.createElement("p");
+      splitHint.className = "work-hint";
+      splitHint.textContent = tr("menu.split.hint");
+      setPanel.appendChild(splitHint);
       var kiBtn = document.createElement("button");
       kiBtn.type = "button";
       kiBtn.className = "work-reset work-ki";
@@ -1852,12 +1870,30 @@
     if (!screens.length) return null;
     var nav = document.querySelector(".sheet-nav-box");
     var line = nav ? nav.getBoundingClientRect().bottom + 8 : 80;
+    // Раздел, выбранный в меню, остаётся текущим, пока лист не прокрутят рукой:
+    // на коротком листе нижние разделы не доезжают до меню.
+    if (pickedScreen) {
+      // Пока идёт плавная прокрутка к разделу, он уже текущий.
+      if (Date.now() - pickedAt < 1500) return pickedScreen;
+      if (pickedY == null) pickedY = window.scrollY;
+      if (Math.abs(window.scrollY - pickedY) <= 30) return pickedScreen;
+      pickedScreen = null;
+    }
     var current = screens[0];
     screens.forEach(function (screen) {
       if (screen.getBoundingClientRect().top <= line) current = screen;
     });
+    // Лист прокручен до конца: текущий — последний раздел, чьё начало видно.
+    var end = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY > 0 && window.scrollY >= end - 2) {
+      screens.forEach(function (screen) {
+        var top = screen.getBoundingClientRect().top;
+        if (top > line && top < window.innerHeight - 40) current = screen;
+      });
+    }
     return current;
   }
+  var pickedScreen = null, pickedAt = 0, pickedY = null;
 
   function blockHeight(el) {
     if (!el.classList.contains("vb-scroll")) return el.offsetHeight;
@@ -1939,6 +1975,9 @@
   function goScreen(id) {
     var el = document.getElementById(id);
     if (!el) return false;
+    pickedScreen = el.closest(".sheet-screen");
+    pickedAt = Date.now();
+    pickedY = null;
     if (sheetSplit()) {
       var screen = el.closest(".sheet-screen") || el;
       document.querySelectorAll(".sheet-screen").forEach(function (item) {
@@ -2026,6 +2065,7 @@
           if (!id || !goScreen(id)) return;
           event.preventDefault();
           try { history.replaceState(null, "", "#" + id); } catch (err) {}
+          markScreens();
         });
       });
       if (location.hash.length > 1) goScreen(location.hash.slice(1));

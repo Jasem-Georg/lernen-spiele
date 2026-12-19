@@ -1,6 +1,6 @@
 """Собирает sitemap.xml из страниц сайта. Запускается при публикации.
 
-В Google идёт только раздел PART, его главная страница там считается началом сайта.
+В Google идут раздел PART и ветки OPEN; главная раздела PART там считается началом сайта.
 Остальные страницы открыты людям, но закрыты от поиска через noindex.
 Адрес берётся из rel="canonical". Страница с noindex в карту не попадает.
 Без описания, основного адреса или noindex вне раздела публикация останавливается.
@@ -11,6 +11,8 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 PART = "lernen/integration/"
+# Ветки без языковых копий: в Google идут как есть, без hreflang.
+OPEN = (PART, "lernen/russisch/", "lernen/ukrainisch/")
 # Собраны sprachen.js: /uk/lernen/integration/… Связь языков (hreflang) идёт через карту сайта.
 LANGS = sorted(p.stem for p in (root / ".github/sprachen").glob("*.txt"))
 SITE = "https://jasem.tastevault.online/"
@@ -23,7 +25,7 @@ for page in sorted(root.rglob("*.html")):
     head = text.split("</head>")[0]
     if re.search(r'<meta name="robots"[^>]*noindex', head):
         continue
-    if not re.sub(rf"^({'|'.join(LANGS)})/", "", page.relative_to(root).as_posix()).startswith(PART):
+    if not re.sub(rf"^({'|'.join(LANGS)})/", "", page.relative_to(root).as_posix()).startswith(OPEN):
         bad.append(f"{page.relative_to(root)} (нужен noindex)")
         continue
     url = re.search(r'<link rel="canonical" href="([^"]+)"', head)
@@ -42,6 +44,8 @@ if bad:
 def links(url):
     """Все языковые версии страницы. Список у каждой версии один и тот же, иначе Google его не примет."""
     ru = re.sub(rf"^{SITE}({'|'.join(LANGS)})/", SITE, url)
+    if not ru.startswith(SITE + PART):
+        return ""
     pairs = [("ru", ru)] + [(g, ru.replace(SITE, f"{SITE}{g}/")) for g in LANGS] + [("x-default", ru)]
     lost = [u for _, u in pairs if u not in urls]
     if lost:
