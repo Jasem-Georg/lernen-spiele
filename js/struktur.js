@@ -307,10 +307,12 @@
     }).join("");
   }
 
+  var TOG = "<button type=\"button\" class=\"map-tog\" aria-expanded=\"false\" data-i18n=\"map.tog\" data-i18n-aria><span aria-hidden=\"true\">▸</span></button>";
+
   function mapParts(href, list) {
     return (list || []).map(function (part) {
       var sub = mapParts(href, part[2]);
-      return "<li><a href=\"" + BASE + href + part[0] + "\"" + text(part[1]) + "</a>" + (sub ? "<ul>" + sub + "</ul>" : "") + "</li>";
+      return "<li>" + (sub ? TOG : "") + "<a href=\"" + BASE + href + part[0] + "\"" + text(part[1]) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
     }).join("");
   }
 
@@ -318,7 +320,7 @@
     return list.map(function (node) {
       if (node.off) return "";
       var sub = (node.h ? mapParts(node.h, node.parts) : "") + map(node.sub || []);
-      return "<li><a href=\"" + BASE + (node.h || HOME + "#" + node.id) + "\"" + text(node.t) + "</a>" + (sub ? "<ul>" + sub + "</ul>" : "") + "</li>";
+      return "<li>" + (sub ? TOG : "") + "<a href=\"" + BASE + (node.h || HOME + "#" + node.id) + "\"" + text(node.t) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
     }).join("");
   }
 
@@ -337,6 +339,38 @@
     }).join(""));
   }
 
+  // Карта свёрнута; стрелка раскрывает ветку, «Развернуть всё» — все сразу (запоминается).
+  function foldMap(box) {
+    function open(li, on) {
+      var btn = li.querySelector(":scope > .map-tog");
+      var ul = li.querySelector(":scope > ul");
+      if (!btn || !ul) return;
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+      ul.hidden = !on;
+    }
+    function all(on) {
+      box.querySelectorAll("li").forEach(function (li) { open(li, on); });
+    }
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest(".map-tog");
+      if (!btn) return;
+      open(btn.parentNode, btn.getAttribute("aria-expanded") !== "true");
+    });
+    var check = document.getElementById("map-all");
+    var on = false;
+    try { on = localStorage.getItem("jasem-map-open") === "1"; } catch (err) {}
+    // Пришли из поиска с подсветкой — найденное не должно прятаться.
+    if (/[?&](hl|hv)=/.test(location.search)) on = true;
+    if (check) {
+      check.checked = on;
+      check.addEventListener("change", function () {
+        all(check.checked);
+        try { localStorage.setItem("jasem-map-open", check.checked ? "1" : "0"); } catch (err) {}
+      });
+    }
+    all(on);
+  }
+
   // Места на страницах: data-struktur="cards" — весь раздел, "map" — карта,
   // "sub" — листы, вложенные в открытую страницу.
   function fill() {
@@ -350,6 +384,7 @@
         box.innerHTML = acts().map(card).join("");
       } else if (kind === "map") {
         box.innerHTML = map(COURSE);
+        foldMap(box);
       } else if (kind === "sub") {
         var line = trail(location.pathname);
         if (line) box.insertAdjacentHTML("afterbegin", cards(line[line.length - 1].sub || []));
