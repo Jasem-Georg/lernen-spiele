@@ -324,7 +324,7 @@ window.KARTEN = [
   },
   {
     id: "qw.h", kind: "table", title: "qw.h", page: "qw.h",
-    href: "/lernen/integration/regeln/fragen.html#qw.h",
+    href: "/lernen/integration/regeln/fragen.html#qw.w",
     near: ["qw.not", "pr.per", "ks.der", "pp.place"],
     keys: ["qw.note", "qw.lead"],
     bits: [
@@ -1253,6 +1253,150 @@ window.KARTEN = [
       ["entscheiden Sie entscheidet sich für den Kurs.", "ix14"],
       ["empfehlen Ich empfehle das Restaurant.", "ix15"],
       ["missverstehen Ich missverstehe die Frage.", "ix16"]
+    ]
+  },
+  {
+    id: "sn.sonst", kind: "table", title: "sn.sonst", page: "sn.h",
+    href: "/lernen/integration/regeln/sonst.html#sn.sonst",
+    near: ["sn.trotz", "sn.more"],
+    keys: ["sn.lead", "rule.sn.t", "sn.sonst.p", "sn.other", "sn.o.more", "sn.o.usual", "sn.o.rest"],
+    bits: [
+      ["sonst Position 2"],
+      ["Beeil dich, sonst verpassen wir den Bus."],
+      ["Brauchen Sie sonst noch etwas?"]
+    ]
+  },
+  {
+    id: "sn.trotz", kind: "table", title: "sn.trotz", page: "sn.h",
+    href: "/lernen/integration/regeln/sonst.html#sn.trotz",
+    near: ["sn.sonst", "fo.des", "gr.weil"],
+    keys: ["sn.trotz.p", "sn.trotz.cmp"],
+    bits: [
+      ["trotzdem obwohl Position 2 Nebensatz"],
+      ["Er ist krank, trotzdem geht er zur Arbeit."],
+      ["Er geht zur Arbeit, obwohl er krank ist."]
+    ]
+  },
+  {
+    id: "sn.more", kind: "table", title: "sn.more", page: "sn.h",
+    href: "/lernen/integration/regeln/sonst.html#sn.more",
+    near: ["sn.sonst", "sn.trotz"],
+    keys: ["sn.more.p", "sn.m.auss", "sn.m.dann", "sn.m.danach", "sn.m.statt", "sn.m.aller"],
+    bits: [
+      ["außerdem dann danach stattdessen allerdings Position 2"],
+      ["Die Wohnung ist hell, außerdem ist sie günstig."],
+      ["Der Kurs fällt aus, stattdessen lerne ich zu Hause."]
+    ]
+  },
+  {
+    id: "gr.weil", kind: "table", title: "gr.weil", page: "gr.h",
+    href: "/lernen/integration/regeln/grund.html#gr.weil",
+    near: ["gr.denn", "gr.cmp"],
+    keys: ["gr.lead", "gr.weil.p", "gr.da.p"],
+    bits: [
+      ["weil da Nebensatz Verb am Ende Grund Kausalsatz"],
+      ["Ich bleibe zu Hause, weil ich krank bin."]
+    ]
+  },
+  {
+    id: "gr.denn", kind: "table", title: "gr.denn", page: "gr.h",
+    href: "/lernen/integration/regeln/grund.html#gr.denn",
+    near: ["gr.weil", "gr.cmp"],
+    keys: ["gr.denn.p"],
+    bits: [
+      ["denn Position 0 Hauptsatz"],
+      ["Ich bleibe zu Hause, denn ich bin krank."]
+    ]
+  },
+  {
+    id: "gr.cmp", kind: "table", title: "gr.cmp", page: "gr.h",
+    href: "/lernen/integration/regeln/grund.html#gr.cmp",
+    near: ["gr.weil", "fo.des"],
+    keys: ["gr.cmp.p", "gr.cmp.how"],
+    bits: [
+      ["weil deshalb"],
+      ["Ich bin krank, deshalb bleibe ich zu Hause."]
+    ]
+  },
+  {
+    id: "aj.order", kind: "table", title: "aj.order", page: "aj.h",
+    href: "/lernen/integration/regeln/adjektiv.html#aj.order",
+    near: ["aj.der", "aj.ein", "ks.der"],
+    keys: ["aj.lead", "aj.order.p"],
+    bits: [
+      ["Adjektiv Endung Adjektivdeklination Artikel Nomen"]
+    ]
+  },
+  {
+    id: "aj.der", kind: "table", title: "aj.der", page: "aj.h",
+    href: "/lernen/integration/regeln/adjektiv.html#aj.der",
+    near: ["aj.ein", "aj.null"],
+    keys: ["aj.der.p"],
+    bits: [
+      ["Adjektiv nach der die das bestimmter Artikel"],
+      ["Das kleine Kind schläft."],
+      ["Ich kaufe den neuen Tisch."]
+    ]
+  },
+  {
+    id: "aj.ein", kind: "table", title: "aj.ein", page: "aj.h",
+    href: "/lernen/integration/regeln/adjektiv.html#aj.ein",
+    near: ["aj.der", "aj.null"],
+    keys: ["aj.ein.p"],
+    bits: [
+      ["Adjektiv nach ein kein mein unbestimmter Artikel"],
+      ["Das ist ein neuer Kollege."],
+      ["Sie hat ein kleines Kind."]
+    ]
+  },
+  {
+    id: "aj.null", kind: "table", title: "aj.null", page: "aj.h",
+    href: "/lernen/integration/regeln/adjektiv.html#aj.null",
+    near: ["aj.der", "aj.ein"],
+    keys: ["aj.null.p"],
+    bits: [
+      ["Adjektiv ohne Artikel Nullartikel"],
+      ["Ich trinke gern schwarzen Tee."],
+      ["Sehr geehrte Damen und Herren,"]
+    ]
+  },
+  {
+    id: "aj.how", kind: "rule", title: "aj.how", page: "aj.h",
+    href: "/lernen/integration/regeln/adjektiv.html#aj.how",
+    near: ["aj.order"],
+    keys: ["aj.how.p"],
+    bits: [
+      ["Adjektiv Endung"]
+    ]
+  },
+  {
+    id: "pp.adv", kind: "table", title: "pp.adv", page: "pp.h",
+    href: "/lernen/integration/regeln/praepositionen.html#pp.adv",
+    near: ["pp.place", "pp.two"],
+    keys: ["pp.adv.t", "pp.a.vorn", "pp.a.hinten", "pp.a.links", "pp.a.rechts", "pp.a.oben", "pp.a.unten", "pp.a.neben", "pp.a.mitte", "pp.a.innen"],
+    bits: [
+      ["vorne hinten links rechts oben unten daneben drinnen in der Mitte"],
+      ["Das Bad ist hinten links."]
+    ]
+  },
+  {
+    id: "pr.it", kind: "table", title: "pr.it", page: "pr.h",
+    href: "/lernen/integration/regeln/pronomen.html#pr.it",
+    near: ["pr.per", "pr.dem"],
+    keys: ["pr.it.t", "pr.it.r1", "pr.it.r3", "pr.it.r4", "pr.it.r5", "pr.it.r6"],
+    bits: [
+      ["es das"],
+      ["Es ist schon spät."],
+      ["Das stimmt."]
+    ]
+  },
+  {
+    id: "fx.h", kind: "rule", title: "fx.h", page: "px.h",
+    href: "/lernen/integration/praxis/folge.html",
+    near: ["fo.des", "fo.so"],
+    keys: ["fx.lead", "fx.card"],
+    bits: [
+      ["Übungen deshalb darum deswegen sodass so … dass"]
     ]
   }
 ];

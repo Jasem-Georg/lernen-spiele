@@ -359,7 +359,7 @@
     [["iv.qa.a1", "iv.qa.a1"], ["iv.mono.a1", "iv.mono.a1"]].forEach(function (row) { put(row[0], "interview/index.html#" + row[1], "iv.h"); });
     [["dk.fr", "dk-fr"], ["dk.ba", "dk-ba"]].forEach(function (row) { put(row[0], "lexikon/index.html#" + row[1], "lx.h"); });
     ["rd.sol", "rd.make", "rd.yes", "rd.no", "rd.edu", "rd.ask", "rd.want", "rd.need", "rd.shop",
-      "rd.arzt", "rd.arzt1", "rd.arzt2", "rd.arzt3", "rd.arzt4"].forEach(function (key) { put(key, "rede/index.html#" + key, "rd.h"); });
+      "rd.tel", "rd.arzt", "rd.arzt1", "rd.arzt2", "rd.arzt3", "rd.arzt4"].forEach(function (key) { put(key, "rede/index.html#" + key, "rd.h"); });
     var seen = {};
     (root.LEX || []).forEach(function (row) {
       if (!row || !row.field || seen[row.field]) return;

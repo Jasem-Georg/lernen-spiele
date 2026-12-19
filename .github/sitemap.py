@@ -36,6 +36,15 @@ for page in sorted(root.rglob("*.html")):
     pics[url.group(1)] = re.findall(r'<img src="/(img/[^"]+)"', text)
     bad += [f"{page.relative_to(root)}: нет файла {p}" for p in pics[url.group(1)] if not (root / p).exists()]
 
+# Поиск по листам берёт карточки из js/karten.js: раздел листа без карточки не находится.
+# Не нужны: «Частая ошибка» (.err) и ссылка на тренажёр (.tr), у него своя карточка.
+cards = (root / "js/karten.js").read_text(encoding="utf-8")
+for page in sorted((root / PART / "regeln").rglob("*.html")):
+    text, path = page.read_text(encoding="utf-8"), "/" + page.relative_to(root).as_posix()
+    if 'class="sheet-screen' in text:
+        bad += [f"{path}#{i}: нет карточки в js/karten.js" for i in re.findall(r'<h2[^>]*\bid="([^"]+)" data-i18n', text)
+                if not i.endswith((".err", ".tr")) and f'"{path}#{i}"' not in cards]
+
 if len(set(urls)) != len(urls):
     bad += sorted({u for u in urls if urls.count(u) > 1})
 if bad:
