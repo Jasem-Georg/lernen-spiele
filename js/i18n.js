@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.7.2";
+  var VERSION = "1.8.0";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -921,8 +921,32 @@
       var setPanel = document.createElement("div");
       setPanel.className = "work-panel";
       setPanel.hidden = true;
+      var themeLab = document.createElement("p");
+      themeLab.className = "top-lab";
+      themeLab.textContent = tr("menu.theme");
+      setPanel.appendChild(themeLab);
+      // Тема: тёмная по умолчанию, светлая — data-theme="light" на <html>. До отрисовки её ставит скрипт в <head>.
+      ["dark", "light"].forEach(function (mode) {
+        var label = document.createElement("label");
+        var box = document.createElement("input");
+        box.type = "radio";
+        box.name = "site-theme";
+        box.value = mode;
+        box.checked = (document.documentElement.getAttribute("data-theme") || "dark") === mode;
+        var span = document.createElement("span");
+        span.textContent = tr("menu.theme." + mode);
+        label.appendChild(box);
+        label.appendChild(span);
+        box.addEventListener("change", function () {
+          if (!box.checked) return;
+          if (mode === "light") document.documentElement.setAttribute("data-theme", "light");
+          else document.documentElement.removeAttribute("data-theme");
+          try { localStorage.setItem("jasem-theme", mode); } catch (e) {}
+        });
+        setPanel.appendChild(label);
+      });
       var setLab = document.createElement("p");
-      setLab.className = "top-lab";
+      setLab.className = "top-lab top-fit";
       setLab.textContent = tr("menu.save");
       setPanel.appendChild(setLab);
       ["md", "txt", "doc", "pdf"].forEach(function (fmt) {

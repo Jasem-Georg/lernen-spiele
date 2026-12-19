@@ -830,3 +830,73 @@ mark.hl, mark.hl-rest { color: inherit; border-radius: 3px; padding: 0; }
 mark.hl { background: color-mix(in srgb, #e8b931 58%, transparent); }
 mark.hl-rest { background: color-mix(in srgb, #e8b931 22%, transparent); }
 .hl-via { margin: 4px 0 10px; color: var(--muted); font-size: 0.9rem; }
+
+/* ===== Светлая тема: html[data-theme="light"], выбор в «Настройках» ===== */
+html[data-theme="light"] {
+  --bg: #f5f1ea;
+  --card: #ffffff;
+  --ink: #1f1b16;
+  --muted: #625950;
+  --line: #d8cfc2;
+  --stripe: #2f6fb0;
+  --link: #1d5ea8;
+  --pat: #b0306a;
+  --shadow: 0 1px 2px rgba(70, 52, 30, 0.08), 0 8px 22px rgba(70, 52, 30, 0.08);
+  color-scheme: light;
+}
+html[data-theme="light"] body { background: radial-gradient(1200px 420px at 50% -180px, #ebe1cf 0%, transparent 70%), var(--bg); }
+/* Пастельные отметки на белом не читаются: те же цвета темнее. */
+html[data-theme="light"] .learn { --stripe: #2f6fb0; }
+html[data-theme="light"] .play { --stripe: #23864f; }
+html[data-theme="light"] .refs { --stripe: #8a6330; }
+html[data-theme="light"] .cook { --stripe: #b25a2a; }
+html[data-theme="light"] .watch { --stripe: #1f8580; }
+html[data-theme="light"] .quiet { --stripe: #7a7064; }
+html[data-theme="light"] .lv-a1 { --lv: #2e6db4; }
+html[data-theme="light"] .lv-a2 { --lv: #23864f; }
+html[data-theme="light"] .lv-b1 { --lv: #946510; }
+html[data-theme="light"] .lv-b2 { --lv: #b23a4b; }
+html[data-theme="light"] .lv-c1 { --lv: #7b4fa6; }
+html[data-theme="light"] .sch-1 { --sch: #2b8a55; }
+html[data-theme="light"] .sch-2 { --sch: #1f8580; }
+html[data-theme="light"] .sch-3 { --sch: #2e6db4; }
+html[data-theme="light"] .sch-4 { --sch: #b2622a; }
+html[data-theme="light"] .sch-5 { --sch: #b23a4b; }
+html[data-theme="light"] .sch-6 { --sch: #946510; }
+html[data-theme="light"] .sch-7 { --sch: #7b4fa6; }
+html[data-theme="light"] .sch-8 { --sch: #857400; }
+html[data-theme="light"] .fit-1 { --fit: #a06e00; }
+html[data-theme="light"] .fit-2 { --fit: #1d5ea8; }
+html[data-theme="light"] .fit-3 { --fit: #52667a; }
+html[data-theme="light"] .fit-4 { --fit: #8a8175; }
+/* Тёмные фоны, заданные прямо в стилях. */
+html[data-theme="light"] :is(.topbar, .langbar, .sheet-nav-box, .sheet-nav, .nav-edge) { background: rgba(245, 241, 234, 0.96); }
+html[data-theme="light"] .sheet-nav-box .sheet-nav { background: transparent; }
+html[data-theme="light"] :is(.links a, .letter button):hover { background: #ece5da; }
+html[data-theme="light"] .empty { border-color: #b9ad9c; background: rgba(255, 255, 255, 0.7); }
+html[data-theme="light"] :is(.note, .formula, .ru) { background: #f1e8d8; }
+html[data-theme="light"] .vb-find::placeholder { color: #9a9084; }
+html[data-theme="light"] :is(.top-set, .top-hits, .langpick-list, .nav-drawer) { box-shadow: 0 10px 28px rgba(70, 52, 30, 0.16); }
+html[data-theme="light"] .turn-ask::backdrop { background: rgba(40, 30, 20, 0.35); }
+html[data-theme="light"] .ki-ask .ki-status.bad,
+html[data-theme="light"] .ki-res.bad .ki-verdict,
+html[data-theme="light"] .px-say.bad { color: #b3412f; }
+html[data-theme="light"] .ki-res.bad { border-color: #b3412f; }
+html[data-theme="light"] .ki-res.good .ki-verdict,
+html[data-theme="light"] .px-say.good { color: #3d7f43; }
+html[data-theme="light"] mark.hl { background: color-mix(in srgb, #f2c94c 70%, transparent); color: inherit; }
+html[data-theme="light"] mark.hl-rest { background: color-mix(in srgb, #f2c94c 30%, transparent); color: inherit; }
+/* Отдельные страницы. */
+html[data-theme="light"] .rm-say .prep { color: #9a6a00; }
+html[data-theme="light"] :is(.rm-say, .rm-case b) .dat, html[data-theme="light"] .rm-case b.dat { color: #1d5ea8; }
+html[data-theme="light"] :is(.rm-say, .rm-case b) .akk, html[data-theme="light"] .rm-case b.akk { color: #b0306a; }
+html[data-theme="light"] .rm-res.ok { color: #2b7a45; }
+html[data-theme="light"] .rm-res.bad { color: #b3412f; }
+html[data-theme="light"] .zw-word .u { color: #2e6db4; }
+html[data-theme="light"] .zw-word .t { color: #946510; }
+html[data-theme="light"] .zw-word .h { color: #23864f; }
+html[data-theme="light"] .zt-bad { color: #b3412f; }
+html[data-theme="light"] [data-l="3"] { --k: #8a8175; }
+html[data-theme="light"] [data-l="4"] { --k: #a79f94; }
+html[data-theme="light"] .vw-p.f1 { --fam: #c9a800; }
+html[data-theme="light"] .z-genau { --z: #6f6658; }
