@@ -487,6 +487,7 @@ html.col-drag, html.col-drag * { cursor: col-resize !important; }
 .bg-ask p { margin: 0; }
 .bg-ask .text { margin-top: 2px; }
 .bg-ex, .ex, .formula, .vb-table td.prose { font-style: italic; }
+.prose.err-p { font-size: 15px; line-height: 1.8; }
 .pat { color: var(--pat); }
 .pat2 { color: var(--pat2); font-weight: 600; }
 .sec-map { max-width: 40rem; margin: 0; }
