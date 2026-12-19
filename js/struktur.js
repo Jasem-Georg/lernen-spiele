@@ -100,6 +100,8 @@
         parts: [["#fo.so", "fo.so"], ["#fo.des", "fo.des"], ["#fo.cmp", "fo.cmp"], ["#fo.err", "fo.err"]] },
       { h: "regeln/grund.html", tab: 1, t: "rule.gr.t", k: "rule.fo.k", d: "rule.gr.d", lv: "a2",
         parts: [["#gr.weil", "gr.weil"], ["#gr.denn", "gr.denn"], ["#gr.cmp", "gr.cmp"], ["#gr.err", "sz.err"]] },
+      { h: "regeln/sonst.html", tab: 1, t: "rule.sn.t", k: "rule.fo.k", d: "rule.sn.d",
+        parts: [["#sn.sonst", "sn.sonst"], ["#sn.trotz", "sn.trotz"], ["#sn.more", "sn.more"], ["#sn.err", "sz.err"]] },
       { h: "regeln/satzzeichen.html", tab: 1, t: "sz.h", k: "rule.ws.k", d: "rule.sz.d",
         parts: [["#sz.names", "sz.names"], ["#sz.end", "sz.end"], ["#sz.yes", "sz.yes"], ["#sz.no", "sz.no"], ["#sz.inf", "sz.inf"], ["#sz.rede", "sz.rede"], ["#sz.num", "sz.num"], ["#sz.bind", "sz.bind"], ["#sz.brief", "sz.brief"], ["#sz.err", "sz.err"]] }
     ] }
@@ -177,9 +179,9 @@
       ["perfekt/index.html", "int.pf.t"]]],
     ["see.satz", [
       ["regeln/wortstellung.html", "rule.ws.t"], ["trennbare/index.html", "int.tr.t"], ["regeln/modalverben.html#mv.sb", "mv.sb", "rule.mv.t"],
-      ["perfekt/index.html", "int.pf.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/grund.html", "rule.gr.t"], ["regeln/satzzeichen.html", "sz.h"]]],
+      ["perfekt/index.html", "int.pf.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/grund.html", "rule.gr.t"], ["regeln/sonst.html", "rule.sn.t"], ["regeln/satzzeichen.html", "sz.h"]]],
     ["gr.cmp", [
-      ["regeln/grund.html", "rule.gr.t"], ["regeln/folge.html", "rule.fo.t"], ["praxis/folge.html", "fx.h"]]],
+      ["regeln/grund.html", "rule.gr.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/sonst.html", "rule.sn.t"], ["praxis/folge.html", "fx.h"]]],
     ["see.ask", [
       ["regeln/fragen.html", "rule.qw.t"], ["regeln/wortstellung.html#ws.q", "ws.q", "rule.ws.t"],
       ["interview/index.html", "iv.h"], ["rede/index.html#rd.ask", "rd.ask", "rd.h"]]],

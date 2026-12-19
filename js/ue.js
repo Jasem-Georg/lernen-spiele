@@ -28,13 +28,14 @@
     "regeln/imperativ.html": "imperativ",
     "regeln/vergleich.html": "vergleich",
     "regeln/grund.html": "grund",
+    "regeln/sonst.html": "sonst",
     "regeln/zahlen.html": "zahlen",
     "uhr/index.html": "uhr",
     "regeln/alphabet.html": "alphabet",
     "regeln/praepositionen.html": "praepositionen",
     "regeln/pronomen.html": "pronomen"
   };
-  var VERSION = "20261218f";
+  var VERSION = "20261220f";
   var dict = {};
   var pop = null;
 
