@@ -839,8 +839,8 @@ table:not(.ue-on) td.ue-cell, table:not(.ue-on) tr.ue-src > td { cursor: help; }
 .ue-pop { position: absolute; z-index: 60; max-width: min(22rem, calc(100vw - 16px)); padding: 8px 12px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); font-size: 0.9rem; }
 /* Подсветка запроса после перехода из поиска. */
 mark.hl, mark.hl-rest { color: inherit; border-radius: 3px; padding: 0; }
-mark.hl { background: color-mix(in srgb, #e8b931 58%, transparent); }
-mark.hl-rest { background: color-mix(in srgb, #e8b931 22%, transparent); }
+mark.hl { background: color-mix(in srgb, #e8b931 34%, transparent); }
+mark.hl-rest { background: color-mix(in srgb, #e8b931 15%, transparent); }
 .hl-via { margin: 4px 0 10px; color: var(--muted); font-size: 0.9rem; }
 
 /* ===== Светлая тема: html[data-theme="light"], выбор в «Настройках» ===== */
