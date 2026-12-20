@@ -680,6 +680,116 @@ window.REDE = [
     tr: "Beni Bayan Keller'e bağlayabilir misiniz lütfen?"
   },
   {
+    id: "rd78", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel1",
+    de: "Guten Tag, mein Name ist …",
+    ru: "Здравствуйте, меня зовут …",
+    uk: "Добрий день, мене звати …",
+    ar: "مرحباً، اسمي …",
+    sy: "مرحبا، أنا اسمي …",
+    ku: "ڕۆژباش، ناوم …ە.",
+    tr: "İyi günler, benim adım …"
+  },
+  {
+    id: "rd79", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel1",
+    de: "Ich rufe Sie zurück, weil ich einen Beratungstermin vereinbaren möchte.",
+    ru: "Я перезваниваю вам, потому что хочу записаться на консультацию.",
+    uk: "Я передзвонюю вам, бо хочу записатися на консультацію.",
+    ar: "أعاود الاتصال بكم لأنني أريد تحديد موعد استشارة.",
+    sy: "عم رجّعلك تلفون لأنو بدي آخد موعد استشارة.",
+    ku: "پەیوەندیتان پێوە دەکەمەوە چونکە دەمەوێت کاتێکی ڕاوێژکاری دیاری بکەم.",
+    tr: "Sizi geri arıyorum, çünkü bir danışma randevusu almak istiyorum."
+  },
+  {
+    id: "rd80", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel1",
+    de: "Ich rufe zurück, um einen Beratungstermin zu vereinbaren.",
+    ru: "Я перезваниваю, чтобы записаться на консультацию.",
+    uk: "Я передзвонюю, щоб записатися на консультацію.",
+    ar: "أعاود الاتصال لتحديد موعد استشارة.",
+    sy: "عم رجّع إتصل لآخد موعد استشارة.",
+    ku: "پەیوەندی دەکەمەوە بۆ دیاریکردنی کاتێکی ڕاوێژکاری.",
+    tr: "Bir danışma randevusu almak için geri arıyorum."
+  },
+  {
+    id: "rd81", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
+    de: "Geht es bei Ihnen am … um … Uhr?",
+    ru: "Вам удобно в … в … часов?",
+    uk: "Вам зручно … о … годині?",
+    ar: "هل يناسبكم يوم … الساعة …؟",
+    sy: "بيناسبك يوم … الساعة …؟",
+    ku: "ڕۆژی … کاتژمێر … بۆتان دەگونجێت؟",
+    tr: "… günü saat …'de size uyar mı?"
+  },
+  {
+    id: "rd82", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
+    de: "Können Sie am … um …?",
+    ru: "Вы можете в … в …?",
+    uk: "Ви можете … о …?",
+    ar: "هل تستطيعون يوم … الساعة …؟",
+    sy: "فيك يوم … الساعة …؟",
+    ku: "دەتوانن ڕۆژی … کاتژمێر …؟",
+    tr: "… günü saat …'de müsait misiniz?"
+  },
+  {
+    id: "rd83", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
+    de: "Geht es auch am …?",
+    ru: "А в … можно?",
+    uk: "А … можна?",
+    ar: "وهل يناسب يوم … أيضاً؟",
+    sy: "وطيب يوم … بيمشي؟",
+    ku: "ڕۆژی …یش دەگونجێت؟",
+    tr: "… günü de olur mu?"
+  },
+  {
+    id: "rd84", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
+    de: "Geht es nachmittags?",
+    ru: "А после обеда можно?",
+    uk: "А після обіду можна?",
+    ar: "هل يمكن بعد الظهر؟",
+    sy: "بيمشي بعد الضهر؟",
+    ku: "دوای نیوەڕۆ دەگونجێت؟",
+    tr: "Öğleden sonra olur mu?"
+  },
+  {
+    id: "rd85", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
+    de: "Ja, das passt gut.",
+    ru: "Да, это мне подходит.",
+    uk: "Так, це мені підходить.",
+    ar: "نعم، هذا يناسبني.",
+    sy: "إي، بيناسبني.",
+    ku: "بەڵێ، ئەوە بۆم دەگونجێت.",
+    tr: "Evet, bu bana uyar."
+  },
+  {
+    id: "rd86", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
+    de: "Ja, da habe ich Zeit.",
+    ru: "Да, тогда у меня есть время.",
+    uk: "Так, тоді в мене є час.",
+    ar: "نعم، لديّ وقت حينها.",
+    sy: "إي، بكون فاضي وقتها.",
+    ku: "بەڵێ، ئەو کاتە کاتم هەیە.",
+    tr: "Evet, o zaman vaktim var."
+  },
+  {
+    id: "rd87", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
+    de: "Nein, da geht es leider nicht.",
+    ru: "Нет, тогда, к сожалению, не получится.",
+    uk: "Ні, тоді, на жаль, не вийде.",
+    ar: "لا، للأسف هذا الوقت لا يناسب.",
+    sy: "لا، للأسف هالوقت ما بيمشي.",
+    ku: "نەخێر، بەداخەوە ئەو کاتە ناگونجێت.",
+    tr: "Hayır, maalesef o zaman olmaz."
+  },
+  {
+    id: "rd88", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
+    de: "Nein, da kann ich leider nicht.",
+    ru: "Нет, тогда я, к сожалению, не могу.",
+    uk: "Ні, тоді я, на жаль, не можу.",
+    ar: "لا، للأسف لا أستطيع في هذا الوقت.",
+    sy: "لا، للأسف ما بقدر وقتها.",
+    ku: "نەخێر، بەداخەوە ئەو کاتە ناتوانم.",
+    tr: "Hayır, maalesef o zaman yapamam."
+  },
+  {
     id: "rd69", book: "kurs", field: "telefon", act: "tel2",
     de: "Frau Keller ist gerade nicht da.",
     ru: "Госпожи Келлер сейчас нет.",
@@ -768,5 +878,15 @@ window.REDE = [
     sy: "مع السلامة! (عالتلفون)",
     ku: "خوات لەگەڵ! (لە تەلەفۆندا)",
     tr: "Hoşça kalın! (telefonda)"
+  },
+  {
+    id: "rd89", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel3",
+    de: "Danke schön und einen schönen Tag noch.",
+    ru: "Большое спасибо и хорошего дня.",
+    uk: "Щиро дякую і гарного дня.",
+    ar: "شكراً جزيلاً، أتمنى لكم يوماً سعيداً.",
+    sy: "شكراً كتير، ونهارك سعيد.",
+    ku: "زۆر سوپاس، ڕۆژێکی خۆشتان بێت.",
+    tr: "Çok teşekkürler, iyi günler."
   }
 ];

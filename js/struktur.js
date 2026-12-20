@@ -128,7 +128,7 @@
       parts: [["#rd.sol", "rd.sol", [["#rd.make", "rd.make"], ["#rd.yes", "rd.yes"], ["#rd.no", "rd.no"]]],
         ["#rd.edu", "rd.edu", [["#rd.ask", "rd.ask"], ["#rd.want", "rd.want"], ["#rd.need", "rd.need"]]],
         ["#rd.shop", "rd.shop"], ["#rd.arzt", "rd.arzt"],
-        ["#rd.tel", "rd.tel", [["#rd.tel1", "rd.tel1"], ["#rd.tel2", "rd.tel2"], ["#rd.tel3", "rd.tel3"]]]] },
+        ["#rd.tel", "rd.tel", [["#rd.tel1", "rd.tel1"], ["#rd.tel4", "rd.tel4"], ["#rd.tel2", "rd.tel2"], ["#rd.tel3", "rd.tel3"]]]] },
     { h: "interview/index.html", t: "int.iv.t",
       parts: [["#iv.qa.a1", "iv.qa.a1"], ["#iv.mono.a1", "iv.mono.a1"], ["#iv.qa", "iv.qa"], ["#iv.mono", "iv.mono"], ["#iv.qa.b1", "iv.qa.b1"], ["#iv.mono.b1", "iv.mono.b1"]] },
     { h: "briefe/index.html", t: "int.let.t", hub: 1, sub: [
