@@ -2,6 +2,9 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr. */
 window.NEU = [
+  { v: "1.13.1", d: "2026-12-21", items: [
+    { u: "/about.html", t: ["«О сайте»: в скобках видно, что прибавилось за последние сутки", "«Про сайт»: у дужках видно, що додалося за останню добу", "„Über die Website“: in Klammern steht, was in den letzten 24 Stunden dazugekommen ist", "«عن الموقع»: بين القوسين ما أُضيف خلال آخر 24 ساعة", "«عن الموقع»: بين القوسين شو زاد بآخر 24 ساعة", "«دەربارەی ماڵپەڕ»: لە نێو کەوانەدا ئەوەی لە ٢٤ کاتژمێری ڕابردوودا زیادکراوە", "„Site hakkında“: parantez içinde son 24 saatte eklenenler"] }
+  ] },
   { v: "1.13.0", d: "2026-12-21", items: [
     { u: "/lernen/integration/regeln/artikel-trainer.html", t: ["Тренажёр артикля: der, die, das и множественное число", "Тренажер артикля: der, die, das і множина", "Artikel-Trainer: der, die, das und Plural", "تمرين أداة التعريف: der وdie وdas والجمع", "تمرين أداة التعريف: der وdie وdas والجمع", "ڕاهێنەری ئارتیکڵ: der، die، das و کۆ", "Artikel alıştırması: der, die, das ve çoğul"] },
     { u: "/lernen/integration/regeln/konjugation/trainer.html", t: ["Тренажёр спряжения: Präsens, Perfekt, Präteritum", "Тренажер дієвідмінювання: Präsens, Perfekt, Präteritum", "Konjugations-Trainer: Präsens, Perfekt, Präteritum", "تمرين تصريف الأفعال: Präsens وPerfekt وPräteritum", "تمرين تصريف الأفعال: Präsens وPerfekt وPräteritum", "ڕاهێنەری گەردانکردن: Präsens، Perfekt، Präteritum", "Fiil çekimi alıştırması: Präsens, Perfekt, Präteritum"] },

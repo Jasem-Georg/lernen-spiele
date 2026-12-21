@@ -60,5 +60,22 @@ const out = {
   verbs, phrases: REDE.length, situations: Object.keys(count(REDE, "field")).length, examples,
   lines: ru.size, langs
 };
+
+// Прошлые цифры (hist) — для прироста за сутки в жетонах. Берём их из последнего коммита, то есть из
+// опубликованного: пробные сборки в историю не попадают. Та же версия (сборка на GitHub) — время прежнее.
+// Хранятся последние сутки и одна запись старше: от неё страница и считает.
+const parse = (text) => { try { return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); } catch (e) { return {}; } };
+let old = {};
+try { old = parse(require("child_process").execFileSync("git", ["show", "HEAD:js/stats.js"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })); } catch (e) {}
+if (!old.hist) try { old = parse(read("js/stats.js")); } catch (e) {}
+const past = old.hist || [];
+const same = past.find((h) => h.v === VERSION);
+const snap = { v: VERSION, t: same ? same.t : new Date().toISOString().slice(0, 19) + "Z", n: {
+  articles, grammar, trainers, tables, letters, tasks, words: out.words, topics: topics.length,
+  verbs, phrases: out.phrases, situations: out.situations, examples, langs: Object.keys(langs).length, lines: out.lines } };
+const hist = past.filter((h) => h.v !== VERSION).concat(snap);
+const edge = Date.parse(snap.t) - 864e5;
+while (hist.length > 1 && Date.parse(hist[1].t) <= edge) hist.shift();
+out.hist = hist;
 fs.writeFileSync(path.join(root, "js/stats.js"), "/* Создано .github/stats.js при публикации. Руками не править. */\nwindow.STATS = " + JSON.stringify(out) + ";\n");
 console.log("stats.js:", JSON.stringify(out).slice(0, 400));
