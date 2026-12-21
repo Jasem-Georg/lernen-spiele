@@ -20,6 +20,7 @@ regeln/folge.html | Almancada sonuç bildirme: deshalb, sodass ve sözcük sıra
 regeln/fragen.html | Almanca soru sözcükleri ve anlamları | Almanca soru sözcükleri: her sözcüğün anlamı, çevirisi ve bir örnek.
 regeln/grund.html | Almancada sebep: weil, da, denn ve weil ile deshalb farkı | Almancada «çünkü» nasıl söylenir: weil, da ve denn, fiilin yeri ve weil ile deshalb arasındaki fark.
 regeln/sonst.html | Almancada sonst, trotzdem, außerdem: anlam ve sözcük sırası | Almancada «yoksa», «yine de» ve «ayrıca» nasıl söylenir: sonst, trotzdem, außerdem, fiilin yeri ve trotzdem ile obwohl farkı.
+regeln/tun-machen.html | Almancada machen ve tun: hangi fiil ne zaman | machen ile tun arasındaki fark: olağan «yapmak» ve Es tut mir leid, Das macht nichts gibi kalıplar, iki fiilin çekimi ve sık yapılan hatalar.
 regeln/imperativ.html | Almancada Imperativ: emir kipi kuralları | Almancada emir kipi: du, ihr ve Sie biçimleri, sein ve haben fiilleri, kibar ricalar ve sık yapılan hatalar.
 regeln/index.html | Almanca dil bilgisi A1–B1: kurallar ve özetler | A1–B1 için konulara göre Almanca dil bilgisi: hâller, fiiller, edatlar, sözcük sırası, sayılar ve noktalama.
 regeln/kasus.html | Almancada hâller: der, ein, kein artikel tablosu | Almancanın dört hâli ve der, ein, kein artikellerinin çekimi: tablolar ve Türkçe açıklama.

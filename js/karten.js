@@ -1256,6 +1256,39 @@ window.KARTEN = [
     ]
   },
   {
+    id: "tm.main", kind: "table", title: "tm.main", page: "tm.h",
+    href: "/lernen/integration/regeln/tun-machen.html#tm.main",
+    near: ["tm.mach", "tm.tun"],
+    keys: ["tm.lead", "rule.tm.t", "rule.tm.d", "tm.main.p", "tm.both.p", "tm.form.p"],
+    bits: [
+      ["machen tun Unterschied machte tat getan gemacht tue tust tut"],
+      ["Was machst du am Wochenende?"],
+      ["Was soll ich jetzt tun?"]
+    ]
+  },
+  {
+    id: "tm.mach", kind: "table", title: "tm.mach", page: "tm.h",
+    href: "/lernen/integration/regeln/tun-machen.html#tm.mach",
+    near: ["tm.main", "tm.tun"],
+    keys: ["tm.mach.p", "tm.m.1", "tm.m.2", "tm.m.3", "tm.m.4", "tm.m.5", "tm.m.6", "tm.m.7", "tm.m.8", "tm.m.9", "tm.m.10"],
+    bits: [
+      ["Hausaufgaben Fehler Pause Kaffee Ausbildung Urlaub Spaß aufmachen zumachen"],
+      ["Die Arbeit macht mir Spaß."],
+      ["Das macht nichts."]
+    ]
+  },
+  {
+    id: "tm.tun", kind: "table", title: "tm.tun", page: "tm.h",
+    href: "/lernen/integration/regeln/tun-machen.html#tm.tun",
+    near: ["tm.main", "tm.mach"],
+    keys: ["tm.tun.p", "tm.t.1", "tm.t.2", "tm.t.3", "tm.t.4", "tm.t.5", "tm.t.6", "tm.t.7", "tm.t.8"],
+    bits: [
+      ["leid weh tun zu tun haben so tun als ob"],
+      ["Es tut mir leid."],
+      ["Mir tut der Rücken weh."]
+    ]
+  },
+  {
     id: "sn.sonst", kind: "table", title: "sn.sonst", page: "sn.h",
     href: "/lernen/integration/regeln/sonst.html#sn.sonst",
     near: ["sn.trotz", "sn.more"],

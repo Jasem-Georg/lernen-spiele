@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="/css/portal.css?v=20261221a">
+	<title data-i18n="about.h">О сайте</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Сколько на сайте статей, листов грамматики, таблиц, слов, фраз и примеров и насколько полон перевод на семь языков.">
+	<link rel="canonical" href="https://jasem.tastevault.online/about.html">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jasem.tastevault.online/about.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Über die Website">
+	<meta property="og:description" content="Was es auf der Website gibt: Artikel, Tabellen, Wörter, Redemittel, Sprachen.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261221a"></script>
+<script src="/js/ui-lang.js?v=20261221a"></script>
+<script src="/js/ui-more.js?v=20261221a"></script>
+<script src="/js/gloss.js?v=20261210q"></script>
+<script src="/js/letters.js?v=20261210q"></script>
+<script src="/js/stats.js?v=20261221a"></script>
+<script src="/js/i18n.js?v=20261221a"></script>
+<style>
+.ab-sec{margin:28px 0 0}
+.ab-sec h2{font-size:1.15rem;margin:0 0 12px}
+.ab-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ab-tiles li{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ab-tiles b{display:block;font-family:var(--serif);font-size:1.9rem;line-height:1.1;color:var(--ink)}
+.ab-tiles span{font-size:.9rem;color:var(--muted)}
+.ab-sub{margin:18px 0 8px;font-size:.95rem;font-weight:600;color:var(--muted)}
+.ab-bars{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ab-bars li{display:grid;grid-template-columns:minmax(7rem,38%) 1fr 3.2rem;align-items:center;gap:10px;font-size:.92rem}
+.ab-bars a{color:var(--link);text-decoration:none}
+.ab-bars a:hover{text-decoration:underline}
+.ab-bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.ab-bar i{display:block;height:100%;border-radius:5px;background:var(--link)}
+.ab-bars .ab-n{text-align:end;color:var(--muted);font-variant-numeric:tabular-nums}
+.ab-foot{margin-top:28px;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+	<main class="wrap sheet" data-no-tools>
+		<p class="crumb"><a href="/" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><span data-i18n="about.h">О сайте</span></p>
+		<h1 data-i18n="about.h">О сайте</h1>
+		<p class="lead" data-i18n="about.lead">Бесплатный сайт для тех, кто учит немецкий для интеграционного курса A1–B1.</p>
+		<div id="ab-out"></div>
+	</main>
+<script>
+(function () {
+  var S = window.STATS;
+  var out = document.getElementById("ab-out");
+  if (!S || !out) return;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function sec(key) { var s = el("section", "ab-sec"); s.appendChild(el("h2", "", tr(key))); out.appendChild(s); return s; }
+  function tiles(box, rows) {
+    var ul = el("ul", "ab-tiles");
+    rows.forEach(function (r) { var li = el("li"); li.appendChild(el("b", "", String(r[0]))); li.appendChild(el("span", "", tr(r[1]))); ul.appendChild(li); });
+    box.appendChild(ul);
+  }
+  function bars(box, title, rows, max, unit) {
+    box.appendChild(el("h3", "ab-sub", tr(title)));
+    var ul = el("ul", "ab-bars");
+    rows.forEach(function (r) {
+      var li = el("li");
+      var name = r[2] ? el("a", "", r[0]) : el("span", "", r[0]);
+      if (r[2]) name.href = r[2];
+      if (r[3]) { name.lang = r[3]; name.dir = "ltr"; }
+      var bar = el("span", "ab-bar"); var fill = el("i"); fill.style.width = Math.max(1, r[1] / max * 100) + "%"; bar.appendChild(fill);
+      li.appendChild(name); li.appendChild(bar); li.appendChild(el("span", "ab-n", r[1] + (unit || "")));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+  tiles(sec("about.mat"), [[S.articles, "about.articles"], [S.grammar, "about.grammar"], [S.trainers, "about.trainers"], [S.tables, "about.tables"], [S.letters, "about.letters"], [S.tasks, "about.tasks"]]);
+  var d = sec("about.dict");
+  tiles(d, [[S.words, "about.words"], [S.topics.length, "about.topics"], [S.verbs, "about.verbs"]]);
+  var lv = ["A1", "A2", "B1", "-"].filter(function (k) { return S.wordLv[k]; }).map(function (k) { return [k === "-" ? tr("lx.lv.none") : k, S.wordLv[k]]; });
+  bars(d, "about.bylv", lv, Math.max.apply(null, lv.map(function (r) { return r[1]; })));
+  var POS = { n: "pos.nomen", v: "lang.verb", adj: "pos.adjektiv", adv: "pos.adverb", konj: "pos.konjunktion", chunk: "about.chunk" };
+  var pos = Object.keys(S.wordPos).sort(function (a, b) { return S.wordPos[b] - S.wordPos[a]; }).map(function (k) { return [POS[k] ? tr(POS[k]) : k, S.wordPos[k]]; });
+  bars(d, "about.bypos", pos, pos[0][1]);
+  bars(d, "about.bytopic", S.topics.map(function (t) { return [tr("lx.f." + t[0]), t[1], "/lernen/integration/lexikon/index.html?f=" + encodeURIComponent(t[0])]; }), S.topics[0][1]);
+  tiles(sec("about.speech"), [[S.phrases, "about.phrases"], [S.situations, "about.situations"], [S.examples, "about.examples"]]);
+  var l = sec("about.langs");
+  tiles(l, [[Object.keys(S.langs).length, "about.langs"], [S.lines, "about.lines"]]);
+  bars(l, "about.full", ["ru", "uk", "de", "ar", "sy", "ku", "tr"].map(function (k) { return [tr("lang." + k), S.langs[k], ""]; }), 100, "%");
+  out.appendChild(el("p", "ab-foot", tr("about.ver", { v: S.version, d: S.date.split("-").reverse().join(".") })));
+})();
+</script>
+</body>
+</html>

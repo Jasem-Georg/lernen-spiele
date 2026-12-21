@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.10.5";
+  var VERSION = "1.11.0";
 
   var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -284,7 +284,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261220j";
+    tag.src = "/js/ue.js?v=20261221a";
     document.head.appendChild(tag);
   }
 
@@ -476,7 +476,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261220j";
+        tag.src = "/js/" + file + "?v=20261221a";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -773,6 +773,7 @@
         mail: svg("<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" d=\"M4 5h16v11H10l-4 4v-4H4V5z\"/>"),
         scale: svg("<path fill=\"currentColor\" d=\"M4 5h16v2H4V5zm2 6h12v2H6v-2zm2 6h8v2H8v-2z\"/>"),
         gear: svg("<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.49.49 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z\"/>"),
+        info: svg("<circle cx=\"12\" cy=\"12\" r=\"8.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path fill=\"currentColor\" d=\"M11 10.5h2V17h-2zm0-3.5h2v2h-2z\"/>"),
         down: svg("<path fill=\"currentColor\" d=\"M11 3h2v10.2l3.2-3.2 1.4 1.4L12 17.2 6.4 11.4l1.4-1.4 3.2 3.2V3zM5 19h14v2H5v-2z\"/>")
       };
       function item(icon, label, tag) {
@@ -903,6 +904,8 @@
       map.href = "/lernen/integration/karte.html";
       var mail = item(ico.mail, tr("fb.h"), "a");
       mail.href = feedbackHref();
+      var about = item(ico.info, tr("about.h"), "a");
+      about.href = "/about.html";
       var sep = document.createElement("span");
       sep.className = "work-sep";
       sep.setAttribute("role", "separator");
@@ -1027,6 +1030,7 @@
       nav.appendChild(favPanel);
       nav.appendChild(map);
       nav.appendChild(mail);
+      nav.appendChild(about);
       nav.appendChild(sep);
       nav.appendChild(scale);
       nav.appendChild(setBtn);
@@ -1063,7 +1067,7 @@
     status.appendChild(ver);
     var legal = document.createElement("p");
     legal.className = "site-legal";
-    [[feedbackHref(), tr("fb.h"), ""], ["/impressum.html", "Impressum", "de"], ["/datenschutz.html", tr("dp.h"), ""]].forEach(function (row) {
+    [[feedbackHref(), tr("fb.h"), ""], ["/about.html", tr("about.h"), ""], ["/impressum.html", "Impressum", "de"], ["/datenschutz.html", tr("dp.h"), ""]].forEach(function (row) {
       var a = document.createElement("a");
       a.href = row[0];
       a.textContent = row[1];

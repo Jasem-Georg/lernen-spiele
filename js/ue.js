@@ -29,6 +29,7 @@
     "regeln/vergleich.html": "vergleich",
     "regeln/grund.html": "grund",
     "regeln/sonst.html": "sonst",
+    "regeln/tun-machen.html": "tun-machen",
     "regeln/zahlen.html": "zahlen",
     "uhr/index.html": "uhr",
     "regeln/alphabet.html": "alphabet",

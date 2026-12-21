@@ -6,10 +6,13 @@
 Без описания, основного адреса или noindex вне раздела публикация останавливается.
 """
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
+# Цифры для страницы «О сайте» считаются при каждой публикации.
+subprocess.run(["node", str(root / ".github/stats.js")], check=True, stdout=subprocess.DEVNULL)
 PART = "lernen/integration/"
 # Ветки без языковых копий: в Google идут как есть, без hreflang.
 OPEN = (PART, "lernen/russisch/", "lernen/ukrainisch/")

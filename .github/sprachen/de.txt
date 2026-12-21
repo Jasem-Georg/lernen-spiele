@@ -20,6 +20,7 @@ regeln/folge.html | Folge ausdrücken: deshalb, sodass und die Wortstellung | Fo
 regeln/fragen.html | Fragewörter im Deutschen mit Beispielen | Die deutschen Fragewörter: Bedeutung und ein Beispiel zu jedem Wort.
 regeln/grund.html | Grund ausdrücken: weil, da, denn – und der Unterschied zu deshalb | So nennt man auf Deutsch einen Grund: weil, da und denn, die Stellung des Verbs und der Unterschied zwischen weil und deshalb.
 regeln/sonst.html | sonst, trotzdem, außerdem: Bedeutung und Wortstellung | Zwei Sätze mit sonst, trotzdem oder außerdem verbinden: Bedeutung, Stellung des Verbs und der Unterschied zwischen trotzdem und obwohl.
+regeln/tun-machen.html | machen und tun: Wann sagt man was? | Der Unterschied zwischen machen und tun: das normale Verb für Tätigkeiten, feste Ausdrücke wie Es tut mir leid und Das macht nichts, Formen und typische Fehler.
 regeln/imperativ.html | Imperativ im Deutschen: Formen und Regeln | Der Imperativ mit du, ihr und Sie, die Formen von sein und haben, höfliche Bitten und typische Fehler.
 regeln/index.html | Deutsche Grammatik A1–B1: Regeln und Übersichten | Regeln der deutschen Grammatik für A1–B1 nach Themen: Kasus, Verben, Präpositionen, Wortstellung, Zahlen und Zeichensetzung.
 regeln/kasus.html | Die vier Fälle im Deutschen: Tabelle der, ein, kein | Nominativ, Genitiv, Dativ und Akkusativ: Tabellen zu den Artikeln der, ein und kein mit einfacher Erklärung.
