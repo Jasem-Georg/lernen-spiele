@@ -2,6 +2,11 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr. */
 window.NEU = [
+  { v: "1.13.0", d: "2026-12-21", items: [
+    { u: "/lernen/integration/regeln/artikel-trainer.html", t: ["Тренажёр артикля: der, die, das и множественное число", "Тренажер артикля: der, die, das і множина", "Artikel-Trainer: der, die, das und Plural", "تمرين أداة التعريف: der وdie وdas والجمع", "تمرين أداة التعريف: der وdie وdas والجمع", "ڕاهێنەری ئارتیکڵ: der، die، das و کۆ", "Artikel alıştırması: der, die, das ve çoğul"] },
+    { u: "/lernen/integration/regeln/konjugation/trainer.html", t: ["Тренажёр спряжения: Präsens, Perfekt, Präteritum", "Тренажер дієвідмінювання: Präsens, Perfekt, Präteritum", "Konjugations-Trainer: Präsens, Perfekt, Präteritum", "تمرين تصريف الأفعال: Präsens وPerfekt وPräteritum", "تمرين تصريف الأفعال: Präsens وPerfekt وPräteritum", "ڕاهێنەری گەردانکردن: Präsens، Perfekt، Präteritum", "Fiil çekimi alıştırması: Präsens, Perfekt, Präteritum"] },
+    { u: "/lernen/integration/lexikon/index.html?q=geduldig", t: ["Словарь: по три примера к словам о работе и сильных сторонах", "Словник: по три приклади до слів про роботу й сильні сторони", "Wörterbuch: je drei Beispiele zu Wörtern über Beruf und Stärken", "القاموس: ثلاثة أمثلة لكلمات العمل ونقاط القوة", "القاموس: تلت أمثلة لكلمات الشغل ونقاط القوة", "فەرهەنگ: سێ نموونە بۆ وشەکانی کار و خاڵە بەهێزەکان", "Sözlük: iş ve güçlü yönler kelimelerine üçer örnek"] }
+  ] },
   { v: "1.12.0", d: "2026-12-21", items: [
     { u: "/lernen/integration/regeln/weg-trainer.html", t: ["Тренажёр «Как пройти»: большие карты города, трамвай и метро с пересадками", "Тренажер «Як пройти»: великі мапи міста, трамвай і метро з пересадками", "Trainer „Wie komme ich …?“: große Stadtpläne, Straßenbahn und U-Bahn mit Umsteigen", "تمرين «كيف أصل؟»: خرائط مدينة كبيرة، ترام ومترو مع التبديل", "تمرين «كيف بوصل؟»: خرايط مدينة كبيرة، ترام ومترو مع تغيير", "ڕاهێنەری «چۆن بگەم؟»: نەخشەی گەورەی شار، ترام و مێترۆ لەگەڵ گۆڕین", "„Nasıl giderim?“ alıştırması: büyük şehir haritaları, aktarmalı tramvay ve metro"] }
   ] },

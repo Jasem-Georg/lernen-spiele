@@ -36,7 +36,8 @@
       idea("nomen", "das Nomen", "a1"),
       idea("artikel", "der Artikel", "a1", [
         { h: "regeln/kasus.html", tab: 1, t: "rule.ks.t", k: "rule.ks.k", d: "rule.ks.d", lv: "a1",
-          parts: [["#ks.der", "ks.der"], ["#ks.ein", "ks.ein"], ["#ks.kein", "ks.kein"], ["#ks.null", "ks.null"], ["#ks.noun", "ks.noun"], ["#ks.err", "sz.err"]] }
+          parts: [["#ks.der", "ks.der"], ["#ks.ein", "ks.ein"], ["#ks.kein", "ks.kein"], ["#ks.null", "ks.null"], ["#ks.noun", "ks.noun"], ["#ks.err", "sz.err"]] },
+        { h: "regeln/artikel-trainer.html", act: 1, t: "at.h", k: "rule.ks.k", d: "at.card", lv: "a1" }
       ]),
       { h: "regeln/pronomen.html", tab: 1, t: "rule.pr.t", de: "das Pronomen", d: "rule.pr.d", lv: "a1",
         parts: [["#pr.per", "pr.per"], ["#pr.pos", "pr.pos"], ["#pr.dem", "pr.dem", [["#pr.dem.cases", "pr.dem.cases"]]], ["#pr.other", "pr.other"], ["#pr.it", "pr.it"]] },
@@ -58,7 +59,8 @@
           { h: "regeln/konjugation/tafeln.html", tab: "rule.kon.t", t: "vb.nav.sheet", k: "rule.kon.t", d: "vb.card.sheet", lv: "a1",
             parts: [["#vb.sheet.pres", "vb.sheet.pres"], ["#vb.sein", ":sein"], ["#vb.haben", ":haben"], ["#vb.sheet.mod", "vb.sheet.mod"]] },
           { h: "regeln/konjugation/lexikon.html", t: "vb.nav.dict", k: "rule.kon.t", d: "vb.card.dict", lv: "a1",
-            parts: [["?rx=1", "vb.card.rx"]] }
+            parts: [["?rx=1", "vb.card.rx"]] },
+          { h: "regeln/konjugation/trainer.html", act: 1, t: "kt.h", k: "rule.kon.t", d: "kt.card", lv: "a1" }
         ] },
         { h: "regeln/modalverben.html", tab: 1, t: "rule.mv.t", k: "rule.mv.k", d: "rule.mv.d", lv: "a1",
           parts: [["#mv.mean", "mv.mean"], ["#mv.form", "mv.form"], ["#mv.sb", "mv.sb"], ["#mv.neg", "mv.neg"], ["#mv.pol", "mv.pol"], ["#mv.err", "mv.err"]] },
@@ -153,7 +155,9 @@
       { h: "regeln/zahlen-schreiben.html", ref: 1, t: "zw.h", k: "kind.trainer", d: "zw.card", lv: "a1" },
       { h: "uhr/trainer.html", ref: 1, t: "uh.tr.h", k: "kind.trainer", d: "uh.tr.card", lv: "a1" },
       { h: "regeln/raum-trainer.html", ref: 1, t: "rm.h", k: "kind.trainer", d: "rm.card", lv: "a1" },
-      { h: "regeln/weg-trainer.html", ref: 1, t: "wg.h", k: "kind.trainer", d: "wg.card" }
+      { h: "regeln/weg-trainer.html", ref: 1, t: "wg.h", k: "kind.trainer", d: "wg.card" },
+      { h: "regeln/artikel-trainer.html", ref: 1, t: "at.h", k: "kind.trainer", d: "at.card", lv: "a1" },
+      { h: "regeln/konjugation/trainer.html", ref: 1, t: "kt.h", k: "kind.trainer", d: "kt.card", lv: "a1" }
     ] },
     { h: "tabellen/index.html", t: "tb.h", tool: 1 },
     { h: "trainer/index.html", t: "ia.h", tool: 1 },
@@ -177,12 +181,12 @@
       ["regeln/pronomen.html", "rule.pr.t"], ["regeln/reflexiv.html#rx.prep", "rx.prep", "rule.rx.t"]]],
     ["see.verb", [
       ["regeln/konjugation/index.html", "rule.kon.t"], ["regeln/konjugation/tafeln.html", "vb.nav.sheet", "rule.kon.t"],
-      ["regeln/konjugation/lexikon.html", "vb.nav.dict"], ["regeln/modalverben.html", "rule.mv.t"], ["regeln/imperativ.html", "rule.im.t"],
+      ["regeln/konjugation/lexikon.html", "vb.nav.dict"], ["regeln/konjugation/trainer.html", "kt.h"], ["regeln/modalverben.html", "rule.mv.t"], ["regeln/imperativ.html", "rule.im.t"],
       ["perfekt/index.html", "int.pf.t"], ["regeln/konjunktiv.html", "rule.kj.t"], ["regeln/reflexiv.html", "rule.rx.t"], ["regeln/tun-machen.html", "rule.tm.t"]]],
     ["rule.kon.t", [
       ["regeln/konjugation/index.html", "rule.kon.t"], ["regeln/konjugation/regelmaessig.html", "vb.reg.h"],
       ["regeln/konjugation/unregelmaessig.html", "vb.irr.h"], ["regeln/konjugation/schemen.html", "vb.rules"],
-      ["regeln/konjugation/tafeln.html", "vb.nav.sheet", "rule.kon.t"], ["regeln/konjugation/lexikon.html", "vb.nav.dict"],
+      ["regeln/konjugation/tafeln.html", "vb.nav.sheet", "rule.kon.t"], ["regeln/konjugation/lexikon.html", "vb.nav.dict"], ["regeln/konjugation/trainer.html", "kt.h"],
       ["perfekt/index.html", "int.pf.t"]]],
     ["see.satz", [
       ["regeln/wortstellung.html", "rule.ws.t"], ["trennbare/index.html", "int.tr.t"], ["regeln/modalverben.html#mv.sb", "mv.sb", "rule.mv.t"],

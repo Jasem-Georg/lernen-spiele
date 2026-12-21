@@ -20,6 +20,8 @@
     "regeln/folge.html": "folge",
     "regeln/ziel.html": "ziel",
     "regeln/weg-trainer.html": "weg-trainer",
+    "regeln/artikel-trainer.html": "artikel-trainer",
+    "regeln/konjugation/trainer.html": "konjugation-trainer",
     "praxis/folge.html": "praxis-folge",
     "perfekt/index.html": "perfekt",
     "briefe/aufbau.html": "aufbau",

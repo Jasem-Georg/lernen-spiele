@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261221g">
+	<title data-i18n="at.h">Тренажёр артикля der, die, das</title>
+	<meta name="description" content="Тренажёр немецкого артикля: der, die или das и множественное число для 850 слов из словаря курса, по уровням A1–B1 и темам.">
+	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/regeln/artikel-trainer.html">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jasem.tastevault.online/lernen/integration/regeln/artikel-trainer.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share-deutsch.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Artikel üben: der, die, das">
+	<meta property="og:description" content="Artikel und Plural von 850 Nomen üben, nach Niveau A1–B1 und Thema.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261221g"></script>
+<script src="/js/ui-lang.js?v=20261221g"></script>
+<script src="/js/ui-more.js?v=20261221g"></script>
+<script src="/js/gloss.js?v=20261215t"></script>
+<script src="/js/gloss-sheets.js?v=20261215t"></script>
+<script src="/js/struktur.js?v=20261221g"></script>
+<script src="/js/i18n.js?v=20261221g"></script>
+<script src="/js/stimme.js?v=20261216f"></script>
+<script src="/js/lex.js?v=20261221g"></script>
+<style>
+.tt button{font:600 1rem/1.25 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;touch-action:manipulation;min-height:44px;padding:6px 12px}
+.tt button:hover:not(:disabled){border-color:var(--link)}
+.tt button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.tt button:disabled{opacity:.45;cursor:default}
+.tt button[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 22%,var(--card))}
+.tt-seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tt-filt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0 12px;font-size:.9rem;color:var(--muted)}
+.tt-filt select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%}
+.tt-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin:8px 0}
+.tt-meta{font-size:.85rem;color:var(--muted);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.tt-tr{font-size:1.05rem;color:var(--muted);margin:0 0 4px}
+.tt-word{font:600 1.7rem/1.3 var(--serif);color:var(--ink);overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;margin:2px 0 12px}
+.tt-opts{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.tt-opts button{flex:1 1 7rem;font-size:1.15rem;direction:ltr;unicode-bidi:isolate}
+.tt-opts button.ok{border-color:#3fa34d;background:color-mix(in srgb,#3fa34d 25%,var(--card))}
+.tt-opts button.no{border-color:#e0605a;background:color-mix(in srgb,#e0605a 22%,var(--card))}
+.tt-opts button.ok,.tt-opts button.no{opacity:1}
+.tt-res{min-height:1.4em;margin:12px 0 0;font-size:1rem}
+.tt-res .good{color:#3fa34d;font-weight:600}
+.tt-res .bad{color:#e0605a;font-weight:600}
+.tt-ans{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font:600 1.15rem var(--serif);direction:ltr;unicode-bidi:isolate}
+.tt-ans .say{margin:0}
+.tt-tip{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.tt-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:12px}
+.tt-score{font-size:.9rem;color:var(--muted)}
+.tt-none{color:var(--muted)}
+.g-der{color:#4a8fe0}.g-die{color:#e0605a}.g-das{color:#3fa34d}
+html[data-theme="light"] .g-der{color:#1f63b5}html[data-theme="light"] .g-die{color:#b8322c}html[data-theme="light"] .g-das{color:#23803a}
+.tt-opts button.g-der,.tt-opts button.g-die,.tt-opts button.g-das{font-weight:700}
+.kt-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr}
+.kt-pro{font:600 1.2rem var(--serif);color:var(--ink);direction:ltr}
+.kt-in input{flex:1 1 12rem;min-width:0;padding:8px 10px;font:600 1.2rem/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;direction:ltr;text-align:left}
+.kt-in input:focus{outline:2px solid var(--link);outline-offset:1px}
+.kt-in input.ok{border-color:#3fa34d}.kt-in input.no{border-color:#e0605a}
+.kt-uml{display:flex;gap:6px;margin:8px 0;direction:ltr}
+.kt-uml button{min-width:44px;font-size:1.1rem}
+.kt-tab{border-collapse:collapse;margin-top:10px;font-size:1rem;direction:ltr}
+.kt-tab td{padding:3px 12px 3px 0;border-bottom:1px solid var(--line)}
+.kt-tab td:first-child{color:var(--muted)}
+.kt-tab tr.cur td{font-weight:700;color:var(--ink)}
+.kt-you{text-decoration:line-through;color:#e0605a;font-weight:400}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet lv-a1">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../lernen/index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../../lernen/integration/index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../../../lernen/integration/regeln/index.html" data-i18n="crumb.rules">Язык</a><span aria-hidden="true">/</span><a href="kasus.html" data-i18n="rule.ks.t">Падежи и артикли</a><span aria-hidden="true">/</span><span data-i18n="at.h">Тренажёр артикля</span></p>
+		<div class="sheet-head">
+			<h1 id="at.h" data-i18n="at.h">Тренажёр артикля</h1>
+		</div>
+		<p class="lead" data-i18n="at.lead">Выбери артикль: der, die или das. Во втором режиме — правильное множественное число.</p>
+		<div class="tt">
+			<div class="tt-seg" id="tt-mode" role="group" data-i18n="rm.mode" data-i18n-aria aria-label="Режим">
+				<button type="button" data-m="art" aria-pressed="true" data-i18n="at.m.art">Артикль</button>
+				<button type="button" data-m="pl" aria-pressed="false" data-i18n="at.m.pl">Множественное число</button>
+			</div>
+			<div class="tt-filt">
+				<label><span data-i18n="tt.lv">Уровень</span> <select id="tt-lv"><option value="" data-i18n="tt.all">Все</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option></select></label>
+				<label><span data-i18n="tt.topic">Тема</span> <select id="tt-topic"><option value="" data-i18n="tt.alltopics">Все темы</option></select></label>
+			</div>
+			<div class="tt-card" id="tt-card" aria-live="polite" data-ue="off">
+				<div class="tt-meta" id="tt-meta"></div>
+				<p class="tt-tr" id="tt-tr"></p>
+				<div class="tt-word" id="tt-word" lang="de"></div>
+				<div class="tt-opts" id="tt-opts"></div>
+				<div class="tt-res" id="tt-res"></div>
+				<div class="tt-foot">
+					<span class="tt-score" id="tt-score"></span>
+					<button type="button" id="tt-next" data-i18n="rm.next">Дальше</button>
+				</div>
+			</div>
+		</div>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="at.rule" data-i18n="at.rule">Как угадать артикль</h2></div>
+		<p class="prose" data-i18n="at.rule.p" data-i18n-html>Род сложного слова определяет его последняя часть: <i>das Haus → das Krankenhaus</i>. Почти всегда <b class="g-die">die</b>: <i>-ung, -heit, -keit, -schaft, -ion, -tät</i>. Почти всегда <b class="g-das">das</b>: <i>-chen, -lein, -um, -ment</i>. Почти всегда <b class="g-der">der</b>: <i>-ling, -ismus, -ist</i>. Во множественном числе артикль у всех один: <b class="g-die">die</b>. Остальное надо запоминать вместе со словом.</p>
+		<p class="prose gr-more" data-i18n="at.more" data-i18n-html>Артикли во всех падежах — на листе <a href="kasus.html">«Падежи и артикли»</a>.</p>
+		</section>
+	</main>
+	<script>
+	(function () {
+		var lang = document.documentElement.lang;
+
+		function t(k, o) { return typeof window.tr === "function" ? window.tr(k, o) : k; }
+		function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]; }); }
+		function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+		function sayBtn(text) { return "<button type=\"button\" class=\"say\" data-say=\"" + esc(text) + "\" aria-label=\"" + esc(t("zl.listen") + ": " + text) + "\"><span aria-hidden=\"true\">▶</span></button>"; }
+		var score = {r: 0, n: 0, s: 0};
+		function drawScore() { document.getElementById("tt-score").textContent = t("tt.score", {r: score.r, n: score.n, s: score.s}); }
+		// Очередь: ошибочные слова возвращаются через несколько карточек.
+		var deck = [], back = [];
+		function nextItem(pool) {
+			for (var i = 0; i < back.length; i++) back[i].wait--;
+			var due = back.findIndex(function (b) { return b.wait <= 0; });
+			if (due >= 0) return back.splice(due, 1)[0].item;
+			if (!deck.length) deck = shuffle(pool.slice());
+			return deck.pop();
+		}
+		function again(item) { back.push({item: item, wait: 3 + Math.floor(Math.random() * 3)}); }
+
+		var NOUNS = (window.LEX || []).filter(function (x) { return x.pos === "n" && /^(der|die|das) [A-ZÄÖÜ][^ ,()\/]*$/.test(x.de); });
+		var RULES = [
+			["die", ["ung", "heit", "keit", "schaft", "ion", "tät"]],
+			["das", ["chen", "lein", "ment", "um"]],
+			["der", ["ling", "ismus", "ist"]]
+		];
+		var mode = "art", item = null, done = false;
+		var lvSel = document.getElementById("tt-lv"), topSel = document.getElementById("tt-topic");
+		function word(x) { return x.de.slice(4); }
+		function art(x) { return x.de.slice(0, 3); }
+		function meaning(x) { return lang === "de" ? "" : (x[lang] || x.ru || ""); }
+		function pool() {
+			return NOUNS.filter(function (x) {
+				if (mode === "pl" && !x.pl) return false;
+				if (lvSel.value && x.lv !== lvSel.value) return false;
+				if (topSel.value && x.field !== topSel.value) return false;
+				return true;
+			});
+		}
+		function tip(x) {
+			var w = word(x).toLowerCase();
+			for (var i = 0; i < RULES.length; i++) {
+				for (var j = 0; j < RULES[i][1].length; j++) {
+					var e = RULES[i][1][j];
+					if (w.length > e.length + 2 && w.slice(-e.length) === e && art(x) === RULES[i][0]) return t("at.tip." + RULES[i][0], {e: "-" + e});
+				}
+			}
+			return "";
+		}
+		function uml(w) {
+			var m = w.match(/^(.*?)(au|a|o|u)([^aeiouäöü]*(?:e[lnr]?)?)$/i);
+			if (!m) return w;
+			var map = {a: "ä", o: "ö", u: "ü", au: "äu", A: "Ä", O: "Ö", U: "Ü", Au: "Äu"};
+			return m[1] + (map[m[2]] || m[2]) + m[3];
+		}
+		function plOptions(x) {
+			var w = word(x), right = x.pl.slice(4), u = uml(w);
+			var c = [w, w + "e", /e$/.test(w) ? w + "n" : w + "en", w + "er", w + "s", u + "e", u + "er", u, w + "n"];
+			c = c.filter(function (v) { return !/ee$/.test(v) || /ee$/.test(w); });
+			var seen = {}; seen[right] = 1;
+			var wrong = shuffle(c.filter(function (v) { if (seen[v]) return false; seen[v] = 1; return true; })).slice(0, 3);
+			return shuffle(wrong.concat([right]));
+		}
+		function show() {
+			var p = pool();
+			var opts = document.getElementById("tt-opts"), res = document.getElementById("tt-res");
+			res.innerHTML = "";
+			done = false;
+			document.getElementById("tt-next").disabled = true;
+			if (!p.length) {
+				item = null;
+				document.getElementById("tt-word").textContent = "";
+				document.getElementById("tt-tr").textContent = "";
+				document.getElementById("tt-meta").textContent = "";
+				opts.innerHTML = "<p class=\"tt-none\">" + esc(t("tt.none")) + "</p>";
+				return;
+			}
+			item = nextItem(p);
+			if (p.indexOf(item) < 0) { deck = []; item = nextItem(p); }
+			var meta = [];
+			if (item.lv) meta.push(item.lv);
+			if (item.field) meta.push(t("lx.f." + item.field));
+			document.getElementById("tt-meta").textContent = meta.join(" · ");
+			document.getElementById("tt-tr").textContent = meaning(item);
+			var wEl = document.getElementById("tt-word");
+			if (mode === "art") {
+				wEl.textContent = "___ " + word(item);
+				opts.innerHTML = ["der", "die", "das"].map(function (a, i) { return "<button type=\"button\" class=\"g-" + a + "\" data-a=\"" + a + "\" aria-keyshortcuts=\"" + (i + 1) + "\">" + a + "</button>"; }).join("");
+			} else {
+				wEl.innerHTML = "<span class=\"g-" + art(item) + "\">" + art(item) + "</span> " + esc(word(item)) + " → <span class=\"g-die\">die</span> ___";
+				opts.innerHTML = plOptions(item).map(function (v, i) { return "<button type=\"button\" data-a=\"" + esc(v) + "\" aria-keyshortcuts=\"" + (i + 1) + "\">die " + esc(v) + "</button>"; }).join("");
+			}
+		}
+		function answer(btn) {
+			if (done || !item) return;
+			done = true;
+			var right = mode === "art" ? art(item) : item.pl.slice(4);
+			var ok = btn.getAttribute("data-a") === right;
+			score.n++;
+			if (ok) { score.r++; score.s++; } else { score.s = 0; again(item); }
+			Array.prototype.forEach.call(document.querySelectorAll("#tt-opts button"), function (b) {
+				b.disabled = true;
+				if (b.getAttribute("data-a") === right) b.classList.add("ok");
+				else if (b === btn) b.classList.add("no");
+			});
+			var full = item.de + (item.pl ? ", " + item.pl : "");
+			var h = "<span class=\"" + (ok ? "good" : "bad") + "\">" + esc(t(ok ? "tt.right" : "tt.wrong")) + "</span>";
+			h += "<div class=\"tt-ans\" lang=\"de\"><span><span class=\"g-" + art(item) + "\">" + art(item) + "</span> " + esc(word(item)) + (item.pl ? " · <span class=\"g-die\">die</span> " + esc(item.pl.slice(4)) : "") + "</span>" + sayBtn(full) + "</div>";
+			var tp = mode === "art" ? tip(item) : "";
+			if (tp) h += "<div class=\"tt-tip\">" + esc(tp) + "</div>";
+			document.getElementById("tt-res").innerHTML = h;
+			drawScore();
+			var nx = document.getElementById("tt-next");
+			nx.disabled = false;
+			nx.focus({preventScroll: true});
+		}
+		document.getElementById("tt-opts").addEventListener("click", function (e) {
+			var b = e.target.closest("button[data-a]");
+			if (b) answer(b);
+		});
+		document.getElementById("tt-next").addEventListener("click", show);
+		document.getElementById("tt-mode").addEventListener("click", function (e) {
+			var b = e.target.closest("button[data-m]");
+			if (!b || b.getAttribute("data-m") === mode) return;
+			mode = b.getAttribute("data-m");
+			Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+			deck = []; back = [];
+			show();
+		});
+		[lvSel, topSel].forEach(function (s) { s.addEventListener("change", function () { deck = []; back = []; show(); }); });
+		document.addEventListener("keydown", function (e) {
+			if (e.target.closest && e.target.closest("input,select,textarea")) return;
+			var n = parseInt(e.key, 10);
+			if (n >= 1 && n <= 4 && !done) {
+				var b = document.querySelectorAll("#tt-opts button")[n - 1];
+				if (b) { e.preventDefault(); answer(b); }
+			} else if (e.key === "Enter" && done && document.activeElement !== document.getElementById("tt-next")) { e.preventDefault(); show(); }
+		});
+		function start() {
+			var fields = {};
+			NOUNS.forEach(function (x) { if (x.field) fields[x.field] = (fields[x.field] || 0) + 1; });
+			Object.keys(fields).map(function (f) { return [f, t("lx.f." + f)]; })
+				.sort(function (a, b) { return a[1].localeCompare(b[1], lang); })
+				.forEach(function (f) { var o = document.createElement("option"); o.value = f[0]; o.textContent = f[1] + " (" + fields[f[0]] + ")"; topSel.appendChild(o); });
+			var q = new URLSearchParams(location.search);
+			if (q.get("m") === "pl") document.querySelector("#tt-mode button[data-m=pl]").click();
+			if (q.get("lv")) lvSel.value = q.get("lv").toUpperCase();
+			drawScore();
+			show();
+		}
+		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+	})();
+	</script>
+</body>
+</html>

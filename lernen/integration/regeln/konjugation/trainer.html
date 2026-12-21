@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../../css/portal.css?v=20261221g">
+	<title data-i18n="kt.h">Тренажёр спряжения немецких глаголов</title>
+	<meta name="description" content="Тренажёр спряжения немецких глаголов: впиши форму в Präsens, Perfekt или Präteritum для 236 глаголов, правильных и неправильных.">
+	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/regeln/konjugation/trainer.html">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jasem.tastevault.online/lernen/integration/regeln/konjugation/trainer.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share-deutsch.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Konjugation üben">
+	<meta property="og:description" content="Verbformen im Präsens, Perfekt und Präteritum üben: 236 Verben.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261221g"></script>
+<script src="/js/ui-lang.js?v=20261221g"></script>
+<script src="/js/ui-more.js?v=20261221g"></script>
+<script src="/js/gloss.js?v=20261215t"></script>
+<script src="/js/gloss-sheets.js?v=20261215t"></script>
+<script src="/js/struktur.js?v=20261221g"></script>
+<script src="/js/i18n.js?v=20261221g"></script>
+<script src="/js/stimme.js?v=20261216f"></script>
+<script src="/js/verben.js?v=20261221g"></script>
+<style>
+.tt button{font:600 1rem/1.25 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;touch-action:manipulation;min-height:44px;padding:6px 12px}
+.tt button:hover:not(:disabled){border-color:var(--link)}
+.tt button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.tt button:disabled{opacity:.45;cursor:default}
+.tt button[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 22%,var(--card))}
+.tt-seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tt-filt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0 12px;font-size:.9rem;color:var(--muted)}
+.tt-filt select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%}
+.tt-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin:8px 0}
+.tt-meta{font-size:.85rem;color:var(--muted);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.tt-tr{font-size:1.05rem;color:var(--muted);margin:0 0 4px}
+.tt-word{font:600 1.7rem/1.3 var(--serif);color:var(--ink);overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;margin:2px 0 12px}
+.tt-opts{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.tt-opts button{flex:1 1 7rem;font-size:1.15rem;direction:ltr;unicode-bidi:isolate}
+.tt-opts button.ok{border-color:#3fa34d;background:color-mix(in srgb,#3fa34d 25%,var(--card))}
+.tt-opts button.no{border-color:#e0605a;background:color-mix(in srgb,#e0605a 22%,var(--card))}
+.tt-opts button.ok,.tt-opts button.no{opacity:1}
+.tt-res{min-height:1.4em;margin:12px 0 0;font-size:1rem}
+.tt-res .good{color:#3fa34d;font-weight:600}
+.tt-res .bad{color:#e0605a;font-weight:600}
+.tt-ans{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font:600 1.15rem var(--serif);direction:ltr;unicode-bidi:isolate}
+.tt-ans .say{margin:0}
+.tt-tip{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.tt-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:12px}
+.tt-score{font-size:.9rem;color:var(--muted)}
+.tt-none{color:var(--muted)}
+.g-der{color:#4a8fe0}.g-die{color:#e0605a}.g-das{color:#3fa34d}
+html[data-theme="light"] .g-der{color:#1f63b5}html[data-theme="light"] .g-die{color:#b8322c}html[data-theme="light"] .g-das{color:#23803a}
+.tt-opts button.g-der,.tt-opts button.g-die,.tt-opts button.g-das{font-weight:700}
+.kt-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr}
+.kt-pro{font:600 1.2rem var(--serif);color:var(--ink);direction:ltr}
+.kt-in input{flex:1 1 12rem;min-width:0;padding:8px 10px;font:600 1.2rem/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;direction:ltr;text-align:left}
+.kt-in input:focus{outline:2px solid var(--link);outline-offset:1px}
+.kt-in input.ok{border-color:#3fa34d}.kt-in input.no{border-color:#e0605a}
+.kt-uml{display:flex;gap:6px;margin:8px 0;direction:ltr}
+.kt-uml button{min-width:44px;font-size:1.1rem}
+.kt-tab{border-collapse:collapse;margin-top:10px;font-size:1rem;direction:ltr}
+.kt-tab td{padding:3px 12px 3px 0;border-bottom:1px solid var(--line)}
+.kt-tab td:first-child{color:var(--muted)}
+.kt-tab tr.cur td{font-weight:700;color:var(--ink)}
+.kt-you{text-decoration:line-through;color:#e0605a;font-weight:400}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet lv-a1">
+		<p class="crumb"><a href="../../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../../../lernen/index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../../../../lernen/integration/index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="../../../../lernen/integration/regeln/index.html" data-i18n="crumb.rules">Язык</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="vb.h">Спряжение</a><span aria-hidden="true">/</span><span data-i18n="kt.h">Тренажёр спряжения</span></p>
+		<div class="sheet-head">
+			<h1 id="kt.h" data-i18n="kt.h">Тренажёр спряжения</h1>
+		</div>
+		<p class="lead" data-i18n="kt.lead">Впиши форму глагола для указанного лица. Местоимение писать не нужно.</p>
+		<div class="tt">
+			<div class="tt-seg" id="kt-tense" role="group" data-i18n="kt.tense" data-i18n-aria aria-label="Время">
+				<button type="button" data-t="pres" aria-pressed="true">Präsens</button>
+				<button type="button" data-t="perf" aria-pressed="false">Perfekt</button>
+				<button type="button" data-t="praet" aria-pressed="false">Präteritum</button>
+			</div>
+			<div class="tt-filt">
+				<label><span data-i18n="tt.lv">Уровень</span> <select id="kt-lv"><option value="a" data-i18n="vb.lv.a">Базовый A1–A2</option><option value="b" data-i18n="vb.lv.b">Стандартный B1</option><option value="c" data-i18n="vb.lv.c">Полный B2–C1</option></select></label>
+				<label><span data-i18n="kt.group">Глаголы</span> <select id="kt-grp"><option value="" data-i18n="kt.g.all">Все</option><option value="irr" data-i18n="kt.g.irr">Только неправильные</option><option value="reg" data-i18n="kt.g.reg">Только правильные</option></select></label>
+			</div>
+			<div class="tt-card" id="tt-card" data-ue="off">
+				<div class="tt-meta" id="tt-meta"></div>
+				<p class="tt-tr" id="tt-tr"></p>
+				<div class="tt-word" id="tt-word" lang="de"></div>
+				<form class="kt-in" id="kt-form" autocomplete="off">
+					<span class="kt-pro" id="kt-pro" lang="de"></span>
+					<input id="kt-ans" type="text" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n="kt.ans" data-i18n-aria aria-label="Ответ">
+					<button type="submit" id="kt-check" data-i18n="kt.check">Проверить</button>
+					<button type="button" id="kt-skip" data-i18n="kt.skip">Не знаю</button>
+				</form>
+				<div class="kt-uml" id="kt-uml"><button type="button">ä</button><button type="button">ö</button><button type="button">ü</button><button type="button">ß</button></div>
+				<div class="tt-res" id="tt-res" aria-live="polite"></div>
+				<div class="tt-foot">
+					<span class="tt-score" id="tt-score"></span>
+					<button type="button" id="tt-next" data-i18n="rm.next">Дальше</button>
+				</div>
+			</div>
+		</div>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="kt.rule" data-i18n="kt.rule">Что проверить себя</h2></div>
+		<p class="prose" data-i18n="kt.rule.p" data-i18n-html><i>Präsens</i> — настоящее время: <i>du fährst</i>. <i>Perfekt</i> — прошедшее в разговоре: <i>haben</i> или <i>sein</i> + причастие: <i>ich bin gefahren</i>. <i>Präteritum</i> — прошедшее в рассказе и письме: <i>ich fuhr</i>. Отделяемая приставка уходит в конец: <i>du rufst an</i>. Возвратное местоимение пиши после глагола: <i>du wäschst dich</i>.</p>
+		<p class="prose gr-more" data-i18n="kt.more" data-i18n-html>Все формы каждого глагола — в <a href="lexikon.html">словаре глаголов</a>, правила — в <a href="schemen.html">схемах</a>.</p>
+		</section>
+	</main>
+	<script>
+	(function () {
+		var lang = document.documentElement.lang;
+
+		function t(k, o) { return typeof window.tr === "function" ? window.tr(k, o) : k; }
+		function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]; }); }
+		function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+		function sayBtn(text) { return "<button type=\"button\" class=\"say\" data-say=\"" + esc(text) + "\" aria-label=\"" + esc(t("zl.listen") + ": " + text) + "\"><span aria-hidden=\"true\">▶</span></button>"; }
+		var score = {r: 0, n: 0, s: 0};
+		function drawScore() { document.getElementById("tt-score").textContent = t("tt.score", {r: score.r, n: score.n, s: score.s}); }
+		// Очередь: ошибочные слова возвращаются через несколько карточек.
+		var deck = [], back = [];
+		function nextItem(pool) {
+			for (var i = 0; i < back.length; i++) back[i].wait--;
+			var due = back.findIndex(function (b) { return b.wait <= 0; });
+			if (due >= 0) return back.splice(due, 1)[0].item;
+			if (!deck.length) deck = shuffle(pool.slice());
+			return deck.pop();
+		}
+		function again(item) { back.push({item: item, wait: 3 + Math.floor(Math.random() * 3)}); }
+
+		var V = window.VERBEN;
+		var PRO = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"];
+		var TNAME = {pres: "Präsens", perf: "Perfekt", praet: "Präteritum"};
+		var tense = "pres", item = null, done = false;
+		var lvSel = document.getElementById("kt-lv"), grpSel = document.getElementById("kt-grp");
+		var input = document.getElementById("kt-ans");
+		var LV = {a: ["a"], b: ["a", "b"], c: ["a", "b", "c"]};
+		function verbs() {
+			return V.list.filter(function (v) {
+				if (LV[lvSel.value].indexOf(v.lv) < 0) return false;
+				if (grpSel.value === "irr" && v.kl === "w") return false;
+				if (grpSel.value === "reg" && v.kl !== "w") return false;
+				return true;
+			});
+		}
+		var cache = {};
+		function forms(v) { return cache[v.inf] || (cache[v.inf] = V.conjugate(v)); }
+		function pool() {
+			var out = [];
+			verbs().forEach(function (v) {
+				var f = forms(v)[tense];
+				if (!f) return;
+				for (var i = 0; i < 6; i++) if (f[i] && f[i] !== "—") out.push(v.inf + "|" + i);
+			});
+			return out;
+		}
+		function norm(s) {
+			s = String(s || "").toLowerCase().replace(/[’'`]/g, "").replace(/\s+/g, " ").trim();
+			s = s.replace(/^(ich|du|er|sie|es|man|wir|ihr)(\/(sie|es))*\s+/, "");
+			return s;
+		}
+		function show() {
+			var p = pool(), res = document.getElementById("tt-res");
+			res.innerHTML = "";
+			done = false;
+			input.value = "";
+			input.className = "";
+			input.disabled = false;
+			document.getElementById("kt-check").disabled = false;
+			document.getElementById("kt-skip").disabled = false;
+			document.getElementById("tt-next").disabled = true;
+			if (!p.length) {
+				item = null;
+				document.getElementById("tt-word").textContent = "";
+				document.getElementById("tt-tr").innerHTML = "<span class=\"tt-none\">" + esc(t("tt.none")) + "</span>";
+				return;
+			}
+			var key = nextItem(p);
+			if (p.indexOf(key) < 0) { deck = []; key = nextItem(p); }
+			var parts = key.split("|");
+			var v = V.list.filter(function (x) { return x.inf === parts[0]; })[0];
+			item = {v: v, i: +parts[1], key: key};
+			var meta = [TNAME[tense]];
+			if (v.kl !== "w") meta.push(t("kt.g.irr1"));
+			document.getElementById("tt-meta").textContent = meta.join(" · ");
+			document.getElementById("tt-tr").textContent = lang === "de" ? "" : V.meaning(v.inf, lang);
+			document.getElementById("tt-word").textContent = v.inf;
+			document.getElementById("kt-pro").textContent = PRO[item.i];
+			if (matchMedia("(pointer:fine)").matches) input.focus({preventScroll: true});
+		}
+		function check(skip) {
+			if (done || !item) return;
+			var f = forms(item.v)[tense], right = f[item.i];
+			var you = input.value.trim();
+			if (!skip && !you) { input.focus(); return; }
+			done = true;
+			var ok = !skip && norm(you) === norm(right);
+			score.n++;
+			if (ok) { score.r++; score.s++; } else { score.s = 0; again(item.key); }
+			input.className = ok ? "ok" : "no";
+			input.disabled = true;
+			document.getElementById("kt-check").disabled = true;
+			document.getElementById("kt-skip").disabled = true;
+			var pro = PRO[item.i].split("/")[0];
+			var h = "<span class=\"" + (ok ? "good" : "bad") + "\">" + esc(t(ok ? "tt.right" : "tt.wrong")) + "</span>";
+			h += "<div class=\"tt-ans\" lang=\"de\"><span>" + esc(pro + " " + right) + (!ok && you ? " <span class=\"kt-you\">" + esc(you) + "</span>" : "") + "</span>" + sayBtn(pro + " " + right) + "</div>";
+			h += "<table class=\"kt-tab\" lang=\"de\" aria-label=\"" + esc(item.v.inf + " · " + TNAME[tense]) + "\">" + f.map(function (x, i) {
+				return "<tr" + (i === item.i ? " class=\"cur\"" : "") + "><td>" + PRO[i] + "</td><td>" + esc(x) + "</td></tr>";
+			}).join("") + "</table>";
+			h += "<div class=\"tt-tip\"><a href=\"lexikon.html?q=" + encodeURIComponent(item.v.inf) + "\">" + esc(t("kt.all")) + "</a></div>";
+			document.getElementById("tt-res").innerHTML = h;
+			drawScore();
+			var nx = document.getElementById("tt-next");
+			nx.disabled = false;
+			nx.focus({preventScroll: true});
+		}
+		document.getElementById("kt-form").addEventListener("submit", function (e) { e.preventDefault(); check(false); });
+		document.getElementById("kt-skip").addEventListener("click", function () { check(true); });
+		document.getElementById("tt-next").addEventListener("click", show);
+		document.getElementById("kt-uml").addEventListener("click", function (e) {
+			var b = e.target.closest("button");
+			if (!b || input.disabled) return;
+			var s = input.selectionStart == null ? input.value.length : input.selectionStart, en = input.selectionEnd == null ? s : input.selectionEnd;
+			input.value = input.value.slice(0, s) + b.textContent + input.value.slice(en);
+			input.focus();
+			input.setSelectionRange(s + 1, s + 1);
+		});
+		document.getElementById("kt-tense").addEventListener("click", function (e) {
+			var b = e.target.closest("button[data-t]");
+			if (!b || b.getAttribute("data-t") === tense) return;
+			tense = b.getAttribute("data-t");
+			Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+			deck = []; back = [];
+			show();
+		});
+		[lvSel, grpSel].forEach(function (s) { s.addEventListener("change", function () { deck = []; back = []; show(); }); });
+		function start() {
+			var q = new URLSearchParams(location.search);
+			var tq = q.get("t");
+			if (tq && TNAME[tq]) document.querySelector("#kt-tense button[data-t=" + tq + "]").click();
+			if (q.get("lv") && LV[q.get("lv")]) lvSel.value = q.get("lv");
+			if (q.get("g") === "irr" || q.get("g") === "reg") grpSel.value = q.get("g");
+			drawScore();
+			show();
+		}
+		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+	})();
+	</script>
+</body>
+</html>

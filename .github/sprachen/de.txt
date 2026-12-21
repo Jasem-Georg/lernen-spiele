@@ -16,12 +16,10 @@ praxis/index.html | Deutsch üben: Übungen mit Kontrolle | Übungen zu den Them
 rede/index.html | Redemittel Deutsch: beim Arzt, im Geschäft, bei der Arbeit | Fertige Sätze auf Deutsch: beim Arzt, im Geschäft, im Kurs und bei der Arbeit, dazu die gemeinsame Planung in der Prüfung.
 regeln/adjektiv.html | Adjektiv vor dem Nomen: Wortstellung und Endungen | Warum der Artikel vor dem Adjektiv steht (der ideale Beruf) und welche Endung das Adjektiv nach der, ein und ohne Artikel bekommt.
 regeln/alphabet.html | Das deutsche Alphabet: Buchstaben und Namen mit Ton | Das deutsche Alphabet mit Aussprache: So heißen die Buchstaben. Buchstabe antippen und anhören.
+regeln/artikel-trainer.html | Artikel-Trainer: der, die, das | Artikel und Plural üben: der, die oder das für 850 Nomen aus dem Kurswortschatz, nach Niveau A1–B1 und Thema.
 regeln/folge.html | Folge ausdrücken: deshalb, sodass und die Wortstellung | Folgen auf Deutsch ausdrücken mit deshalb, darum, deswegen und sodass: Wo steht das Verb?
-regeln/ziel.html | Ziel ausdrücken: um … zu und damit | Wann um … zu, wann damit? Ziel und Zweck auf Deutsch ausdrücken und wo das Verb steht.
 regeln/fragen.html | Fragewörter im Deutschen mit Beispielen | Die deutschen Fragewörter: Bedeutung und ein Beispiel zu jedem Wort.
 regeln/grund.html | Grund ausdrücken: weil, da, denn – und der Unterschied zu deshalb | So nennt man auf Deutsch einen Grund: weil, da und denn, die Stellung des Verbs und der Unterschied zwischen weil und deshalb.
-regeln/sonst.html | sonst, trotzdem, außerdem: Bedeutung und Wortstellung | Zwei Sätze mit sonst, trotzdem oder außerdem verbinden: Bedeutung, Stellung des Verbs und der Unterschied zwischen trotzdem und obwohl.
-regeln/tun-machen.html | machen und tun: Wann sagt man was? | Der Unterschied zwischen machen und tun: das normale Verb für Tätigkeiten, feste Ausdrücke wie Es tut mir leid und Das macht nichts, Formen und typische Fehler.
 regeln/imperativ.html | Imperativ im Deutschen: Formen und Regeln | Der Imperativ mit du, ihr und Sie, die Formen von sein und haben, höfliche Bitten und typische Fehler.
 regeln/index.html | Deutsche Grammatik A1–B1: Regeln und Übersichten | Regeln der deutschen Grammatik für A1–B1 nach Themen: Kasus, Verben, Präpositionen, Wortstellung, Zahlen und Zeichensetzung.
 regeln/kasus.html | Die vier Fälle im Deutschen: Tabelle der, ein, kein | Nominativ, Genitiv, Dativ und Akkusativ: Tabellen zu den Artikeln der, ein und kein mit einfacher Erklärung.
@@ -31,21 +29,25 @@ regeln/konjugation/regelmaessig.html | Regelmäßige Verben im Deutschen: Konjug
 regeln/konjugation/regeln.html | Regeln der Konjugation im Deutschen | So konjugiert man regelmäßige und unregelmäßige Verben im Deutschen: Regeln und Muster.
 regeln/konjugation/schemen.html | Deutsche Verben nach Konjugationsmustern | Deutsche Verben nach Mustern geordnet: ein Muster lernen und die ganze Gruppe konjugieren.
 regeln/konjugation/tafeln.html | Konjugationstabellen: sein, haben und Modalverben | Konjugationstabellen deutscher Verben: Präsens, sein, haben und Modalverben.
+regeln/konjugation/trainer.html | Konjugations-Trainer für deutsche Verben | Verbformen im Präsens, Perfekt und Präteritum eintragen: 236 regelmäßige und unregelmäßige Verben.
 regeln/konjugation/unregelmaessig.html | Unregelmäßige Verben im Deutschen: Regeln und Gruppen | Starke und gemischte Verben, Modalverben, sein, haben und werden: So ändern sich die Formen.
 regeln/konjunktiv.html | Konjunktiv II: würde, hätte, wäre, könnte – Regeln und Beispiele | Konjunktiv II für Wünsche und höfliche Bitten: Formen von würde, wäre, hätte, könnte und müsste, Wortstellung und typische Fehler.
 regeln/modalverben.html | Modalverben im Deutschen: Bedeutung und Konjugation | Die Modalverben können, müssen, dürfen, sollen, wollen, möchten und mögen: Was sie bedeuten und wie der Satz aufgebaut ist.
 regeln/praepositionen.html | Präpositionen mit Dativ und Akkusativ | Deutsche Präpositionen: Zeit und Ort, mit Dativ und Akkusativ, wo und wohin, dazu die Verschmelzung mit dem Artikel.
 regeln/pronomen.html | Pronomen im Deutschen: Tabellen nach Kasus | Personalpronomen, Possessivpronomen und Demonstrativpronomen im Deutschen: Tabellen und Beispiele.
 regeln/raum-trainer.html | Lokale Präpositionen: Übung mit Animation | Präpositionen für Ort und Bewegung mit Animation: auf, in, unter, durch und andere. Anschaulich, wo Dativ und wo Akkusativ steht.
-regeln/weg-trainer.html | Wie komme ich …? Trainer mit Stadtplan | Den Weg auf Deutsch erklären: geradeaus, links, rechts, an der Ampel, über die Brücke. Zu Fuß über den großen Stadtplan, mit Straßenbahn und U-Bahn umsteigen.
 regeln/reflexiv.html | Reflexive Verben mit Präpositionen: sich interessieren für | Reflexive Verben im Deutschen: mich, dich, sich, Präposition und Kasus zu jedem Verb, Fragen mit wofür und für wen, Stellung von sich.
 regeln/satzzeichen.html | Kommaregeln im Deutschen: Zeichensetzung einfach erklärt | Satzzeichen im Deutschen: wo ein Komma steht und wo nicht. Nach dem amtlichen Regelwerk von 2024, mit Beispielen.
+regeln/sonst.html | sonst, trotzdem, außerdem: Bedeutung und Wortstellung | Zwei Sätze mit sonst, trotzdem oder außerdem verbinden: Bedeutung, Stellung des Verbs und der Unterschied zwischen trotzdem und obwohl.
+regeln/tun-machen.html | machen und tun: Wann sagt man was? | Der Unterschied zwischen machen und tun: das normale Verb für Tätigkeiten, feste Ausdrücke wie Es tut mir leid und Das macht nichts, Formen und typische Fehler.
 regeln/vergleich.html | Adjektive steigern: als, so … wie, am …sten | Vergleiche im Deutschen: Komparativ, Superlativ, als, so … wie und am …sten mit Beispielen und einem typischen Fehler.
+regeln/weg-trainer.html | Wie komme ich …? Trainer mit Stadtplan | Den Weg auf Deutsch erklären: geradeaus, links, rechts, an der Ampel, über die Brücke. Zu Fuß über den großen Stadtplan, mit Straßenbahn und U-Bahn umsteigen.
 regeln/wortstellung.html | Wortstellung im deutschen Satz: Wo steht das Verb? | Wo steht das Verb im deutschen Satz? Platz 2, Satzklammer, Frage, Stellung von nicht und die Konjunktionen und, aber, oder, denn.
 regeln/zahlen-schreiben.html | Zahlen auf Deutsch schreiben: Übung mit Fehleranalyse | Schreib die Zahl als Wort. Die Übung prüft die Antwort und erklärt, welche Regel verletzt ist.
 regeln/zahlen-trainer.html | Zahlen in Worten auf Deutsch: Übung mit Ton | Zahl in Ziffern eingeben und sehen, wie man sie auf Deutsch schreibt und spricht: von 0 bis Googol.
 regeln/zahlen.html | Zahlen auf Deutsch: Regeln und Aussprache | Deutsche Zahlen von null bis Googol: Bildung, Aussprache und Schreibung. Mit Ton.
 regeln/zeit.html | Wochentage, Tageszeiten und Häufigkeit auf Deutsch | Wann und wie oft? Wochentage, Tageszeiten und Adverbien der Häufigkeit auf Deutsch mit Beispielen.
+regeln/ziel.html | Ziel ausdrücken: um … zu und damit | Wann um … zu, wann damit? Ziel und Zweck auf Deutsch ausdrücken und wo das Verb steht.
 tabellen/index.html | Tabellen zur deutschen Grammatik | Alle Tabellen zur deutschen Grammatik auf einer Seite: Kasus, Artikel, Pronomen, Konjugation und mehr.
 trainer/index.html | Deutsch üben: kostenlose Übungen online | Kostenlose Übungen für Deutsch: Zahlen, Uhrzeit, Präpositionen für Ort und Bewegung und interaktive Schemata.
 trennbare/index.html | Trennbare Verben im Deutschen: Regel und Beispiele | Verben mit trennbarer Vorsilbe: Wohin geht die Vorsilbe im Satz? Regel und Beispiele.

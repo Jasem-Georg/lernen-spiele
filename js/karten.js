@@ -869,6 +869,42 @@ window.KARTEN = [
     ]
   },
   {
+    id: "at.h", kind: "rule", title: "at.h", page: "at.h",
+    href: "/lernen/integration/regeln/artikel-trainer.html",
+    near: ["at.rule"],
+    keys: ["at.card", "at.lead"],
+    bits: [
+      ["Artikel üben der die das Genus Geschlecht Nomen Plural Mehrzahl Artikeltrainer"]
+    ]
+  },
+  {
+    id: "at.rule", kind: "rule", title: "at.rule", page: "at.h",
+    href: "/lernen/integration/regeln/artikel-trainer.html#at.rule",
+    near: ["at.h"],
+    keys: ["at.rule.p"],
+    bits: [
+      ["-ung -heit -keit -schaft -ion -tät -chen -lein -um -ment -ling -ismus -ist das Krankenhaus"]
+    ]
+  },
+  {
+    id: "kt.h", kind: "rule", title: "kt.h", page: "kt.h",
+    href: "/lernen/integration/regeln/konjugation/trainer.html",
+    near: ["kt.rule"],
+    keys: ["kt.card", "kt.lead"],
+    bits: [
+      ["Konjugation üben Verben konjugieren Präsens Perfekt Präteritum Verbformen Konjugationstrainer"]
+    ]
+  },
+  {
+    id: "kt.rule", kind: "rule", title: "kt.rule", page: "kt.h",
+    href: "/lernen/integration/regeln/konjugation/trainer.html#kt.rule",
+    near: ["kt.h"],
+    keys: ["kt.rule.p"],
+    bits: [
+      ["du fährst ich bin gefahren ich fuhr du rufst an du wäschst dich haben sein Partizip"]
+    ]
+  },
+  {
     id: "zl.tr", kind: "rule", title: "zl.tr.h", page: "zl.h",
     href: "/lernen/integration/regeln/zahlen-trainer.html",
     near: ["zl.big", "zl.base"],

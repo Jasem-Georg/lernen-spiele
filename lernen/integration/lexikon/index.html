@@ -8,7 +8,7 @@
 	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../../css/portal.css?v=20261221f">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261221g">
 	<title data-i18n="lx.h">Немецкие слова A1–B1 по темам с переводом и поиском</title>
 	<meta name="description" content="Словарь немецких слов уровней A1–B1 по темам: артикль, перевод и поиск по-немецки или по-русски, даже с опечаткой.">
 	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/lexikon/">
@@ -66,6 +66,13 @@
 		/* Служебные строки карточки тише слова и перевода. */
 		.ex .lx-pl, .ex .lx-meta { color: color-mix(in srgb, var(--muted) 78%, var(--card)); font-weight: 400; font-size: 0.85rem; }
 		.lx-exp { color: var(--muted); font-style: italic; font-weight: 400; }
+		/* Ещё примеры: под словом и переводом, на всю ширину карточки, каждое предложение с переводом. */
+		.ex .lx-more { grid-column: 1 / -1; padding-top: 8px; border-top: 1px dashed rgba(183, 174, 163, 0.35); }
+		.ex .lx-more > b { display: block; color: color-mix(in srgb, var(--muted) 78%, var(--card)); font-weight: 400; font-size: 0.85rem; }
+		.ex .lx-more ul { margin: 4px 0 0; padding: 0; list-style: none; }
+		.ex .lx-more li + li { margin-top: 8px; }
+		.ex .lx-more li > span { display: block; }
+		.ex .lx-more .lx-mt { color: var(--muted); font-size: 0.95rem; }
 		@media (max-width: 640px) {
 			.ex { grid-template-columns: 1fr; }
 			.ex .gloss { padding-left: 0; padding-top: 8px; border-left: 0; border-top: 1px solid rgba(183, 174, 163, 0.35); }
@@ -100,15 +107,15 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261221f"></script>
-<script src="/js/ui-lang.js?v=20261221f"></script>
-<script src="/js/ui-more.js?v=20261221f"></script>
+<script src="/js/ui.js?v=20261221g"></script>
+<script src="/js/ui-lang.js?v=20261221g"></script>
+<script src="/js/ui-more.js?v=20261221g"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
-<script src="/js/lex.js?v=20261221f"></script>
+<script src="/js/lex.js?v=20261221g"></script>
 <script src="/js/dialekt.js?v=20261215zd"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/struktur.js?v=20261221f"></script>
-<script src="/js/i18n.js?v=20261221f"></script>
+<script src="/js/struktur.js?v=20261221g"></script>
+<script src="/js/i18n.js?v=20261221g"></script>
 </head>
 <body>
 	<main class="wrap sheet lv-b1">
@@ -299,7 +306,12 @@
         gloss = "<p class=\"gloss\" lang=\"" + lang + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">" + esc(row[lang] || row.ru || "") + say + tip + "</p>";
       }
       var meta = [row.lv, row.lesson, tr("lx.f." + row.field)].filter(function (x) { return x != null && x !== ""; }).join(" · ");
-      return top + "<article class=\"ex\" id=\"" + row.id + "\"><div><p class=\"de\" lang=\"de\">" + deHtml(row.de) + "</p>" + many + ex + "<p class=\"vb-meta lx-meta\">" + esc(meta) + "</p></div>" + gloss + "</article>";
+      // more: ещё примеры, каждый как ex — предложение и шесть переводов.
+      var more = (row.more || []).map(function (m) {
+        return "<li><span lang=\"de\" dir=\"ltr\">" + esc(m[0]) + "</span>" + (lang === "de" ? "" : "<span class=\"lx-mt\" lang=\"" + lang + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">" + esc(m[ord.indexOf(lang)] || m[1]) + "</span>") + "</li>";
+      }).join("");
+      if (more) more = "<div class=\"lx-more\"><b>" + esc(tr("lx.more")) + "</b><ul>" + more + "</ul></div>";
+      return top + "<article class=\"ex\" id=\"" + row.id + "\"><div><p class=\"de\" lang=\"de\">" + deHtml(row.de) + "</p>" + many + ex + "<p class=\"vb-meta lx-meta\">" + esc(meta) + "</p></div>" + gloss + more + "</article>";
     }).join("") : "<p>" + esc(tr("lx.empty")) + "</p>";
   }
   // «Все» в начале строки фильтра: снимает и ставит все отметки строки сразу.
