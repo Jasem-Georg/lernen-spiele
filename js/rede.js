@@ -790,6 +790,116 @@ window.REDE = [
     tr: "Hayır, maalesef o zaman yapamam."
   },
   {
+    id: "rd90", book: "kurs", field: "telefon", act: "tel5",
+    de: "Einen Moment, ich schaue in den Kalender.",
+    ru: "Минутку, я посмотрю в журнал записи.",
+    uk: "Хвилинку, я подивлюся в журнал запису.",
+    ar: "لحظة من فضلك، سأنظر في جدول المواعيد.",
+    sy: "لحظة، رح شوف بالأجندة.",
+    ku: "کەمێک چاوەڕێ بکە، سەیری خشتەی کاتەکان دەکەم.",
+    tr: "Bir dakika, takvime bakıyorum."
+  },
+  {
+    id: "rd91", book: "kurs", field: "telefon", act: "tel5",
+    de: "Wie ist Ihr Name, bitte?",
+    ru: "Как ваша фамилия, пожалуйста?",
+    uk: "Як ваше прізвище, будь ласка?",
+    ar: "ما اسمكم من فضلكم؟",
+    sy: "شو اسمك لو سمحت؟",
+    ku: "تکایە ناوت چییە؟",
+    tr: "Adınız nedir, lütfen?"
+  },
+  {
+    id: "rd92", book: "kurs", field: "telefon", act: "tel5",
+    de: "Können Sie Ihren Namen bitte buchstabieren?",
+    ru: "Продиктуйте, пожалуйста, фамилию по буквам.",
+    uk: "Продиктуйте, будь ласка, прізвище по літерах.",
+    ar: "هل يمكنكم تهجئة اسمكم من فضلكم؟",
+    sy: "فيك تتهجّى اسمك لو سمحت؟",
+    ku: "دەتوانیت تکایە ناوەکەت پیت بە پیت بڵێیت؟",
+    tr: "Adınızı harf harf söyler misiniz?"
+  },
+  {
+    id: "rd93", book: "kurs", field: "telefon", act: "tel5",
+    de: "Ich trage Sie für Montag um 10 Uhr ein.",
+    ru: "Записываю вас на понедельник на 10 часов.",
+    uk: "Записую вас на понеділок на 10 годину.",
+    ar: "سأسجلكم يوم الاثنين الساعة العاشرة.",
+    sy: "رح سجّلك يوم الاتنين الساعة عشرة.",
+    ku: "بۆ دووشەممە کاتژمێر 10 تۆمارت دەکەم.",
+    tr: "Sizi pazartesi saat 10'a yazıyorum."
+  },
+  {
+    id: "rd94", book: "kurs", field: "telefon", act: "tel5",
+    de: "Ich wiederhole: Montag, 10 Uhr, bei Frau Dr. Keller.",
+    ru: "Повторю: понедельник, 10 часов, у доктора Келлер.",
+    uk: "Повторю: понеділок, 10 година, у лікарки Келлер.",
+    ar: "أكرر: الاثنين، الساعة العاشرة، عند الدكتورة كيلر.",
+    sy: "بعيد: الاتنين، الساعة عشرة، عند الدكتورة كيلر.",
+    ku: "دووبارەی دەکەمەوە: دووشەممە، کاتژمێر 10، لای دکتۆر کێلەر.",
+    tr: "Tekrar ediyorum: pazartesi, saat 10, Dr. Keller'de."
+  },
+  {
+    id: "rd95", book: "kurs", field: "telefon", act: "tel5",
+    de: "Also am Montag um 10 Uhr, richtig?",
+    ru: "Значит, в понедельник в 10, правильно?",
+    uk: "Отже, у понеділок о 10, правильно?",
+    ar: "إذن يوم الاثنين الساعة العاشرة، صحيح؟",
+    sy: "يعني الاتنين الساعة عشرة، صح؟",
+    ku: "کەواتە دووشەممە کاتژمێر 10، ڕاستە؟",
+    tr: "Yani pazartesi saat 10'da, doğru mu?"
+  },
+  {
+    id: "rd96", book: "kurs", field: "telefon", act: "tel5",
+    de: "Können Sie das bitte wiederholen?",
+    ru: "Повторите, пожалуйста.",
+    uk: "Повторіть, будь ласка.",
+    ar: "هل يمكنكم تكرار ذلك من فضلكم؟",
+    sy: "فيك تعيد لو سمحت؟",
+    ku: "دەتوانیت تکایە دووبارەی بکەیتەوە؟",
+    tr: "Tekrar eder misiniz, lütfen?"
+  },
+  {
+    id: "rd97", book: "kurs", field: "telefon", act: "tel5",
+    de: "Ich schreibe mir den Termin auf.",
+    ru: "Я запишу себе это время.",
+    uk: "Я запишу собі цей час.",
+    ar: "سأكتب الموعد عندي.",
+    sy: "رح اكتب الموعد عندي.",
+    ku: "کاتەکە بۆ خۆم دەنووسمەوە.",
+    tr: "Randevuyu not alıyorum."
+  },
+  {
+    id: "rd98", book: "kurs", field: "telefon", act: "tel5",
+    de: "Wir erwarten Sie am Montag um 10 Uhr.",
+    ru: "Ждём вас в понедельник в 10 часов.",
+    uk: "Чекаємо на вас у понеділок о 10 годині.",
+    ar: "ننتظركم يوم الاثنين الساعة العاشرة.",
+    sy: "منستناك يوم الاتنين الساعة عشرة.",
+    ku: "چاوەڕێتان دەکەین دووشەممە کاتژمێر 10.",
+    tr: "Sizi pazartesi saat 10'da bekliyoruz."
+  },
+  {
+    id: "rd99", book: "kurs", field: "telefon", act: "tel5",
+    de: "Bitte kommen Sie zehn Minuten früher.",
+    ru: "Пожалуйста, приходите на десять минут раньше.",
+    uk: "Будь ласка, приходьте на десять хвилин раніше.",
+    ar: "من فضلكم تعالوا قبل الموعد بعشر دقائق.",
+    sy: "لو سمحت تعال قبل بعشر دقايق.",
+    ku: "تکایە دە خولەک زووتر وەرە.",
+    tr: "Lütfen on dakika erken gelin."
+  },
+  {
+    id: "rd100", book: "kurs", field: "telefon", act: "tel5",
+    de: "Bringen Sie bitte Ihre Versichertenkarte mit.",
+    ru: "Возьмите, пожалуйста, с собой карточку медицинской страховки.",
+    uk: "Візьміть, будь ласка, з собою картку медичного страхування.",
+    ar: "من فضلكم أحضروا بطاقة التأمين الصحي معكم.",
+    sy: "لو سمحت جيب معك كرت التأمين.",
+    ku: "تکایە کارتی بیمەکەت لەگەڵ خۆت بهێنە.",
+    tr: "Lütfen sağlık sigortası kartınızı getirin."
+  },
+  {
     id: "rd69", book: "kurs", field: "telefon", act: "tel2",
     de: "Frau Keller ist gerade nicht da.",
     ru: "Госпожи Келлер сейчас нет.",
