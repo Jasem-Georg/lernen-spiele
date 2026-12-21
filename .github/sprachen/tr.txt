@@ -37,6 +37,7 @@ regeln/modalverben.html | Almancada modal fiiller: anlam ve çekim | Modal fiill
 regeln/praepositionen.html | Dativ ve Akkusativ ile Almanca edatlar | Almancada edatlar: zaman ve yer, Dativ ve Akkusativ isteyen edatlar, «nerede» ve «nereye», artikelle kaynaşma.
 regeln/pronomen.html | Almancada zamirler: hâllere göre tablolar | Almancada kişi, iyelik ve işaret zamirleri: tablolar ve örnekler.
 regeln/raum-trainer.html | Almancada yer edatları: animasyonlu alıştırma | Animasyonla Almanca yer ve hareket edatları: auf, in, unter, durch ve başkaları. Nerede Dativ, nerede Akkusativ, gözünle gör.
+regeln/weg-trainer.html | Nasıl giderim? Almanca şehir haritası alıştırması | Almanca yol tarifi: geradeaus, links, rechts, an der Ampel, über die Brücke. Büyük şehir haritasında yürü, aktarmalı tramvay ve metroya bin.
 regeln/reflexiv.html | Almancada edatlı dönüşlü fiiller: sich interessieren für | Almancada dönüşlü fiiller: mich, dich, sich, her fiilin edatı ve hâli, wofür ve für wen soruları, sich sözcüğünün yeri.
 regeln/satzzeichen.html | Almancada virgül: noktalama kuralları | Almancada noktalama işaretleri: virgül nereye konur, nereye konmaz. 2024 resmi kurallarına göre, örneklerle.
 regeln/vergleich.html | Almancada karşılaştırma: als, so … wie, am …sten | Almancada karşılaştırma: sıfatların üç derecesi, als, so … wie, am …sten, örnekler ve sık yapılan hata.

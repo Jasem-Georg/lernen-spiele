@@ -37,6 +37,7 @@ regeln/modalverben.html | Modalverben im Deutschen: Bedeutung und Konjugation | 
 regeln/praepositionen.html | Präpositionen mit Dativ und Akkusativ | Deutsche Präpositionen: Zeit und Ort, mit Dativ und Akkusativ, wo und wohin, dazu die Verschmelzung mit dem Artikel.
 regeln/pronomen.html | Pronomen im Deutschen: Tabellen nach Kasus | Personalpronomen, Possessivpronomen und Demonstrativpronomen im Deutschen: Tabellen und Beispiele.
 regeln/raum-trainer.html | Lokale Präpositionen: Übung mit Animation | Präpositionen für Ort und Bewegung mit Animation: auf, in, unter, durch und andere. Anschaulich, wo Dativ und wo Akkusativ steht.
+regeln/weg-trainer.html | Wie komme ich …? Trainer mit Stadtplan | Den Weg auf Deutsch erklären: geradeaus, links, rechts, an der Ampel, über die Brücke. Zu Fuß über den großen Stadtplan, mit Straßenbahn und U-Bahn umsteigen.
 regeln/reflexiv.html | Reflexive Verben mit Präpositionen: sich interessieren für | Reflexive Verben im Deutschen: mich, dich, sich, Präposition und Kasus zu jedem Verb, Fragen mit wofür und für wen, Stellung von sich.
 regeln/satzzeichen.html | Kommaregeln im Deutschen: Zeichensetzung einfach erklärt | Satzzeichen im Deutschen: wo ein Komma steht und wo nicht. Nach dem amtlichen Regelwerk von 2024, mit Beispielen.
 regeln/vergleich.html | Adjektive steigern: als, so … wie, am …sten | Vergleiche im Deutschen: Komparativ, Superlativ, als, so … wie und am …sten mit Beispielen und einem typischen Fehler.

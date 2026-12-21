@@ -81,7 +81,8 @@
       ]),
       { h: "regeln/praepositionen.html", tab: 1, t: "rule.pp.t", de: "die Präposition", d: "rule.pp.d", lv: "a1",
         parts: [["#pp.time", "pp.time"], ["#pp.place", "pp.place"], ["#pp.dat", "pp.dat"], ["#pp.acc", "pp.acc"], ["#pp.adv", "pp.adv"], ["#pp.two", "pp.two"], ["#pp.con", "pp.con"], ["#pp.err", "sz.err"]], sub: [
-          { h: "regeln/raum-trainer.html", act: 1, t: "rm.h", k: "rule.pp.k", d: "rm.card", lv: "a1" }
+          { h: "regeln/raum-trainer.html", act: 1, t: "rm.h", k: "rule.pp.k", d: "rm.card", lv: "a1" },
+          { h: "regeln/weg-trainer.html", act: 1, t: "wg.h", k: "rule.pp.k", d: "wg.card" }
         ] },
       idea("konjunktion", "die Konjunktion", "a2"),
       idea("numerale", "das Numerale", "a1", [
@@ -151,7 +152,8 @@
       { h: "briefe/aufgaben/index.html", ref: 1, t: "px.let.t", k: "let.tasks.k", d: "px.let.d", lv: "a2" },
       { h: "regeln/zahlen-schreiben.html", ref: 1, t: "zw.h", k: "kind.trainer", d: "zw.card", lv: "a1" },
       { h: "uhr/trainer.html", ref: 1, t: "uh.tr.h", k: "kind.trainer", d: "uh.tr.card", lv: "a1" },
-      { h: "regeln/raum-trainer.html", ref: 1, t: "rm.h", k: "kind.trainer", d: "rm.card", lv: "a1" }
+      { h: "regeln/raum-trainer.html", ref: 1, t: "rm.h", k: "kind.trainer", d: "rm.card", lv: "a1" },
+      { h: "regeln/weg-trainer.html", ref: 1, t: "wg.h", k: "kind.trainer", d: "wg.card" }
     ] },
     { h: "tabellen/index.html", t: "tb.h", tool: 1 },
     { h: "trainer/index.html", t: "ia.h", tool: 1 },
@@ -171,7 +173,7 @@
     ["ab.spell", [
       ["regeln/alphabet.html#ab.spell", "ab.spell", "rule.ab.t"], ["interview/index.html", "iv.h"]]],
     ["pp.two", [
-      ["regeln/praepositionen.html", "rule.pp.t"], ["regeln/raum-trainer.html", "rm.h"], ["regeln/kasus.html", "rule.ks.t"],
+      ["regeln/praepositionen.html", "rule.pp.t"], ["regeln/raum-trainer.html", "rm.h"], ["regeln/weg-trainer.html", "wg.h"], ["regeln/kasus.html", "rule.ks.t"],
       ["regeln/pronomen.html", "rule.pr.t"], ["regeln/reflexiv.html#rx.prep", "rx.prep", "rule.rx.t"]]],
     ["see.verb", [
       ["regeln/konjugation/index.html", "rule.kon.t"], ["regeln/konjugation/tafeln.html", "vb.nav.sheet", "rule.kon.t"],

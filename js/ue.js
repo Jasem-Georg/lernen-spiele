@@ -19,6 +19,7 @@
     "regeln/konjunktiv.html": "konjunktiv",
     "regeln/folge.html": "folge",
     "regeln/ziel.html": "ziel",
+    "regeln/weg-trainer.html": "weg-trainer",
     "praxis/folge.html": "praxis-folge",
     "perfekt/index.html": "perfekt",
     "briefe/aufbau.html": "aufbau",

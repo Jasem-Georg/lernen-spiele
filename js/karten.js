@@ -851,6 +851,24 @@ window.KARTEN = [
     ]
   },
   {
+    id: "wg.h", kind: "rule", title: "wg.h", page: "wg.h",
+    href: "/lernen/integration/regeln/weg-trainer.html",
+    near: ["rm.h", "wg.phr"],
+    keys: ["wg.card", "wg.lead"],
+    bits: [
+      ["Weg beschreiben Wegbeschreibung Wie komme ich zum Bahnhof geradeaus links rechts abbiegen Ampel Kreuzung Ecke Brücke Park vorbei gegenüber"]
+    ]
+  },
+  {
+    id: "wg.phr", kind: "rule", title: "wg.phr", page: "wg.h",
+    href: "/lernen/integration/regeln/weg-trainer.html#wg.phr",
+    near: ["wg.h"],
+    keys: ["wg.phr.p"],
+    bits: [
+      ["Gehen Sie geradeaus Geh geradeaus Biegen Sie links ab zum zur durch den Park am Park vorbei über die Brücke"]
+    ]
+  },
+  {
     id: "zl.tr", kind: "rule", title: "zl.tr.h", page: "zl.h",
     href: "/lernen/integration/regeln/zahlen-trainer.html",
     near: ["zl.big", "zl.base"],

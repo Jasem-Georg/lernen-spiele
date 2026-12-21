@@ -1,0 +1,98 @@
+/* Новинки сайта: новые записи сверху. Страница /neu.html показывает все записи; u: null — без ссылки.
+   При каждой публикации с новым содержанием добавить запись в начало.
+   t — тексты на ru, uk, de, ar, sy, ku, tr. */
+window.NEU = [
+  { v: "1.12.0", d: "2026-12-21", items: [
+    { u: "/lernen/integration/regeln/weg-trainer.html", t: ["Тренажёр «Как пройти»: большие карты города, трамвай и метро с пересадками", "Тренажер «Як пройти»: великі мапи міста, трамвай і метро з пересадками", "Trainer „Wie komme ich …?“: große Stadtpläne, Straßenbahn und U-Bahn mit Umsteigen", "تمرين «كيف أصل؟»: خرائط مدينة كبيرة، ترام ومترو مع التبديل", "تمرين «كيف بوصل؟»: خرايط مدينة كبيرة، ترام ومترو مع تغيير", "ڕاهێنەری «چۆن بگەم؟»: نەخشەی گەورەی شار، ترام و مێترۆ لەگەڵ گۆڕین", "„Nasıl giderim?“ alıştırması: büyük şehir haritaları, aktarmalı tramvay ve metro"] }
+  ] },
+  { v: "1.11.4", d: "2026-12-21", items: [
+    { u: "/lernen/integration/rede/index.html#rd.small", t: ["Фразы: Smalltalk — начать, поддержать и закончить разговор", "Фрази: Smalltalk — почати, підтримати й завершити розмову", "Redemittel: Smalltalk — ein Gespräch beginnen, weiterführen und beenden", "عبارات: Smalltalk — ابدأ الحديث وتابعه وأنهِه", "جمل: Smalltalk — بلّش الحكي وكمّلو وخلّصو", "ڕستە: Smalltalk — دەستپێکردن، بەردەوامی و کۆتایی گفتوگۆ", "Kalıplar: Smalltalk — sohbete başla, sürdür ve bitir"] },
+    { u: "/lernen/integration/regeln/ziel.html", t: ["Грамматика: цель — um … zu и damit", "Граматика: мета — um … zu і damit", "Grammatik: Ziel — um … zu und damit", "القواعد: الهدف — um … zu وdamit", "القواعد: الهدف — um … zu وdamit", "ڕێزمان: ئامانج — um … zu و damit", "Dilbilgisi: amaç — um … zu ve damit"] }
+  ] },
+  { v: "1.11.3", d: "2026-12-21", items: [
+    { u: "/lernen/integration/rede/index.html#rd.tel5", t: ["По телефону: записаться и повторить время приёма", "Телефоном: записатися й повторити час прийому", "Am Telefon: einen Termin notieren und wiederholen", "على الهاتف: تسجيل الموعد وتكراره", "عالتلفون: سجّل الموعد وعيدو", "بە تەلەفۆن: نووسینی کات و دووبارەکردنەوەی", "Telefonda: randevuyu not etmek ve tekrarlamak"] },
+    { u: "/lernen/integration/lexikon/index.html?q=Terminvorschlag", t: ["Словарь: der Terminvorschlag, eintragen", "Словник: der Terminvorschlag, eintragen", "Wörterbuch: der Terminvorschlag, eintragen", "القاموس: der Terminvorschlag، eintragen", "القاموس: der Terminvorschlag، eintragen", "فەرهەنگ: der Terminvorschlag، eintragen", "Sözlük: der Terminvorschlag, eintragen"] }
+  ] },
+  { v: "1.11.2", d: "2026-12-21", items: [
+    { u: "/lernen/integration/lexikon/index.html?f=unfall", t: ["Словарь: новая тема «Авария», 46 слов и выражений", "Словник: нова тема «Аварія», 46 слів і виразів", "Wörterbuch: neues Thema „Unfall“, 46 Wörter und Ausdrücke", "القاموس: موضوع جديد «حادث»، 46 كلمة وعبارة", "القاموس: موضوع جديد «حادث»، 46 كلمة وعبارة", "فەرهەنگ: بابەتی نوێ «ڕووداو»، 46 وشە و دەستەواژە", "Sözlük: yeni konu „Kaza“, 46 kelime ve ifade"] }
+  ] },
+  { v: "1.11.1", d: "2026-12-21", items: [
+    { u: "/lernen/integration/lexikon/index.html?q=schlagen", t: ["Словарь: schlagen с шестью значениями, vorschlagen, der Vorschlag, nachschlagen", "Словник: schlagen із шістьма значеннями, vorschlagen, der Vorschlag, nachschlagen", "Wörterbuch: schlagen mit sechs Bedeutungen, vorschlagen, der Vorschlag, nachschlagen", "القاموس: schlagen بستة معانٍ، vorschlagen، der Vorschlag، nachschlagen", "القاموس: schlagen بستة معاني، vorschlagen، der Vorschlag، nachschlagen", "فەرهەنگ: schlagen بە شەش واتا، vorschlagen، der Vorschlag، nachschlagen", "Sözlük: altı anlamıyla schlagen, vorschlagen, der Vorschlag, nachschlagen"] }
+  ] },
+  { v: "1.11.0", d: "2026-12-21", items: [
+    { u: "/lernen/integration/regeln/tun-machen.html", t: ["Грамматика: machen и tun", "Граматика: machen і tun", "Grammatik: machen und tun", "القواعد: machen وtun", "القواعد: machen وtun", "ڕێزمان: machen و tun", "Dilbilgisi: machen ve tun"] },
+    { u: "/about.html", t: ["Страница «О сайте»: сколько всего на сайте", "Сторінка «Про сайт»: скільки всього на сайті", "Seite „Über die Website“: was es hier alles gibt", "صفحة «عن الموقع»: كم يوجد في الموقع", "صفحة «عن الموقع»: قديش في بالموقع", "پەڕەی «دەربارەی ماڵپەڕ»: چەند شت لە ماڵپەڕدا هەیە", "„Site hakkında“ sayfası: sitede neler var"] }
+  ] },
+  { v: "1.10.5", d: "2026-12-20", items: [
+    { u: null, t: ["Тёмная тема: подсветка найденного стала спокойнее", "Темна тема: підсвічування знайденого стало спокійнішим", "Dunkles Design: Treffer sind ruhiger markiert", "الوضع الداكن: تمييز نتائج البحث أهدأ", "الوضع الغامق: تلوين النتائج صار أهدى", "ڕووکاری تاریک: دیارکردنی ئەنجامەکان هێمنترە", "Koyu tema: bulunanlar daha sakin vurgulanıyor"] }
+  ] },
+  { v: "1.10.3", d: "2026-12-20", items: [
+    { u: "/lernen/integration/rede/index.html#rd.tel4", t: ["По телефону: договориться о времени", "Телефоном: домовитися про час", "Am Telefon: einen Termin vereinbaren", "على الهاتف: الاتفاق على موعد", "عالتلفون: الاتفاق على موعد", "بە تەلەفۆن: ڕێککەوتن لەسەر کات", "Telefonda: randevu ayarlamak"] }
+  ] },
+  { v: "1.10.1", d: "2026-12-19", items: [
+    { u: "/lernen/integration/regeln/sonst.html", t: ["Грамматика: sonst, trotzdem, außerdem", "Граматика: sonst, trotzdem, außerdem", "Grammatik: sonst, trotzdem, außerdem", "القواعد: sonst وtrotzdem وaußerdem", "القواعد: sonst وtrotzdem وaußerdem", "ڕێزمان: sonst، trotzdem، außerdem", "Dilbilgisi: sonst, trotzdem, außerdem"] }
+  ] },
+  { v: "1.10.0", d: "2026-12-19", items: [
+    { u: null, t: ["Карта раздела на страницах теперь сворачивается", "Мапа розділу на сторінках тепер згортається", "Die Karte des Bereichs lässt sich jetzt einklappen", "خريطة القسم في الصفحات أصبحت قابلة للطي", "خريطة القسم بالصفحات صارت تنطوي", "نەخشەی بەش لە پەڕەکاندا ئێستا دەپێچرێتەوە", "Bölüm haritası artık katlanabiliyor"] }
+  ] },
+  { v: "1.9.1", d: "2026-12-20", items: [
+    { u: null, t: ["Таблицы: подсвечены окончания и смена гласной", "Таблиці: підсвічено закінчення й зміну голосної", "Tabellen: Endungen und Vokalwechsel sind markiert", "الجداول: النهايات وتغيّر الحرف الصوتي ملوّنة", "الجداول: النهايات وتغيير الحرف ملوّنة", "خشتەکان: کۆتاییەکان و گۆڕانی دەنگدار دیارکراون", "Tablolar: ekler ve ünlü değişimi vurgulandı"] }
+  ] },
+  { v: "1.9.0", d: "2026-12-19", items: [
+    { u: "/lernen/russisch/index.html", t: ["Новая ветка «Русский язык»", "Нова гілка «Російська мова»", "Neuer Bereich „Russische Sprache“", "قسم جديد «اللغة الروسية»", "قسم جديد «اللغة الروسية»", "بەشی نوێ «زمانی ڕووسی»", "Yeni bölüm „Rusça“"] },
+    { u: "/lernen/ukrainisch/index.html", t: ["Новая ветка «Українська мова»", "Нова гілка «Українська мова»", "Neuer Bereich „Ukrainische Sprache“", "قسم جديد «اللغة الأوكرانية»", "قسم جديد «اللغة الأوكرانية»", "بەشی نوێ «زمانی ئۆکرانی»", "Yeni bölüm „Ukraynaca“"] }
+  ] },
+  { v: "1.8.0", d: "2026-12-19", items: [
+    { u: null, t: ["Тёмная и светлая тема, выбор в «Настройках»", "Темна й світла тема, вибір у «Налаштуваннях»", "Dunkles und helles Design, Auswahl in den „Einstellungen“", "وضع داكن وفاتح، الاختيار في «الإعدادات»", "وضع غامق وفاتح، الاختيار بـ«الإعدادات»", "ڕووکاری تاریک و ڕووناک، هەڵبژاردن لە «ڕێکخستنەکان»", "Koyu ve açık tema, seçim „Ayarlar“da"] }
+  ] },
+  { v: "1.7.2", d: "2026-12-18", items: [
+    { u: "/lernen/integration/regeln/pronomen.html#pr.it", t: ["Грамматика: «это» — es, das или er/sie", "Граматика: «це» — es, das чи er/sie", "Grammatik: „das ist“ — es, das oder er/sie", "القواعد: «هذا» — es أو das أو er/sie", "القواعد: «هاد» — es أو das أو er/sie", "ڕێزمان: «ئەمە» — es، das یان er/sie", "Dilbilgisi: „bu“ — es, das ya da er/sie"] }
+  ] },
+  { v: "1.7.0", d: "2026-12-18", items: [
+    { u: "/lernen/integration/rede/index.html#rd.tel", t: ["Фразы: по телефону", "Фрази: телефоном", "Redemittel: am Telefon", "عبارات: على الهاتف", "جمل: عالتلفون", "ڕستە: بە تەلەفۆن", "Kalıplar: telefonda"] },
+    { u: "/lernen/integration/regeln/praepositionen.html#pp.adv", t: ["Предлоги: спереди, сзади, слева", "Прийменники: спереду, ззаду, ліворуч", "Präpositionen: vorne, hinten, links", "حروف الجر: أمام، خلف، يسار", "حروف الجر: قدّام، ورا، شمال", "پێشبەندەکان: لە پێشەوە، لە دواوە، لای چەپ", "Edatlar: önde, arkada, solda"] },
+    { u: null, t: ["Поиск подсвечивает найденное на странице", "Пошук підсвічує знайдене на сторінці", "Die Suche markiert die Treffer auf der Seite", "البحث يميّز النتائج في الصفحة", "البحث بيلوّن النتائج بالصفحة", "گەڕان ئەنجامەکان لە پەڕەکەدا دیار دەکات", "Arama, bulunanları sayfada vurguluyor"] }
+  ] },
+  { v: "1.6.0", d: "2026-12-18", items: [
+    { u: null, t: ["Переводы примеров во всех листах и кнопка «Перевод» у таблиц", "Переклади прикладів в усіх аркушах і кнопка «Переклад» біля таблиць", "Übersetzungen der Beispiele auf allen Blättern und der Knopf „Übersetzung“ bei Tabellen", "ترجمة الأمثلة في كل الصفحات وزر «ترجمة» عند الجداول", "ترجمة الأمثلة بكل الصفحات وزر «ترجمة» عند الجداول", "وەرگێڕانی نموونەکان لە هەموو پەڕەکاندا و دوگمەی «وەرگێڕان» لای خشتەکان", "Tüm sayfalarda örnek çevirileri ve tablolarda „Çeviri“ düğmesi"] }
+  ] },
+  { v: "1.5.0", d: "2026-12-18", items: [
+    { u: "/lernen/integration/regeln/adjektiv.html", t: ["Грамматика: прилагательное перед существительным", "Граматика: прикметник перед іменником", "Grammatik: Adjektiv vor dem Nomen", "القواعد: الصفة قبل الاسم", "القواعد: الصفة قبل الاسم", "ڕێزمان: ئاوەڵناو پێش ناو", "Dilbilgisi: isimden önce sıfat"] }
+  ] },
+  { v: "1.4.0", d: "2026-12-18", items: [
+    { u: "/lernen/integration/praxis/", t: ["Раздел «Практика» с проверкой ИИ", "Розділ «Практика» з перевіркою ШІ", "Bereich „Praxis“ mit KI-Prüfung", "قسم «تطبيق» مع تصحيح بالذكاء الاصطناعي", "قسم «تطبيق» مع تصحيح بالذكاء الاصطناعي", "بەشی «پراکتیک» لەگەڵ پشکنینی AI", "Yapay zekâ kontrollü „Pratik“ bölümü"] }
+  ] },
+  { v: "1.2.0", d: "2026-12-17", items: [
+    { u: "/lernen/integration/zahlen-zeit/index.html", t: ["Раздел «Числа и время»", "Розділ «Числа й час»", "Bereich „Zahlen und Zeit“", "قسم «الأرقام والوقت»", "قسم «الأرقام والوقت»", "بەشی «ژمارە و کات»", "„Sayılar ve zaman“ bölümü"] }
+  ] },
+  { v: "1.1.13", d: "2026-12-17", items: [
+    { u: "/lernen/integration/lexikon/index.html?q=Klempner", t: ["Словарь: Klempner, Tischler, Zukunft, erforderlich", "Словник: Klempner, Tischler, Zukunft, erforderlich", "Wörterbuch: Klempner, Tischler, Zukunft, erforderlich", "القاموس: Klempner، Tischler، Zukunft، erforderlich", "القاموس: Klempner، Tischler، Zukunft، erforderlich", "فەرهەنگ: Klempner، Tischler، Zukunft، erforderlich", "Sözlük: Klempner, Tischler, Zukunft, erforderlich"] }
+  ] },
+  { v: "1.1.12", d: "2026-12-17", items: [
+    { u: "/lernen/integration/regeln/folge.html#fo.so", t: ["Грамматика: как выбрать между so … dass и sodass", "Граматика: як вибрати між so … dass і sodass", "Grammatik: so … dass oder sodass?", "القواعد: كيف تختار بين so … dass وsodass", "القواعد: كيف تختار بين so … dass وsodass", "ڕێزمان: چۆن لە نێوان so … dass و sodass هەڵبژێریت", "Dilbilgisi: so … dass mı, sodass mı?"] }
+  ] },
+  { v: "1.1.11", d: "2026-12-17", items: [
+    { u: null, t: ["Ссылки «По теме» на страницах курса", "Посилання «На тему» на сторінках курсу", "Links „Zum Thema“ auf den Kursseiten", "روابط «حول الموضوع» في صفحات الدورة", "روابط «عن الموضوع» بصفحات الدورة", "بەستەری «لەسەر بابەت» لە پەڕەکانی خول", "Kurs sayfalarında „Konuyla ilgili“ bağlantıları"] }
+  ] },
+  { v: "1.1.7", d: "2026-12-16", items: [
+    { u: "/lernen/integration/regeln/konjunktiv.html", t: ["Грамматика: Konjunktiv II", "Граматика: Konjunktiv II", "Grammatik: Konjunktiv II", "القواعد: Konjunktiv II", "القواعد: Konjunktiv II", "ڕێزمان: Konjunktiv II", "Dilbilgisi: Konjunktiv II"] },
+    { u: "/lernen/integration/regeln/reflexiv.html", t: ["Грамматика: возвратные глаголы с предлогами", "Граматика: зворотні дієслова з прийменниками", "Grammatik: reflexive Verben mit Präpositionen", "القواعد: الأفعال الانعكاسية مع حروف الجر", "القواعد: الأفعال الانعكاسية مع حروف الجر", "ڕێزمان: کردارە گەڕاوەکان لەگەڵ پێشبەند", "Dilbilgisi: edatlı dönüşlü fiiller"] }
+  ] },
+  { v: "1.1.6", d: "2026-12-16", items: [
+    { u: "/lernen/integration/briefe/umschlag.html", t: ["Письма: как подписать конверт", "Листи: як підписати конверт", "Briefe: den Umschlag beschriften", "الرسائل: كيف تكتب على الظرف", "الرسايل: كيف تكتب عالظرف", "نامەکان: چۆن زەرف بنووسیت", "Mektuplar: zarf nasıl yazılır"] },
+    { u: "/lernen/integration/briefe/aufbau.html", t: ["Письма: структура официального письма", "Листи: структура офіційного листа", "Briefe: Aufbau eines offiziellen Briefes", "الرسائل: بنية الرسالة الرسمية", "الرسايل: ترتيب الرسالة الرسمية", "نامەکان: پێکهاتەی نامەی فەرمی", "Mektuplar: resmî mektubun yapısı"] }
+  ] },
+  { v: "1.1.5", d: "2026-12-16", items: [
+    { u: "/lernen/integration/lexikon/index.html?q=Lieferung", t: ["Словарь: Lieferung, liefern, bestellen, Hammer", "Словник: Lieferung, liefern, bestellen, Hammer", "Wörterbuch: Lieferung, liefern, bestellen, Hammer", "القاموس: Lieferung، liefern، bestellen، Hammer", "القاموس: Lieferung، liefern، bestellen، Hammer", "فەرهەنگ: Lieferung، liefern، bestellen، Hammer", "Sözlük: Lieferung, liefern, bestellen, Hammer"] }
+  ] },
+  { v: "1.1.4", d: "2026-12-16", items: [
+    { u: "/feedback.html", t: ["Обратная связь: форма на 7 языках", "Зворотний зв’язок: форма 7 мовами", "Feedback: Formular in 7 Sprachen", "التواصل: نموذج بسبع لغات", "التواصل: فورم بسبع لغات", "پەیوەندی: فۆرم بە 7 زمان", "Geri bildirim: 7 dilde form"] }
+  ] },
+  { v: "1.0.5", d: "2026-12-16", items: [
+    { u: "/lernen/integration/regeln/alphabet.html", t: ["Озвучка алфавита и тренажёра чисел", "Озвучення абетки й тренажера чисел", "Aussprache für das Alphabet und den Zahlentrainer", "نطق الأبجدية وتمرين الأرقام", "لفظ الأبجدية وتمرين الأرقام", "دەنگی ئەلفوبێ و ڕاهێنەری ژمارەکان", "Alfabe ve sayı alıştırması seslendirildi"] }
+  ] },
+  { v: "1.0.3", d: "2026-12-16", items: [
+    { u: "/lernen/integration/uhr/trainer.html", t: ["Часы: тренажёр", "Годинник: тренажер", "Uhr: Trainer", "الساعة: تمرين", "الساعة: تمرين", "کاتژمێر: ڕاهێنەر", "Saat: alıştırma"] },
+    { u: null, t: ["Поиск по началу слова и по всем темам", "Пошук за початком слова й за всіма темами", "Suche nach Wortanfang und in allen Themen", "البحث ببداية الكلمة وفي كل المواضيع", "البحث ببداية الكلمة وبكل المواضيع", "گەڕان بە سەرەتای وشە و لە هەموو بابەتەکاندا", "Kelime başına göre ve tüm konularda arama"] }
+  ] }
+];
