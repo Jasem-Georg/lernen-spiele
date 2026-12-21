@@ -706,6 +706,42 @@ window.KARTEN = [
     ]
   },
   {
+    id: "zi.um", kind: "table", title: "zi.um", page: "zi.h",
+    href: "/lernen/integration/regeln/ziel.html#zi.um",
+    near: ["zi.damit", "zi.cmp"],
+    keys: ["zi.um.p"],
+    bits: [
+      ["um zu Infinitiv Ziel Finalsatz wozu"]
+    ]
+  },
+  {
+    id: "zi.damit", kind: "table", title: "zi.damit", page: "zi.h",
+    href: "/lernen/integration/regeln/ziel.html#zi.damit",
+    near: ["zi.um", "zi.cmp"],
+    keys: ["zi.damit.p"],
+    bits: [
+      ["damit Nebensatz Verb am Ende Ziel Finalsatz"]
+    ]
+  },
+  {
+    id: "zi.cmp", kind: "table", title: "zi.cmp", page: "zi.h",
+    href: "/lernen/integration/regeln/ziel.html#zi.cmp",
+    near: ["zi.um", "zi.damit"],
+    keys: ["zi.cmp.p"],
+    bits: [
+      ["Ich mache einen Kurs, damit mein Gehalt höher ist."]
+    ]
+  },
+  {
+    id: "zi.err", kind: "rule", title: "fo.err", page: "zi.h",
+    href: "/lernen/integration/regeln/ziel.html#zi.err",
+    near: ["zi.damit"],
+    keys: ["zi.err.p"],
+    bits: [
+      ["um zu für damit"]
+    ]
+  },
+  {
     id: "vg.forms", kind: "table", title: "vg.forms", page: "vg.h",
     href: "/lernen/integration/regeln/vergleich.html#vg.forms",
     near: ["vg.als", "vg.am"],

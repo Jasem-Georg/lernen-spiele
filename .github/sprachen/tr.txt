@@ -17,6 +17,7 @@ rede/index.html | Almanca kalıplar: doktorda, mağazada, işte | Çevirisiyle h
 regeln/adjektiv.html | İsimden önce sıfat: kelime sırası ve ekler | Almancada artikel neden sıfattan önce gelir (der ideale Beruf) ve sıfat der, ein ve artikelsiz durumda hangi eki alır.
 regeln/alphabet.html | Alman alfabesi: harfler ve adları, sesli | Okunuşuyla Alman alfabesi: harflerin adları. Harfe dokun ve dinle.
 regeln/folge.html | Almancada sonuç bildirme: deshalb, sodass ve sözcük sırası | Almancada «bu yüzden» ve «öyle ki» nasıl söylenir: sonuç bildiren sözcükler ve fiilin yeri.
+regeln/ziel.html | Almancada amaç: um … zu ve damit | Almancada «için» nasıl söylenir: ne zaman um … zu, ne zaman damit ve fiil nerede durur.
 regeln/fragen.html | Almanca soru sözcükleri ve anlamları | Almanca soru sözcükleri: her sözcüğün anlamı, çevirisi ve bir örnek.
 regeln/grund.html | Almancada sebep: weil, da, denn ve weil ile deshalb farkı | Almancada «çünkü» nasıl söylenir: weil, da ve denn, fiilin yeri ve weil ile deshalb arasındaki fark.
 regeln/sonst.html | Almancada sonst, trotzdem, außerdem: anlam ve sözcük sırası | Almancada «yoksa», «yine de» ve «ayrıca» nasıl söylenir: sonst, trotzdem, außerdem, fiilin yeri ve trotzdem ile obwohl farkı.

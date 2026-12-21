@@ -900,6 +900,196 @@ window.REDE = [
     tr: "Lütfen sağlık sigortası kartınızı getirin."
   },
   {
+    id: "rd101", book: "kurs", field: "smalltalk", act: "small1",
+    de: "Wie geht's? Alles gut bei Ihnen?",
+    ru: "Как дела? У вас всё хорошо?",
+    uk: "Як справи? У вас усе добре?",
+    ar: "كيف الحال؟ هل كل شيء على ما يرام؟",
+    sy: "كيفك؟ كلشي تمام معك؟",
+    ku: "چۆنی؟ هەموو شتێک باشە؟",
+    tr: "Nasılsınız? Her şey yolunda mı?"
+  },
+  {
+    id: "rd102", book: "kurs", field: "smalltalk", act: "small1",
+    de: "Schönes Wetter heute, oder?",
+    ru: "Хорошая сегодня погода, правда?",
+    uk: "Гарна сьогодні погода, правда?",
+    ar: "الطقس جميل اليوم، أليس كذلك؟",
+    sy: "الطقس حلو اليوم، مو هيك؟",
+    ku: "ئەمڕۆ کەشوهەوا خۆشە، وانییە؟",
+    tr: "Bugün hava güzel, değil mi?"
+  },
+  {
+    id: "rd103", book: "kurs", field: "smalltalk", act: "small1",
+    de: "Endlich hat es aufgehört zu regnen.",
+    ru: "Наконец-то дождь перестал.",
+    uk: "Нарешті дощ припинився.",
+    ar: "أخيرًا توقف المطر.",
+    sy: "أخيرًا وقف المطر.",
+    ku: "ئاخری باران وەستا.",
+    tr: "Sonunda yağmur durdu."
+  },
+  {
+    id: "rd104", book: "kurs", field: "smalltalk", act: "small1",
+    de: "Sind Sie auch neu hier?",
+    ru: "Вы тоже здесь новенький?",
+    uk: "Ви теж тут новенький?",
+    ar: "هل أنت جديد هنا أيضًا؟",
+    sy: "إنت كمان جديد هون؟",
+    ku: "تۆش لێرە تازەیت؟",
+    tr: "Siz de burada yeni misiniz?"
+  },
+  {
+    id: "rd105", book: "kurs", field: "smalltalk", act: "small1",
+    de: "Woher kommen Sie?",
+    ru: "Откуда вы?",
+    uk: "Звідки ви?",
+    ar: "من أين أنت؟",
+    sy: "من وين إنت؟",
+    ku: "خەڵکی کوێیت؟",
+    tr: "Nerelisiniz?"
+  },
+  {
+    id: "rd106", book: "kurs", field: "smalltalk", act: "small2",
+    de: "Ich wohne seit zwei Jahren in Deutschland.",
+    ru: "Я живу в Германии два года.",
+    uk: "Я живу в Німеччині два роки.",
+    ar: "أعيش في ألمانيا منذ سنتين.",
+    sy: "صرلي سنتين ساكن بألمانيا.",
+    ku: "دوو ساڵە لە ئەڵمانیا دەژیم.",
+    tr: "İki yıldır Almanya'da yaşıyorum."
+  },
+  {
+    id: "rd107", book: "kurs", field: "smalltalk", act: "small2",
+    de: "Ich arbeite als Koch in einem Restaurant.",
+    ru: "Я работаю поваром в ресторане.",
+    uk: "Я працюю кухарем у ресторані.",
+    ar: "أعمل طباخًا في مطعم.",
+    sy: "بشتغل طباخ بمطعم.",
+    ku: "وەک چێشتلێنەر لە چێشتخانەیەک کار دەکەم.",
+    tr: "Bir restoranda aşçı olarak çalışıyorum."
+  },
+  {
+    id: "rd108", book: "kurs", field: "smalltalk", act: "small2",
+    de: "In meiner Freizeit gehe ich gern spazieren.",
+    ru: "В свободное время я люблю гулять.",
+    uk: "У вільний час я люблю гуляти.",
+    ar: "في وقت فراغي أحب التنزه.",
+    sy: "بوقت فراغي بحب اتمشى.",
+    ku: "لە کاتی بەتاڵیدا حەزم لە پیاسەکردنە.",
+    tr: "Boş zamanımda yürüyüş yapmayı severim."
+  },
+  {
+    id: "rd109", book: "kurs", field: "smalltalk", act: "small2",
+    de: "Ich habe mit dem Rauchen aufgehört.",
+    ru: "Я бросил курить.",
+    uk: "Я кинув курити.",
+    ar: "توقفت عن التدخين.",
+    sy: "تركت الدخان.",
+    ku: "جگەرەکێشانم وازلێهێنا.",
+    tr: "Sigarayı bıraktım."
+  },
+  {
+    id: "rd110", book: "kurs", field: "smalltalk", act: "small2",
+    de: "Früher habe ich Fußball gespielt, aber dann habe ich aufgehört.",
+    ru: "Раньше я играл в футбол, но потом бросил.",
+    uk: "Раніше я грав у футбол, але потім кинув.",
+    ar: "كنت ألعب كرة القدم سابقًا، لكنني توقفت بعد ذلك.",
+    sy: "زمان كنت العب فوتبول، بس بعدين تركت.",
+    ku: "پێشتر تۆپی پێم دەکرد، بەڵام دواتر وازم هێنا.",
+    tr: "Eskiden futbol oynardım ama sonra bıraktım."
+  },
+  {
+    id: "rd111", book: "kurs", field: "smalltalk", act: "small3",
+    de: "Ach wirklich? Das ist ja interessant!",
+    ru: "Правда? Как интересно!",
+    uk: "Справді? Як цікаво!",
+    ar: "حقًا؟ هذا مثير للاهتمام!",
+    sy: "عن جد؟ حلو كتير!",
+    ku: "بەڕاست؟ ئەوە سەرنجڕاکێشە!",
+    tr: "Gerçekten mi? Çok ilginç!"
+  },
+  {
+    id: "rd112", book: "kurs", field: "smalltalk", act: "small3",
+    de: "Und Sie? Was machen Sie beruflich?",
+    ru: "А вы? Кем вы работаете?",
+    uk: "А ви? Ким ви працюєте?",
+    ar: "وأنت؟ ما هي مهنتك؟",
+    sy: "وإنت؟ شو شغلتك؟",
+    ku: "ئەی تۆ؟ کارت چییە؟",
+    tr: "Ya siz? Ne iş yapıyorsunuz?"
+  },
+  {
+    id: "rd113", book: "kurs", field: "smalltalk", act: "small3",
+    de: "Wie lange machen Sie das schon?",
+    ru: "Как давно вы этим занимаетесь?",
+    uk: "Як давно ви цим займаєтеся?",
+    ar: "منذ متى تفعل ذلك؟",
+    sy: "من قديش عم تعمل هالشي؟",
+    ku: "چەند ساڵە ئەمە دەکەیت؟",
+    tr: "Ne zamandır bunu yapıyorsunuz?"
+  },
+  {
+    id: "rd114", book: "kurs", field: "smalltalk", act: "small3",
+    de: "Warum haben Sie damit aufgehört?",
+    ru: "Почему вы это бросили?",
+    uk: "Чому ви це кинули?",
+    ar: "لماذا توقفت عن ذلك؟",
+    sy: "ليش تركتها؟",
+    ku: "بۆچی وازت لێهێنا؟",
+    tr: "Neden bıraktınız?"
+  },
+  {
+    id: "rd115", book: "kurs", field: "smalltalk", act: "small3",
+    de: "Das kenne ich, bei mir ist es genauso.",
+    ru: "Знакомо, у меня так же.",
+    uk: "Знайомо, у мене так само.",
+    ar: "أعرف ذلك، الأمر نفسه عندي.",
+    sy: "بعرف هالشي، عندي نفس الشي.",
+    ku: "ئەوە دەزانم، منیش هەروام.",
+    tr: "Bilirim, bende de aynısı."
+  },
+  {
+    id: "rd116", book: "kurs", field: "smalltalk", act: "small4",
+    de: "Es war schön, mit Ihnen zu sprechen.",
+    ru: "Было приятно с вами поговорить.",
+    uk: "Було приємно з вами поговорити.",
+    ar: "كان من اللطيف التحدث معك.",
+    sy: "كان حلو الحكي معك.",
+    ku: "خۆش بوو لەگەڵت قسە بکەم.",
+    tr: "Sizinle konuşmak güzeldi."
+  },
+  {
+    id: "rd117", book: "kurs", field: "smalltalk", act: "small4",
+    de: "Ich muss leider los.",
+    ru: "Мне, к сожалению, пора.",
+    uk: "Мені, на жаль, час іти.",
+    ar: "للأسف يجب أن أذهب.",
+    sy: "للأسف لازم روح.",
+    ku: "بەداخەوە دەبێت بڕۆم.",
+    tr: "Maalesef gitmem lazım."
+  },
+  {
+    id: "rd118", book: "kurs", field: "smalltalk", act: "small4",
+    de: "Bis zum nächsten Mal!",
+    ru: "До следующего раза!",
+    uk: "До наступного разу!",
+    ar: "إلى المرة القادمة!",
+    sy: "للمرة الجاية!",
+    ku: "تا جاری داهاتوو!",
+    tr: "Bir dahaki sefere görüşmek üzere!"
+  },
+  {
+    id: "rd119", book: "kurs", field: "smalltalk", act: "small4",
+    de: "Schönes Wochenende!",
+    ru: "Хороших выходных!",
+    uk: "Гарних вихідних!",
+    ar: "عطلة نهاية أسبوع سعيدة!",
+    sy: "ويكند سعيد!",
+    ku: "کۆتایی هەفتەیەکی خۆش!",
+    tr: "İyi hafta sonları!"
+  },
+  {
     id: "rd69", book: "kurs", field: "telefon", act: "tel2",
     de: "Frau Keller ist gerade nicht da.",
     ru: "Госпожи Келлер сейчас нет.",

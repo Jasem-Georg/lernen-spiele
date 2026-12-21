@@ -17,6 +17,7 @@ rede/index.html | Redemittel Deutsch: beim Arzt, im Geschäft, bei der Arbeit | 
 regeln/adjektiv.html | Adjektiv vor dem Nomen: Wortstellung und Endungen | Warum der Artikel vor dem Adjektiv steht (der ideale Beruf) und welche Endung das Adjektiv nach der, ein und ohne Artikel bekommt.
 regeln/alphabet.html | Das deutsche Alphabet: Buchstaben und Namen mit Ton | Das deutsche Alphabet mit Aussprache: So heißen die Buchstaben. Buchstabe antippen und anhören.
 regeln/folge.html | Folge ausdrücken: deshalb, sodass und die Wortstellung | Folgen auf Deutsch ausdrücken mit deshalb, darum, deswegen und sodass: Wo steht das Verb?
+regeln/ziel.html | Ziel ausdrücken: um … zu und damit | Wann um … zu, wann damit? Ziel und Zweck auf Deutsch ausdrücken und wo das Verb steht.
 regeln/fragen.html | Fragewörter im Deutschen mit Beispielen | Die deutschen Fragewörter: Bedeutung und ein Beispiel zu jedem Wort.
 regeln/grund.html | Grund ausdrücken: weil, da, denn – und der Unterschied zu deshalb | So nennt man auf Deutsch einen Grund: weil, da und denn, die Stellung des Verbs und der Unterschied zwischen weil und deshalb.
 regeln/sonst.html | sonst, trotzdem, außerdem: Bedeutung und Wortstellung | Zwei Sätze mit sonst, trotzdem oder außerdem verbinden: Bedeutung, Stellung des Verbs und der Unterschied zwischen trotzdem und obwohl.

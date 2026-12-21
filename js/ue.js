@@ -18,6 +18,7 @@
     "trennbare/index.html": "trennbare",
     "regeln/konjunktiv.html": "konjunktiv",
     "regeln/folge.html": "folge",
+    "regeln/ziel.html": "ziel",
     "praxis/folge.html": "praxis-folge",
     "perfekt/index.html": "perfekt",
     "briefe/aufbau.html": "aufbau",

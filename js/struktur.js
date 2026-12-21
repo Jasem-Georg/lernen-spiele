@@ -100,6 +100,8 @@
         parts: [["#qw.w", "qw.w"], ["#qw.not", "qw.not"]] },
       { h: "regeln/folge.html", tab: 1, t: "rule.fo.t", k: "rule.fo.k", d: "rule.fo.d", lv: "b1",
         parts: [["#fo.so", "fo.so"], ["#fo.des", "fo.des"], ["#fo.cmp", "fo.cmp"], ["#fo.err", "fo.err"]] },
+      { h: "regeln/ziel.html", tab: 1, t: "rule.zi.t", k: "rule.fo.k", d: "rule.zi.d",
+        parts: [["#zi.um", "zi.um"], ["#zi.damit", "zi.damit"], ["#zi.cmp", "zi.cmp"], ["#zi.err", "fo.err"]] },
       { h: "regeln/grund.html", tab: 1, t: "rule.gr.t", k: "rule.fo.k", d: "rule.gr.d", lv: "a2",
         parts: [["#gr.weil", "gr.weil"], ["#gr.denn", "gr.denn"], ["#gr.cmp", "gr.cmp"], ["#gr.err", "sz.err"]] },
       { h: "regeln/sonst.html", tab: 1, t: "rule.sn.t", k: "rule.fo.k", d: "rule.sn.d",
@@ -130,7 +132,8 @@
       parts: [["#rd.sol", "rd.sol", [["#rd.make", "rd.make"], ["#rd.yes", "rd.yes"], ["#rd.no", "rd.no"]]],
         ["#rd.edu", "rd.edu", [["#rd.ask", "rd.ask"], ["#rd.want", "rd.want"], ["#rd.need", "rd.need"]]],
         ["#rd.shop", "rd.shop"], ["#rd.arzt", "rd.arzt"],
-        ["#rd.tel", "rd.tel", [["#rd.tel1", "rd.tel1"], ["#rd.tel4", "rd.tel4"], ["#rd.tel5", "rd.tel5"], ["#rd.tel2", "rd.tel2"], ["#rd.tel3", "rd.tel3"]]]] },
+        ["#rd.tel", "rd.tel", [["#rd.tel1", "rd.tel1"], ["#rd.tel4", "rd.tel4"], ["#rd.tel5", "rd.tel5"], ["#rd.tel2", "rd.tel2"], ["#rd.tel3", "rd.tel3"]]],
+        ["#rd.small", "rd.small", [["#rd.small1", "rd.small1"], ["#rd.small2", "rd.small2"], ["#rd.small3", "rd.small3"], ["#rd.small4", "rd.small4"]]]] },
     { h: "interview/index.html", t: "int.iv.t",
       parts: [["#iv.qa.a1", "iv.qa.a1"], ["#iv.mono.a1", "iv.mono.a1"], ["#iv.qa", "iv.qa"], ["#iv.mono", "iv.mono"], ["#iv.qa.b1", "iv.qa.b1"], ["#iv.mono.b1", "iv.mono.b1"]] },
     { h: "briefe/index.html", t: "int.let.t", hub: 1, sub: [
@@ -181,9 +184,9 @@
       ["perfekt/index.html", "int.pf.t"]]],
     ["see.satz", [
       ["regeln/wortstellung.html", "rule.ws.t"], ["trennbare/index.html", "int.tr.t"], ["regeln/modalverben.html#mv.sb", "mv.sb", "rule.mv.t"],
-      ["perfekt/index.html", "int.pf.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/grund.html", "rule.gr.t"], ["regeln/sonst.html", "rule.sn.t"], ["regeln/satzzeichen.html", "sz.h"]]],
+      ["perfekt/index.html", "int.pf.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/ziel.html", "rule.zi.t"], ["regeln/grund.html", "rule.gr.t"], ["regeln/sonst.html", "rule.sn.t"], ["regeln/satzzeichen.html", "sz.h"]]],
     ["gr.cmp", [
-      ["regeln/grund.html", "rule.gr.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/sonst.html", "rule.sn.t"], ["praxis/folge.html", "fx.h"]]],
+      ["regeln/grund.html", "rule.gr.t"], ["regeln/folge.html", "rule.fo.t"], ["regeln/ziel.html", "rule.zi.t"], ["regeln/sonst.html", "rule.sn.t"], ["praxis/folge.html", "fx.h"]]],
     ["see.ask", [
       ["regeln/fragen.html", "rule.qw.t"], ["regeln/wortstellung.html#ws.q", "ws.q", "rule.ws.t"],
       ["interview/index.html", "iv.h"], ["rede/index.html#rd.ask", "rd.ask", "rd.h"]]],
