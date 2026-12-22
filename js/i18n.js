@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.15.3";
+  var VERSION = "1.15.4";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -36,6 +36,7 @@
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
   }
   var APP_NAME = "";
+  var SITE_NAME = "Ach so, Jasem!";
   var APP_COPY = "© 2026 Jasem & Co. All rights reserved";
   // Турецкий и английский появились позже остальных: скрипт в <head> страниц их не знает и ставит другой язык.
   // Английский сам включается, только если в браузере нет других наших языков, и не на русских адресах курса:
@@ -290,7 +291,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261222g";
+    tag.src = "/js/ue.js?v=20261222h";
     document.head.appendChild(tag);
   }
 
@@ -482,7 +483,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261222g";
+        tag.src = "/js/" + file + "?v=20261222h";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -829,7 +830,13 @@
       logo.alt = "";
       logo.width = logo.height = 24;
       title.appendChild(logo);
-      title.appendChild(document.createTextNode(tr("menu")));
+      // Имя сайта вместо слова «Меню»; для чтения с экрана меню подписано в aria-label.
+      var brand = document.createElement("bdi");
+      brand.className = "nav-name";
+      brand.lang = "de";
+      brand.dir = "ltr";
+      brand.textContent = SITE_NAME;
+      title.appendChild(brand);
       var shut = document.createElement("button");
       shut.type = "button";
       shut.className = "nav-x";
@@ -2757,7 +2764,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261222g";
+    tag.src = "/js/begriffe.js?v=20261222h";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

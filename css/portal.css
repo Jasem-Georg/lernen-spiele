@@ -915,3 +915,4 @@ html[data-theme="light"] .vw-p.f1 { --fam: #c9a800; }
 html[data-theme="light"] .z-genau { --z: #6f6658; }
 /* Имя сайта на главной курса */
 .site-name{margin:0 0 2px;color:var(--link);font-family:"Palatino Linotype",Palatino,serif;font-size:1.35rem;font-style:italic}
+.nav-name{color:var(--link);font-family:"Palatino Linotype",Palatino,serif;font-size:1.2rem;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;white-space:nowrap}

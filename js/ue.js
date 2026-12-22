@@ -42,7 +42,7 @@
     "regeln/praepositionen.html": "praepositionen",
     "regeln/pronomen.html": "pronomen"
   };
-  var VERSION = "20261222g";
+  var VERSION = "20261222h";
   var dict = {};
   var pop = null;
 
