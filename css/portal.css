@@ -537,8 +537,8 @@ html[dir="rtl"] .vb-table.rule-ex th { direction: rtl; text-align: right; }
 .see-row + .see-row { border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
 .see-row > b { padding-top: 6px; font-weight: 600; }
 .see-row nav { display: flex; flex-wrap: wrap; gap: 6px; }
-.see-row a { display: inline-flex; flex-direction: column; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--link) 35%, transparent); border-radius: 8px; color: var(--link); text-decoration: none; line-height: 1.25; overflow-wrap: anywhere; }
-.see-row a:hover, .see-row a:focus-visible { background: color-mix(in srgb, var(--link) 12%, transparent); }
+.see-row a { display: inline-flex; flex-direction: column; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--link) 35%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--link) 7%, transparent); color: var(--link); text-decoration: none; line-height: 1.25; overflow-wrap: anywhere; }
+.see-row a:hover, .see-row a:focus-visible { background: color-mix(in srgb, var(--link) 16%, transparent); }
 .see-row a small { font-size: 0.75em; color: color-mix(in srgb, var(--ink) 62%, transparent); }
 @media (max-width: 640px) { .see-row { grid-template-columns: minmax(0, 1fr); } .see-row > b { padding-top: 0; } }
 @media print { .see-jump, .see-also { display: none; } }

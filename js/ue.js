@@ -19,6 +19,8 @@
     "regeln/konjunktiv.html": "konjunktiv",
     "regeln/folge.html": "folge",
     "regeln/ziel.html": "ziel",
+    "regeln/alle.html": "alle",
+    "regeln/masse.html": "masse",
     "regeln/weg-trainer.html": "weg-trainer",
     "regeln/artikel-trainer.html": "artikel-trainer",
     "regeln/konjugation/trainer.html": "konjugation-trainer",
@@ -40,7 +42,7 @@
     "regeln/praepositionen.html": "praepositionen",
     "regeln/pronomen.html": "pronomen"
   };
-  var VERSION = "20261220f";
+  var VERSION = "20261222b";
   var dict = {};
   var pop = null;
 

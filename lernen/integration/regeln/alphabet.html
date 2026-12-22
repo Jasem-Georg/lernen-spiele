@@ -8,7 +8,7 @@
 	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../../css/portal.css?v=20261221h">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261222b">
 	<title data-i18n="ab.h">Немецкий алфавит: буквы и их названия с озвучкой</title>
 	<meta name="description" content="Немецкий алфавит с произношением: как называются буквы. Нажмите на букву, чтобы её услышать.">
 	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/regeln/alphabet.html">
@@ -45,14 +45,14 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261221h"></script>
-<script src="/js/ui-lang.js?v=20261221h"></script>
-<script src="/js/ui-more.js?v=20261221h"></script>
+<script src="/js/ui.js?v=20261222b"></script>
+<script src="/js/ui-lang.js?v=20261222b"></script>
+<script src="/js/ui-more.js?v=20261222b"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/struktur.js?v=20261221h"></script>
-<script src="/js/i18n.js?v=20261221h"></script>
+<script src="/js/struktur.js?v=20261222b"></script>
+<script src="/js/i18n.js?v=20261222b"></script>
 <script src="/js/stimme.js?v=20261216f"></script>
 <style>
 .ab-grid{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:8px}
@@ -67,6 +67,19 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 html:not(.has-voice) .ab-tap{display:none}
 .ab-say{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
 html:not(.has-voice) .ab-say{display:none}
+.fv-pairs{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.fv-pairs li{display:grid;gap:2px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fv-pairs [lang="de"]{font-family:var(--serif);font-size:1.05rem;color:var(--ink);unicode-bidi:isolate;text-align:start}
+.fv-pairs b{color:var(--link)}
+.fv-k{font-size:.8rem;color:var(--muted)}
+.fv-k:not(:first-child){margin-top:6px}
+.ab-vt{width:100%;border-collapse:collapse}
+.ab-vt th,.ab-vt td{padding:6px 12px 6px 4px;text-align:left;border-top:1px solid var(--line)}
+.ab-vt thead th{border-top:0;font-size:.85rem;font-weight:400;color:var(--muted)}
+.ab-vt .ab-vs,.ab-vt .ab-vl{white-space:nowrap;width:4.5rem}
+.ab-vt .ab-vs{font-family:"Segoe UI","Noto Sans",sans-serif;vertical-align:middle}
+.ab-vt .ab-vw>span{display:inline-block;margin-inline-end:14px}
+.ab-l.ab-lc{font-size:1.2rem;min-height:1.4em}
 </style>
 </head>
 <body>
@@ -84,6 +97,8 @@ html:not(.has-voice) .ab-say{display:none}
 		<nav class="sheet-nav" data-i18n="pr.nav" data-i18n-aria aria-label="Разделы">
 			<a href="#ab.main" data-i18n="ab.main">Буквы A–Z</a>
 			<a href="#ab.extra" data-i18n="ab.extra">Умлауты и ß</a>
+			<a href="#ab.vow" data-i18n="ab.vow">Гласные: долгие и короткие</a>
+			<a href="#ab.comb" data-i18n="ab.comb">Буквосочетания</a>
 			<a href="#ab.spell" data-i18n="ab.spell">По буквам</a>
 		</nav>
 		<span class="nav-edge prev" hidden aria-hidden="true">‹</span>
@@ -134,6 +149,73 @@ html:not(.has-voice) .ab-say{display:none}
 			<li class="ab-c" data-say="Eszett"><span class="ab-l" lang="de">ẞ ß</span><span class="ab-n" lang="de">eszett</span><span class="ab-i" dir="ltr">[ɛsˈtsɛt]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;эсцэт&quot;, &quot;uk&quot;: &quot;есцет&quot;, &quot;ar&quot;: &quot;إس تسيت&quot;, &quot;sy&quot;: &quot;إس تسيت&quot;, &quot;ku&quot;: &quot;ئێستسێت&quot;, &quot;tr&quot;: &quot;estset&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
 		</ul>
 		<p class="prose" data-i18n="ab.extra.p" data-i18n-html><i>ä, ö, ü</i> — отдельные звуки. Если их нет на клавиатуре, пишут <i>ae, oe, ue</i>: <i>Mueller</i>. <i>ß</i> стоит после долгого гласного: <i>Straße</i>; без него пишут <i>ss</i>.</p>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ab.vow" data-i18n="ab.vow">Гласные: долгие и короткие</h2></div>
+		<p class="prose" data-i18n="ab.vow.p" data-i18n-html>Один долгий звук пишут по-разному. Двойная гласная, <i>h</i> после гласной и <i>ie</i> почти всегда долгие. Две точки в скобках значат «долго»: [iː].</p>
+		<div class="vb-scroll">
+		<table class="ab-vt" dir="ltr" data-ue="off">
+			<thead><tr><th scope="col" data-i18n="ab.v.s">Звук</th><th scope="col" data-i18n="ab.v.l">Пишем</th><th scope="col" data-i18n="ab.v.w">Слова</th></tr></thead>
+			<tbody>
+				<tr><th scope="rowgroup" rowspan="3" class="ab-vs">[iː]</th><td class="ab-vl">i</td><td class="ab-vw"><span data-say="Berlin"><b lang="de">Berlin</b> <span class="ab-i">[bɛɐ̯ˈliːn]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span> <span data-say="wir"><b lang="de">wir</b> <span class="ab-i">[viːɐ̯]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">ie</td><td class="ab-vw"><span data-say="Brief"><b lang="de">Brief</b> <span class="ab-i">[bʁiːf]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span> <span data-say="wie"><b lang="de">wie</b> <span class="ab-i">[viː]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">ih</td><td class="ab-vw"><span data-say="Ihnen"><b lang="de">Ihnen</b> <span class="ab-i">[ˈiːnən]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span> <span data-say="ihr"><b lang="de">ihr</b> <span class="ab-i">[iːɐ̯]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="1" class="ab-vs">[ɪ]</th><td class="ab-vl">i</td><td class="ab-vw"><span data-say="Fisch"><b lang="de">Fisch</b> <span class="ab-i">[fɪʃ]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span> <span data-say="in"><b lang="de">in</b> <span class="ab-i">[ɪn]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="3" class="ab-vs">[eː]</th><td class="ab-vl">e</td><td class="ab-vw"><span data-say="lesen"><b lang="de">lesen</b> <span class="ab-i">[ˈleːzn̩]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">ee</td><td class="ab-vw"><span data-say="Tee"><b lang="de">Tee</b> <span class="ab-i">[teː]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">eh</td><td class="ab-vw"><span data-say="zehn"><b lang="de">zehn</b> <span class="ab-i">[tseːn]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span> <span data-say="gehen"><b lang="de">gehen</b> <span class="ab-i">[ˈɡeːən]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="2" class="ab-vs">[ɛː]</th><td class="ab-vl">ä</td><td class="ab-vw"><span data-say="Bär"><b lang="de">Bär</b> <span class="ab-i">[bɛːɐ̯]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">äh</td><td class="ab-vw"><span data-say="zählen"><b lang="de">zählen</b> <span class="ab-i">[ˈtsɛːlən]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="2" class="ab-vs">[ɛ]</th><td class="ab-vl">e</td><td class="ab-vw"><span data-say="elf"><b lang="de">elf</b> <span class="ab-i">[ɛlf]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span> <span data-say="es"><b lang="de">es</b> <span class="ab-i">[ɛs]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">ä</td><td class="ab-vw"><span data-say="Männer"><b lang="de">Männer</b> <span class="ab-i">[ˈmɛnɐ]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="1" class="ab-vs">[ə]</th><td class="ab-vl">e</td><td class="ab-vw"><span data-say="Katze"><b lang="de">Katze</b> <span class="ab-i">[ˈkatsə]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span> <span data-say="danke"><b lang="de">danke</b> <span class="ab-i">[ˈdaŋkə]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="3" class="ab-vs">[aː]</th><td class="ab-vl">a</td><td class="ab-vw"><span data-say="Glas"><b lang="de">Glas</b> <span class="ab-i">[ɡlaːs]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">aa</td><td class="ab-vw"><span data-say="Saal"><b lang="de">Saal</b> <span class="ab-i">[zaːl]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">ah</td><td class="ab-vw"><span data-say="Sahne"><b lang="de">Sahne</b> <span class="ab-i">[ˈzaːnə]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="1" class="ab-vs">[a]</th><td class="ab-vl">a</td><td class="ab-vw"><span data-say="Mann"><b lang="de">Mann</b> <span class="ab-i">[man]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="3" class="ab-vs">[oː]</th><td class="ab-vl">o</td><td class="ab-vw"><span data-say="Mond"><b lang="de">Mond</b> <span class="ab-i">[moːnt]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">oo</td><td class="ab-vw"><span data-say="Boot"><b lang="de">Boot</b> <span class="ab-i">[boːt]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">oh</td><td class="ab-vw"><span data-say="wohnen"><b lang="de">wohnen</b> <span class="ab-i">[ˈvoːnən]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="1" class="ab-vs">[ɔ]</th><td class="ab-vl">o</td><td class="ab-vw"><span data-say="kommen"><b lang="de">kommen</b> <span class="ab-i">[ˈkɔmən]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="2" class="ab-vs">[uː]</th><td class="ab-vl">u</td><td class="ab-vw"><span data-say="Bluse"><b lang="de">Bluse</b> <span class="ab-i">[ˈbluːzə]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">uh</td><td class="ab-vw"><span data-say="Uhr"><b lang="de">Uhr</b> <span class="ab-i">[uːɐ̯]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="1" class="ab-vs">[ʊ]</th><td class="ab-vl">u</td><td class="ab-vw"><span data-say="und"><b lang="de">und</b> <span class="ab-i">[ʊnt]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="2" class="ab-vs">[øː]</th><td class="ab-vl">ö</td><td class="ab-vw"><span data-say="schön"><b lang="de">schön</b> <span class="ab-i">[ʃøːn]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">öh</td><td class="ab-vw"><span data-say="Söhne"><b lang="de">Söhne</b> <span class="ab-i">[ˈzøːnə]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="1" class="ab-vs">[œ]</th><td class="ab-vl">ö</td><td class="ab-vw"><span data-say="zwölf"><b lang="de">zwölf</b> <span class="ab-i">[tsvœlf]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="2" class="ab-vs">[yː]</th><td class="ab-vl">ü</td><td class="ab-vw"><span data-say="Tür"><b lang="de">Tür</b> <span class="ab-i">[tyːɐ̯]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><td class="ab-vl">üh</td><td class="ab-vw"><span data-say="früh"><b lang="de">früh</b> <span class="ab-i">[fʁyː]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+				<tr><th scope="rowgroup" rowspan="1" class="ab-vs">[ʏ]</th><td class="ab-vl">ü</td><td class="ab-vw"><span data-say="fünf"><b lang="de">fünf</b> <span class="ab-i">[fʏnf]</span> <button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ab.comb" data-i18n="ab.comb">Буквосочетания</h2><button type="button" class="say" data-say-all="#ab-comb [data-say]" data-i18n="say.all" data-i18n-aria aria-label="Послушать всё подряд" aria-pressed="false"><span aria-hidden="true">▶</span></button></div>
+		<p class="hint ab-tap" data-i18n="ab.comb.tap">Нажми на карточку — услышишь слово.</p>
+		<ul class="ab-grid" id="ab-comb">
+			<li class="ab-c" data-say="mein"><span class="ab-l ab-lc" lang="de">ei, ai</span><span class="ab-n" lang="de">mein</span><span class="ab-i" dir="ltr">[aɪ̯]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;ай&quot;, &quot;uk&quot;: &quot;ай&quot;, &quot;ar&quot;: &quot;آي&quot;, &quot;sy&quot;: &quot;آي&quot;, &quot;ku&quot;: &quot;ئای&quot;, &quot;tr&quot;: &quot;ay&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="heute"><span class="ab-l ab-lc" lang="de">eu, äu</span><span class="ab-n" lang="de">heute</span><span class="ab-i" dir="ltr">[ɔɪ̯]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;ой&quot;, &quot;uk&quot;: &quot;ой&quot;, &quot;ar&quot;: &quot;أوي&quot;, &quot;sy&quot;: &quot;أوي&quot;, &quot;ku&quot;: &quot;ئۆی&quot;, &quot;tr&quot;: &quot;oy&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Haus"><span class="ab-l ab-lc" lang="de">au</span><span class="ab-n" lang="de">Haus</span><span class="ab-i" dir="ltr">[aʊ̯]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;ау&quot;, &quot;uk&quot;: &quot;ау&quot;, &quot;ar&quot;: &quot;آو&quot;, &quot;sy&quot;: &quot;آو&quot;, &quot;ku&quot;: &quot;ئاو&quot;, &quot;tr&quot;: &quot;au&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Buch"><span class="ab-l ab-lc" lang="de">a/o/u + ch</span><span class="ab-n" lang="de">Buch</span><span class="ab-i" dir="ltr">[x]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;х&quot;, &quot;uk&quot;: &quot;х&quot;, &quot;ar&quot;: &quot;خ&quot;, &quot;sy&quot;: &quot;خ&quot;, &quot;ku&quot;: &quot;خ&quot;, &quot;tr&quot;: null}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="ich"><span class="ab-l ab-lc" lang="de">i/e/ü + ch</span><span class="ab-n" lang="de">ich</span><span class="ab-i" dir="ltr">[ç]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;хь&quot;, &quot;uk&quot;: &quot;хь&quot;, &quot;ar&quot;: null, &quot;sy&quot;: null, &quot;ku&quot;: null, &quot;tr&quot;: null}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Schule"><span class="ab-l ab-lc" lang="de">sch</span><span class="ab-n" lang="de">Schule</span><span class="ab-i" dir="ltr">[ʃ]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;ш&quot;, &quot;uk&quot;: &quot;ш&quot;, &quot;ar&quot;: &quot;ش&quot;, &quot;sy&quot;: &quot;ش&quot;, &quot;ku&quot;: &quot;ش&quot;, &quot;tr&quot;: &quot;ş&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Deutsch"><span class="ab-l ab-lc" lang="de">tsch</span><span class="ab-n" lang="de">Deutsch</span><span class="ab-i" dir="ltr">[tʃ]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;ч&quot;, &quot;uk&quot;: &quot;ч&quot;, &quot;ar&quot;: &quot;تش&quot;, &quot;sy&quot;: &quot;تش&quot;, &quot;ku&quot;: &quot;چ&quot;, &quot;tr&quot;: &quot;ç&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Sport"><span class="ab-l ab-lc" lang="de">sp-</span><span class="ab-n" lang="de">Sport</span><span class="ab-i" dir="ltr">[ʃp]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;шп&quot;, &quot;uk&quot;: &quot;шп&quot;, &quot;ar&quot;: &quot;شب&quot;, &quot;sy&quot;: &quot;شب&quot;, &quot;ku&quot;: &quot;شپ&quot;, &quot;tr&quot;: &quot;şp&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Straße"><span class="ab-l ab-lc" lang="de">st-</span><span class="ab-n" lang="de">Straße</span><span class="ab-i" dir="ltr">[ʃt]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;шт&quot;, &quot;uk&quot;: &quot;шт&quot;, &quot;ar&quot;: &quot;شت&quot;, &quot;sy&quot;: &quot;شت&quot;, &quot;ku&quot;: &quot;شت&quot;, &quot;tr&quot;: &quot;şt&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Katze"><span class="ab-l ab-lc" lang="de">z, tz</span><span class="ab-n" lang="de">Katze</span><span class="ab-i" dir="ltr">[ts]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;ц&quot;, &quot;uk&quot;: &quot;ц&quot;, &quot;ar&quot;: &quot;تس&quot;, &quot;sy&quot;: &quot;تس&quot;, &quot;ku&quot;: &quot;تس&quot;, &quot;tr&quot;: &quot;ts&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Zucker"><span class="ab-l ab-lc" lang="de">ck</span><span class="ab-n" lang="de">Zucker</span><span class="ab-i" dir="ltr">[k]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;к&quot;, &quot;uk&quot;: &quot;к&quot;, &quot;ar&quot;: &quot;ك&quot;, &quot;sy&quot;: &quot;ك&quot;, &quot;ku&quot;: &quot;ک&quot;, &quot;tr&quot;: &quot;k&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="sechs"><span class="ab-l ab-lc" lang="de">chs</span><span class="ab-n" lang="de">sechs</span><span class="ab-i" dir="ltr">[ks]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;кс&quot;, &quot;uk&quot;: &quot;кс&quot;, &quot;ar&quot;: &quot;كس&quot;, &quot;sy&quot;: &quot;كس&quot;, &quot;ku&quot;: &quot;کس&quot;, &quot;tr&quot;: &quot;ks&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Alphabet"><span class="ab-l ab-lc" lang="de">ph</span><span class="ab-n" lang="de">Alphabet</span><span class="ab-i" dir="ltr">[f]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;ф&quot;, &quot;uk&quot;: &quot;ф&quot;, &quot;ar&quot;: &quot;ف&quot;, &quot;sy&quot;: &quot;ف&quot;, &quot;ku&quot;: &quot;ف&quot;, &quot;tr&quot;: &quot;f&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="bequem"><span class="ab-l ab-lc" lang="de">qu</span><span class="ab-n" lang="de">bequem</span><span class="ab-i" dir="ltr">[kv]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;кв&quot;, &quot;uk&quot;: &quot;кв&quot;, &quot;ar&quot;: &quot;كڤ&quot;, &quot;sy&quot;: &quot;كڤ&quot;, &quot;ku&quot;: &quot;کڤ&quot;, &quot;tr&quot;: &quot;kv&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Wohnung"><span class="ab-l ab-lc" lang="de">ng</span><span class="ab-n" lang="de">Wohnung</span><span class="ab-i" dir="ltr">[ŋ]</span><span class="ab-r" data-near="{&quot;ru&quot;: null, &quot;uk&quot;: null, &quot;ar&quot;: null, &quot;sy&quot;: null, &quot;ku&quot;: null, &quot;tr&quot;: null}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Sonne"><span class="ab-l ab-lc" lang="de">s + Vokal</span><span class="ab-n" lang="de">Sonne</span><span class="ab-i" dir="ltr">[z]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;з&quot;, &quot;uk&quot;: &quot;з&quot;, &quot;ar&quot;: &quot;ز&quot;, &quot;sy&quot;: &quot;ز&quot;, &quot;ku&quot;: &quot;ز&quot;, &quot;tr&quot;: &quot;z&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="Lehrer"><span class="ab-l ab-lc" lang="de">-er</span><span class="ab-n" lang="de">Lehrer</span><span class="ab-i" dir="ltr">[ɐ]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;а&quot;, &quot;uk&quot;: &quot;а&quot;, &quot;ar&quot;: null, &quot;sy&quot;: null, &quot;ku&quot;: null, &quot;tr&quot;: &quot;a&quot;}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+			<li class="ab-c" data-say="fertig"><span class="ab-l ab-lc" lang="de">-ig</span><span class="ab-n" lang="de">fertig</span><span class="ab-i" dir="ltr">[ɪç]</span><span class="ab-r" data-near="{&quot;ru&quot;: &quot;ихь&quot;, &quot;uk&quot;: &quot;іхь&quot;, &quot;ar&quot;: null, &quot;sy&quot;: null, &quot;ku&quot;: null, &quot;tr&quot;: null}"></span><button type="button" class="say" data-i18n="zl.listen" data-i18n-aria aria-label="Послушать"><span aria-hidden="true">▶</span></button></li>
+		</ul>
+		<p class="prose" data-i18n="ab.comb.p" data-i18n-html><i>sp</i> и <i>st</i> читаются с «ш» только в начале слова или корня: <i>Sport</i>, но <i>Post</i>. <i>ch</i> после <i>a, o, u, au</i> твёрдое, в остальных случаях мягкое: <i>Buch</i>, но <i>Bücher</i>. <i>h</i> после гласной не слышно, она делает гласную долгой: <i>Jahr</i>. Перед двойной согласной гласная короткая: <i>Bett</i>. В конце слова <i>b, d, g</i> звучат как <i>p, t, k</i>: <i>Hund</i>, <i>Tag</i>.</p>
 		</section>
 
 		<section class="sheet-screen">

@@ -2,6 +2,16 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr. */
 window.NEU = [
+  { v: "1.14.0", d: "2026-12-22", items: [
+    { u: "/lernen/integration/regeln/wortstellung.html#ws.map", t: ["Порядок слов: схемы с фигурами", "Порядок слів: схеми з фігурами", "Wortstellung: Schemas mit Formen", "ترتيب الكلمات: مخططات بالأشكال", "ترتيب الكلمات: مخططات بالأشكال", "ڕیزبەندی وشە: هێڵکاری بە شێوەکان", "Söz dizimi: şekilli şemalar"] },
+    { u: "/lernen/integration/regeln/wortstellung.html#ws.el", t: ["Habe ich schon gemacht: почему без das", "Habe ich schon gemacht: чому без das", "Habe ich schon gemacht: warum ohne das", "Habe ich schon gemacht: لماذا بلا das", "Habe ich schon gemacht: ليش بلا das", "Habe ich schon gemacht: بۆچی بەبێ das", "Habe ich schon gemacht: neden das yok"] },
+    { u: "/lernen/integration/regeln/alphabet.html#ab.vow", t: ["Алфавит: гласные и буквосочетания", "Алфавіт: голосні та буквосполучення", "Alphabet: Vokale und Buchstabengruppen", "الأبجدية: حروف العلة وتراكيب الحروف", "الأبجدية: حروف العلة وتراكيب الحروف", "ئەلفوبێ: بزوێن و کۆمەڵە پیت", "Alfabe: ünlüler ve harf birleşimleri"] },
+    { u: "/lernen/integration/regeln/alle.html", t: ["alle, alles, ganz, jeder: что выбрать", "alle, alles, ganz, jeder: що вибрати", "alle, alles, ganz, jeder: was passt wann", "alle, alles, ganz, jeder: أيها تختار", "alle, alles, ganz, jeder: شو بتختار", "alle, alles, ganz, jeder: کامیان هەڵدەبژێریت", "alle, alles, ganz, jeder: hangisini seçmeli"] },
+    { u: "/lernen/integration/regeln/masse.html", t: ["Единицы измерения и сокращения", "Одиниці вимірювання та скорочення", "Maßeinheiten und Abkürzungen", "وحدات القياس واختصاراتها", "وحدات القياس واختصاراتها", "یەکەکانی پێوان و کورتکراوەکان", "Ölçü birimleri ve kısaltmalar"] },
+    { u: "/lernen/integration/regeln/zahlen.html#zl.am", t: ["am dritten, zum dritten: откуда -en", "am dritten, zum dritten: звідки -en", "am dritten, zum dritten: warum -en", "am dritten, zum dritten: من أين -en", "am dritten, zum dritten: من وين -en", "am dritten, zum dritten: -en لە کوێوە دێت", "am dritten, zum dritten: -en nereden geliyor"] },
+    { u: "/lernen/integration/regeln/vergleich.html#vg.cmp", t: ["so с wie, -er с als", "so з wie, -er з als", "so mit wie, -er mit als", "so مع wie، و-er مع als", "so مع wie، و-er مع als", "so لەگەڵ wie، -er لەگەڵ als", "so ile wie, -er ile als"] },
+    { u: "/lernen/integration/lexikon/index.html?f=wohnen", t: ["Словарь: 39 слов и фраз про жильё и мебель", "Словник: 39 слів і фраз про житло та меблі", "Wortschatz: 39 Wörter und Sätze zu Wohnung und Möbeln", "القاموس: 39 كلمة وجملة عن السكن والأثاث", "القاموس: 39 كلمة وجملة عن البيت والفرش", "فەرهەنگ: ٣٩ وشە و ڕستە دەربارەی ماڵ و کەلوپەل", "Sözlük: ev ve mobilya üzerine 39 kelime ve cümle"] }
+  ] },
   { v: "1.13.1", d: "2026-12-21", items: [
     { u: "/about.html", t: ["«О сайте»: в скобках видно, что прибавилось за последние сутки", "«Про сайт»: у дужках видно, що додалося за останню добу", "„Über die Website“: in Klammern steht, was in den letzten 24 Stunden dazugekommen ist", "«عن الموقع»: بين القوسين ما أُضيف خلال آخر 24 ساعة", "«عن الموقع»: بين القوسين شو زاد بآخر 24 ساعة", "«دەربارەی ماڵپەڕ»: لە نێو کەوانەدا ئەوەی لە ٢٤ کاتژمێری ڕابردوودا زیادکراوە", "„Site hakkında“: parantez içinde son 24 saatte eklenenler"] }
   ] },

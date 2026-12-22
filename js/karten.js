@@ -706,6 +706,141 @@ window.KARTEN = [
     ]
   },
   {
+    id: "ab.vow", kind: "table", title: "ab.vow", page: "ab.h",
+    href: "/lernen/integration/regeln/alphabet.html#ab.vow",
+    near: ["ab.main"],
+    keys: ["ab.vow.p"],
+    bits: [
+      ["Vokale lang kurz i ie ih ee eh ah oh uh Aussprache"]
+    ]
+  },
+  {
+    id: "zl.am", kind: "rule", title: "zl.am", page: "zl.h",
+    href: "/lernen/integration/regeln/zahlen.html#zl.am",
+    near: ["zl.ord", "pp.con"],
+    keys: ["zl.am.p"],
+    bits: [
+      ["am zum im vom beim an dem zu dem dritten ersten zwanzigsten Dativ Endung -ten -sten Datum"]
+    ]
+  },
+  {
+    id: "vg.cmp", kind: "rule", title: "vg.cmp", page: "vg.h",
+    href: "/lernen/integration/regeln/vergleich.html#vg.cmp",
+    near: ["vg.wie", "vg.als"],
+    keys: ["vg.cmp.p"],
+    bits: [
+      ["genauso so wie als kleiner nicht so Vergleich"]
+    ]
+  },
+  {
+    id: "ws.map", kind: "table", title: "ws.map", page: "ws.h",
+    href: "/lernen/integration/regeln/wortstellung.html#ws.map",
+    near: ["ws.v2", "ws.kl"],
+    keys: ["ws.map.p"],
+    bits: [
+      ["Schema Satzbau Wortstellung Verb Position 2 Ende weil dass sodass deshalb Nebensatz Hauptsatz"]
+    ]
+  },
+  {
+    id: "ws.el", kind: "rule", title: "ws.el", page: "ws.h",
+    href: "/lernen/integration/regeln/wortstellung.html#ws.el",
+    near: ["ws.v2"],
+    keys: ["ws.el.p"],
+    bits: [
+      ["Habe ich schon gemacht Schon erledigt Das habe ich schon gemacht Weiß ich nicht erledigen"]
+    ]
+  },
+  {
+    id: "ab.comb", kind: "table", title: "ab.comb", page: "ab.h",
+    href: "/lernen/integration/regeln/alphabet.html#ab.comb",
+    near: ["ab.main", "ab.extra"],
+    keys: ["ab.comb.p"],
+    bits: [
+      ["Aussprache sch ch ei ie eu äu au sp st tsch ck chs ph qu ng ig er z tz"]
+    ]
+  },
+  {
+    id: "al.cmp", kind: "table", title: "al.cmp", page: "al.h",
+    href: "/lernen/integration/regeln/alle.html#al.cmp",
+    near: ["al.all", "al.ganz"],
+    keys: [],
+    bits: [
+      ["alle alles ganz ganze jeder jede jedes beide"]
+    ]
+  },
+  {
+    id: "al.all", kind: "rule", title: "al.all", page: "al.h",
+    href: "/lernen/integration/regeln/alle.html#al.all",
+    near: ["al.cmp"],
+    keys: ["al.all.p"],
+    bits: [
+      ["alle alles allen Alle sind da Alles Gute"]
+    ]
+  },
+  {
+    id: "al.ganz", kind: "rule", title: "al.ganz", page: "al.h",
+    href: "/lernen/integration/regeln/alle.html#al.ganz",
+    near: ["al.cmp"],
+    keys: ["al.ganz.p"],
+    bits: [
+      ["ganz ganze ganzen den ganzen Tag ganz gut ganz neu"]
+    ]
+  },
+  {
+    id: "al.jed", kind: "rule", title: "al.jed", page: "al.h",
+    href: "/lernen/integration/regeln/alle.html#al.jed",
+    near: ["al.cmp"],
+    keys: ["al.jed.p"],
+    bits: [
+      ["jeder jede jedes jeden Tag alle zwei Tage beide"]
+    ]
+  },
+  {
+    id: "ms.len", kind: "table", title: "ms.len", page: "ms.h",
+    href: "/lernen/integration/regeln/masse.html#ms.len",
+    near: ["ms.vol"],
+    keys: [],
+    bits: [
+      ["mm cm m km m² qm Meter Zentimeter Kilometer Quadratmeter Millimeter"]
+    ]
+  },
+  {
+    id: "ms.vol", kind: "table", title: "ms.vol", page: "ms.h",
+    href: "/lernen/integration/regeln/masse.html#ms.vol",
+    near: ["ms.len"],
+    keys: [],
+    bits: [
+      ["g kg t ml l m³ Gramm Pfund Kilo Tonne Liter Milliliter Kubikmeter"]
+    ]
+  },
+  {
+    id: "ms.time", kind: "table", title: "ms.time", page: "ms.h",
+    href: "/lernen/integration/regeln/masse.html#ms.time",
+    near: ["ms.len"],
+    keys: [],
+    bits: [
+      ["Sek. Min. Std. °C km/h kWh Sekunde Minute Stunde Grad Kilowattstunde"]
+    ]
+  },
+  {
+    id: "ms.cook", kind: "table", title: "ms.cook", page: "ms.h",
+    href: "/lernen/integration/regeln/masse.html#ms.cook",
+    near: ["ms.vol"],
+    keys: [],
+    bits: [
+      ["Stk. Pck. EL TL Stück Packung Esslöffel Teelöffel Prozent"]
+    ]
+  },
+  {
+    id: "ms.say", kind: "rule", title: "ms.say", page: "ms.h",
+    href: "/lernen/integration/regeln/masse.html#ms.say",
+    near: ["ms.len"],
+    keys: ["ms.say.p"],
+    bits: [
+      ["drei Meter zwei Kilo anderthalb Liter Komma"]
+    ]
+  },
+  {
     id: "zi.um", kind: "table", title: "zi.um", page: "zi.h",
     href: "/lernen/integration/regeln/ziel.html#zi.um",
     near: ["zi.damit", "zi.cmp"],

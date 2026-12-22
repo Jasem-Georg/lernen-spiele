@@ -30,7 +30,7 @@
   var GRAMMAR = [
     { id: "g-laut", t: "lang.g.laut", sub: [
       { h: "regeln/alphabet.html", t: "rule.ab.t", k: "rule.ab.k", d: "rule.ab.d", lv: "a1",
-        parts: [["#ab.main", "ab.main"], ["#ab.extra", "ab.extra"], ["#ab.spell", "ab.spell"]] }
+        parts: [["#ab.main", "ab.main"], ["#ab.extra", "ab.extra"], ["#ab.vow", "ab.vow"], ["#ab.comb", "ab.comb"], ["#ab.spell", "ab.spell"]] }
     ] },
     { id: "g-wort", t: "bg.h", sub: [
       idea("nomen", "das Nomen", "a1"),
@@ -40,12 +40,15 @@
         { h: "regeln/artikel-trainer.html", act: 1, t: "at.h", k: "rule.ks.k", d: "at.card", lv: "a1" }
       ]),
       { h: "regeln/pronomen.html", tab: 1, t: "rule.pr.t", de: "das Pronomen", d: "rule.pr.d", lv: "a1",
-        parts: [["#pr.per", "pr.per"], ["#pr.pos", "pr.pos"], ["#pr.dem", "pr.dem", [["#pr.dem.cases", "pr.dem.cases"]]], ["#pr.other", "pr.other"], ["#pr.it", "pr.it"]] },
+        parts: [["#pr.per", "pr.per"], ["#pr.pos", "pr.pos"], ["#pr.dem", "pr.dem", [["#pr.dem.cases", "pr.dem.cases"]]], ["#pr.other", "pr.other"], ["#pr.it", "pr.it"]], sub: [
+          { h: "regeln/alle.html", tab: 1, t: "rule.al.t", de: "das Pronomen", d: "rule.al.d",
+            parts: [["#al.cmp", "al.cmp"], ["#al.all", "al.all"], ["#al.ganz", "al.ganz"], ["#al.jed", "al.jed"], ["#al.err", "fo.err"]] }
+        ] },
       idea("adjektiv", "das Adjektiv", "a1", [
         { h: "regeln/adjektiv.html", tab: 1, t: "rule.aj.t", k: "pos.adjektiv", d: "rule.aj.d",
           parts: [["#aj.order", "aj.order"], ["#aj.der", "aj.der"], ["#aj.ein", "aj.ein"], ["#aj.null", "aj.null"], ["#aj.how", "aj.how"], ["#aj.err", "sz.err"]] },
         { h: "regeln/vergleich.html", tab: 1, t: "rule.vg.t", k: "rule.vg.k", d: "rule.vg.d", lv: "a2",
-          parts: [["#vg.forms", "vg.forms"], ["#vg.als", "vg.als"], ["#vg.wie", "vg.wie"], ["#vg.am", "vg.am"], ["#vg.err", "vg.err"]] }
+          parts: [["#vg.forms", "vg.forms"], ["#vg.als", "vg.als"], ["#vg.wie", "vg.wie"], ["#vg.cmp", "vg.cmp"], ["#vg.am", "vg.am"], ["#vg.err", "vg.err"]] }
       ]),
       idea("verb", "das Verb", "a1", [
         { h: "regeln/konjugation/index.html", t: "rule.kon.t", k: "rule.kon.k", d: "rule.kon.d", lv: "a1", sub: [
@@ -89,16 +92,18 @@
       idea("konjunktion", "die Konjunktion", "a2"),
       idea("numerale", "das Numerale", "a1", [
         { h: "regeln/zahlen.html", tab: 1, t: "rule.zl.t", k: "pos.numerale", d: "rule.zl.d", lv: "a1",
-          parts: [["#zl.base", "zl.base"], ["#zl.build", "zl.build"], ["#zl.say", "zl.say"], ["#zl.read", "zl.read"], ["#zl.ord", "zl.ord"], ["#zl.big", "zl.big"]], sub: [
+          parts: [["#zl.base", "zl.base"], ["#zl.build", "zl.build"], ["#zl.say", "zl.say"], ["#zl.read", "zl.read"], ["#zl.ord", "zl.ord"], ["#zl.am", "zl.am"], ["#zl.big", "zl.big"]], sub: [
             { h: "regeln/zahlen-trainer.html", act: 1, t: "zl.tr.h", k: "rule.zl.k", d: "zl.tr.card", lv: "a1" },
             { h: "regeln/zahlen-schreiben.html", act: 1, t: "zw.h", k: "rule.zl.k", d: "zw.card", lv: "a1" }
-          ] }
+          ] },
+        { h: "regeln/masse.html", tab: 1, t: "rule.ms.t", k: "pos.numerale", d: "rule.ms.d",
+          parts: [["#ms.len", "ms.len"], ["#ms.vol", "ms.vol"], ["#ms.time", "ms.time"], ["#ms.cook", "ms.cook"], ["#ms.say", "ms.say"]] }
       ]),
       idea("interjektion", "die Interjektion", "a1")
     ] },
     { id: "g-satz", t: "lang.g.satz", sub: [
       { h: "regeln/wortstellung.html", tab: 1, t: "rule.ws.t", k: "rule.ws.k", d: "rule.ws.d", lv: "a1",
-        parts: [["#ws.v2", "ws.v2"], ["#ws.kl", "ws.kl"], ["#ws.q", "ws.q"], ["#ws.n", "ws.n"], ["#ws.k", "ws.k"], ["#ws.err", "ws.err"]] },
+        parts: [["#ws.map", "ws.map"], ["#ws.v2", "ws.v2"], ["#ws.kl", "ws.kl"], ["#ws.q", "ws.q"], ["#ws.n", "ws.n"], ["#ws.k", "ws.k"], ["#ws.el", "ws.el"], ["#ws.err", "ws.err"]] },
       { h: "regeln/fragen.html", tab: 1, t: "rule.qw.t", k: "rule.qw.k", d: "rule.qw.d", lv: "a1",
         parts: [["#qw.w", "qw.w"], ["#qw.not", "qw.not"]] },
       { h: "regeln/folge.html", tab: 1, t: "rule.fo.t", k: "rule.fo.k", d: "rule.fo.d", lv: "b1",
@@ -125,7 +130,8 @@
           ["#uh.off", "uh.off"], ["#uh.col", "uh.col"], ["#uh.day", "uh.day"], ["#uh.reg", "uh.reg"]], sub: [
           { h: "uhr/trainer.html", act: 1, t: "uh.tr.h", k: "uh.h", d: "uh.tr.card", lv: "a1" }
         ] },
-      { h: "regeln/zeit.html", ref: 1, t: "rule.zt.t", k: "kind.rule", d: "rule.zt.d", lv: "a1" }
+      { h: "regeln/zeit.html", ref: 1, t: "rule.zt.t", k: "kind.rule", d: "rule.zt.d", lv: "a1" },
+      { h: "regeln/masse.html", ref: 1, t: "rule.ms.t", k: "kind.rule", d: "rule.ms.d" }
     ] },
     { h: "lexikon/index.html", t: "int.lex.t", hub: 1,
       parts: [["#abbr-fold", "lx.abbr"], ["#dk-fr", "dk.fr"], ["#dk-ba", "dk.ba"]], sub: [
@@ -168,11 +174,13 @@
   // Лист: [адрес от /lernen/integration/, ключ названия, ключ надписи над ним].
   // Лист с якорем привязывает к теме и свою страницу; адрес с «?» — только ссылка.
   var TOPICS = [
+    ["rule.pr.t", [
+      ["regeln/pronomen.html", "rule.pr.t"], ["regeln/alle.html", "rule.al.t"], ["regeln/adjektiv.html", "rule.aj.t"]]],
     ["pp.time", [
       ["regeln/zeit.html", "rule.zt.t"], ["uhr/index.html", "int.uhr.t"], ["uhr/trainer.html", "uh.tr.h"],
       ["regeln/praepositionen.html#pp.time", "pp.time", "rule.pp.t"], ["regeln/zahlen.html", "rule.zl.t"]]],
     ["rule.zl.t", [
-      ["regeln/zahlen.html", "rule.zl.t"], ["regeln/zahlen-trainer.html", "zl.tr.h"], ["regeln/zahlen-schreiben.html", "zw.h"],
+      ["regeln/zahlen.html", "rule.zl.t"], ["regeln/zahlen-trainer.html", "zl.tr.h"], ["regeln/zahlen-schreiben.html", "zw.h"], ["regeln/masse.html", "rule.ms.t"],
       ["uhr/index.html", "int.uhr.t"], ["regeln/satzzeichen.html#sz.num", "sz.num", "sz.h"]]],
     ["ab.spell", [
       ["regeln/alphabet.html#ab.spell", "ab.spell", "rule.ab.t"], ["interview/index.html", "iv.h"]]],

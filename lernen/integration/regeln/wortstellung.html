@@ -8,7 +8,7 @@
 	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../../css/portal.css?v=20261221h">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261222b">
 	<title data-i18n="ws.h">Порядок слов в немецком предложении: место глагола</title>
 	<meta name="description" content="Где в немецком предложении стоит глагол: второе место, рамка, вопрос, место nicht, союзы und, aber, oder, denn.">
 	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/regeln/wortstellung.html">
@@ -45,14 +45,14 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261221h"></script>
-<script src="/js/ui-lang.js?v=20261221h"></script>
-<script src="/js/ui-more.js?v=20261221h"></script>
+<script src="/js/ui.js?v=20261222b"></script>
+<script src="/js/ui-lang.js?v=20261222b"></script>
+<script src="/js/ui-more.js?v=20261222b"></script>
 <script src="/js/gloss.js?v=20261215t"></script>
 <script src="/js/gloss-sheets.js?v=20261215t"></script>
 <script src="/js/letters.js?v=20261215t"></script>
-<script src="/js/struktur.js?v=20261221h"></script>
-<script src="/js/i18n.js?v=20261221h"></script>
+<script src="/js/struktur.js?v=20261222b"></script>
+<script src="/js/i18n.js?v=20261222b"></script>
 <style>
 .fv-v{color:var(--link);font-weight:600}
 .fv-pairs{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
@@ -66,6 +66,23 @@
 .vb-scroll .vb-table.fv-t td:first-child,.vb-scroll .vb-table.fv-t th:first-child{width:34%}
 .fv-g{margin:14px 0 2px;font-weight:600;color:var(--muted)}
 html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
+.fv-pairs .ws-row{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:flex-end;margin-top:4px}
+.ws-row>span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 6px;min-width:3.2rem;text-align:center}
+.ws-row>.ws-t{min-width:0;padding-inline:0;color:var(--muted);flex-basis:100%;align-items:flex-start}
+.ws-row>span[data-n]::after{content:attr(data-n);font:600 .72rem/1.2 "Segoe UI",sans-serif;color:var(--muted)}
+.ws-row>span:not([data-n])::after{content:"\00a0";font:.72rem/1.2 "Segoe UI",sans-serif}
+.ws-row>.ws-t::before,.ws-row>.ws-t::after{display:none}
+.ws-row>span::before,.ws-leg li::before{content:"";width:26px;height:18px;background:var(--muted);flex:none}
+.ws-row>.ws-v,.ws-row>.ws-w,.ws-row>.ws-e{color:var(--link);font-weight:600}
+.ws-row>.ws-v::before,.ws-row>.ws-w::before,.ws-row>.ws-e::before,.ws-leg .ws-v::before,.ws-leg .ws-w::before,.ws-leg .ws-e::before{background:var(--link)}
+.ws-row>.ws-v::before,.ws-leg .ws-v::before{clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%)}
+.ws-row>.ws-e::before,.ws-leg .ws-e::before{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+.ws-row>.ws-s::before,.ws-leg .ws-s::before{width:22px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ws-row>.ws-o::before,.ws-leg .ws-o::before{width:18px;border-radius:50%}
+.ws-row>span.ws-q::before,.ws-leg .ws-q::before{content:"?";box-sizing:border-box;width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;background:none;color:var(--ink);font:700 12px/16px "Segoe UI",sans-serif;text-align:center}
+.ws-row>span.ws-c::before,.ws-leg .ws-c::before{box-sizing:border-box;border:2px dashed var(--muted);background:none}
+.ws-leg{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted)}
+.ws-leg li{display:flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
@@ -81,17 +98,55 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 		</div>
 		<div class="sheet-nav-box">
 		<nav class="sheet-nav" data-i18n="pr.nav" data-i18n-aria aria-label="Разделы">
+			<a href="#ws.map" data-i18n="ws.map">Схемы: порядок слов</a>
 			<a href="#ws.v2" data-i18n="ws.v2">Глагол на месте 2</a>
 			<a href="#ws.kl" data-i18n="ws.kl">Рамка</a>
 			<a href="#ws.q" data-i18n="ws.q">Вопрос</a>
 			<a href="#ws.n" data-i18n="ws.n">Где стоит nicht</a>
 			<a href="#ws.k" data-i18n="ws.k">und, aber, oder, denn</a>
+			<a href="#ws.el" data-i18n="ws.el">Habe ich schon gemacht</a>
 			<a href="#ws.err" data-i18n="ws.err">Частая ошибка</a>
 		</nav>
 		<span class="nav-edge prev" hidden aria-hidden="true">‹</span>
 		<span class="nav-edge next" hidden aria-hidden="true">›</span>
 		</div>
 		<div class="sheet-screens">
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ws.map" data-i18n="ws.map">Схемы: порядок слов</h2></div>
+		<p class="prose" data-i18n="ws.map.p" data-i18n-html>Каждая фигура — часть предложения, под ней номер места. Следи за стрелкой: изменяемая часть глагола стоит на месте 2, в вопросе без вопросительного слова — на месте 1. Неизменяемая часть уходит в самый конец. Вместе они как рамка.</p>
+		<ul class="ws-leg">
+			<li class="ws-s"><span data-i18n="ws.l.s">подлежащее: кто? что?</span></li>
+			<li class="ws-v"><span data-i18n="ws.l.v">изменяемая часть глагола</span></li>
+			<li class="ws-e"><span data-i18n="ws.l.e">неизменяемая часть глагола</span></li>
+			<li class="ws-w"><span data-i18n="ws.l.w">глагол целиком</span></li>
+			<li class="ws-o"><span data-i18n="ws.l.o">остальное: где? куда? когда?</span></li>
+			<li class="ws-q"><span data-i18n="ws.l.q">вопросительное слово</span></li>
+			<li class="ws-c"><span data-i18n="ws.l.c">союз</span></li>
+		</ul>
+		<h3 data-i18n="ws.g1">Простое предложение</h3>
+		<ul class="fv-pairs">
+			<li><span class="fv-k" data-i18n="ws.m1">Прямой порядок</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-s" data-n="1">Mein Freund</span> <span class="ws-v" data-n="2">ist</span> <span class="ws-o" data-n="3">nach Berlin</span> <span class="ws-e" data-n="Ende">gefahren.</span></span></li>
+			<li><span class="fv-k" data-i18n="ws.m2">Обратный порядок</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-o" data-n="1">Nach Berlin</span> <span class="ws-v" data-n="2">ist</span> <span class="ws-s" data-n="3">mein Freund</span> <span class="ws-e" data-n="Ende">gefahren.</span></span></li>
+		</ul>
+		<h3 data-i18n="ws.g2">Вопрос без вопросительного слова</h3>
+		<ul class="fv-pairs">
+			<li><span class="fv-k" data-i18n="ws.p1">Глагол целиком</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-w" data-n="1">Fährt</span> <span class="ws-s" data-n="2">dein Freund</span> <span class="ws-o" data-n="3">nach Berlin?</span></span></li>
+			<li><span class="fv-k" data-i18n="ws.p2">Глагол из двух частей</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-v" data-n="1">Ist</span> <span class="ws-s" data-n="2">dein Freund</span> <span class="ws-o" data-n="3">nach Berlin</span> <span class="ws-e" data-n="Ende">gefahren?</span></span></li>
+		</ul>
+		<h3 data-i18n="ws.g3">Вопрос с вопросительным словом</h3>
+		<ul class="fv-pairs">
+			<li><span class="fv-k" data-i18n="ws.p1">Глагол целиком</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-q" data-n="1">Wer</span> <span class="ws-w" data-n="2">fährt</span> <span class="ws-o" data-n="3">nach Berlin?</span></span></li>
+			<li><span class="fv-k" data-i18n="ws.p2">Глагол из двух частей</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-q" data-n="1">Wohin</span> <span class="ws-v" data-n="2">ist</span> <span class="ws-s" data-n="3">dein Freund</span> <span class="ws-e" data-n="Ende">gefahren?</span></span></li>
+		</ul>
+		<h3 data-i18n="ws.g4">Два предложения вместе</h3>
+		<ul class="fv-pairs">
+			<li><span class="fv-k" data-i18n="ws.m6">und, aber, oder, denn: место 0, порядок не меняется</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-t">Ich lerne heute,</span> <span class="ws-c" data-n="0">denn</span> <span class="ws-s" data-n="1">ich</span> <span class="ws-w" data-n="2">habe</span> <span class="ws-o" data-n="3">morgen eine Prüfung.</span></span></li>
+			<li><span class="fv-k" data-i18n="ws.m7">deshalb, darum, deswegen: сами занимают место 1</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-t">Ich habe morgen eine Prüfung,</span> <span class="ws-c" data-n="1">deshalb</span> <span class="ws-w" data-n="2">lerne</span> <span class="ws-s" data-n="3">ich</span> <span class="ws-o" data-n="4">heute.</span></span></li>
+			<li><span class="fv-k" data-i18n="ws.m8">weil, dass, sodass, damit: глагол в конце</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-t">Ich bleibe zu Hause,</span> <span class="ws-c">weil</span> <span class="ws-s">ich</span> <span class="ws-o">heute Deutsch</span> <span class="ws-w" data-n="Ende">lerne.</span></span></li>
+			<li><span class="fv-k" data-i18n="ws.m9">so … dass: глагол в конце</span><span class="ws-row" lang="de" dir="ltr"><span class="ws-t">Ich bin <b>so</b> müde,</span> <span class="ws-c">dass</span> <span class="ws-s">ich</span> <span class="ws-o">früh ins Bett</span> <span class="ws-w" data-n="Ende">gehe.</span></span></li>
+		</ul>
+		</section>
 
 		<section class="sheet-screen">
 		<div class="card-head"><h2 id="ws.v2" data-i18n="ws.v2">Глагол на месте 2</h2></div>
@@ -183,6 +238,17 @@ html[dir="rtl"] .prose i{direction:ltr;unicode-bidi:isolate}
 			</tbody>
 		</table>
 		</div>
+		</section>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="ws.el" data-i18n="ws.el">Habe ich schon gemacht</h2></div>
+		<p class="prose" data-i18n="ws.el.p" data-i18n-html>Похоже на вопрос, но это ответ. В разговоре часто выпадает <i>das</i> на месте 1, и предложение начинается с глагола. Отличить легко: в конце точка, голос идёт вниз. <i>Schon erledigt</i> ещё короче: выпало <i>das ist</i>. <i>machen</i> — просто «сделать», <i>erledigen</i> — «закончить дело»: звонок, покупку, документы. В письме и на экзамене пиши полностью.</p>
+		<ul class="fv-pairs">
+			<li><span class="fv-k" data-i18n="ws.el.full">Полностью</span><span lang="de" dir="ltr"><b>Das</b> habe ich schon gemacht.</span><span class="fv-k" data-i18n="ws.el.short">В разговоре</span><span lang="de" dir="ltr">Habe ich schon gemacht.</span></li>
+			<li><span class="fv-k" data-i18n="ws.el.full">Полностью</span><span lang="de" dir="ltr"><b>Das ist</b> schon erledigt.</span><span class="fv-k" data-i18n="ws.el.short">В разговоре</span><span lang="de" dir="ltr">Schon erledigt.</span></li>
+			<li><span class="fv-k" data-i18n="ws.el.full">Полностью</span><span lang="de" dir="ltr"><b>Das</b> weiß ich nicht.</span><span class="fv-k" data-i18n="ws.el.short">В разговоре</span><span lang="de" dir="ltr">Weiß ich nicht.</span></li>
+			<li><span class="fv-k" data-i18n="ws.el.full">Полностью</span><span lang="de" dir="ltr"><b>Das</b> mache ich morgen.</span><span class="fv-k" data-i18n="ws.el.short">В разговоре</span><span lang="de" dir="ltr">Mache ich morgen.</span></li>
+		</ul>
 		</section>
 
 		<section class="sheet-screen">
