@@ -5,6 +5,8 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.resolve(__dirname, ".."), PART = "lernen/integration/", SITE = "https://jasem.tastevault.online/";
+// Имя сайта в конце каждого заголовка. На русских страницах оно стоит прямо в <title>.
+const NAME = "Ach so, Jasem!";
 
 const box = { console }; box.window = box; box.document = { addEventListener() {} };
 vm.createContext(box);
@@ -86,7 +88,7 @@ function build(lang) {
       if (n.tag) {
         const key = attr(n, "data-i18n"), id = attr(n, "id"), name = attr(n, "name"), prop = attr(n, "property");
         if (n.tag === "html") { set(n, "lang", lang); set(n, "data-page-lang", lang); if (rtl) set(n, "dir", "rtl"); }
-        if (n.tag === "title") { n.kids = [esc(seo[f].t)]; return; }
+        if (n.tag === "title") { n.kids = [esc(seo[f].t + " · " + NAME)]; return; }
         if (n.tag === "meta" && name === "description") set(n, "content", seo[f].d);
         if (n.tag === "meta" && prop === "og:url") set(n, "content", own(attr(n, "content")));
         if (n.tag === "link" && attr(n, "rel") === "canonical") { set(n, "href", own(attr(n, "href"))); return; }
