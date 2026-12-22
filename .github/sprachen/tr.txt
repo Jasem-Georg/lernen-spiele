@@ -5,7 +5,7 @@ briefe/index.html | Almanca mektup A2 ve B1: boş kâğıtta nereden başlamalı
 briefe/proben/b1.html | B1 düzeyinde Almanca mektup örnekleri, çevirisiyle | B1 düzeyinde altı hazır Almanca mektup, yanında çevirisiyle. Yazılı sınava hazırlık için.
 briefe/proben/index.html | A2 düzeyinde 20 Almanca mektup örneği, çevirisiyle | A2 düzeyinde yirmi hazır Almanca mektup, yanında çevirisiyle. Yazılı sınava hazırlık için.
 briefe/umschlag.html | Almanya'da zarf nasıl yazılır: adres, gönderen, pul | Almanya'da mektup zarfı nasıl yazılır: gönderen ve alıcı nereye, pul nereye, adres satırları hangi sırayla. Örneklerle.
-index.html | Entegrasyon kursu için Almanca A1–B1: sonunda anlaşılır | Kitap anlattı ama hâlâ anlaşılmadı mı? Sade sözlerle Almanca A1–B1: şemalarla dil bilgisi, kelimeler, mektuplar, sınav ve alıştırmalar. Ücretsiz, yedi dilde.
+index.html | Entegrasyon kursu için Almanca A1–B1: sonunda anlaşılır | Kitap anlattı ama hâlâ anlaşılmadı mı? Sade sözlerle Almanca A1–B1: şemalarla dil bilgisi, kelimeler, mektuplar, sınav ve alıştırmalar. Ücretsiz, sekiz dilde.
 interview/index.html | Almanca kendini tanıtma: A1–B1 sınavı paniksiz | «Erzählen Sie etwas über sich» dediler ve kafan boşaldı mı? A1, A2 ve B1 için sınav soruları ve hazır cevaplar, çevirisiyle.
 karte.html | Entegrasyon kursu haritası: bütün Almanca konuları | Bölümün bütün sayfaları tek haritada: dil bilgisi, kelimeler, mektuplar, sözlü sınav ve alıştırmalar.
 lexikon/familie.html | Almanca aile: şemada akrabalar | Akrabalara Almanca ne denir: etkileşimli aile ağacı. Bir kişiye dokun, sana neyin olduğunu gör.

@@ -46,13 +46,14 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261222c"></script>
-<script src="/js/ui-lang.js?v=20261222c"></script>
-<script src="/js/ui-more.js?v=20261222c"></script>
-<script src="/js/gloss.js?v=20261210q"></script>
-<script src="/js/letters.js?v=20261210q"></script>
-<script src="/js/stats.js?v=20261222c"></script>
-<script src="/js/i18n.js?v=20261222c"></script>
+<script src="/js/ui.js?v=20261222d"></script>
+<script src="/js/ui-lang.js?v=20261222d"></script>
+<script src="/js/ui-more.js?v=20261222d"></script>
+<script src="/js/ui-en.js?v=20261222d"></script>
+<script src="/js/gloss.js?v=20261222d"></script>
+<script src="/js/letters.js?v=20261222d"></script>
+<script src="/js/stats.js?v=20261222d"></script>
+<script src="/js/i18n.js?v=20261222d"></script>
 <style>
 .ab-sec{margin:28px 0 0}
 .ab-sec h2{font-size:1.15rem;margin:0 0 12px}
@@ -127,7 +128,7 @@
   tiles(sec("about.speech"), [[S.phrases, "about.phrases"], [S.situations, "about.situations"], [S.examples, "about.examples"]]);
   var l = sec("about.langs");
   tiles(l, [[Object.keys(S.langs).length, "about.langs"], [S.lines, "about.lines"]]);
-  bars(l, "about.full", ["ru", "uk", "de", "ar", "sy", "ku", "tr"].map(function (k) { return [tr("lang." + k), S.langs[k], ""]; }), 100, "%");
+  bars(l, "about.full", ["ru", "uk", "de", "ar", "sy", "ku", "tr", "en"].map(function (k) { return [tr("lang." + k), S.langs[k], ""]; }), 100, "%");
   if (any) out.appendChild(el("p", "ab-foot", tr("about.delta")));
   out.appendChild(el("p", "ab-foot", tr("about.ver", { v: S.version, d: S.date.split("-").reverse().join(".") })));
 })();

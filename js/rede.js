@@ -7,7 +7,8 @@ window.REDE = [
     ar: "يمكنكم العمل فني إلكترونيات.",
     sy: "فيك تشتغل فنّي إلكترونيات.",
     ku: "دەتوانیت وەک تەکنیکاری ئەلیکترۆنی کار بکەیت.",
-    tr: "Elektronik teknisyeni olarak çalışabilirsiniz."
+    tr: "Elektronik teknisyeni olarak çalışabilirsiniz.",
+    en: "You could work as an electronics technician."
   },
   {
     id: "rd02", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "make",
@@ -17,7 +18,8 @@ window.REDE = [
     ar: "لماذا لا تعملون في سوبرماركت؟",
     sy: "ليش ما تشتغل بسوبرماركت؟",
     ku: "بۆچی لە سوپەرمارکێت کار ناکەیت؟",
-    tr: "Neden bir süpermarkette çalışmıyorsunuz?"
+    tr: "Neden bir süpermarkette çalışmıyorsunuz?",
+    en: "Why don't you work in a supermarket?"
   },
   {
     id: "rd03", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "make",
@@ -27,7 +29,8 @@ window.REDE = [
     ar: "يمكنكم أن تصبحوا عامل نظافة.",
     sy: "فيك تصير عامل نظافة.",
     ku: "دەتوانیت ببیتە کارمەندی خاوێنی.",
-    tr: "Temizlik görevlisi olabilirsiniz."
+    tr: "Temizlik görevlisi olabilirsiniz.",
+    en: "You could become a cleaner."
   },
   {
     id: "rd04", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "yes",
@@ -37,7 +40,8 @@ window.REDE = [
     ar: "هذه فكرة جيدة.",
     sy: "هي فكرة منيحة.",
     ku: "ئەمە بیرۆکەیەکی باشە.",
-    tr: "Bu iyi bir fikir."
+    tr: "Bu iyi bir fikir.",
+    en: "That's a good idea."
   },
   {
     id: "rd05", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "yes",
@@ -47,7 +51,8 @@ window.REDE = [
     ar: "هذا يبدو جيدًا.",
     sy: "هيك منيح.",
     ku: "باش دەردەکەوێت.",
-    tr: "Kulağa hoş geliyor."
+    tr: "Kulağa hoş geliyor.",
+    en: "That sounds good."
   },
   {
     id: "rd06", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "yes",
@@ -57,7 +62,8 @@ window.REDE = [
     ar: "نعم، لمَ لا؟",
     sy: "إي، ليش لأ؟",
     ku: "بەڵێ، بۆچی نا؟",
-    tr: "Evet, neden olmasın?"
+    tr: "Evet, neden olmasın?",
+    en: "Yes, why not?"
   },
   {
     id: "rd07", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "no",
@@ -67,7 +73,8 @@ window.REDE = [
     ar: "لا، أظن أن هذا لا يناسبني.",
     sy: "لأ، بظن هاد مو إلي.",
     ku: "نەخێر، پێم وایە ئەمە بۆ من نییە.",
-    tr: "Hayır, sanırım bu bana göre değil."
+    tr: "Hayır, sanırım bu bana göre değil.",
+    en: "No, I don't think that's for me."
   },
   {
     id: "rd08", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "no",
@@ -77,7 +84,8 @@ window.REDE = [
     ar: "أظن أن هذا أكثر مما ينبغي لي…",
     sy: "بظن هاد كتير عليي…",
     ku: "پێم وایە ئەمە بۆ من زۆرە…",
-    tr: "Sanırım bu benim için fazla …"
+    tr: "Sanırım bu benim için fazla …",
+    en: "I think that's too … for me."
   },
   {
     id: "rd09", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "beratung", act: "no",
@@ -87,7 +95,8 @@ window.REDE = [
     ar: "لا، لا أرى هذه فكرة جيدة.",
     sy: "لأ، ما بعتبرها فكرة منيحة.",
     ku: "نەخێر، بە بیرۆکەیەکی باشیم نازانم.",
-    tr: "Hayır, bunun iyi bir fikir olduğunu düşünmüyorum."
+    tr: "Hayır, bunun iyi bir fikir olduğunu düşünmüyorum.",
+    en: "No, I don't think that's a good idea."
   },
   {
     id: "rd10", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -97,7 +106,8 @@ window.REDE = [
     ar: "هل يمكنكم أن تعرضوا لي بعض الأفكار لمستقبلي المهني؟ أود أن أتطور في مهنتي.",
     sy: "فيك تعرضلي كم فكرة لمستقبلي بالشغل؟ بدي تطور بشغلي.",
     ku: "دەتوانیت چەند بیرۆکەیەکم پیشان بدەیت بۆ داهاتووی پیشەیی؟ دەمەوێت لە پیشەکەمدا پێش بکەوم.",
-    tr: "Meslek geleceğim için bana birkaç fikir verebilir misiniz? Mesleğimde ilerlemek istiyorum."
+    tr: "Meslek geleceğim için bana birkaç fikir verebilir misiniz? Mesleğimde ilerlemek istiyorum.",
+    en: "Could you show me a few ideas for my future career? I would like to develop professionally."
   },
   {
     id: "rd11", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -107,7 +117,8 @@ window.REDE = [
     ar: "أهتم بالتدريب أو بالدورة في تخصص… هل تجيبون عن بعض الأسئلة من فضلكم؟",
     sy: "مهتم بالتكوين أو الدورة كـ… فيك تجاوبني عكم سؤال لو سمحت؟",
     ku: "حەزم لە خوێندن یان خولی …یە. تکایە وەڵامی چەند پرسیارێک بدەرەوە.",
-    tr: "… eğitimiyle/kursuyla ilgileniyorum. Birkaç sorumu yanıtlayabilir misiniz lütfen?"
+    tr: "… eğitimiyle/kursuyla ilgileniyorum. Birkaç sorumu yanıtlayabilir misiniz lütfen?",
+    en: "I'm interested in training as … Could you answer a few questions for me, please?"
   },
   {
     id: "rd12", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -117,7 +128,8 @@ window.REDE = [
     ar: "أود أن أعرف كيف يسير التدريب المهني في ألمانيا.",
     sy: "بدي اعرف كيف بيمشي التكوين بألمانيا.",
     ku: "دەمەوێت بزانم خوێندنی پیشەیی لە ئەڵمانیا چۆن دەڕوات.",
-    tr: "Almanya’da mesleki eğitimin nasıl yürüdüğünü öğrenmek istiyorum."
+    tr: "Almanya’da mesleki eğitimin nasıl yürüdüğünü öğrenmek istiyorum.",
+    en: "I would like to know how vocational training works in Germany."
   },
   {
     id: "rd13", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -127,7 +139,8 @@ window.REDE = [
     ar: "هل يمكنكم إعطائي معلومات أساسية عن هذا التدريب أو هذه الدورة؟",
     sy: "فيك تعطيني معلومات أساسية عن هالتكوين أو هالدورة؟",
     ku: "دەتوانیت زانیاریی سەرەکی لەسەر ئەم خوێندنە یان ئەم خولەم بدەیتێ؟",
-    tr: "Bu eğitim ya da kurs hakkında bana temel bilgileri verebilir misiniz?"
+    tr: "Bu eğitim ya da kurs hakkında bana temel bilgileri verebilir misiniz?",
+    en: "Could you give me some basic information about this training?"
   },
   {
     id: "rd14", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -137,7 +150,8 @@ window.REDE = [
     ar: "كم يستغرق هذا التدريب عادة؟",
     sy: "قديش عادة بيضل هالتكوين؟",
     ku: "ئەم خوێندنە بە گشتی چەند دەخایەنێت؟",
-    tr: "Bu eğitim normalde ne kadar sürüyor?"
+    tr: "Bu eğitim normalde ne kadar sürüyor?",
+    en: "How long does this training normally take?"
   },
   {
     id: "rd15", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -147,7 +161,8 @@ window.REDE = [
     ar: "متى يجب أن أختار التخصص؟",
     sy: "إيمتى لازم اختار الاختصاص؟",
     ku: "کەی دەبێت پسپۆڕییەکە هەڵبژێرم؟",
-    tr: "Uzmanlık alanını ne zaman seçmem gerekiyor?"
+    tr: "Uzmanlık alanını ne zaman seçmem gerekiyor?",
+    en: "When do I have to choose a specialisation?"
   },
   {
     id: "rd16", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "ask",
@@ -157,7 +172,8 @@ window.REDE = [
     ar: "هل يتقاضى المرء أجرًا أثناء التدريب؟",
     sy: "بياخدوا مصاري وقت التكوين؟",
     ku: "لە کاتی خوێندندا پارە وەردەگرن؟",
-    tr: "Eğitim sırasında para alınıyor mu?"
+    tr: "Eğitim sırasında para alınıyor mu?",
+    en: "Do you already earn money during the training?"
   },
   {
     id: "rd17", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "want",
@@ -167,7 +183,8 @@ window.REDE = [
     ar: "أود وظيفة ثابتة كـ…",
     sy: "بدي وظيفة ثابتة كـ…",
     ku: "حەزم لە شوێنی کارێکی جێگیرە وەک…",
-    tr: "… olarak sürekli bir iş istiyorum."
+    tr: "… olarak sürekli bir iş istiyorum.",
+    en: "I would like a permanent job as …"
   },
   {
     id: "rd18", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "want",
@@ -177,7 +194,8 @@ window.REDE = [
     ar: "لا أريد العمل في المكتب طوال اليوم. أحب العمل في الخارج.",
     sy: "ما بدي اشتغل كل النهار بالمكتب. بحب اشتغل برّا.",
     ku: "نامەوێت تەواوی ڕۆژ لە ئۆفیس کار بکەم. حەزم لە کارکردنە لە دەرەوە.",
-    tr: "Bütün gün ofiste çalışmak istemiyorum. Dışarıda çalışmayı severim."
+    tr: "Bütün gün ofiste çalışmak istemiyorum. Dışarıda çalışmayı severim.",
+    en: "I don't want to work in an office all day. I like working outdoors."
   },
   {
     id: "rd19", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "want",
@@ -187,7 +205,8 @@ window.REDE = [
     ar: "أستطيع أن أتخيل العمل كـ… جيدًا.",
     sy: "فيني تخيل الشغل كـ… منيح.",
     ku: "دەتوانم کارەکە وەک… باش ببینم.",
-    tr: "… olarak çalışmayı gözümde canlandırabiliyorum."
+    tr: "… olarak çalışmayı gözümde canlandırabiliyorum.",
+    en: "I can well imagine working as …"
   },
   {
     id: "rd20", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "want",
@@ -197,7 +216,8 @@ window.REDE = [
     ar: "أجد عملي كـ… مملًا إلى حد ما.",
     sy: "شغلي كـ… بلاقيه ممل شوي.",
     ku: "کارەکەم وەک… تا ڕادەیەک بێزارکەرە.",
-    tr: "… olarak yaptığım işi oldukça sıkıcı buluyorum."
+    tr: "… olarak yaptığım işi oldukça sıkıcı buluyorum.",
+    en: "I find my job as … rather boring."
   },
   {
     id: "rd21", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "need",
@@ -207,7 +227,8 @@ window.REDE = [
     ar: "ما الشروط المطلوبة للعمل كـ…؟",
     sy: "شو الشروط للشغل كـ…؟",
     ku: "بۆ کارکردن وەک… چ مەرجێک هەیە؟",
-    tr: "… olarak çalışmak için hangi koşullar aranıyor?"
+    tr: "… olarak çalışmak için hangi koşullar aranıyor?",
+    en: "What are the requirements for working as …?"
   },
   {
     id: "rd22", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "ausbildung", act: "need",
@@ -217,7 +238,8 @@ window.REDE = [
     ar: "أي شهادة مدرسية تلزم للتدريب كـ…؟",
     sy: "أي شهادة مدرسة لازمة للتكوين كـ…؟",
     ku: "بۆ خوێندن وەک… کام بڕوانامەی قوتابخانە پێویستە؟",
-    tr: "… eğitimi için hangi okul diploması gerekiyor?"
+    tr: "… eğitimi için hangi okul diploması gerekiyor?",
+    en: "What school certificate do you need for training as …?"
   },
   {
     id: "rd23", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -227,7 +249,8 @@ window.REDE = [
     ar: "ماذا تريد؟",
     sy: "شو بدك؟",
     ku: "چیت دەوێت؟",
-    tr: "Ne arzu edersiniz?"
+    tr: "Ne arzu edersiniz?",
+    en: "What can I get you?"
   },
   {
     id: "rd24", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -237,7 +260,8 @@ window.REDE = [
     ar: "هل تريدون شيئًا آخر؟",
     sy: "بدك شي تاني؟",
     ku: "شتێکی دیکەشت دەوێت؟",
-    tr: "Başka bir isteğiniz var mı?"
+    tr: "Başka bir isteğiniz var mı?",
+    en: "Would you like anything else?"
   },
   {
     id: "rd25", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -247,7 +271,8 @@ window.REDE = [
     ar: "هذا كل شيء.",
     sy: "هيك خلص.",
     ku: "ئەمە هەموویە.",
-    tr: "Bu kadar."
+    tr: "Bu kadar.",
+    en: "That's all."
   },
   {
     id: "rd26", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -257,7 +282,8 @@ window.REDE = [
     ar: "كم الحساب؟",
     sy: "قديش الحساب؟",
     ku: "ئەمە چەند دەبێت؟",
-    tr: "Ne kadar tutuyor?"
+    tr: "Ne kadar tutuyor?",
+    en: "How much is that?"
   },
   {
     id: "rd27", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -267,7 +293,8 @@ window.REDE = [
     ar: "سلّموا لي على…",
     sy: "سلّملي عـ…",
     ku: "سڵاوم لێ بگەیەنە…",
-    tr: "… benden selam söyleyin."
+    tr: "… benden selam söyleyin.",
+    en: "Say hello to … from me."
   },
   {
     id: "rd28", lv: "B1", book: "einfach-besser-beruf-b1", lesson: 1, field: "einkauf", act: "shop",
@@ -277,7 +304,8 @@ window.REDE = [
     ar: "لا عجب!",
     sy: "مو غريب!",
     ku: "سەیر نییە!",
-    tr: "Hiç şaşırmadım!"
+    tr: "Hiç şaşırmadım!",
+    en: "No wonder!"
   },
   {
     id: "rd29", book: "kurs", field: "arzt", act: "arzt1",
@@ -287,7 +315,8 @@ window.REDE = [
     ar: "مرحبًا، أود حجز موعد.",
     sy: "مرحبا، بدي آخد موعد.",
     ku: "ڕۆژباش، دەمەوێت کاتێک وەربگرم.",
-    tr: "İyi günler, randevu almak istiyorum."
+    tr: "İyi günler, randevu almak istiyorum.",
+    en: "Hello, I would like an appointment."
   },
   {
     id: "rd30", book: "kurs", field: "arzt", act: "arzt1",
@@ -297,7 +326,8 @@ window.REDE = [
     ar: "الأمر عاجل. هل يمكنني المجيء اليوم؟",
     sy: "الموضوع مستعجل. فيني إجي اليوم؟",
     ku: "بەپەلەیە. دەتوانم هەر ئەمڕۆ بێم؟",
-    tr: "Acil. Bugün gelebilir miyim?"
+    tr: "Acil. Bugün gelebilir miyim?",
+    en: "It's urgent. Can I come today?"
   },
   {
     id: "rd31", book: "kurs", field: "arzt", act: "arzt1",
@@ -307,7 +337,8 @@ window.REDE = [
     ar: "هذه أول مرة آتي إلى هنا.",
     sy: "هي أول مرة بجي لهون.",
     ku: "یەکەم جارە دێمە ئێرە.",
-    tr: "Buraya ilk kez geliyorum."
+    tr: "Buraya ilk kez geliyorum.",
+    en: "I'm here for the first time."
   },
   {
     id: "rd32", book: "kurs", field: "arzt", act: "arzt1",
@@ -317,7 +348,8 @@ window.REDE = [
     ar: "لدي موعد في العاشرة عند الدكتورة بيرغر.",
     sy: "عندي موعد الساعة عشرة عند الدكتورة بيرغر.",
     ku: "کاتژمێر دە لای دکتۆر بێرگەر کاتم هەیە.",
-    tr: "Saat onda Doktor Berger’den randevum var."
+    tr: "Saat onda Doktor Berger’den randevum var.",
+    en: "I have an appointment with Dr Berger at ten o'clock."
   },
   {
     id: "rd33", book: "kurs", field: "arzt", act: "arzt1",
@@ -327,7 +359,8 @@ window.REDE = [
     ar: "هل معك بطاقة التأمين الصحي؟",
     sy: "معك بطاقة التأمين؟",
     ku: "کارتی بیمەکەت پێیە؟",
-    tr: "Sigorta kartınız yanınızda mı?"
+    tr: "Sigorta kartınız yanınızda mı?",
+    en: "Do you have your insurance card with you?"
   },
   {
     id: "rd34", book: "kurs", field: "arzt", act: "arzt1",
@@ -337,7 +370,8 @@ window.REDE = [
     ar: "تفضّل بالجلوس في غرفة الانتظار.",
     sy: "تفضّل استنى بغرفة الانتظار.",
     ku: "تکایە لە ژووری چاوەڕوانی دابنیشە.",
-    tr: "Lütfen bekleme odasında oturun."
+    tr: "Lütfen bekleme odasında oturun.",
+    en: "Please take a seat in the waiting room."
   },
   {
     id: "rd35", book: "kurs", field: "arzt", act: "arzt1",
@@ -347,7 +381,8 @@ window.REDE = [
     ar: "للأسف عليّ إلغاء الموعد.",
     sy: "للأسف لازم ألغي الموعد.",
     ku: "بەداخەوە دەبێت کاتەکە هەڵبوەشێنمەوە.",
-    tr: "Maalesef randevuyu iptal etmem gerekiyor."
+    tr: "Maalesef randevuyu iptal etmem gerekiyor.",
+    en: "Unfortunately I have to cancel the appointment."
   },
   {
     id: "rd36", book: "kurs", field: "arzt", act: "arzt2",
@@ -357,7 +392,8 @@ window.REDE = [
     ar: "لست بخير.",
     sy: "ماني منيح.",
     ku: "باش نیم.",
-    tr: "İyi değilim."
+    tr: "İyi değilim.",
+    en: "I'm not feeling well."
   },
   {
     id: "rd37", book: "kurs", field: "arzt", act: "arzt2",
@@ -367,7 +403,8 @@ window.REDE = [
     ar: "عندي حرارة وسعال منذ ثلاثة أيام.",
     sy: "صرلي تلات أيام حرارة وسعلة.",
     ku: "سێ ڕۆژە تام هەیە و دەکۆکم.",
-    tr: "Üç gündür ateşim ve öksürüğüm var."
+    tr: "Üç gündür ateşim ve öksürüğüm var.",
+    en: "I've had a fever and a cough for three days."
   },
   {
     id: "rd38", book: "kurs", field: "arzt", act: "arzt2",
@@ -377,7 +414,8 @@ window.REDE = [
     ar: "ظهري يؤلمني.",
     sy: "ضهري عم يوجعني.",
     ku: "پشتم دێشێت.",
-    tr: "Sırtım ağrıyor."
+    tr: "Sırtım ağrıyor.",
+    en: "My back hurts."
   },
   {
     id: "rd39", book: "kurs", field: "arzt", act: "arzt2",
@@ -387,7 +425,8 @@ window.REDE = [
     ar: "الألم هنا.",
     sy: "الوجع هون.",
     ku: "ئێرە دێشێت.",
-    tr: "Burası ağrıyor."
+    tr: "Burası ağrıyor.",
+    en: "It hurts here."
   },
   {
     id: "rd40", book: "kurs", field: "arzt", act: "arzt2",
@@ -397,7 +436,8 @@ window.REDE = [
     ar: "الألم كالوخز ويعود باستمرار.",
     sy: "الوجع متل النخز وعم يرجع كل شوي.",
     ku: "ئازارەکە وەک دەرزی وایە و هەردەم دێتەوە.",
-    tr: "Ağrı batıcı ve sürekli geri geliyor."
+    tr: "Ağrı batıcı ve sürekli geri geliyor.",
+    en: "The pain is sharp and keeps coming back."
   },
   {
     id: "rd41", book: "kurs", field: "arzt", act: "arzt2",
@@ -407,7 +447,8 @@ window.REDE = [
     ar: "أشعر بالدوار والغثيان.",
     sy: "دايخ ونفسي لاعية.",
     ku: "گێژم و دڵم تێکەڵ دێت.",
-    tr: "Başım dönüyor ve midem bulanıyor."
+    tr: "Başım dönüyor ve midem bulanıyor.",
+    en: "I feel dizzy and sick."
   },
   {
     id: "rd42", book: "kurs", field: "arzt", act: "arzt2",
@@ -417,7 +458,8 @@ window.REDE = [
     ar: "أتنفس بصعوبة.",
     sy: "نفسي ضيّق.",
     ku: "بە زەحمەت هەناسە دەدەم.",
-    tr: "Zor nefes alıyorum."
+    tr: "Zor nefes alıyorum.",
+    en: "I have trouble breathing."
   },
   {
     id: "rd43", book: "kurs", field: "arzt", act: "arzt2",
@@ -427,7 +469,8 @@ window.REDE = [
     ar: "كسرت إصبعي.",
     sy: "كسرت إصبعي.",
     ku: "پەنجەم شکاوە.",
-    tr: "Parmağımı kırdım."
+    tr: "Parmağımı kırdım.",
+    en: "I've broken my finger."
   },
   {
     id: "rd44", book: "kurs", field: "arzt", act: "arzt2",
@@ -437,7 +480,8 @@ window.REDE = [
     ar: "لدي حساسية من البنسلين.",
     sy: "عندي حساسية من البنسلين.",
     ku: "هەستیاریم بە پەنسلین هەیە.",
-    tr: "Penisiline alerjim var."
+    tr: "Penisiline alerjim var.",
+    en: "I'm allergic to penicillin."
   },
   {
     id: "rd45", book: "kurs", field: "arzt", act: "arzt2",
@@ -447,7 +491,8 @@ window.REDE = [
     ar: "أتناول حبوبًا للغدة الدرقية.",
     sy: "عم آخد حبوب للغدة الدرقية.",
     ku: "حەبی ڕژێنی دەرەقی دەخۆم.",
-    tr: "Tiroit için hap kullanıyorum."
+    tr: "Tiroit için hap kullanıyorum.",
+    en: "I take tablets for my thyroid."
   },
   {
     id: "rd46", book: "kurs", field: "arzt", act: "arzt2",
@@ -457,7 +502,8 @@ window.REDE = [
     ar: "أنا حامل.",
     sy: "أنا حامل.",
     ku: "دووگیانم.",
-    tr: "Hamileyim."
+    tr: "Hamileyim.",
+    en: "I'm pregnant."
   },
   {
     id: "rd47", book: "kurs", field: "arzt", act: "arzt3",
@@ -467,7 +513,8 @@ window.REDE = [
     ar: "ممَّ تشكو؟",
     sy: "شو عم توجعك؟",
     ku: "چیتە؟",
-    tr: "Şikâyetiniz nedir?"
+    tr: "Şikâyetiniz nedir?",
+    en: "What's the matter?"
   },
   {
     id: "rd48", book: "kurs", field: "arzt", act: "arzt3",
@@ -477,7 +524,8 @@ window.REDE = [
     ar: "منذ متى تشعر بذلك؟",
     sy: "من إيمتى عم تحس بهالشي؟",
     ku: "لە کەیەوە ئەم ناڕەحەتییەت هەیە؟",
-    tr: "Bu şikâyetler ne zamandır var?"
+    tr: "Bu şikâyetler ne zamandır var?",
+    en: "How long have you had these symptoms?"
   },
   {
     id: "rd49", book: "kurs", field: "arzt", act: "arzt3",
@@ -487,7 +535,8 @@ window.REDE = [
     ar: "هل تتناول أدوية بانتظام؟",
     sy: "عم تاخد أدوية بشكل دايم؟",
     ku: "بەردەوام دەرمان دەخۆیت؟",
-    tr: "Düzenli ilaç kullanıyor musunuz?"
+    tr: "Düzenli ilaç kullanıyor musunuz?",
+    en: "Do you take any medication regularly?"
   },
   {
     id: "rd50", book: "kurs", field: "arzt", act: "arzt3",
@@ -497,7 +546,8 @@ window.REDE = [
     ar: "اخلع ملابسك العلوية من فضلك.",
     sy: "اشلح من فوق لو سمحت.",
     ku: "تکایە جلی سەرەوەت داکەنە.",
-    tr: "Lütfen üst tarafınızı çıkarın."
+    tr: "Lütfen üst tarafınızı çıkarın.",
+    en: "Please undress to the waist."
   },
   {
     id: "rd51", book: "kurs", field: "arzt", act: "arzt3",
@@ -507,7 +557,8 @@ window.REDE = [
     ar: "خذ نفسًا عميقًا ثم أخرجه.",
     sy: "خود نفس عميق وطلّعو.",
     ku: "هەناسەیەکی قووڵ هەڵمژە و بیدەرەوە.",
-    tr: "Derin nefes alın ve verin."
+    tr: "Derin nefes alın ve verin.",
+    en: "Breathe in and out deeply."
   },
   {
     id: "rd52", book: "kurs", field: "arzt", act: "arzt3",
@@ -517,7 +568,8 @@ window.REDE = [
     ar: "افتح فمك من فضلك.",
     sy: "افتاح تمّك لو سمحت.",
     ku: "تکایە دەمت بکەرەوە.",
-    tr: "Lütfen ağzınızı açın."
+    tr: "Lütfen ağzınızı açın.",
+    en: "Please open your mouth."
   },
   {
     id: "rd53", book: "kurs", field: "arzt", act: "arzt3",
@@ -527,7 +579,8 @@ window.REDE = [
     ar: "علينا أن نسحب منك الدم. تعال على الريق من فضلك.",
     sy: "لازم نسحب منك دم. تعال عالريق لو سمحت.",
     ku: "دەبێت خوێنت لێ وەربگرین. تکایە بە ناشتایی وەرە.",
-    tr: "Sizden kan almamız gerekiyor. Lütfen aç karnına gelin."
+    tr: "Sizden kan almamız gerekiyor. Lütfen aç karnına gelin.",
+    en: "We need to take a blood sample. Please come on an empty stomach."
   },
   {
     id: "rd54", book: "kurs", field: "arzt", act: "arzt3",
@@ -537,7 +590,8 @@ window.REDE = [
     ar: "سأحيلك إلى طبيب مختص.",
     sy: "رح حوّلك لدكتور اختصاصي.",
     ku: "ڕەوانەی پزیشکی پسپۆڕت دەکەم.",
-    tr: "Sizi uzman doktora sevk ediyorum."
+    tr: "Sizi uzman doktora sevk ediyorum.",
+    en: "I'm referring you to a specialist."
   },
   {
     id: "rd55", book: "kurs", field: "arzt", act: "arzt3",
@@ -547,7 +601,8 @@ window.REDE = [
     ar: "سأعطيك إجازة مرضية حتى يوم الجمعة.",
     sy: "رح أعطيك استراحة مرضية لحد الجمعة.",
     ku: "تا هەینی مۆڵەتی نەخۆشیت دەدەمێ.",
-    tr: "Size cumaya kadar rapor yazıyorum."
+    tr: "Size cumaya kadar rapor yazıyorum.",
+    en: "I'm giving you a sick note until Friday."
   },
   {
     id: "rd56", book: "kurs", field: "arzt", act: "arzt4",
@@ -557,7 +612,8 @@ window.REDE = [
     ar: "كم مرة يجب أن أتناول الدواء؟",
     sy: "كم مرة لازم آخد الدوا؟",
     ku: "ڕۆژێ چەند جار دەبێت دەرمانەکە بخۆم؟",
-    tr: "İlacı ne sıklıkla almam gerekiyor?"
+    tr: "İlacı ne sıklıkla almam gerekiyor?",
+    en: "How often do I have to take the medicine?"
   },
   {
     id: "rd57", book: "kurs", field: "arzt", act: "arzt4",
@@ -567,7 +623,8 @@ window.REDE = [
     ar: "قبل الطعام أم بعده؟",
     sy: "قبل الأكل ولا بعدو؟",
     ku: "پێش نان یان دوای نان؟",
-    tr: "Yemekten önce mi, sonra mı?"
+    tr: "Yemekten önce mi, sonra mı?",
+    en: "Before or after meals?"
   },
   {
     id: "rd58", book: "kurs", field: "arzt", act: "arzt4",
@@ -577,7 +634,8 @@ window.REDE = [
     ar: "هل للدواء آثار جانبية؟",
     sy: "في للدوا أعراض جانبية؟",
     ku: "دەرمانەکە کاریگەری لاوەکی هەیە؟",
-    tr: "İlacın yan etkisi var mı?"
+    tr: "İlacın yan etkisi var mı?",
+    en: "Does the medicine have side effects?"
   },
   {
     id: "rd59", book: "kurs", field: "arzt", act: "arzt4",
@@ -587,7 +645,8 @@ window.REDE = [
     ar: "أحتاج إلى إجازة مرضية للعمل.",
     sy: "بدي تقرير مرضي للشغل.",
     ku: "پێویستم بە مۆڵەتی نەخۆشییە بۆ کار.",
-    tr: "İş için rapora ihtiyacım var."
+    tr: "İş için rapora ihtiyacım var.",
+    en: "I need a sick note for work."
   },
   {
     id: "rd60", book: "kurs", field: "arzt", act: "arzt4",
@@ -597,7 +656,8 @@ window.REDE = [
     ar: "أحتاج إلى وصفة جديدة.",
     sy: "بدي وصفة جديدة.",
     ku: "پێویستم بە ڕەچەتەیەکی نوێیە.",
-    tr: "Yeni bir reçeteye ihtiyacım var."
+    tr: "Yeni bir reçeteye ihtiyacım var.",
+    en: "I need a new prescription."
   },
   {
     id: "rd61", book: "kurs", field: "arzt", act: "arzt4",
@@ -607,7 +667,8 @@ window.REDE = [
     ar: "متى تظهر النتائج؟",
     sy: "إيمتى بتطلع النتايج؟",
     ku: "کەی ئەنجامەکان وەردەگرم؟",
-    tr: "Sonuçları ne zaman alırım?"
+    tr: "Sonuçları ne zaman alırım?",
+    en: "When will I get the results?"
   },
   {
     id: "rd62", book: "kurs", field: "arzt", act: "arzt4",
@@ -617,7 +678,8 @@ window.REDE = [
     ar: "هل يمكنك أن تشرح ذلك ببساطة أكثر؟",
     sy: "فيك تشرحلي ياها أبسط لو سمحت؟",
     ku: "تکایە دەتوانیت بە سادەتر ڕوونی بکەیتەوە؟",
-    tr: "Daha basit anlatabilir misiniz lütfen?"
+    tr: "Daha basit anlatabilir misiniz lütfen?",
+    en: "Could you explain that more simply, please?"
   },
   {
     id: "rd63", book: "kurs", field: "arzt", act: "arzt4",
@@ -627,7 +689,8 @@ window.REDE = [
     ar: "هل يمكنك أن تكتب لي ذلك من فضلك؟",
     sy: "فيك تكتبلي ياها لو سمحت؟",
     ku: "تکایە دەتوانیت ئەوەم بۆ بنووسیت؟",
-    tr: "Bunu bana yazabilir misiniz lütfen?"
+    tr: "Bunu bana yazabilir misiniz lütfen?",
+    en: "Could you write that down for me, please?"
   },
   {
     id: "rd64", lv: "A1", book: "kurs", field: "telefon", act: "tel1",
@@ -637,7 +700,8 @@ window.REDE = [
     ar: "مرحبًا، معك ماركوس بيرغر.",
     sy: "مرحبا، معك ماركوس بيرغر.",
     ku: "ڕۆژباش، من مارکوس بێرگەرم.",
-    tr: "İyi günler, ben Markus Berger."
+    tr: "İyi günler, ben Markus Berger.",
+    en: "Hello, this is Markus Berger speaking."
   },
   {
     id: "rd65", book: "kurs", field: "telefon", act: "tel1",
@@ -647,7 +711,8 @@ window.REDE = [
     ar: "أتصل بخصوص موعدي.",
     sy: "عم اتصل بخصوص موعدي.",
     ku: "سەبارەت بە کاتەکەم تەلەفۆن دەکەم.",
-    tr: "Randevum için arıyorum."
+    tr: "Randevum için arıyorum.",
+    en: "I'm calling about my appointment."
   },
   {
     id: "rd66", book: "kurs", field: "telefon", act: "tel1",
@@ -657,7 +722,8 @@ window.REDE = [
     ar: "هل يمكن تأجيل الموعد؟",
     sy: "فيني أجّل الموعد؟",
     ku: "دەکرێت کاتەکە دوابخرێت؟",
-    tr: "Randevuyu ertelemek mümkün mü?"
+    tr: "Randevuyu ertelemek mümkün mü?",
+    en: "Would it be possible to move the appointment?"
   },
   {
     id: "rd67", book: "kurs", field: "telefon", act: "tel1",
@@ -667,7 +733,8 @@ window.REDE = [
     ar: "هل يمكنني المجيء اليوم؟",
     sy: "فيني إجي اليوم؟",
     ku: "دەکرێت هەر ئەمڕۆ سەردان بکەم؟",
-    tr: "Bugün uğramam mümkün mü?"
+    tr: "Bugün uğramam mümkün mü?",
+    en: "Would it be possible to come by today?"
   },
   {
     id: "rd68", book: "kurs", field: "telefon", act: "tel1",
@@ -677,7 +744,8 @@ window.REDE = [
     ar: "هل يمكنك أن توصلني بالسيدة كيلر من فضلك؟",
     sy: "فيك توصلني مع مدام كيلر لو سمحت؟",
     ku: "تکایە دەتوانیت بە خاتوو کێلەرم بگەیەنیت؟",
-    tr: "Beni Bayan Keller'e bağlayabilir misiniz lütfen?"
+    tr: "Beni Bayan Keller'e bağlayabilir misiniz lütfen?",
+    en: "Could you put me through to Ms Keller, please?"
   },
   {
     id: "rd78", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel1",
@@ -687,7 +755,8 @@ window.REDE = [
     ar: "مرحباً، اسمي …",
     sy: "مرحبا، أنا اسمي …",
     ku: "ڕۆژباش، ناوم …ە.",
-    tr: "İyi günler, benim adım …"
+    tr: "İyi günler, benim adım …",
+    en: "Hello, my name is …"
   },
   {
     id: "rd79", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel1",
@@ -697,7 +766,8 @@ window.REDE = [
     ar: "أعاود الاتصال بكم لأنني أريد تحديد موعد استشارة.",
     sy: "عم رجّعلك تلفون لأنو بدي آخد موعد استشارة.",
     ku: "پەیوەندیتان پێوە دەکەمەوە چونکە دەمەوێت کاتێکی ڕاوێژکاری دیاری بکەم.",
-    tr: "Sizi geri arıyorum, çünkü bir danışma randevusu almak istiyorum."
+    tr: "Sizi geri arıyorum, çünkü bir danışma randevusu almak istiyorum.",
+    en: "I'm calling you back because I would like to arrange an advice session."
   },
   {
     id: "rd80", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel1",
@@ -707,7 +777,8 @@ window.REDE = [
     ar: "أعاود الاتصال لتحديد موعد استشارة.",
     sy: "عم رجّع إتصل لآخد موعد استشارة.",
     ku: "پەیوەندی دەکەمەوە بۆ دیاریکردنی کاتێکی ڕاوێژکاری.",
-    tr: "Bir danışma randevusu almak için geri arıyorum."
+    tr: "Bir danışma randevusu almak için geri arıyorum.",
+    en: "I'm calling back to arrange an advice session."
   },
   {
     id: "rd81", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
@@ -717,7 +788,8 @@ window.REDE = [
     ar: "هل يناسبكم يوم … الساعة …؟",
     sy: "بيناسبك يوم … الساعة …؟",
     ku: "ڕۆژی … کاتژمێر … بۆتان دەگونجێت؟",
-    tr: "… günü saat …'de size uyar mı?"
+    tr: "… günü saat …'de size uyar mı?",
+    en: "Would … at … o'clock suit you?"
   },
   {
     id: "rd82", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
@@ -727,7 +799,8 @@ window.REDE = [
     ar: "هل تستطيعون يوم … الساعة …؟",
     sy: "فيك يوم … الساعة …؟",
     ku: "دەتوانن ڕۆژی … کاتژمێر …؟",
-    tr: "… günü saat …'de müsait misiniz?"
+    tr: "… günü saat …'de müsait misiniz?",
+    en: "Can you make it on … at …?"
   },
   {
     id: "rd83", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
@@ -737,7 +810,8 @@ window.REDE = [
     ar: "وهل يناسب يوم … أيضاً؟",
     sy: "وطيب يوم … بيمشي؟",
     ku: "ڕۆژی …یش دەگونجێت؟",
-    tr: "… günü de olur mu?"
+    tr: "… günü de olur mu?",
+    en: "Would … also be possible?"
   },
   {
     id: "rd84", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
@@ -747,7 +821,8 @@ window.REDE = [
     ar: "هل يمكن بعد الظهر؟",
     sy: "بيمشي بعد الضهر؟",
     ku: "دوای نیوەڕۆ دەگونجێت؟",
-    tr: "Öğleden sonra olur mu?"
+    tr: "Öğleden sonra olur mu?",
+    en: "Is the afternoon possible?"
   },
   {
     id: "rd85", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
@@ -757,7 +832,8 @@ window.REDE = [
     ar: "نعم، هذا يناسبني.",
     sy: "إي، بيناسبني.",
     ku: "بەڵێ، ئەوە بۆم دەگونجێت.",
-    tr: "Evet, bu bana uyar."
+    tr: "Evet, bu bana uyar.",
+    en: "Yes, that suits me well."
   },
   {
     id: "rd86", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
@@ -767,7 +843,8 @@ window.REDE = [
     ar: "نعم، لديّ وقت حينها.",
     sy: "إي، بكون فاضي وقتها.",
     ku: "بەڵێ، ئەو کاتە کاتم هەیە.",
-    tr: "Evet, o zaman vaktim var."
+    tr: "Evet, o zaman vaktim var.",
+    en: "Yes, I'm free then."
   },
   {
     id: "rd87", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
@@ -777,7 +854,8 @@ window.REDE = [
     ar: "لا، للأسف هذا الوقت لا يناسب.",
     sy: "لا، للأسف هالوقت ما بيمشي.",
     ku: "نەخێر، بەداخەوە ئەو کاتە ناگونجێت.",
-    tr: "Hayır, maalesef o zaman olmaz."
+    tr: "Hayır, maalesef o zaman olmaz.",
+    en: "No, unfortunately that's not possible."
   },
   {
     id: "rd88", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel4",
@@ -787,7 +865,8 @@ window.REDE = [
     ar: "لا، للأسف لا أستطيع في هذا الوقت.",
     sy: "لا، للأسف ما بقدر وقتها.",
     ku: "نەخێر، بەداخەوە ئەو کاتە ناتوانم.",
-    tr: "Hayır, maalesef o zaman yapamam."
+    tr: "Hayır, maalesef o zaman yapamam.",
+    en: "No, unfortunately I can't make it then."
   },
   {
     id: "rd90", book: "kurs", field: "telefon", act: "tel5",
@@ -797,7 +876,8 @@ window.REDE = [
     ar: "لحظة من فضلك، سأنظر في جدول المواعيد.",
     sy: "لحظة، رح شوف بالأجندة.",
     ku: "کەمێک چاوەڕێ بکە، سەیری خشتەی کاتەکان دەکەم.",
-    tr: "Bir dakika, takvime bakıyorum."
+    tr: "Bir dakika, takvime bakıyorum.",
+    en: "One moment, I'll look in the calendar."
   },
   {
     id: "rd91", book: "kurs", field: "telefon", act: "tel5",
@@ -807,7 +887,8 @@ window.REDE = [
     ar: "ما اسمكم من فضلكم؟",
     sy: "شو اسمك لو سمحت؟",
     ku: "تکایە ناوت چییە؟",
-    tr: "Adınız nedir, lütfen?"
+    tr: "Adınız nedir, lütfen?",
+    en: "What's your name, please?"
   },
   {
     id: "rd92", book: "kurs", field: "telefon", act: "tel5",
@@ -817,7 +898,8 @@ window.REDE = [
     ar: "هل يمكنكم تهجئة اسمكم من فضلكم؟",
     sy: "فيك تتهجّى اسمك لو سمحت؟",
     ku: "دەتوانیت تکایە ناوەکەت پیت بە پیت بڵێیت؟",
-    tr: "Adınızı harf harf söyler misiniz?"
+    tr: "Adınızı harf harf söyler misiniz?",
+    en: "Could you spell your name, please?"
   },
   {
     id: "rd93", book: "kurs", field: "telefon", act: "tel5",
@@ -827,7 +909,8 @@ window.REDE = [
     ar: "سأسجلكم يوم الاثنين الساعة العاشرة.",
     sy: "رح سجّلك يوم الاتنين الساعة عشرة.",
     ku: "بۆ دووشەممە کاتژمێر 10 تۆمارت دەکەم.",
-    tr: "Sizi pazartesi saat 10'a yazıyorum."
+    tr: "Sizi pazartesi saat 10'a yazıyorum.",
+    en: "I'll put you down for Monday at 10 o'clock."
   },
   {
     id: "rd94", book: "kurs", field: "telefon", act: "tel5",
@@ -837,7 +920,8 @@ window.REDE = [
     ar: "أكرر: الاثنين، الساعة العاشرة، عند الدكتورة كيلر.",
     sy: "بعيد: الاتنين، الساعة عشرة، عند الدكتورة كيلر.",
     ku: "دووبارەی دەکەمەوە: دووشەممە، کاتژمێر 10، لای دکتۆر کێلەر.",
-    tr: "Tekrar ediyorum: pazartesi, saat 10, Dr. Keller'de."
+    tr: "Tekrar ediyorum: pazartesi, saat 10, Dr. Keller'de.",
+    en: "Let me repeat: Monday, 10 o'clock, with Dr Keller."
   },
   {
     id: "rd95", book: "kurs", field: "telefon", act: "tel5",
@@ -847,7 +931,8 @@ window.REDE = [
     ar: "إذن يوم الاثنين الساعة العاشرة، صحيح؟",
     sy: "يعني الاتنين الساعة عشرة، صح؟",
     ku: "کەواتە دووشەممە کاتژمێر 10، ڕاستە؟",
-    tr: "Yani pazartesi saat 10'da, doğru mu?"
+    tr: "Yani pazartesi saat 10'da, doğru mu?",
+    en: "So Monday at 10 o'clock, right?"
   },
   {
     id: "rd96", book: "kurs", field: "telefon", act: "tel5",
@@ -857,7 +942,8 @@ window.REDE = [
     ar: "هل يمكنكم تكرار ذلك من فضلكم؟",
     sy: "فيك تعيد لو سمحت؟",
     ku: "دەتوانیت تکایە دووبارەی بکەیتەوە؟",
-    tr: "Tekrar eder misiniz, lütfen?"
+    tr: "Tekrar eder misiniz, lütfen?",
+    en: "Could you repeat that, please?"
   },
   {
     id: "rd97", book: "kurs", field: "telefon", act: "tel5",
@@ -867,7 +953,8 @@ window.REDE = [
     ar: "سأكتب الموعد عندي.",
     sy: "رح اكتب الموعد عندي.",
     ku: "کاتەکە بۆ خۆم دەنووسمەوە.",
-    tr: "Randevuyu not alıyorum."
+    tr: "Randevuyu not alıyorum.",
+    en: "I'll write the appointment down."
   },
   {
     id: "rd98", book: "kurs", field: "telefon", act: "tel5",
@@ -877,7 +964,8 @@ window.REDE = [
     ar: "ننتظركم يوم الاثنين الساعة العاشرة.",
     sy: "منستناك يوم الاتنين الساعة عشرة.",
     ku: "چاوەڕێتان دەکەین دووشەممە کاتژمێر 10.",
-    tr: "Sizi pazartesi saat 10'da bekliyoruz."
+    tr: "Sizi pazartesi saat 10'da bekliyoruz.",
+    en: "We'll expect you on Monday at 10 o'clock."
   },
   {
     id: "rd99", book: "kurs", field: "telefon", act: "tel5",
@@ -887,7 +975,8 @@ window.REDE = [
     ar: "من فضلكم تعالوا قبل الموعد بعشر دقائق.",
     sy: "لو سمحت تعال قبل بعشر دقايق.",
     ku: "تکایە دە خولەک زووتر وەرە.",
-    tr: "Lütfen on dakika erken gelin."
+    tr: "Lütfen on dakika erken gelin.",
+    en: "Please come ten minutes early."
   },
   {
     id: "rd100", book: "kurs", field: "telefon", act: "tel5",
@@ -897,7 +986,8 @@ window.REDE = [
     ar: "من فضلكم أحضروا بطاقة التأمين الصحي معكم.",
     sy: "لو سمحت جيب معك كرت التأمين.",
     ku: "تکایە کارتی بیمەکەت لەگەڵ خۆت بهێنە.",
-    tr: "Lütfen sağlık sigortası kartınızı getirin."
+    tr: "Lütfen sağlık sigortası kartınızı getirin.",
+    en: "Please bring your insurance card."
   },
   {
     id: "rd101", book: "kurs", field: "smalltalk", act: "small1",
@@ -907,7 +997,8 @@ window.REDE = [
     ar: "كيف الحال؟ هل كل شيء على ما يرام؟",
     sy: "كيفك؟ كلشي تمام معك؟",
     ku: "چۆنی؟ هەموو شتێک باشە؟",
-    tr: "Nasılsınız? Her şey yolunda mı?"
+    tr: "Nasılsınız? Her şey yolunda mı?",
+    en: "How are you? Is everything all right?"
   },
   {
     id: "rd102", book: "kurs", field: "smalltalk", act: "small1",
@@ -917,7 +1008,8 @@ window.REDE = [
     ar: "الطقس جميل اليوم، أليس كذلك؟",
     sy: "الطقس حلو اليوم، مو هيك؟",
     ku: "ئەمڕۆ کەشوهەوا خۆشە، وانییە؟",
-    tr: "Bugün hava güzel, değil mi?"
+    tr: "Bugün hava güzel, değil mi?",
+    en: "Nice weather today, isn't it?"
   },
   {
     id: "rd103", book: "kurs", field: "smalltalk", act: "small1",
@@ -927,7 +1019,8 @@ window.REDE = [
     ar: "أخيرًا توقف المطر.",
     sy: "أخيرًا وقف المطر.",
     ku: "ئاخری باران وەستا.",
-    tr: "Sonunda yağmur durdu."
+    tr: "Sonunda yağmur durdu.",
+    en: "It has finally stopped raining."
   },
   {
     id: "rd104", book: "kurs", field: "smalltalk", act: "small1",
@@ -937,7 +1030,8 @@ window.REDE = [
     ar: "هل أنت جديد هنا أيضًا؟",
     sy: "إنت كمان جديد هون؟",
     ku: "تۆش لێرە تازەیت؟",
-    tr: "Siz de burada yeni misiniz?"
+    tr: "Siz de burada yeni misiniz?",
+    en: "Are you new here too?"
   },
   {
     id: "rd105", book: "kurs", field: "smalltalk", act: "small1",
@@ -947,7 +1041,8 @@ window.REDE = [
     ar: "من أين أنت؟",
     sy: "من وين إنت؟",
     ku: "خەڵکی کوێیت؟",
-    tr: "Nerelisiniz?"
+    tr: "Nerelisiniz?",
+    en: "Where are you from?"
   },
   {
     id: "rd106", book: "kurs", field: "smalltalk", act: "small2",
@@ -957,7 +1052,8 @@ window.REDE = [
     ar: "أعيش في ألمانيا منذ سنتين.",
     sy: "صرلي سنتين ساكن بألمانيا.",
     ku: "دوو ساڵە لە ئەڵمانیا دەژیم.",
-    tr: "İki yıldır Almanya'da yaşıyorum."
+    tr: "İki yıldır Almanya'da yaşıyorum.",
+    en: "I've been living in Germany for two years."
   },
   {
     id: "rd107", book: "kurs", field: "smalltalk", act: "small2",
@@ -967,7 +1063,8 @@ window.REDE = [
     ar: "أعمل طباخًا في مطعم.",
     sy: "بشتغل طباخ بمطعم.",
     ku: "وەک چێشتلێنەر لە چێشتخانەیەک کار دەکەم.",
-    tr: "Bir restoranda aşçı olarak çalışıyorum."
+    tr: "Bir restoranda aşçı olarak çalışıyorum.",
+    en: "I work as a cook in a restaurant."
   },
   {
     id: "rd108", book: "kurs", field: "smalltalk", act: "small2",
@@ -977,7 +1074,8 @@ window.REDE = [
     ar: "في وقت فراغي أحب التنزه.",
     sy: "بوقت فراغي بحب اتمشى.",
     ku: "لە کاتی بەتاڵیدا حەزم لە پیاسەکردنە.",
-    tr: "Boş zamanımda yürüyüş yapmayı severim."
+    tr: "Boş zamanımda yürüyüş yapmayı severim.",
+    en: "In my free time I like going for walks."
   },
   {
     id: "rd109", book: "kurs", field: "smalltalk", act: "small2",
@@ -987,7 +1085,8 @@ window.REDE = [
     ar: "توقفت عن التدخين.",
     sy: "تركت الدخان.",
     ku: "جگەرەکێشانم وازلێهێنا.",
-    tr: "Sigarayı bıraktım."
+    tr: "Sigarayı bıraktım.",
+    en: "I've stopped smoking."
   },
   {
     id: "rd110", book: "kurs", field: "smalltalk", act: "small2",
@@ -997,7 +1096,8 @@ window.REDE = [
     ar: "كنت ألعب كرة القدم سابقًا، لكنني توقفت بعد ذلك.",
     sy: "زمان كنت العب فوتبول، بس بعدين تركت.",
     ku: "پێشتر تۆپی پێم دەکرد، بەڵام دواتر وازم هێنا.",
-    tr: "Eskiden futbol oynardım ama sonra bıraktım."
+    tr: "Eskiden futbol oynardım ama sonra bıraktım.",
+    en: "I used to play football, but then I stopped."
   },
   {
     id: "rd111", book: "kurs", field: "smalltalk", act: "small3",
@@ -1007,7 +1107,8 @@ window.REDE = [
     ar: "حقًا؟ هذا مثير للاهتمام!",
     sy: "عن جد؟ حلو كتير!",
     ku: "بەڕاست؟ ئەوە سەرنجڕاکێشە!",
-    tr: "Gerçekten mi? Çok ilginç!"
+    tr: "Gerçekten mi? Çok ilginç!",
+    en: "Oh really? That's interesting!"
   },
   {
     id: "rd112", book: "kurs", field: "smalltalk", act: "small3",
@@ -1017,7 +1118,8 @@ window.REDE = [
     ar: "وأنت؟ ما هي مهنتك؟",
     sy: "وإنت؟ شو شغلتك؟",
     ku: "ئەی تۆ؟ کارت چییە؟",
-    tr: "Ya siz? Ne iş yapıyorsunuz?"
+    tr: "Ya siz? Ne iş yapıyorsunuz?",
+    en: "And you? What do you do for a living?"
   },
   {
     id: "rd113", book: "kurs", field: "smalltalk", act: "small3",
@@ -1027,7 +1129,8 @@ window.REDE = [
     ar: "منذ متى تفعل ذلك؟",
     sy: "من قديش عم تعمل هالشي؟",
     ku: "چەند ساڵە ئەمە دەکەیت؟",
-    tr: "Ne zamandır bunu yapıyorsunuz?"
+    tr: "Ne zamandır bunu yapıyorsunuz?",
+    en: "How long have you been doing that?"
   },
   {
     id: "rd114", book: "kurs", field: "smalltalk", act: "small3",
@@ -1037,7 +1140,8 @@ window.REDE = [
     ar: "لماذا توقفت عن ذلك؟",
     sy: "ليش تركتها؟",
     ku: "بۆچی وازت لێهێنا؟",
-    tr: "Neden bıraktınız?"
+    tr: "Neden bıraktınız?",
+    en: "Why did you stop?"
   },
   {
     id: "rd115", book: "kurs", field: "smalltalk", act: "small3",
@@ -1047,7 +1151,8 @@ window.REDE = [
     ar: "أعرف ذلك، الأمر نفسه عندي.",
     sy: "بعرف هالشي، عندي نفس الشي.",
     ku: "ئەوە دەزانم، منیش هەروام.",
-    tr: "Bilirim, bende de aynısı."
+    tr: "Bilirim, bende de aynısı.",
+    en: "I know what you mean, it's just the same for me."
   },
   {
     id: "rd116", book: "kurs", field: "smalltalk", act: "small4",
@@ -1057,7 +1162,8 @@ window.REDE = [
     ar: "كان من اللطيف التحدث معك.",
     sy: "كان حلو الحكي معك.",
     ku: "خۆش بوو لەگەڵت قسە بکەم.",
-    tr: "Sizinle konuşmak güzeldi."
+    tr: "Sizinle konuşmak güzeldi.",
+    en: "It was nice talking to you."
   },
   {
     id: "rd117", book: "kurs", field: "smalltalk", act: "small4",
@@ -1067,7 +1173,8 @@ window.REDE = [
     ar: "للأسف يجب أن أذهب.",
     sy: "للأسف لازم روح.",
     ku: "بەداخەوە دەبێت بڕۆم.",
-    tr: "Maalesef gitmem lazım."
+    tr: "Maalesef gitmem lazım.",
+    en: "I'm afraid I have to go."
   },
   {
     id: "rd118", book: "kurs", field: "smalltalk", act: "small4",
@@ -1077,7 +1184,8 @@ window.REDE = [
     ar: "إلى المرة القادمة!",
     sy: "للمرة الجاية!",
     ku: "تا جاری داهاتوو!",
-    tr: "Bir dahaki sefere görüşmek üzere!"
+    tr: "Bir dahaki sefere görüşmek üzere!",
+    en: "See you next time!"
   },
   {
     id: "rd119", book: "kurs", field: "smalltalk", act: "small4",
@@ -1087,7 +1195,8 @@ window.REDE = [
     ar: "عطلة نهاية أسبوع سعيدة!",
     sy: "ويكند سعيد!",
     ku: "کۆتایی هەفتەیەکی خۆش!",
-    tr: "İyi hafta sonları!"
+    tr: "İyi hafta sonları!",
+    en: "Have a nice weekend!"
   },
   {
     id: "rd69", book: "kurs", field: "telefon", act: "tel2",
@@ -1097,7 +1206,8 @@ window.REDE = [
     ar: "السيدة كيلر غير موجودة الآن.",
     sy: "مدام كيلر مو موجودة هلأ.",
     ku: "خاتوو کێلەر ئێستا لێرە نییە.",
-    tr: "Bayan Keller şu anda burada değil."
+    tr: "Bayan Keller şu anda burada değil.",
+    en: "Ms Keller isn't here at the moment."
   },
   {
     id: "rd70", book: "kurs", field: "telefon", act: "tel2",
@@ -1107,7 +1217,8 @@ window.REDE = [
     ar: "هل يمكنني ترك رسالة؟",
     sy: "فيني اترك رسالة؟",
     ku: "دەتوانم پەیامێک بەجێ بهێڵم؟",
-    tr: "Mesaj bırakabilir miyim?"
+    tr: "Mesaj bırakabilir miyim?",
+    en: "Can I leave a message?"
   },
   {
     id: "rd71", book: "kurs", field: "telefon", act: "tel2",
@@ -1117,7 +1228,8 @@ window.REDE = [
     ar: "هل يمكنك أن تبلّغ أنني اتصلت؟",
     sy: "فيك تقول إني اتصلت؟",
     ku: "تکایە دەتوانیت بڵێیت کە تەلەفۆنم کردووە؟",
-    tr: "Aradığımı iletebilir misiniz lütfen?"
+    tr: "Aradığımı iletebilir misiniz lütfen?",
+    en: "Could you please tell them that I called?"
   },
   {
     id: "rd72", book: "kurs", field: "telefon", act: "tel2",
@@ -1127,7 +1239,8 @@ window.REDE = [
     ar: "هل يمكنك أن تبلّغها أنني سأعاود الاتصال لاحقًا؟",
     sy: "فيك تقلّها إني رح ارجع اتصل بعدين؟",
     ku: "تکایە دەتوانیت پێی بڵێیت کە دواتر دووبارە تەلەفۆن دەکەمەوە؟",
-    tr: "Ona daha sonra tekrar arayacağımı iletebilir misiniz lütfen?"
+    tr: "Ona daha sonra tekrar arayacağımı iletebilir misiniz lütfen?",
+    en: "Could you please tell her that I'll call back later?"
   },
   {
     id: "rd73", book: "kurs", field: "telefon", act: "tel2",
@@ -1137,7 +1250,8 @@ window.REDE = [
     ar: "للأسف لا أستطيع الوصول إليها.",
     sy: "للأسف ما عم اقدر اتواصل معها.",
     ku: "بەداخەوە ناتوانم پەیوەندی پێوە بکەم.",
-    tr: "Maalesef ona ulaşamıyorum."
+    tr: "Maalesef ona ulaşamıyorum.",
+    en: "Unfortunately I can't reach her."
   },
   {
     id: "rd74", book: "kurs", field: "telefon", act: "tel2",
@@ -1147,7 +1261,8 @@ window.REDE = [
     ar: "على أي رقم يمكنني الاتصال بكم؟",
     sy: "على أي رقم فيني اتواصل معك؟",
     ku: "بە چ ژمارەیەک دەتوانم پەیوەندیت پێوە بکەم؟",
-    tr: "Size hangi numaradan ulaşabilirim?"
+    tr: "Size hangi numaradan ulaşabilirim?",
+    en: "What number can I reach you on?"
   },
   {
     id: "rd75", book: "kurs", field: "telefon", act: "tel3",
@@ -1157,7 +1272,8 @@ window.REDE = [
     ar: "شكرًا جزيلًا على مساعدتك.",
     sy: "شكرًا كتير على مساعدتك.",
     ku: "زۆر سوپاس بۆ یارمەتییەکەت.",
-    tr: "Yardımınız için çok teşekkürler."
+    tr: "Yardımınız için çok teşekkürler.",
+    en: "Thank you very much for your help."
   },
   {
     id: "rd76", lv: "A1", book: "kurs", field: "telefon", act: "tel3",
@@ -1167,7 +1283,8 @@ window.REDE = [
     ar: "إلى اللقاء!",
     sy: "مع السلامة!",
     ku: "خوات لەگەڵ!",
-    tr: "Hoşça kalın!"
+    tr: "Hoşça kalın!",
+    en: "Goodbye!"
   },
   {
     id: "rd77", lv: "A2", book: "kurs", field: "telefon", act: "tel3",
@@ -1177,7 +1294,8 @@ window.REDE = [
     ar: "إلى اللقاء! (في الهاتف)",
     sy: "مع السلامة! (عالتلفون)",
     ku: "خوات لەگەڵ! (لە تەلەفۆندا)",
-    tr: "Hoşça kalın! (telefonda)"
+    tr: "Hoşça kalın! (telefonda)",
+    en: "Goodbye! (on the phone)"
   },
   {
     id: "rd89", book: "einfach-besser-beruf-b1", lesson: 1, field: "telefon", act: "tel3",
@@ -1187,6 +1305,7 @@ window.REDE = [
     ar: "شكراً جزيلاً، أتمنى لكم يوماً سعيداً.",
     sy: "شكراً كتير، ونهارك سعيد.",
     ku: "زۆر سوپاس، ڕۆژێکی خۆشتان بێت.",
-    tr: "Çok teşekkürler, iyi günler."
+    tr: "Çok teşekkürler, iyi günler.",
+    en: "Thank you, and have a nice day."
   }
 ];

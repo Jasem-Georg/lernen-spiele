@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, ".."), PART = "lernen/integration/", SITE =
 
 const box = { console }; box.window = box; box.document = { addEventListener() {} };
 vm.createContext(box);
-for (const f of ["ui", "ui-lang", "ui-more", "gloss", "gloss-sheets", "letters"])
+for (const f of ["ui", "ui-lang", "ui-more", "ui-en", "gloss", "gloss-sheets", "letters"])
   vm.runInContext(fs.readFileSync(path.join(ROOT, "js", f + ".js"), "utf8"), box);
 
 const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/;

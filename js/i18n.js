@@ -1,11 +1,11 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.14.1";
+  var VERSION = "1.15.0";
 
-  var CODES = ["uk", "ru", "de", "ar", "sy", "ku", "tr"];
+  var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
   // Страницы собирает .github/sprachen.js. На таком адресе язык задан адресом, а не выбором.
-  var OWN = ["uk", "de", "tr", "ar"];
+  var OWN = ["uk", "de", "en", "tr", "ar"];
   var PART = "/lernen/integration/";
   var FIXED = document.documentElement.getAttribute("data-page-lang") || "";
   // Адрес без языка: по нему сверяются меню, «Дальше», избранное.
@@ -37,22 +37,26 @@
   }
   var APP_NAME = "";
   var APP_COPY = "© 2026 Jasem & Co. All rights reserved";
-  // Турецкий появился позже остальных: скрипт в <head> страниц его не знает и ставит другой язык.
+  // Турецкий и английский появились позже остальных: скрипт в <head> страниц их не знает и ставит другой язык.
+  // Английский сам включается, только если в браузере нет других наших языков, и не на русских адресах курса:
+  // робот Google ходит с английским браузером и должен видеть там русский текст.
   (function () {
     if (FIXED) return;
     var saved = null;
     try { saved = localStorage.getItem("jasem-lang"); } catch (err) {}
-    var want = saved === "tr";
+    var want = saved === "tr" || saved === "en" ? saved : "", english = false;
     if (CODES.indexOf(saved) < 0) {
       var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
       for (var i = 0; i < list.length; i++) {
         var code = String(list[i] || "").toLowerCase();
-        if (code.indexOf("tr") === 0) { want = true; break; }
-        if (/^(uk|ua|ru|de|ar|apc|ku|kmr|ckb)/.test(code)) break;
+        if (code.indexOf("tr") === 0) { want = "tr"; break; }
+        if (/^(uk|ua|ru|de|ar|apc|ku|kmr|ckb)/.test(code)) { english = false; break; }
+        if (code.indexOf("en") === 0) english = true;
       }
+      if (!want && english && location.pathname.indexOf(PART) !== 0) want = "en";
     }
     if (want) {
-      document.documentElement.lang = "tr";
+      document.documentElement.lang = want;
       document.documentElement.dir = "ltr";
     }
   })();
@@ -204,7 +208,7 @@
     var forms = window.tr(key).split("|");
     var lang = document.documentElement.lang;
     var index = 2;
-    if (lang === "de" || lang === "ar" || lang === "sy" || lang === "ku" || lang === "tr") index = n === 1 ? 0 : 1;
+    if (lang === "de" || lang === "ar" || lang === "sy" || lang === "ku" || lang === "tr" || lang === "en") index = n === 1 ? 0 : 1;
     else if (n % 10 === 1 && n % 100 !== 11) index = 0;
     else if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) index = 1;
     return forms[Math.min(index, forms.length - 1)];
@@ -284,7 +288,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261222c";
+    tag.src = "/js/ue.js?v=20261222d";
     document.head.appendChild(tag);
   }
 
@@ -293,7 +297,7 @@
     document.querySelectorAll(".ru[id]").forEach(function (el) {
       if (!el.dataset.ruHtml) el.dataset.ruHtml = el.innerHTML;
       var row = (window.PACKS && PACKS[el.id]) || {};
-      if (lang === "uk" || lang === "ar" || lang === "sy" || lang === "ku" || lang === "tr") {
+      if (lang === "uk" || lang === "ar" || lang === "sy" || lang === "ku" || lang === "tr" || lang === "en") {
         if (row[lang]) {
           el.innerHTML = row[lang];
           el.lang = lang;
@@ -476,7 +480,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261222c";
+        tag.src = "/js/" + file + "?v=20261222d";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -2751,7 +2755,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261217b";
+    tag.src = "/js/begriffe.js?v=20261222d";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

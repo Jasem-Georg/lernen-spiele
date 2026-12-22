@@ -46,13 +46,14 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261222c"></script>
-<script src="/js/ui-lang.js?v=20261222c"></script>
-<script src="/js/ui-more.js?v=20261222c"></script>
-<script src="/js/gloss.js?v=20261210q"></script>
-<script src="/js/letters.js?v=20261210q"></script>
-<script src="/js/neu.js?v=20261222c"></script>
-<script src="/js/i18n.js?v=20261222c"></script>
+<script src="/js/ui.js?v=20261222d"></script>
+<script src="/js/ui-lang.js?v=20261222d"></script>
+<script src="/js/ui-more.js?v=20261222d"></script>
+<script src="/js/ui-en.js?v=20261222d"></script>
+<script src="/js/gloss.js?v=20261222d"></script>
+<script src="/js/letters.js?v=20261222d"></script>
+<script src="/js/neu.js?v=20261222d"></script>
+<script src="/js/i18n.js?v=20261222d"></script>
 <style>
 .nw-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
 .nw-list>li{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
@@ -72,7 +73,7 @@
 (function () {
   var out = document.getElementById("nw-out"), N = window.NEU;
   if (!out || !N) return;
-  var i = ["ru", "uk", "de", "ar", "sy", "ku", "tr"].indexOf(document.documentElement.lang);
+  var i = ["ru", "uk", "de", "ar", "sy", "ku", "tr", "en"].indexOf(document.documentElement.lang);
   if (i < 0) i = 0;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   N.forEach(function (n) {

@@ -43,7 +43,7 @@ for (const f of fs.readdirSync(path.join(root, "js/ue"))) examples += (read("js/
 const keyset = (text, start, end) => new Set((text.slice(start, end).match(/^\s*"([^"]+)":/gm) || []).map((s) => s.trim().slice(1, s.trim().indexOf('"', 1))));
 const ru = keyset(read("js/ui.js"), 0);
 const langs = { ru: 100 };
-for (const [file, list] of [["js/ui-lang.js", ["uk", "de", "ar"]], ["js/ui-more.js", ["sy", "ku", "tr"]]]) {
+for (const [file, list] of [["js/ui-lang.js", ["uk", "de", "ar"]], ["js/ui-more.js", ["sy", "ku", "tr"]], ["js/ui-en.js", ["en"]]]) {
   const t = read(file);
   const starts = list.map((l) => t.search(new RegExp("UI\\." + l + " = \\{")));
   list.forEach((l, i) => {

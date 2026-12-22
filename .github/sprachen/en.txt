@@ -1,0 +1,58 @@
+begriffe/index.html | Parts of speech in German: a simple explanation | Parts of speech in German: the official definition, an explanation in plain words and two examples on every card.
+briefe/aufbau.html | Formal letter in German: structure and a DIN 5008 sample | How to write a formal letter in German: the order of the parts, subject line, greeting, closing and spacing under DIN 5008. With a sample explained step by step.
+briefe/aufgaben/index.html | German letter-writing tasks with translation | Letter topics for the German exam: who to write to and what you must mention. About 40–60 words each, tasks with English translation.
+briefe/index.html | German letters A2 and B1: how to start when the page is blank | Exam, blank page and 30 minutes? Ready sample letters for A2 and B1 with translation, practice tasks and a plan that fits any topic.
+briefe/proben/b1.html | Sample German letters at B1 level with translation | Six ready German letters at B1 level with the English translation beside them. For the writing part of the exam.
+briefe/proben/index.html | 20 sample German letters at A2 level with translation | Twenty ready German letters at A2 level with the English translation beside them. For the writing part of the exam.
+briefe/umschlag.html | How to address an envelope in Germany: address, sender, stamp | How to address a letter in Germany: where the sender and the recipient go, where to put the stamp, and the order of the address lines. With examples.
+index.html | German A1–B1 for the integration course: when it finally clicks | The textbook explained it and it still makes no sense? German A1–B1 in plain words: grammar in diagrams, vocabulary, letters, the exam and trainers. Free, in eight languages.
+interview/index.html | Introducing yourself in German: the A1–B1 exam without panic | “Erzählen Sie etwas über sich”, and your mind goes blank? Ready examiner's questions and answers for A1, A2 and B1 with translation.
+karte.html | Map of the integration course section: all German topics | Every page of the section on one map: grammar, vocabulary, letters, the speaking exam and trainers.
+lexikon/familie.html | Family in German: relatives on a family tree | What relatives are called in German: an interactive family tree. Click a person and find out how they are related to you.
+lexikon/index.html | German words A1–B1 by topic: it finds them even with typos | Not sure how it's spelled? Type what you hear, in German or English, even with a mistake. Over 1,400 words A1–B1 with article, translation and examples.
+perfekt/index.html | Perfekt in German: haben or sein? One simple rule | Ich habe gegangen or ich bin gegangen? When to use haben, when sein, and where ge- disappears. The rule, examples and translation.
+praxis/folge.html | Exercises on deshalb, darum, deswegen and sodass with checking | 25 exercises: join two German sentences with deshalb, darum, deswegen, sodass or so … dass. Your answer is checked at once, with AI if you like.
+praxis/index.html | German practice: exercises that check your answers | Exercises on the topics of the integration course: you write the answer yourself and the site checks it. Exam letters can be checked with AI.
+rede/index.html | German phrases: what to say at the doctor's, on the phone, at work | You ring the doctor and the words are gone? Ready German phrases with translation: at the doctor's, on the phone, in a shop, at work and for small talk.
+regeln/adjektiv.html | German adjectives before a noun: word order and endings | Which ending a German adjective gets after der, after ein and with no article (der ideale Beruf, ein idealer Beruf), and where it stands.
+regeln/alphabet.html | The German alphabet: letters and their names with audio | The German alphabet with pronunciation: what the letters are called. Click a letter to hear it.
+regeln/artikel-trainer.html | Der, die or das? Guess the article: a trainer with 850 words | Why is a girl das Mädchen? Guess the article and the plural: 850 words A1–B1 by topic. Get one wrong and it comes back a few cards later.
+regeln/folge.html | Result in German: deshalb, sodass and word order | How to say “that's why” and “so that” in German: which words express a result and where the verb goes with each.
+regeln/fragen.html | German question words with translation | German question words: meaning, translation and an example for each one.
+regeln/grund.html | Weil, da or denn? Where the verb runs off to | After weil the verb runs to the end, after denn it stays put. How to say “because” in German and not mix up weil and deshalb.
+regeln/imperativ.html | Imperativ in German: how to give commands and make requests | The imperative in German: the forms for du, ihr and Sie, the verbs sein and haben, polite requests and common mistakes.
+regeln/index.html | German grammar A1–B1: rules and cheat sheets | German grammar rules for levels A1–B1 by topic: cases, verbs, prepositions, word order, numbers and punctuation.
+regeln/kasus.html | German cases: table of the articles der, ein, kein | The four German cases and how the articles der, ein and kein change: tables and explanations in English.
+regeln/konjugation/index.html | German verb conjugation: rules, tables, dictionary | Conjugation in German: regular and irregular verbs, sein, haben, modal verbs, tables and a dictionary of forms.
+regeln/konjugation/lexikon.html | German verb dictionary: all forms, translation, examples | Look up German verbs: forms by tense, auxiliary verb, translation and examples. With filters for type and tense.
+regeln/konjugation/regelmaessig.html | Regular verbs in German: conjugation and endings | How regular (weak) verbs are conjugated in German: endings, rules and examples.
+regeln/konjugation/regeln.html | Rules for conjugating German verbs | How regular and irregular verbs are conjugated in German: rules and patterns.
+regeln/konjugation/schemen.html | German verbs by conjugation pattern | German verbs sorted by conjugation pattern: learn one pattern and conjugate the whole group.
+regeln/konjugation/tafeln.html | Conjugation tables: sein, haben and modal verbs | Conjugation tables for German verbs: Präsens, sein, haben and the modal verbs.
+regeln/konjugation/trainer.html | German verb conjugation trainer | Type the verb form in Präsens, Perfekt or Präteritum: 236 verbs, regular and irregular.
+regeln/konjugation/unregelmaessig.html | Irregular German verbs: rules and groups | Strong and mixed verbs in German, modal verbs, sein, haben and werden: how their forms change.
+regeln/konjunktiv.html | Konjunktiv II: würde, hätte, wäre, könnte. Rules and examples | Konjunktiv II in German: how to talk about wishes and ask politely. The forms würde, wäre, hätte, könnte, müsste, word order and common mistakes.
+regeln/modalverben.html | German modal verbs: meaning and conjugation | The modal verbs können, müssen, dürfen, sollen, wollen, möchten and mögen: what they mean and how to build sentences with them.
+regeln/praepositionen.html | German prepositions with the dative and accusative | Prepositions in German: time and place, prepositions with the dative and accusative, “where” and “where to”, and contractions with the article.
+regeln/pronomen.html | German pronouns: tables by case | Personal, possessive and demonstrative pronouns in German: tables and examples.
+regeln/raum-trainer.html | German prepositions of place: animated trainer | German prepositions of place and movement with animation: auf, in, unter, durch and more. See at a glance when it's Dativ and when Akkusativ.
+regeln/reflexiv.html | German reflexive verbs with prepositions: sich interessieren für | Reflexive verbs in German: mich, dich, sich, the preposition and case for each verb, the questions wofür and für wen, and where sich goes in the sentence.
+regeln/satzzeichen.html | The comma in German: punctuation rules | Punctuation in German: where a comma goes and where it doesn't. Based on the official rules of 2024, with examples.
+regeln/sonst.html | sonst, trotzdem, außerdem: meaning and word order in German | How to say “otherwise”, “all the same” and “besides” in German: sonst, trotzdem, außerdem, where the verb goes and how trotzdem differs from obwohl.
+regeln/tun-machen.html | machen or tun: which verb to use in German | Both mean “do”, so what is the difference? Everyday machen, fixed phrases such as Es tut mir leid and Das macht nichts, the forms and common mistakes.
+regeln/vergleich.html | Comparison in German: als, so … wie, am …sten | How to compare in German: the three degrees, als, so … wie, am …sten, examples and a common mistake.
+regeln/weg-trainer.html | Asking the way in German: don't get lost in the city | Somebody asks you the way and all you know is links and rechts? Guide a little figure across the city map, take the tram and the underground, change lines and explain the route.
+regeln/wortstellung.html | German word order: triangle, arrow, circle | Where does the verb go? Look at the shapes: the triangle is who, the arrow is the verb, the circle is the rest. Diagrams for statements, questions, weil and deshalb.
+regeln/zahlen-schreiben.html | How to spell German numbers: a trainer that explains mistakes | Write a number in German words. The trainer checks your answer and explains which rule was broken.
+regeln/zahlen-trainer.html | Numbers in German words: a trainer with audio | Type a number in digits and find out how it is written and pronounced in German: from 0 to a googol.
+regeln/zahlen.html | German numbers: rules and pronunciation | German numbers from zero to a googol: how they are built, pronounced and written. With audio.
+regeln/zeit.html | Days of the week, times of day and frequency in German | How to say “when” and “how often” in German: days, times of day and adverbs of frequency with translation and examples.
+regeln/alle.html | Alle, alles, ganz, jeder: all, everything, whole, every | All day is den ganzen Tag, not “alle Tag”. When to use alle, alles, ganz or jeder: a table, examples and common mistakes.
+regeln/masse.html | Units of measurement in German: abbreviations and examples | German units and abbreviations: cm, kg, m², Std., EL. How to read them aloud and use them with a number.
+regeln/ziel.html | Purpose in German: um … zu and damit | How to say “in order to” and “so that” in German: when to use um … zu, when damit, and where the verb goes.
+tabellen/index.html | German grammar tables | German grammar tables on one page: cases, articles, pronouns, conjugation and more.
+trainer/index.html | German trainers online | Free German trainers: numbers, the clock, prepositions of place and movement, and interactive diagrams.
+trennbare/index.html | Separable verbs in German: the rule and examples | Verbs with separable prefixes in German: where the prefix goes in the sentence. Examples with translation.
+uhr/index.html | Telling the time in German: why halb drei is 2:30 | They said halb drei and you turned up at 3:30? How to ask and tell the time in German: halb, Viertel, official and everyday.
+uhr/trainer.html | Clock trainer: telling the time in German online | Set the time with the hands or type it in digits and see what it is called in German.
+zahlen-zeit/index.html | Numbers and time in German: counting, the clock, days of the week | Numbers, telling the time, days of the week and times of day in German: rules, tables and trainers with audio for level A1.

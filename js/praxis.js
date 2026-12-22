@@ -147,7 +147,7 @@
       if (window.KI) go();
       else {
         var tag = document.createElement("script");
-        tag.src = "/js/ki.js?v=20261218f";
+        tag.src = "/js/ki.js?v=20261222d";
         tag.onload = go;
         document.head.appendChild(tag);
       }

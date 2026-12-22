@@ -4,14 +4,14 @@
  *
  *   ZahlText.parse("1 000", "10^6", "1e9", "1.000.000") -> "1000" | null
  *   ZahlText.de(digits)          -> [{de, kind: "main" | "alt" | "name"}]
- *   ZahlText.say(lang, digits)   -> строка на ru / uk / ar / sy / ku / tr (sy — литературный арабский), иначе null
+ *   ZahlText.say(lang, digits)   -> строка на ru / uk / ar / sy / ku / tr / en (sy — литературный арабский), иначе null
  *   ZahlText.deScale(g)          -> "tausend", "Million", "Milliarde" … для 10^(3g)
  *   ZahlText.scale(lang, g)      -> то же на языке интерфейса
  *   ZahlText.group(digits, sep)  -> "1 000 000"
  *   ZahlText.MAX_G = 33          -> старший разряд 10^99; гугол = 10^100
  *
  * Немецкий счёт длинный: Million 10^6, Milliarde 10^9, Billion 10^12, Billiarde 10^15 …
- * Русский, украинский, арабский, курдский — короткий: миллиард 10^9, триллион 10^12 …
+ * Русский, украинский, арабский, курдский, английский — короткий: миллиард 10^9, триллион 10^12 …
  */
 (function (root) {
   "use strict";
@@ -357,12 +357,52 @@
     return parts.join(" ");
   }
 
+  // ---------- английский ----------
+  // Короткий счёт: billion 10^9. По-британски: one hundred and one.
+  var EN = {
+    u: ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+      "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
+    t: ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"],
+    th: "thousand",
+    big: ["million", "billion", "trillion", "quadrillion", "quintillion", "sextillion", "septillion", "octillion",
+      "nonillion", "decillion", "undecillion", "duodecillion", "tredecillion", "quattuordecillion", "quindecillion",
+      "sexdecillion", "septendecillion", "octodecillion", "novemdecillion", "vigintillion", "unvigintillion",
+      "duovigintillion", "tresvigintillion", "quattuorvigintillion", "quinvigintillion", "sesvigintillion",
+      "septemvigintillion", "octovigintillion", "novemvigintillion", "trigintillion", "untrigintillion", "duotrigintillion"],
+    googol: "googol"
+  };
+
+  function en999(n) {
+    var h = Math.floor(n / 100), r = n % 100, out = [];
+    if (h) out.push(EN.u[h] + " hundred");
+    if (r) out.push(r < 20 ? EN.u[r] : EN.t[Math.floor(r / 10)] + (r % 10 ? "-" + EN.u[r % 10] : ""));
+    return out.join(" and ");
+  }
+
+  function enScale(g) {
+    return g === 1 ? EN.th : EN.big[g - 2];
+  }
+
+  function enSay(d) {
+    if (d === "0") return EN.u[0];
+    if (d === GOOGOL) return "ten " + enScale(MAX_G);
+    var gs = groups(d), parts = [];
+    for (var g = gs.length - 1; g >= 0; g--) {
+      var c = gs[g];
+      if (!c) continue;
+      if (g === 0) parts.push((parts.length && c < 100 ? "and " : "") + en999(c));
+      else parts.push(en999(c) + " " + enScale(g));
+    }
+    return parts.join(" ");
+  }
+
   // ---------- общее ----------
   function say(lang, d) {
     if (lang === "ru" || lang === "uk") return slavSay(SLAV[lang], d);
     if (lang === "ar" || lang === "sy") return arSay(d);
     if (lang === "ku") return kuSay(d);
     if (lang === "tr") return trSay(d);
+    if (lang === "en") return enSay(d);
     return null;
   }
 
@@ -372,12 +412,14 @@
       if (lang === "ar" || lang === "sy") return AR.googol;
       if (lang === "ku") return KU.googol;
       if (lang === "tr") return TR.googol;
+      if (lang === "en") return EN.googol;
       return "Googol";
     }
     if (lang === "ru" || lang === "uk") return g === 1 ? SLAV[lang].th[0] : SLAV[lang].big[g - 2];
     if (lang === "ar" || lang === "sy") return arForms(g)[0];
     if (lang === "ku") return kuScale(g);
     if (lang === "tr") return trScale(g);
+    if (lang === "en") return enScale(g);
     return deScale(g);
   }
 

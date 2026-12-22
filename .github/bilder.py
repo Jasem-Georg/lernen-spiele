@@ -85,7 +85,7 @@ PAARE = [("opa1", "oma1", "onkel vater"), ("opa2", "oma2", "mutter tante"), ("va
 
 
 def familie():
-    js = "global.window=global;for(const f of ['ui','ui-lang','ui-more','verwandt'])require('./js/'+f+'.js');" \
+    js = "global.window=global;for(const f of ['ui','ui-lang','ui-more','ui-en','verwandt'])require('./js/'+f+'.js');" \
          "const o={};for(const l in UI)o[l]={h:UI[l]['vw.h'],me:UI[l]['vw.me']};" \
          "console.log(JSON.stringify({u:o,w:(global.VERWANDT||require('./js/verwandt.js')).words}))"
     data = json.loads(subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, check=True, encoding="utf-8").stdout)
@@ -100,7 +100,7 @@ def familie():
         for kid in kids.split():
             x, y = at(kid)
             lines.append(f'<path d="M{mid} {ay}V{bus}H{x}V{y}"/>')
-    for i, lang in enumerate(("de", "ru", "uk", "ar", "sy", "ku", "tr")):
+    for i, lang in enumerate(("de", "ru", "uk", "ar", "sy", "ku", "tr", "en")):
         rtl = ' dir="rtl"' if lang in ("ar", "sy", "ku") else ""
         cells = []
         for k, (_, _, f, key) in FAM.items():

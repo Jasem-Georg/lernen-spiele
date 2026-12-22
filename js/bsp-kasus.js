@@ -1,101 +1,101 @@
 /* Примеры к таблицам листа «Падежи и артикли». Формат описан в beispiele.js. */
 (window.BSP = window.BSP || []).push(`
 = der
-[Der@.nom.m] Bus kommt um acht. | Автобус приходит в восемь. | Автобус приходить о восьмій. | تصل الحافلة في الثامنة. | الباص بيجي الساعة تمانة. | پاسەکە کاتژمێر هەشت دێت. | Otobüs sekizde geliyor.
-[Der@.nom.m] Mann gibt [dem@.dat.n] Kind [den@.akk.m] Ball. | Мужчина даёт ребёнку мяч. | Чоловік дає дитині м’яч. | الرجل يعطي الطفل الكرة. | الرجال عم يعطي الولد الطابة. | پیاوەکە تۆپەکە دەداتە منداڵەکە. | Adam çocuğa topu veriyor.
-[Das@.nom.n] Kind schläft schon. | Ребёнок уже спит. | Дитина вже спить. | الطفل نائم الآن. | الولد نام. | منداڵەکە خەوتووە. | Çocuk uyuyor artık.
-[Das@.nom.n] Wetter ist heute schön. | Погода сегодня хорошая. | Погода сьогодні гарна. | الطقس جميل اليوم. | الطقس حلو اليوم. | کەشوهەوا ئەمڕۆ خۆشە. | Hava bugün güzel.
-[Die@.nom.f] Ärztin hilft [dem@.dat.m] Mann. | Врач помогает мужчине. | Лікарка допомагає чоловікові. | الطبيبة تساعد الرجل. | الدكتورة عم تساعد الرجال. | پزیشکەکە یارمەتی پیاوەکە دەدات. | Doktor adama yardım ediyor.
-[Die@.nom.f] Schule beginnt um acht. | Школа начинается в восемь. | Школа починається о восьмій. | تبدأ المدرسة في الثامنة. | المدرسة بتبلش الساعة تمانة. | قوتابخانە کاتژمێر هەشت دەست پێ دەکات. | Okul sekizde başlıyor.
-[Die@.nom.p] Kinder spielen im Park. | Дети играют в парке. | Діти граються в парку. | الأطفال يلعبون في الحديقة. | الولاد عم يلعبوا بالحديقة. | منداڵەکان لە پارکەکە یاری دەکەن. | Çocuklar parkta oynuyor.
-[Die@.nom.p] Nachbarn helfen [der@.dat.f] alten Frau. | Соседи помогают пожилой женщине. | Сусіди допомагають літній жінці. | الجيران يساعدون السيدة المسنة. | الجيران عم يساعدوا الست الكبيرة. | دراوسێکان یارمەتی ژنە بەتەمەنەکە دەدەن. | Komşular yaşlı kadına yardım ediyor.
-Die Farbe [des@.gen.m] Mantels gefällt mir. | Мне нравится цвет пальто. | Мені подобається колір пальта. | يعجبني لون المعطف. | عاجبني لون المانطو. | ڕەنگی پاڵتۆکەم بەدڵە. | Paltonun rengi hoşuma gidiyor.
-Das ist das Auto [des@.gen.m] Nachbarn. | Это машина соседа. | Це машина сусіда. | هذه سيارة الجار. | هي سيارة الجار. | ئەمە ئۆتۆمبێلی دراوسێکەیە. | Bu, komşunun arabası.
-Am Anfang [des@.gen.n] Jahres ist es kalt. | В начале года холодно. | На початку року холодно. | يكون الجو باردًا في بداية السنة. | بأول السنة الجو بارد. | لە سەرەتای ساڵدا ساردە. | Yılın başında hava soğuk olur.
-Der Name [des@.gen.n] Kindes ist Lina. | Имя ребёнка — Лина. | Ім’я дитини — Ліна. | اسم الطفلة لينا. | اسم الولد لينا. | ناوی منداڵەکە لینایە. | Çocuğun adı Lina.
-Die Tasche [der@.gen.f] Lehrerin liegt hier. | Сумка учительницы лежит здесь. | Сумка вчительки лежить тут. | حقيبة المعلمة هنا. | شنطة المعلمة هون. | جانتای مامۆستاکە لێرەیە. | Öğretmenin çantası burada duruyor.
-Am Ende [der@.gen.f] Woche habe ich frei. | В конце недели у меня выходной. | Наприкінці тижня я маю вихідний. | في نهاية الأسبوع عندي عطلة. | بآخر الأسبوع عندي عطلة. | لە کۆتایی هەفتەدا پشووم هەیە. | Hafta sonunda boşum.
-Die Eltern [der@.gen.p] Kinder warten draußen. | Родители детей ждут на улице. | Батьки дітей чекають надворі. | أهل الأطفال ينتظرون في الخارج. | أهل الولاد ناطرين برّا. | دایک و باوکی منداڵەکان لە دەرەوە چاوەڕێن. | Çocukların anne babaları dışarıda bekliyor.
-Das ist die Meinung [der@.gen.p] Leute. | Это мнение людей. | Це думка людей. | هذا رأي الناس. | هاد رأي الناس. | ئەمە ڕای خەڵکە. | Bu, insanların görüşü.
-Ich spreche mit [dem@.dat.m] Chef. | Я разговариваю с начальником. | Я розмовляю з начальником. | أتحدث مع المدير. | عم أحكي مع المدير. | لەگەڵ بەڕێوەبەرەکە قسە دەکەم. | Müdürle konuşuyorum.
-Wir fahren mit [dem@.dat.n] Auto. | Мы едем на машине. | Ми їдемо машиною. | نذهب بالسيارة. | رايحين بالسيارة. | بە ئۆتۆمبێل دەڕۆین. | Arabayla gidiyoruz.
-Ich danke [der@.dat.f] Kollegin. | Я благодарю коллегу. | Я дякую колезі. | أشكر الزميلة. | عم أشكر الزميلة. | سوپاسی هاوکارەکەم دەکەم. | İş arkadaşıma teşekkür ediyorum.
-Ich helfe [den@.dat.p] Kindern. | Я помогаю детям. | Я допомагаю дітям. | أساعد الأطفال. | عم ساعد الولاد. | یارمەتی منداڵەکان دەدەم. | Çocuklara yardım ediyorum.
-Die Lehrerin antwortet [den@.dat.p] Eltern. | Учительница отвечает родителям. | Вчителька відповідає батькам. | المعلمة ترد على الأهل. | المعلمة عم ترد عالأهل. | مامۆستاکە وەڵامی دایک و باوکەکان دەداتەوە. | Öğretmen anne babalara cevap veriyor.
-Ich kaufe [den@.akk.m] Käse. | Я покупаю этот сыр. | Я купую цей сир. | أشتري الجبن. | عم أشتري الجبنة. | پەنیرەکە دەکڕم. | Peyniri satın alıyorum.
-Ich lese [das@.akk.n] Buch. | Я читаю книгу. | Я читаю книжку. | أقرأ الكتاب. | عم أقرا الكتاب. | کتێبەکە دەخوێنمەوە. | Kitabı okuyorum.
-Mach bitte [das@.akk.n] Fenster zu. | Закрой, пожалуйста, окно. | Зачини, будь ласка, вікно. | أغلق النافذة من فضلك. | سكّر الشباك لو سمحت. | تکایە پەنجەرەکە دابخە. | Lütfen pencereyi kapat.
-Ich nehme [die@.akk.f] Jacke. | Я беру куртку. | Я беру куртку. | آخذ السترة. | باخد الجاكيت. | چاکەتەکە دەبەم. | Ceketi alıyorum.
-Er repariert [die@.akk.f] Lampe. | Он чинит лампу. | Він лагодить лампу. | هو يصلح المصباح. | عم يصلّح اللمبة. | چراکە چاک دەکاتەوە. | Lambayı tamir ediyor.
-Ich hole [die@.akk.p] Kinder ab. | Я забираю детей. | Я забираю дітей. | أذهب لإحضار الأطفال. | رايح جيب الولاد. | دەچم منداڵەکان دەهێنمەوە. | Çocukları almaya gidiyorum.
-Sie putzt [die@.akk.p] Fenster. | Она моет окна. | Вона миє вікна. | هي تنظف النوافذ. | عم تنظف الشبابيك. | پەنجەرەکان پاک دەکاتەوە. | Pencereleri siliyor.
+[Der@.nom.m] Bus kommt um acht. | Автобус приходит в восемь. | Автобус приходить о восьмій. | تصل الحافلة في الثامنة. | الباص بيجي الساعة تمانة. | پاسەکە کاتژمێر هەشت دێت. | Otobüs sekizde geliyor. | The bus comes at eight.
+[Der@.nom.m] Mann gibt [dem@.dat.n] Kind [den@.akk.m] Ball. | Мужчина даёт ребёнку мяч. | Чоловік дає дитині м’яч. | الرجل يعطي الطفل الكرة. | الرجال عم يعطي الولد الطابة. | پیاوەکە تۆپەکە دەداتە منداڵەکە. | Adam çocuğa topu veriyor. | The man gives the child the ball.
+[Das@.nom.n] Kind schläft schon. | Ребёнок уже спит. | Дитина вже спить. | الطفل نائم الآن. | الولد نام. | منداڵەکە خەوتووە. | Çocuk uyuyor artık. | The child is already asleep.
+[Das@.nom.n] Wetter ist heute schön. | Погода сегодня хорошая. | Погода сьогодні гарна. | الطقس جميل اليوم. | الطقس حلو اليوم. | کەشوهەوا ئەمڕۆ خۆشە. | Hava bugün güzel. | The weather is nice today.
+[Die@.nom.f] Ärztin hilft [dem@.dat.m] Mann. | Врач помогает мужчине. | Лікарка допомагає чоловікові. | الطبيبة تساعد الرجل. | الدكتورة عم تساعد الرجال. | پزیشکەکە یارمەتی پیاوەکە دەدات. | Doktor adama yardım ediyor. | The doctor is helping the man.
+[Die@.nom.f] Schule beginnt um acht. | Школа начинается в восемь. | Школа починається о восьмій. | تبدأ المدرسة في الثامنة. | المدرسة بتبلش الساعة تمانة. | قوتابخانە کاتژمێر هەشت دەست پێ دەکات. | Okul sekizde başlıyor. | School starts at eight.
+[Die@.nom.p] Kinder spielen im Park. | Дети играют в парке. | Діти граються в парку. | الأطفال يلعبون في الحديقة. | الولاد عم يلعبوا بالحديقة. | منداڵەکان لە پارکەکە یاری دەکەن. | Çocuklar parkta oynuyor. | The children are playing in the park.
+[Die@.nom.p] Nachbarn helfen [der@.dat.f] alten Frau. | Соседи помогают пожилой женщине. | Сусіди допомагають літній жінці. | الجيران يساعدون السيدة المسنة. | الجيران عم يساعدوا الست الكبيرة. | دراوسێکان یارمەتی ژنە بەتەمەنەکە دەدەن. | Komşular yaşlı kadına yardım ediyor. | The neighbours help the old woman.
+Die Farbe [des@.gen.m] Mantels gefällt mir. | Мне нравится цвет пальто. | Мені подобається колір пальта. | يعجبني لون المعطف. | عاجبني لون المانطو. | ڕەنگی پاڵتۆکەم بەدڵە. | Paltonun rengi hoşuma gidiyor. | I like the colour of the coat.
+Das ist das Auto [des@.gen.m] Nachbarn. | Это машина соседа. | Це машина сусіда. | هذه سيارة الجار. | هي سيارة الجار. | ئەمە ئۆتۆمبێلی دراوسێکەیە. | Bu, komşunun arabası. | That's the neighbour's car.
+Am Anfang [des@.gen.n] Jahres ist es kalt. | В начале года холодно. | На початку року холодно. | يكون الجو باردًا في بداية السنة. | بأول السنة الجو بارد. | لە سەرەتای ساڵدا ساردە. | Yılın başında hava soğuk olur. | At the beginning of the year it is cold.
+Der Name [des@.gen.n] Kindes ist Lina. | Имя ребёнка — Лина. | Ім’я дитини — Ліна. | اسم الطفلة لينا. | اسم الولد لينا. | ناوی منداڵەکە لینایە. | Çocuğun adı Lina. | The child's name is Lina.
+Die Tasche [der@.gen.f] Lehrerin liegt hier. | Сумка учительницы лежит здесь. | Сумка вчительки лежить тут. | حقيبة المعلمة هنا. | شنطة المعلمة هون. | جانتای مامۆستاکە لێرەیە. | Öğretmenin çantası burada duruyor. | The teacher's bag is here.
+Am Ende [der@.gen.f] Woche habe ich frei. | В конце недели у меня выходной. | Наприкінці тижня я маю вихідний. | في نهاية الأسبوع عندي عطلة. | بآخر الأسبوع عندي عطلة. | لە کۆتایی هەفتەدا پشووم هەیە. | Hafta sonunda boşum. | At the end of the week I have time off.
+Die Eltern [der@.gen.p] Kinder warten draußen. | Родители детей ждут на улице. | Батьки дітей чекають надворі. | أهل الأطفال ينتظرون في الخارج. | أهل الولاد ناطرين برّا. | دایک و باوکی منداڵەکان لە دەرەوە چاوەڕێن. | Çocukların anne babaları dışarıda bekliyor. | The children's parents are waiting outside.
+Das ist die Meinung [der@.gen.p] Leute. | Это мнение людей. | Це думка людей. | هذا رأي الناس. | هاد رأي الناس. | ئەمە ڕای خەڵکە. | Bu, insanların görüşü. | That is the people's opinion.
+Ich spreche mit [dem@.dat.m] Chef. | Я разговариваю с начальником. | Я розмовляю з начальником. | أتحدث مع المدير. | عم أحكي مع المدير. | لەگەڵ بەڕێوەبەرەکە قسە دەکەم. | Müdürle konuşuyorum. | I'm talking to the boss.
+Wir fahren mit [dem@.dat.n] Auto. | Мы едем на машине. | Ми їдемо машиною. | نذهب بالسيارة. | رايحين بالسيارة. | بە ئۆتۆمبێل دەڕۆین. | Arabayla gidiyoruz. | We go by car.
+Ich danke [der@.dat.f] Kollegin. | Я благодарю коллегу. | Я дякую колезі. | أشكر الزميلة. | عم أشكر الزميلة. | سوپاسی هاوکارەکەم دەکەم. | İş arkadaşıma teşekkür ediyorum. | I thank my colleague.
+Ich helfe [den@.dat.p] Kindern. | Я помогаю детям. | Я допомагаю дітям. | أساعد الأطفال. | عم ساعد الولاد. | یارمەتی منداڵەکان دەدەم. | Çocuklara yardım ediyorum. | I'm helping the children.
+Die Lehrerin antwortet [den@.dat.p] Eltern. | Учительница отвечает родителям. | Вчителька відповідає батькам. | المعلمة ترد على الأهل. | المعلمة عم ترد عالأهل. | مامۆستاکە وەڵامی دایک و باوکەکان دەداتەوە. | Öğretmen anne babalara cevap veriyor. | The teacher answers the parents.
+Ich kaufe [den@.akk.m] Käse. | Я покупаю этот сыр. | Я купую цей сир. | أشتري الجبن. | عم أشتري الجبنة. | پەنیرەکە دەکڕم. | Peyniri satın alıyorum. | I buy the cheese.
+Ich lese [das@.akk.n] Buch. | Я читаю книгу. | Я читаю книжку. | أقرأ الكتاب. | عم أقرا الكتاب. | کتێبەکە دەخوێنمەوە. | Kitabı okuyorum. | I'm reading the book.
+Mach bitte [das@.akk.n] Fenster zu. | Закрой, пожалуйста, окно. | Зачини, будь ласка, вікно. | أغلق النافذة من فضلك. | سكّر الشباك لو سمحت. | تکایە پەنجەرەکە دابخە. | Lütfen pencereyi kapat. | Please close the window.
+Ich nehme [die@.akk.f] Jacke. | Я беру куртку. | Я беру куртку. | آخذ السترة. | باخد الجاكيت. | چاکەتەکە دەبەم. | Ceketi alıyorum. | I'll take the jacket.
+Er repariert [die@.akk.f] Lampe. | Он чинит лампу. | Він лагодить лампу. | هو يصلح المصباح. | عم يصلّح اللمبة. | چراکە چاک دەکاتەوە. | Lambayı tamir ediyor. | He is repairing the lamp.
+Ich hole [die@.akk.p] Kinder ab. | Я забираю детей. | Я забираю дітей. | أذهب لإحضار الأطفال. | رايح جيب الولاد. | دەچم منداڵەکان دەهێنمەوە. | Çocukları almaya gidiyorum. | I'm picking up the children.
+Sie putzt [die@.akk.p] Fenster. | Она моет окна. | Вона миє вікна. | هي تنظف النوافذ. | عم تنظف الشبابيك. | پەنجەرەکان پاک دەکاتەوە. | Pencereleri siliyor. | She cleans the windows.
 = ein
-Hier ist [ein@.nom.m] Platz frei. | Здесь есть свободное место. | Тут є вільне місце. | هنا مكان فارغ. | في محل فاضي هون. | لێرە شوێنێکی بەتاڵ هەیە. | Burada boş bir yer var.
-Das ist [ein@.nom.m] guter Arzt. | Это хороший врач. | Це добрий лікар. | هذا طبيب جيد. | هاد دكتور منيح. | ئەمە پزیشکێکی باشە. | Bu iyi bir doktor.
-Das ist [ein@.nom.n] Geschenk für dich. | Это подарок для тебя. | Це подарунок для тебе. | هذه هدية لك. | هي هدية إلك. | ئەمە دیارییەکە بۆ تۆ. | Bu senin için bir hediye.
-Hier steht [ein@.nom.n] Fahrrad. | Здесь стоит велосипед. | Тут стоїть велосипед. | هنا دراجة. | في بسكليت هون. | لێرە پاسکیلێک هەیە. | Burada bir bisiklet duruyor.
-Das ist [eine@.nom.f] gute Idee. | Это хорошая идея. | Це гарна ідея. | هذه فكرة جيدة. | هي فكرة منيحة. | ئەمە بیرۆکەیەکی باشە. | Bu iyi bir fikir.
-Dort kommt [eine@.nom.f] Straßenbahn. | Вон идёт трамвай. | Он їде трамвай. | ها هو ترام قادم. | هداك ترام جاية. | ئەوە ترامێک دێت. | Orada bir tramvay geliyor.
-Das ist das Fahrrad [eines@.gen.m] Freundes. | Это велосипед одного друга. | Це велосипед одного друга. | هذه دراجة صديق. | هي بسكليت رفيق. | ئەمە پاسکیلی هاوڕێیەکە. | Bu, bir arkadaşın bisikleti.
-Die Miete [eines@.gen.m] Monats fehlt noch. | Не хватает ещё квартплаты за один месяц. | Бракує ще квартплати за один місяць. | ما زال إيجار شهر واحد ناقصًا. | لسا ناقص أجار شهر. | هێشتا کرێی مانگێک ماوە. | Bir ayın kirası hâlâ eksik.
-Das Zimmer [eines@.gen.n] Kindes ist selten ordentlich. | В комнате ребёнка редко бывает порядок. | У кімнаті дитини рідко буває лад. | نادرًا ما تكون غرفة طفل مرتبة. | أوضة الولد قليل ما تكون مرتبة. | ژووری منداڵ بە دەگمەن ڕێکوپێکە. | Bir çocuğun odası nadiren düzenli olur.
-Der Preis [eines@.gen.n] Autos ist hoch. | Цена машины высокая. | Ціна машини висока. | سعر السيارة مرتفع. | سعر السيارة غالي. | نرخی ئۆتۆمبێلێک بەرزە. | Bir arabanın fiyatı yüksek.
-Das ist die Wohnung [einer@.gen.f] Freundin. | Это квартира одной подруги. | Це квартира однієї подруги. | هذه شقة صديقة. | هي شقة رفيقة. | ئەمە شوقەی هاوڕێیەکی کچە. | Bu, bir kız arkadaşın dairesi.
-Der Preis [einer@.gen.f] Fahrkarte steht am Automaten. | Цена билета указана на автомате. | Ціна квитка вказана на автоматі. | سعر التذكرة مكتوب على الجهاز. | سعر التذكرة مكتوب عالماكينة. | نرخی بلیتێک لەسەر ئامێرەکە نووسراوە. | Bir biletin fiyatı otomatta yazıyor.
-Ich wohne bei [einem@.dat.m] Freund. | Я живу у друга. | Я живу в друга. | أسكن عند صديق. | ساكن عند رفيق. | لای هاوڕێیەک دەژیم. | Bir arkadaşın yanında kalıyorum.
-Er hilft [einem@.dat.m] Nachbarn. | Он помогает соседу. | Він допомагає сусідові. | يساعد أحد الجيران. | عم يساعد واحد من الجيران. | یارمەتی دراوسێیەک دەدات. | Bir komşuya yardım ediyor.
-Wir wohnen in [einem@.dat.n] Haus. | Мы живём в доме. | Ми живемо в будинку. | نسكن في بيت. | ساكنين ببيت. | لە خانوویەکدا دەژین. | Bir evde oturuyoruz.
-Sie spielt mit [einem@.dat.n] Kind. | Она играет с ребёнком. | Вона грається з дитиною. | تلعب مع طفل. | عم تلعب مع ولد. | لەگەڵ منداڵێک یاری دەکات. | Bir çocukla oynuyor.
-Ich arbeite in [einer@.dat.f] Küche. | Я работаю на кухне. | Я працюю на кухні. | أعمل في مطبخ. | بشتغل بمطبخ. | لە مەتبەخێک کار دەکەم. | Bir mutfakta çalışıyorum.
-Er spricht mit [einer@.dat.f] Kollegin. | Он говорит с коллегой. | Він говорить із колегою. | يتحدث مع زميلة. | عم يحكي مع زميلة. | لەگەڵ هاوکارێک قسە دەکات. | Bir iş arkadaşıyla konuşuyor.
-Ich brauche [einen@.akk.m] Termin. | Мне нужно записаться на приём. | Мені треба записатися на прийом. | أحتاج إلى موعد. | بدي موعد. | پێویستم بە کاتێکی دیاریکراوە. | Bir randevuya ihtiyacım var.
-Wir suchen [einen@.akk.m] Parkplatz. | Мы ищем место для парковки. | Ми шукаємо місце для паркування. | نبحث عن موقف للسيارة. | عم ندوّر على صفّة للسيارة. | بەدوای شوێنی پارککردن دەگەڕێین. | Bir park yeri arıyoruz.
-Ich habe [ein@.akk.n] Problem. | У меня проблема. | У мене проблема. | عندي مشكلة. | عندي مشكلة. | کێشەیەکم هەیە. | Bir sorunum var.
-Er kauft [ein@.akk.n] Brot. | Он покупает хлеб. | Він купує хліб. | يشتري رغيف خبز. | عم يشتري رغيف خبز. | نانێک دەکڕێت. | Bir ekmek alıyor.
-Ich suche [eine@.akk.f] Wohnung. | Я ищу квартиру. | Я шукаю квартиру. | أبحث عن شقة. | عم دوّر على شقة. | بەدوای شوقەیەکدا دەگەڕێم. | Bir daire arıyorum.
-Sie schreibt [eine@.akk.f] E-Mail. | Она пишет электронное письмо. | Вона пише електронний лист. | تكتب رسالة إلكترونية. | عم تكتب إيميل. | ئیمەیڵێک دەنووسێت. | Bir e-posta yazıyor.
+Hier ist [ein@.nom.m] Platz frei. | Здесь есть свободное место. | Тут є вільне місце. | هنا مكان فارغ. | في محل فاضي هون. | لێرە شوێنێکی بەتاڵ هەیە. | Burada boş bir yer var. | There is a free seat here.
+Das ist [ein@.nom.m] guter Arzt. | Это хороший врач. | Це добрий лікар. | هذا طبيب جيد. | هاد دكتور منيح. | ئەمە پزیشکێکی باشە. | Bu iyi bir doktor. | He is a good doctor.
+Das ist [ein@.nom.n] Geschenk für dich. | Это подарок для тебя. | Це подарунок для тебе. | هذه هدية لك. | هي هدية إلك. | ئەمە دیارییەکە بۆ تۆ. | Bu senin için bir hediye. | This is a present for you.
+Hier steht [ein@.nom.n] Fahrrad. | Здесь стоит велосипед. | Тут стоїть велосипед. | هنا دراجة. | في بسكليت هون. | لێرە پاسکیلێک هەیە. | Burada bir bisiklet duruyor. | There is a bicycle here.
+Das ist [eine@.nom.f] gute Idee. | Это хорошая идея. | Це гарна ідея. | هذه فكرة جيدة. | هي فكرة منيحة. | ئەمە بیرۆکەیەکی باشە. | Bu iyi bir fikir. | That's a good idea.
+Dort kommt [eine@.nom.f] Straßenbahn. | Вон идёт трамвай. | Он їде трамвай. | ها هو ترام قادم. | هداك ترام جاية. | ئەوە ترامێک دێت. | Orada bir tramvay geliyor. | There's a tram coming.
+Das ist das Fahrrad [eines@.gen.m] Freundes. | Это велосипед одного друга. | Це велосипед одного друга. | هذه دراجة صديق. | هي بسكليت رفيق. | ئەمە پاسکیلی هاوڕێیەکە. | Bu, bir arkadaşın bisikleti. | That's a friend's bicycle.
+Die Miete [eines@.gen.m] Monats fehlt noch. | Не хватает ещё квартплаты за один месяц. | Бракує ще квартплати за один місяць. | ما زال إيجار شهر واحد ناقصًا. | لسا ناقص أجار شهر. | هێشتا کرێی مانگێک ماوە. | Bir ayın kirası hâlâ eksik. | One month's rent is still missing.
+Das Zimmer [eines@.gen.n] Kindes ist selten ordentlich. | В комнате ребёнка редко бывает порядок. | У кімнаті дитини рідко буває лад. | نادرًا ما تكون غرفة طفل مرتبة. | أوضة الولد قليل ما تكون مرتبة. | ژووری منداڵ بە دەگمەن ڕێکوپێکە. | Bir çocuğun odası nadiren düzenli olur. | A child's room is rarely tidy.
+Der Preis [eines@.gen.n] Autos ist hoch. | Цена машины высокая. | Ціна машини висока. | سعر السيارة مرتفع. | سعر السيارة غالي. | نرخی ئۆتۆمبێلێک بەرزە. | Bir arabanın fiyatı yüksek. | The price of a car is high.
+Das ist die Wohnung [einer@.gen.f] Freundin. | Это квартира одной подруги. | Це квартира однієї подруги. | هذه شقة صديقة. | هي شقة رفيقة. | ئەمە شوقەی هاوڕێیەکی کچە. | Bu, bir kız arkadaşın dairesi. | That's a friend's flat.
+Der Preis [einer@.gen.f] Fahrkarte steht am Automaten. | Цена билета указана на автомате. | Ціна квитка вказана на автоматі. | سعر التذكرة مكتوب على الجهاز. | سعر التذكرة مكتوب عالماكينة. | نرخی بلیتێک لەسەر ئامێرەکە نووسراوە. | Bir biletin fiyatı otomatta yazıyor. | The price of a ticket is shown on the machine.
+Ich wohne bei [einem@.dat.m] Freund. | Я живу у друга. | Я живу в друга. | أسكن عند صديق. | ساكن عند رفيق. | لای هاوڕێیەک دەژیم. | Bir arkadaşın yanında kalıyorum. | I'm living with a friend.
+Er hilft [einem@.dat.m] Nachbarn. | Он помогает соседу. | Він допомагає сусідові. | يساعد أحد الجيران. | عم يساعد واحد من الجيران. | یارمەتی دراوسێیەک دەدات. | Bir komşuya yardım ediyor. | He is helping a neighbour.
+Wir wohnen in [einem@.dat.n] Haus. | Мы живём в доме. | Ми живемо в будинку. | نسكن في بيت. | ساكنين ببيت. | لە خانوویەکدا دەژین. | Bir evde oturuyoruz. | We live in a house.
+Sie spielt mit [einem@.dat.n] Kind. | Она играет с ребёнком. | Вона грається з дитиною. | تلعب مع طفل. | عم تلعب مع ولد. | لەگەڵ منداڵێک یاری دەکات. | Bir çocukla oynuyor. | She is playing with a child.
+Ich arbeite in [einer@.dat.f] Küche. | Я работаю на кухне. | Я працюю на кухні. | أعمل في مطبخ. | بشتغل بمطبخ. | لە مەتبەخێک کار دەکەم. | Bir mutfakta çalışıyorum. | I work in a kitchen.
+Er spricht mit [einer@.dat.f] Kollegin. | Он говорит с коллегой. | Він говорить із колегою. | يتحدث مع زميلة. | عم يحكي مع زميلة. | لەگەڵ هاوکارێک قسە دەکات. | Bir iş arkadaşıyla konuşuyor. | He is talking to a colleague.
+Ich brauche [einen@.akk.m] Termin. | Мне нужно записаться на приём. | Мені треба записатися на прийом. | أحتاج إلى موعد. | بدي موعد. | پێویستم بە کاتێکی دیاریکراوە. | Bir randevuya ihtiyacım var. | I need an appointment.
+Wir suchen [einen@.akk.m] Parkplatz. | Мы ищем место для парковки. | Ми шукаємо місце для паркування. | نبحث عن موقف للسيارة. | عم ندوّر على صفّة للسيارة. | بەدوای شوێنی پارککردن دەگەڕێین. | Bir park yeri arıyoruz. | We are looking for a parking space.
+Ich habe [ein@.akk.n] Problem. | У меня проблема. | У мене проблема. | عندي مشكلة. | عندي مشكلة. | کێشەیەکم هەیە. | Bir sorunum var. | I have a problem.
+Er kauft [ein@.akk.n] Brot. | Он покупает хлеб. | Він купує хліб. | يشتري رغيف خبز. | عم يشتري رغيف خبز. | نانێک دەکڕێت. | Bir ekmek alıyor. | He buys a loaf of bread.
+Ich suche [eine@.akk.f] Wohnung. | Я ищу квартиру. | Я шукаю квартиру. | أبحث عن شقة. | عم دوّر على شقة. | بەدوای شوقەیەکدا دەگەڕێم. | Bir daire arıyorum. | I'm looking for a flat.
+Sie schreibt [eine@.akk.f] E-Mail. | Она пишет электронное письмо. | Вона пише електронний лист. | تكتب رسالة إلكترونية. | عم تكتب إيميل. | ئیمەیڵێک دەنووسێت. | Bir e-posta yazıyor. | She is writing an email.
 = kein
-Hier ist [kein@.nom.m] Platz mehr frei. | Здесь больше нет свободных мест. | Тут більше немає вільних місць. | لم يعد هنا مكان فارغ. | ما بقى في محل فاضي هون. | لێرە شوێنی بەتاڵ نەماوە. | Burada artık boş yer yok.
-Das ist [kein@.nom.m] Witz. | Это не шутка. | Це не жарт. | هذه ليست مزحة. | هي مو مزحة. | ئەمە گاڵتە نییە. | Bu şaka değil.
-Das ist [kein@.nom.n] Problem. | Это не проблема. | Це не проблема. | هذه ليست مشكلة. | مو مشكلة. | ئەمە کێشە نییە. | Bu sorun değil.
-[Kein@.nom.n] Zimmer ist frei. | Ни одна комната не свободна. | Жодна кімната не вільна. | لا توجد غرفة فارغة. | ما في ولا أوضة فاضية. | هیچ ژوورێک بەتاڵ نییە. | Hiçbir oda boş değil.
-Das ist [keine@.nom.f] gute Idee. | Это не очень хорошая идея. | Це не дуже гарна ідея. | هذه ليست فكرة جيدة. | هي مو فكرة منيحة. | ئەمە بیرۆکەیەکی باش نییە. | Bu iyi bir fikir değil.
-Es ist [keine@.nom.f] Milch mehr da. | Молока больше нет. | Молока більше немає. | لم يبقَ حليب. | ما بقى في حليب. | شیر نەماوە. | Süt kalmadı.
-Heute fahren [keine@.nom.p] Busse. | Сегодня автобусы не ходят. | Сьогодні автобуси не ходять. | لا تسير الحافلات اليوم. | اليوم ما في باصات. | ئەمڕۆ پاس ناڕوات. | Bugün otobüs çalışmıyor.
-Hier sind [keine@.nom.p] Hunde erlaubt. | С собаками сюда нельзя. | Із собаками сюди не можна. | الكلاب ممنوعة هنا. | ممنوع الكلاب هون. | لێرە سەگ ڕێگەپێدراو نییە. | Buraya köpek girmesi yasak.
-Er ist sich [keines@.gen.m] Fehlers bewusst. | Он не видит за собой ошибки. | Він не бачить за собою помилки. | لا يدرك أنه أخطأ. | مو حاسس إنو غلطان. | هەست بە هیچ هەڵەیەک ناکات. | Hiçbir hatasının farkında değil.
-Er ist sich [keines@.gen.n] Problems bewusst. | Он не осознаёт никакой проблемы. | Він не усвідомлює жодної проблеми. | لا يدرك وجود أي مشكلة. | مو حاسس إنو في مشكلة. | هەست بە هیچ کێشەیەک ناکات. | Hiçbir sorunun farkında değil.
-Sie ist sich [keiner@.gen.f] Schuld bewusst. | Она не чувствует за собой вины. | Вона не відчуває за собою провини. | لا تشعر بأي ذنب. | مو حاسة بأي ذنب. | هەست بە هیچ تاوانێک ناکات. | Hiçbir suçunun farkında değil.
-Sie ist sich [keiner@.gen.p] Fehler bewusst. | Она не знает за собой ошибок. | Вона не знає за собою помилок. | لا تدرك أي أخطاء لها. | مو شايفة عندها أغلاط. | ئاگای لە هیچ هەڵەکانی نییە. | Hatalarının hiçbirinin farkında değil.
-Ich glaube [keinem@.dat.m] Verkäufer. | Я не верю ни одному продавцу. | Я не вірю жодному продавцеві. | لا أصدق أي بائع. | ما بصدق ولا بياع. | باوەڕ بە هیچ فرۆشیارێک ناکەم. | Hiçbir satıcıya inanmam.
-Er spricht mit [keinem@.dat.m] Nachbarn. | Он не разговаривает ни с одним соседом. | Він не розмовляє з жодним сусідом. | لا يتحدث مع أي جار. | ما بيحكي مع ولا جار. | لەگەڵ هیچ دراوسێیەک قسە ناکات. | Hiçbir komşuyla konuşmuyor.
-Das steht in [keinem@.dat.n] Buch. | Этого нет ни в одной книге. | Цього немає в жодній книжці. | هذا غير موجود في أي كتاب. | هالشي مو مكتوب بأي كتاب. | ئەمە لە هیچ کتێبێکدا نییە. | Bu hiçbir kitapta yazmıyor.
-Das gibt es in [keinem@.dat.n] Geschäft. | Этого нет ни в одном магазине. | Цього немає в жодному магазині. | هذا غير موجود في أي متجر. | هالشي مو موجود بأي محل. | ئەمە لە هیچ دوکانێک نییە. | Bu hiçbir mağazada yok.
-Das steht in [keiner@.dat.f] Zeitung. | Об этом не пишет ни одна газета. | Про це не пише жодна газета. | هذا غير مكتوب في أي جريدة. | هالشي مو مكتوب بأي جريدة. | ئەمە لە هیچ ڕۆژنامەیەکدا نییە. | Bu hiçbir gazetede yazmıyor.
-Er ist mit [keiner@.dat.f] Antwort zufrieden. | Его не устраивает ни один ответ. | Його не влаштовує жодна відповідь. | لا يرضيه أي جواب. | ما بيرضيه ولا جواب. | بە هیچ وەڵامێک ڕازی نییە. | Hiçbir cevaptan memnun değil.
-Ich spreche mit [keinen@.dat.p] Fremden. | Я не разговариваю с незнакомыми. | Я не розмовляю з незнайомцями. | لا أتحدث مع الغرباء. | ما بحكي مع غربا. | لەگەڵ کەسانی نامۆ قسە ناکەم. | Yabancılarla konuşmam.
-Das passt zu [keinen@.dat.p] Schuhen. | Это не подходит ни к каким туфлям. | Це не пасує до жодних туфель. | هذا لا يناسب أي حذاء. | هاد ما بيلبق مع أي كندرة. | ئەمە لەگەڵ هیچ پێڵاوێک ناگونجێت. | Bu hiçbir ayakkabıya uymuyor.
-Ich habe [keinen@.akk.m] Hunger. | Я не хочу есть. | Я не хочу їсти. | لست جائعًا. | مو جوعان. | برسیم نییە. | Aç değilim.
-Wir finden [keinen@.akk.m] Parkplatz. | Мы не можем найти место для парковки. | Ми не можемо знайти місце для паркування. | لا نجد موقفًا للسيارة. | مو عم نلاقي صفّة. | شوێنی پارککردن نادۆزینەوە. | Park yeri bulamıyoruz.
-Ich habe [kein@.akk.n] Geld dabei. | У меня нет с собой денег. | У мене немає з собою грошей. | ليس معي نقود. | ما معي مصاري. | پارەم پێ نییە. | Yanımda para yok.
-Sie isst [kein@.akk.n] Fleisch. | Она не ест мяса. | Вона не їсть м’яса. | هي لا تأكل اللحم. | ما بتاكل لحمة. | گۆشت ناخوات. | Et yemiyor.
-Ich habe [keine@.akk.f] Zeit. | У меня нет времени. | У мене немає часу. | ليس لدي وقت. | ما عندي وقت. | کاتم نییە. | Vaktim yok.
-Er trinkt [keine@.akk.f] Milch. | Он не пьёт молока. | Він не п’є молока. | هو لا يشرب الحليب. | ما بيشرب حليب. | شیر ناخواتەوە. | Süt içmiyor.
-Wir haben [keine@.akk.p] Kinder. | У нас нет детей. | У нас немає дітей. | ليس لدينا أطفال. | ما عنا ولاد. | منداڵمان نییە. | Çocuğumuz yok.
-Ich mag [keine@.akk.p] Zwiebeln. | Я не люблю лук. | Я не люблю цибулю. | لا أحب البصل. | ما بحب البصل. | حەزم لە پیاز نییە. | Soğan sevmem.
+Hier ist [kein@.nom.m] Platz mehr frei. | Здесь больше нет свободных мест. | Тут більше немає вільних місць. | لم يعد هنا مكان فارغ. | ما بقى في محل فاضي هون. | لێرە شوێنی بەتاڵ نەماوە. | Burada artık boş yer yok. | There are no free seats left here.
+Das ist [kein@.nom.m] Witz. | Это не шутка. | Це не жарт. | هذه ليست مزحة. | هي مو مزحة. | ئەمە گاڵتە نییە. | Bu şaka değil. | That's no joke.
+Das ist [kein@.nom.n] Problem. | Это не проблема. | Це не проблема. | هذه ليست مشكلة. | مو مشكلة. | ئەمە کێشە نییە. | Bu sorun değil. | That's no problem.
+[Kein@.nom.n] Zimmer ist frei. | Ни одна комната не свободна. | Жодна кімната не вільна. | لا توجد غرفة فارغة. | ما في ولا أوضة فاضية. | هیچ ژوورێک بەتاڵ نییە. | Hiçbir oda boş değil. | No room is free.
+Das ist [keine@.nom.f] gute Idee. | Это не очень хорошая идея. | Це не дуже гарна ідея. | هذه ليست فكرة جيدة. | هي مو فكرة منيحة. | ئەمە بیرۆکەیەکی باش نییە. | Bu iyi bir fikir değil. | That's not a good idea.
+Es ist [keine@.nom.f] Milch mehr da. | Молока больше нет. | Молока більше немає. | لم يبقَ حليب. | ما بقى في حليب. | شیر نەماوە. | Süt kalmadı. | There's no milk left.
+Heute fahren [keine@.nom.p] Busse. | Сегодня автобусы не ходят. | Сьогодні автобуси не ходять. | لا تسير الحافلات اليوم. | اليوم ما في باصات. | ئەمڕۆ پاس ناڕوات. | Bugün otobüs çalışmıyor. | There are no buses today.
+Hier sind [keine@.nom.p] Hunde erlaubt. | С собаками сюда нельзя. | Із собаками сюди не можна. | الكلاب ممنوعة هنا. | ممنوع الكلاب هون. | لێرە سەگ ڕێگەپێدراو نییە. | Buraya köpek girmesi yasak. | Dogs are not allowed here.
+Er ist sich [keines@.gen.m] Fehlers bewusst. | Он не видит за собой ошибки. | Він не бачить за собою помилки. | لا يدرك أنه أخطأ. | مو حاسس إنو غلطان. | هەست بە هیچ هەڵەیەک ناکات. | Hiçbir hatasının farkında değil. | He is not aware of any mistake.
+Er ist sich [keines@.gen.n] Problems bewusst. | Он не осознаёт никакой проблемы. | Він не усвідомлює жодної проблеми. | لا يدرك وجود أي مشكلة. | مو حاسس إنو في مشكلة. | هەست بە هیچ کێشەیەک ناکات. | Hiçbir sorunun farkında değil. | He is not aware of any problem.
+Sie ist sich [keiner@.gen.f] Schuld bewusst. | Она не чувствует за собой вины. | Вона не відчуває за собою провини. | لا تشعر بأي ذنب. | مو حاسة بأي ذنب. | هەست بە هیچ تاوانێک ناکات. | Hiçbir suçunun farkında değil. | She is not aware of any fault.
+Sie ist sich [keiner@.gen.p] Fehler bewusst. | Она не знает за собой ошибок. | Вона не знає за собою помилок. | لا تدرك أي أخطاء لها. | مو شايفة عندها أغلاط. | ئاگای لە هیچ هەڵەکانی نییە. | Hatalarının hiçbirinin farkında değil. | She is not aware of any mistakes.
+Ich glaube [keinem@.dat.m] Verkäufer. | Я не верю ни одному продавцу. | Я не вірю жодному продавцеві. | لا أصدق أي بائع. | ما بصدق ولا بياع. | باوەڕ بە هیچ فرۆشیارێک ناکەم. | Hiçbir satıcıya inanmam. | I don't believe any salesman.
+Er spricht mit [keinem@.dat.m] Nachbarn. | Он не разговаривает ни с одним соседом. | Він не розмовляє з жодним сусідом. | لا يتحدث مع أي جار. | ما بيحكي مع ولا جار. | لەگەڵ هیچ دراوسێیەک قسە ناکات. | Hiçbir komşuyla konuşmuyor. | He doesn't talk to any neighbour.
+Das steht in [keinem@.dat.n] Buch. | Этого нет ни в одной книге. | Цього немає в жодній книжці. | هذا غير موجود في أي كتاب. | هالشي مو مكتوب بأي كتاب. | ئەمە لە هیچ کتێبێکدا نییە. | Bu hiçbir kitapta yazmıyor. | That isn't in any book.
+Das gibt es in [keinem@.dat.n] Geschäft. | Этого нет ни в одном магазине. | Цього немає в жодному магазині. | هذا غير موجود في أي متجر. | هالشي مو موجود بأي محل. | ئەمە لە هیچ دوکانێک نییە. | Bu hiçbir mağazada yok. | You can't get that in any shop.
+Das steht in [keiner@.dat.f] Zeitung. | Об этом не пишет ни одна газета. | Про це не пише жодна газета. | هذا غير مكتوب في أي جريدة. | هالشي مو مكتوب بأي جريدة. | ئەمە لە هیچ ڕۆژنامەیەکدا نییە. | Bu hiçbir gazetede yazmıyor. | That isn't in any newspaper.
+Er ist mit [keiner@.dat.f] Antwort zufrieden. | Его не устраивает ни один ответ. | Його не влаштовує жодна відповідь. | لا يرضيه أي جواب. | ما بيرضيه ولا جواب. | بە هیچ وەڵامێک ڕازی نییە. | Hiçbir cevaptan memnun değil. | He isn't satisfied with any answer.
+Ich spreche mit [keinen@.dat.p] Fremden. | Я не разговариваю с незнакомыми. | Я не розмовляю з незнайомцями. | لا أتحدث مع الغرباء. | ما بحكي مع غربا. | لەگەڵ کەسانی نامۆ قسە ناکەم. | Yabancılarla konuşmam. | I don't talk to strangers.
+Das passt zu [keinen@.dat.p] Schuhen. | Это не подходит ни к каким туфлям. | Це не пасує до жодних туфель. | هذا لا يناسب أي حذاء. | هاد ما بيلبق مع أي كندرة. | ئەمە لەگەڵ هیچ پێڵاوێک ناگونجێت. | Bu hiçbir ayakkabıya uymuyor. | That doesn't go with any shoes.
+Ich habe [keinen@.akk.m] Hunger. | Я не хочу есть. | Я не хочу їсти. | لست جائعًا. | مو جوعان. | برسیم نییە. | Aç değilim. | I'm not hungry.
+Wir finden [keinen@.akk.m] Parkplatz. | Мы не можем найти место для парковки. | Ми не можемо знайти місце для паркування. | لا نجد موقفًا للسيارة. | مو عم نلاقي صفّة. | شوێنی پارککردن نادۆزینەوە. | Park yeri bulamıyoruz. | We can't find a parking space.
+Ich habe [kein@.akk.n] Geld dabei. | У меня нет с собой денег. | У мене немає з собою грошей. | ليس معي نقود. | ما معي مصاري. | پارەم پێ نییە. | Yanımda para yok. | I don't have any money with me.
+Sie isst [kein@.akk.n] Fleisch. | Она не ест мяса. | Вона не їсть м’яса. | هي لا تأكل اللحم. | ما بتاكل لحمة. | گۆشت ناخوات. | Et yemiyor. | She doesn't eat meat.
+Ich habe [keine@.akk.f] Zeit. | У меня нет времени. | У мене немає часу. | ليس لدي وقت. | ما عندي وقت. | کاتم نییە. | Vaktim yok. | I don't have time.
+Er trinkt [keine@.akk.f] Milch. | Он не пьёт молока. | Він не п’є молока. | هو لا يشرب الحليب. | ما بيشرب حليب. | شیر ناخواتەوە. | Süt içmiyor. | He doesn't drink milk.
+Wir haben [keine@.akk.p] Kinder. | У нас нет детей. | У нас немає дітей. | ليس لدينا أطفال. | ما عنا ولاد. | منداڵمان نییە. | Çocuğumuz yok. | We don't have children.
+Ich mag [keine@.akk.p] Zwiebeln. | Я не люблю лук. | Я не люблю цибулю. | لا أحب البصل. | ما بحب البصل. | حەزم لە پیاز نییە. | Soğan sevmem. | I don't like onions.
 = noun
-Das Auto [des Mannes@.gen.m] ist kaputt. | Машина мужчины сломалась. | Машина чоловіка зламалася. | سيارة الرجل معطلة. | سيارة الرجال خربانة. | ئۆتۆمبێلی پیاوەکە خراپ بووە. | Adamın arabası bozuk.
-Die Tasche [der Frau@.gen.f] liegt neben dem Hut [des Mannes@.gen.m]. | Сумка женщины лежит рядом со шляпой мужчины. | Сумка жінки лежить поруч із капелюхом чоловіка. | حقيبة المرأة بجانب قبعة الرجل. | شنطة المرا جنب برنيطة الرجال. | جانتای ژنەکە لە تەنیشت کڵاوی پیاوەکەیە. | Kadının çantası adamın şapkasının yanında duruyor.
-Die Jacke [des Kindes@.gen.n] ist nass. | Куртка ребёнка мокрая. | Куртка дитини мокра. | سترة الطفل مبللة. | جاكيت الولد مبلول. | چاکەتی منداڵەکە تەڕە. | Çocuğun ceketi ıslak.
-Das Foto [des Kindes@.gen.n] hängt an der Wand. | Фотография ребёнка висит на стене. | Фотографія дитини висить на стіні. | صورة الطفل معلقة على الحائط. | صورة الولد معلقة عالحيط. | وێنەی منداڵەکە بە دیوارەکەوەیە. | Çocuğun fotoğrafı duvarda asılı.
-Die Adresse [der Frau@.gen.f] ist falsch. | Адрес женщины неверный. | Адреса жінки неправильна. | عنوان المرأة خطأ. | عنوان المرا غلط. | ناونیشانی ژنەکە هەڵەیە. | Kadının adresi yanlış.
-Das Zimmer [der Kinder@.gen.p] ist hell. | Комната детей светлая. | Кімната дітей світла. | غرفة الأطفال مضيئة. | أوضة الولاد مضوية. | ژووری منداڵەکان ڕووناکە. | Çocukların odası aydınlık.
-Die Lehrerin kennt die Namen [der Kinder@.gen.p]. | Учительница знает имена детей. | Вчителька знає імена дітей. | المعلمة تعرف أسماء الأطفال. | المعلمة بتعرف أسامي الولاد. | مامۆستاکە ناوی منداڵەکان دەزانێت. | Öğretmen çocukların adlarını biliyor.
-Ich antworte [dem Mann@.dat.m]. | Я отвечаю мужчине. | Я відповідаю чоловікові. | أجيب الرجل. | عم رد عالرجال. | وەڵامی پیاوەکە دەدەمەوە. | Adama cevap veriyorum.
-Er hilft [dem Mann@.dat.m] und [der Frau@.dat.f]. | Он помогает мужчине и женщине. | Він допомагає чоловікові й жінці. | يساعد الرجل والمرأة. | عم يساعد الرجال والمرا. | یارمەتی پیاوەکە و ژنەکە دەدات. | Adama ve kadına yardım ediyor.
-Das Buch gehört [dem Kind@.dat.n]. | Книга принадлежит ребёнку. | Книжка належить дитині. | الكتاب ملك الطفل. | الكتاب للولد. | کتێبەکە هی منداڵەکەیە. | Kitap çocuğa ait.
-Der Arzt hilft [dem Kind@.dat.n]. | Врач помогает ребёнку. | Лікар допомагає дитині. | الطبيب يساعد الطفل. | الدكتور عم يساعد الولد. | پزیشکەکە یارمەتی منداڵەکە دەدات. | Doktor çocuğa yardım ediyor.
-Ich zeige [der Frau@.dat.f] den Weg. | Я показываю женщине дорогу. | Я показую жінці дорогу. | أدل المرأة على الطريق. | عم دل المرا عالطريق. | ڕێگاکە پیشانی ژنەکە دەدەم. | Kadına yolu gösteriyorum.
-Wir kaufen [den Kindern@.dat.p] Eis. | Мы покупаем детям мороженое. | Ми купуємо дітям морозиво. | نشتري للأطفال المثلجات. | عم نشتري بوظة للولاد. | بەستەنی بۆ منداڵەکان دەکڕین. | Çocuklara dondurma alıyoruz.
-Das Essen schmeckt [den Kindern@.dat.p]. | Детям нравится еда. | Дітям смакує їжа. | الطعام يعجب الأطفال. | الأكل عاجب الولاد. | خواردنەکە بەدڵی منداڵەکانە. | Yemek çocukların hoşuna gidiyor.
+Das Auto [des Mannes@.gen.m] ist kaputt. | Машина мужчины сломалась. | Машина чоловіка зламалася. | سيارة الرجل معطلة. | سيارة الرجال خربانة. | ئۆتۆمبێلی پیاوەکە خراپ بووە. | Adamın arabası bozuk. | The man's car is broken.
+Die Tasche [der Frau@.gen.f] liegt neben dem Hut [des Mannes@.gen.m]. | Сумка женщины лежит рядом со шляпой мужчины. | Сумка жінки лежить поруч із капелюхом чоловіка. | حقيبة المرأة بجانب قبعة الرجل. | شنطة المرا جنب برنيطة الرجال. | جانتای ژنەکە لە تەنیشت کڵاوی پیاوەکەیە. | Kadının çantası adamın şapkasının yanında duruyor. | The woman's bag is next to the man's hat.
+Die Jacke [des Kindes@.gen.n] ist nass. | Куртка ребёнка мокрая. | Куртка дитини мокра. | سترة الطفل مبللة. | جاكيت الولد مبلول. | چاکەتی منداڵەکە تەڕە. | Çocuğun ceketi ıslak. | The child's jacket is wet.
+Das Foto [des Kindes@.gen.n] hängt an der Wand. | Фотография ребёнка висит на стене. | Фотографія дитини висить на стіні. | صورة الطفل معلقة على الحائط. | صورة الولد معلقة عالحيط. | وێنەی منداڵەکە بە دیوارەکەوەیە. | Çocuğun fotoğrafı duvarda asılı. | The child's photo is hanging on the wall.
+Die Adresse [der Frau@.gen.f] ist falsch. | Адрес женщины неверный. | Адреса жінки неправильна. | عنوان المرأة خطأ. | عنوان المرا غلط. | ناونیشانی ژنەکە هەڵەیە. | Kadının adresi yanlış. | The woman's address is wrong.
+Das Zimmer [der Kinder@.gen.p] ist hell. | Комната детей светлая. | Кімната дітей світла. | غرفة الأطفال مضيئة. | أوضة الولاد مضوية. | ژووری منداڵەکان ڕووناکە. | Çocukların odası aydınlık. | The children's room is bright.
+Die Lehrerin kennt die Namen [der Kinder@.gen.p]. | Учительница знает имена детей. | Вчителька знає імена дітей. | المعلمة تعرف أسماء الأطفال. | المعلمة بتعرف أسامي الولاد. | مامۆستاکە ناوی منداڵەکان دەزانێت. | Öğretmen çocukların adlarını biliyor. | The teacher knows the children's names.
+Ich antworte [dem Mann@.dat.m]. | Я отвечаю мужчине. | Я відповідаю чоловікові. | أجيب الرجل. | عم رد عالرجال. | وەڵامی پیاوەکە دەدەمەوە. | Adama cevap veriyorum. | I answer the man.
+Er hilft [dem Mann@.dat.m] und [der Frau@.dat.f]. | Он помогает мужчине и женщине. | Він допомагає чоловікові й жінці. | يساعد الرجل والمرأة. | عم يساعد الرجال والمرا. | یارمەتی پیاوەکە و ژنەکە دەدات. | Adama ve kadına yardım ediyor. | He helps the man and the woman.
+Das Buch gehört [dem Kind@.dat.n]. | Книга принадлежит ребёнку. | Книжка належить дитині. | الكتاب ملك الطفل. | الكتاب للولد. | کتێبەکە هی منداڵەکەیە. | Kitap çocuğa ait. | The book belongs to the child.
+Der Arzt hilft [dem Kind@.dat.n]. | Врач помогает ребёнку. | Лікар допомагає дитині. | الطبيب يساعد الطفل. | الدكتور عم يساعد الولد. | پزیشکەکە یارمەتی منداڵەکە دەدات. | Doktor çocuğa yardım ediyor. | The doctor helps the child.
+Ich zeige [der Frau@.dat.f] den Weg. | Я показываю женщине дорогу. | Я показую жінці дорогу. | أدل المرأة على الطريق. | عم دل المرا عالطريق. | ڕێگاکە پیشانی ژنەکە دەدەم. | Kadına yolu gösteriyorum. | I show the woman the way.
+Wir kaufen [den Kindern@.dat.p] Eis. | Мы покупаем детям мороженое. | Ми купуємо дітям морозиво. | نشتري للأطفال المثلجات. | عم نشتري بوظة للولاد. | بەستەنی بۆ منداڵەکان دەکڕین. | Çocuklara dondurma alıyoruz. | We buy the children ice cream.
+Das Essen schmeckt [den Kindern@.dat.p]. | Детям нравится еда. | Дітям смакує їжа. | الطعام يعجب الأطفال. | الأكل عاجب الولاد. | خواردنەکە بەدڵی منداڵەکانە. | Yemek çocukların hoşuna gidiyor. | The children like the food.
 `);

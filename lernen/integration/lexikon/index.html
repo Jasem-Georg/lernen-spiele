@@ -107,15 +107,16 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261222c"></script>
-<script src="/js/ui-lang.js?v=20261222c"></script>
-<script src="/js/ui-more.js?v=20261222c"></script>
-<script src="/js/gloss.js?v=20261215t"></script>
-<script src="/js/lex.js?v=20261222c"></script>
-<script src="/js/dialekt.js?v=20261215zd"></script>
-<script src="/js/letters.js?v=20261215t"></script>
+<script src="/js/ui.js?v=20261222d"></script>
+<script src="/js/ui-lang.js?v=20261222d"></script>
+<script src="/js/ui-more.js?v=20261222d"></script>
+<script src="/js/ui-en.js?v=20261222d"></script>
+<script src="/js/gloss.js?v=20261222d"></script>
+<script src="/js/lex.js?v=20261222d"></script>
+<script src="/js/dialekt.js?v=20261222d"></script>
+<script src="/js/letters.js?v=20261222d"></script>
 <script src="/js/struktur.js?v=20261222c"></script>
-<script src="/js/i18n.js?v=20261222c"></script>
+<script src="/js/i18n.js?v=20261222d"></script>
 </head>
 <body>
 	<main class="wrap sheet lv-b1">
@@ -230,12 +231,12 @@
     var extra = [];
     var list = (window.LEX && window.LEX.abbr) || [];
     list.forEach(function (a) {
-      if (String(row.de).indexOf(a.mark) >= 0) extra.push(a.de, a.ru, a.uk, a.ar, a.sy, a.ku, a.tr);
+      if (String(row.de).indexOf(a.mark) >= 0) extra.push(a.de, a.ru, a.uk, a.ar, a.sy, a.ku, a.tr, a.en);
     });
-    var bag = [withAbbr(row.de), row.pl, row.ru, row.uk, row.ar, row.sy, row.ku, row.tr].concat(extra).join(" ");
+    var bag = [withAbbr(row.de), row.pl, row.ru, row.uk, row.ar, row.sy, row.ku, row.tr, row.en].concat(extra).join(" ");
     if (fold(bag).indexOf(query) >= 0) return true;
     if (query.length <= 2) return false;
-    return near(query, withAbbr(row.de)) || near(query, row.ru) || near(query, row.uk) || near(query, row.ar) || near(query, row.sy) || near(query, row.ku) || near(query, row.tr);
+    return near(query, withAbbr(row.de)) || near(query, row.ru) || near(query, row.uk) || near(query, row.ar) || near(query, row.sy) || near(query, row.ku) || near(query, row.tr) || near(query, row.en);
   }
   function checked(sel, attr) {
     var out = {};
@@ -293,20 +294,20 @@
       }
       var many = row.pl ? "<p class=\"lx-pl\"><span>" + esc(tr("lx.pl")) + "</span> <span lang=\"de\" dir=\"ltr\">" + esc(row.pl) + "</span></p>" : "";
       var gloss = "";
-      // ex: предложение и шесть переводов в том же порядке, что и в js/beispiele.js.
+      // ex: предложение и семь переводов в том же порядке, что и в js/beispiele.js.
       var ex = row.ex ? "<p class=\"lx-ex\" lang=\"de\" dir=\"ltr\">" + esc(row.ex[0]) + "</p>" : "";
-      // note: пометка о похожем слове, семь языков; *…* — немецкий текст.
-      var ord = ["de", "ru", "uk", "ar", "sy", "ku", "tr"];
+      // note: пометка о похожем слове, восемь языков; *…* — немецкий текст.
+      var ord = ["de", "ru", "uk", "ar", "sy", "ku", "tr", "en"];
       var tip = row.note ? "<span class=\"lx-note\">" + (row.note[ord.indexOf(lang)] || row.note[1]).split("|").map(function (part) {
         return "<span>" + esc(part).replace(/\*([^*]+)\*/g, "<b lang=\"de\" dir=\"ltr\">$1</b>") + "</span>";
       }).join("") + "</span>" : "";
       if (lang === "de" && tip) ex += "<p>" + tip + "</p>";
       if (lang !== "de") {
-        var say = row.ex ? "<span class=\"lx-ext\">" + esc(row.ex[["de", "ru", "uk", "ar", "sy", "ku", "tr"].indexOf(lang)] || row.ex[1]) + "</span>" : "";
+        var say = row.ex ? "<span class=\"lx-ext\">" + esc(row.ex[["de", "ru", "uk", "ar", "sy", "ku", "tr", "en"].indexOf(lang)] || row.ex[1]) + "</span>" : "";
         gloss = "<p class=\"gloss\" lang=\"" + lang + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">" + esc(row[lang] || row.ru || "") + say + tip + "</p>";
       }
       var meta = [row.lv, row.lesson, tr("lx.f." + row.field)].filter(function (x) { return x != null && x !== ""; }).join(" · ");
-      // more: ещё примеры, каждый как ex — предложение и шесть переводов.
+      // more: ещё примеры, каждый как ex — предложение и семь переводов.
       var more = (row.more || []).map(function (m) {
         return "<li><span lang=\"de\" dir=\"ltr\">" + esc(m[0]) + "</span>" + (lang === "de" ? "" : "<span class=\"lx-mt\" lang=\"" + lang + "\" dir=\"" + (rtl ? "rtl" : "ltr") + "\">" + esc(m[ord.indexOf(lang)] || m[1]) + "</span>") + "</li>";
       }).join("");

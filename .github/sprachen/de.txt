@@ -5,7 +5,7 @@ briefe/index.html | Briefe schreiben A2 und B1: vom leeren Blatt zum fertigen Br
 briefe/proben/b1.html | Musterbriefe B1 für die Deutschprüfung | Sechs fertige Briefe auf dem Niveau B1. Zur Vorbereitung auf die schriftliche Prüfung.
 briefe/proben/index.html | 20 Musterbriefe A2 für die Deutschprüfung | Zwanzig fertige Briefe auf dem Niveau A2. Zur Vorbereitung auf die schriftliche Prüfung.
 briefe/umschlag.html | Briefumschlag richtig beschriften: Absender, Empfänger, Briefmarke | So beschriftet man einen Brief in Deutschland: wo Absender und Empfänger stehen, wohin die Briefmarke kommt und wie die Adresse aussieht. Mit Beispielen.
-index.html | Deutsch A1–B1 im Integrationskurs: endlich verständlich | Das Lehrbuch erklärt es, und trotzdem bleibt die Frage? Deutsch A1–B1 in einfachen Worten: Grammatik in Schemas, Wörter, Briefe, Prüfung und Übungen. Kostenlos, in sieben Sprachen.
+index.html | Deutsch A1–B1 im Integrationskurs: endlich verständlich | Das Lehrbuch erklärt es, und trotzdem bleibt die Frage? Deutsch A1–B1 in einfachen Worten: Grammatik in Schemas, Wörter, Briefe, Prüfung und Übungen. Kostenlos, in acht Sprachen.
 interview/index.html | Sich vorstellen auf Deutsch: Prüfung A1–B1 ohne Panik | „Erzählen Sie etwas über sich“, und der Kopf ist leer? Fragen der Prüfer und fertige Antworten für A1, A2 und B1.
 karte.html | Übersicht zum Integrationskurs: alle Themen | Alle Seiten auf einen Blick: Grammatik, Wortschatz, Briefe, mündliche Prüfung und Übungen.
 lexikon/familie.html | Familie auf Deutsch: Verwandte im Stammbaum | Wie heißen die Verwandten auf Deutsch? Interaktiver Stammbaum: Person antippen und sehen, wie man sie nennt.

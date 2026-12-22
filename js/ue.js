@@ -8,7 +8,7 @@
   "use strict";
   if (window.UE) return;
 
-  var LANGS = ["ru", "uk", "ar", "sy", "ku", "tr"];
+  var LANGS = ["ru", "uk", "ar", "sy", "ku", "tr", "en"];
   var RTL = { ar: 1, sy: 1, ku: 1 };
   // Листы, у которых есть словарь: адрес от /lernen/integration/ -> файл в js/ue/.
   var PAGES = {
@@ -42,7 +42,7 @@
     "regeln/praepositionen.html": "praepositionen",
     "regeln/pronomen.html": "pronomen"
   };
-  var VERSION = "20261222c";
+  var VERSION = "20261222d";
   var dict = {};
   var pop = null;
 
@@ -349,7 +349,7 @@
   window.addEventListener("resize", closePop);
 
   function page() {
-    var path = location.pathname.replace(/^\/(uk|de|tr|ar|ru|sy|ku)\//, "/");
+    var path = location.pathname.replace(/^\/(uk|de|en|tr|ar|ru|sy|ku)\//, "/");
     path = path.replace(/^\/lernen\/integration\//, "");
     if (!path || /\/$/.test(path)) path += "index.html";
     return PAGES[path] || null;

@@ -15,7 +15,7 @@
   ];
   var LANGS = {
     ru: "Russian", uk: "Ukrainian", de: "simple German", ar: "Modern Standard Arabic",
-    sy: "Syrian Arabic", ku: "Central Kurdish (Sorani)", tr: "Turkish"
+    sy: "Syrian Arabic", ku: "Central Kurdish (Sorani)", tr: "Turkish", en: "English"
   };
 
   function t(key) { return typeof window.tr === "function" ? window.tr(key) : key; }

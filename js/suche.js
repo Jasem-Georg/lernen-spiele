@@ -1,5 +1,5 @@
 (function (root) {
-  var LANGS = ["ru", "uk", "de", "ar", "sy", "ku", "tr"];
+  var LANGS = ["ru", "uk", "de", "ar", "sy", "ku", "tr", "en"];
   var SKIP = { der: 1, die: 1, das: 1, ein: 1, eine: 1, und: 1, oder: 1 };
   var STOP = {
     der: 1, die: 1, das: 1, den: 1, dem: 1, des: 1, ein: 1, eine: 1, einen: 1, einem: 1, einer: 1,
