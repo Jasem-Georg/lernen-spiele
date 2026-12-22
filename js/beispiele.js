@@ -16,6 +16,90 @@
   var LANGS = ["de", "ru", "uk", "ar", "sy", "ku", "tr", "en"];
 
   window.BEISPIELE = {
+    "wenig": [
+      ["Ich habe heute wenig Zeit.", "У меня сегодня мало времени.", "У мене сьогодні мало часу.", "لديّ اليوم وقت قليل.", "عندي اليوم وقت قليل.", "ئەمڕۆ کاتم کەمە.", "Bugün az vaktim var.", "I don't have much time today."],
+      ["Ich verdiene so wenig wie vorher.", "Я зарабатываю так же мало, как раньше.", "Я заробляю так само мало, як раніше.", "أكسب قليلًا كما في السابق.", "عم اكسب قليل متل قبل.", "وەک پێشوو کەم پارە پەیدا دەکەم.", "Eskisi kadar az kazanıyorum.", "I earn as little as before."]
+    ],
+    "weniger": [
+      ["Ich trinke jetzt weniger Kaffee als früher.", "Я теперь пью меньше кофе, чем раньше.", "Я тепер п’ю менше кави, ніж раніше.", "أشرب الآن قهوة أقل من السابق.", "هلأ بشرب قهوة أقل من قبل.", "ئێستا لە جاران کەمتر قاوە دەخۆمەوە.", "Artık eskisinden daha az kahve içiyorum.", "I drink less coffee now than I used to."],
+      ["Am Wochenende arbeite ich weniger.", "В выходные я работаю меньше.", "На вихідних я працюю менше.", "أعمل أقل في عطلة نهاية الأسبوع.", "بالويك إند بشتغل أقل.", "لە کۆتایی هەفتەدا کەمتر کار دەکەم.", "Hafta sonu daha az çalışıyorum.", "I work less at the weekend."]
+    ],
+    "am wenigsten": [
+      ["Am Sonntag habe ich am wenigsten Arbeit.", "В воскресенье у меня меньше всего работы.", "У неділю в мене найменше роботи.", "يوم الأحد لديّ أقل قدر من العمل.", "يوم الأحد عندي أقل شغل.", "یەکشەممە لە هەموو ڕۆژێک کەمتر کارم هەیە.", "Pazar günü en az işim var.", "I have the least work on Sunday."],
+      ["Von uns allen spricht Lina am wenigsten.", "Из всех нас меньше всего говорит Лина.", "З усіх нас найменше говорить Ліна.", "لينا أقلنا كلامًا.", "لينا أقل وحدة فينا بتحكي.", "لە هەموومان لینا کەمتر قسە دەکات.", "Hepimizin içinde en az Lina konuşuyor.", "Lina talks the least of all of us."]
+    ],
+    "anstrengend": [
+      ["Die Arbeit in der Küche ist anstrengend.", "Работа на кухне утомительная.", "Робота на кухні виснажлива.", "العمل في المطبخ مُتعب.", "الشغل بالمطبخ متعب.", "کارکردن لە چێشتخانە ماندووکەرە.", "Mutfakta çalışmak yorucu.", "Working in the kitchen is tiring."],
+      ["Der Umzug war sehr anstrengend.", "Переезд был очень утомительным.", "Переїзд був дуже виснажливим.", "كان الانتقال إلى البيت الجديد مُتعبًا جدًا.", "النقلة كانت متعبة كتير.", "گواستنەوەی ماڵ زۆر ماندووکەر بوو.", "Taşınma çok yorucuydu.", "Moving house was very tiring."]
+    ],
+    "anstrengender": [
+      ["Die Nachtschicht ist anstrengender als die Frühschicht.", "Ночная смена тяжелее, чем утренняя.", "Нічна зміна важча, ніж ранкова.", "نوبة الليل أكثر إرهاقًا من نوبة الصباح.", "وردية الليل متعبة أكتر من وردية الصبح.", "شەفتی شەو لە شەفتی بەیانی ماندووکەرترە.", "Gece vardiyası sabah vardiyasından daha yorucu.", "The night shift is more tiring than the early shift."],
+      ["Mit zwei kleinen Kindern ist der Tag anstrengender.", "С двумя маленькими детьми день утомительнее.", "З двома малими дітьми день виснажливіший.", "مع طفلين صغيرين يكون اليوم أكثر إرهاقًا.", "مع ولدين صغار بيصير اليوم متعب أكتر.", "لەگەڵ دوو منداڵی بچووک ڕۆژ ماندووکەرترە.", "İki küçük çocukla gün daha yorucu.", "The day is more tiring with two small children."]
+    ],
+    "am anstrengendsten": [
+      ["Der Montag ist für mich am anstrengendsten.", "Понедельник для меня самый тяжёлый день.", "Понеділок для мене найважчий день.", "يوم الاثنين هو الأكثر إرهاقًا لي.", "يوم التنين أكتر يوم بيتعبني.", "دووشەممە بۆ من لە هەموو ڕۆژێک ماندووکەرترە.", "Benim için en yorucu gün pazartesi.", "Monday is the most tiring day for me."],
+      ["Die letzte Stunde war am anstrengendsten.", "Последний час был самым утомительным.", "Остання година була найвиснажливішою.", "كانت الساعة الأخيرة هي الأكثر إرهاقًا.", "آخر ساعة كانت أكتر شي متعبة.", "دوا کاتژمێر لە هەمووان ماندووکەرتر بوو.", "Son saat en yorucusuydu.", "The last hour was the most tiring."]
+    ],
+    "langweilig": [
+      ["Der Film war langweilig.", "Фильм был скучный.", "Фільм був нудний.", "كان الفيلم مملًا.", "الفيلم كان بيملّل.", "فیلمەکە بێزارکەر بوو.", "Film sıkıcıydı.", "The film was boring."],
+      ["Mir ist langweilig.", "Мне скучно.", "Мені нудно.", "أشعر بالملل.", "أنا زهقان.", "بێزارم.", "Canım sıkılıyor.", "I'm bored."]
+    ],
+    "langweiliger": [
+      ["Das zweite Buch ist langweiliger als das erste.", "Вторая книга скучнее первой.", "Друга книжка нудніша за першу.", "الكتاب الثاني أكثر مللًا من الأول.", "الكتاب التاني بيملّل أكتر من الأول.", "کتێبی دووەم لە یەکەم بێزارکەرترە.", "İkinci kitap birincisinden daha sıkıcı.", "The second book is more boring than the first."],
+      ["Ohne Freunde ist das Wochenende langweiliger.", "Без друзей выходные скучнее.", "Без друзів вихідні нудніші.", "عطلة نهاية الأسبوع أكثر مللًا بدون أصدقاء.", "الويك إند بلا رفقات بيملّل أكتر.", "بەبێ هاوڕێ کۆتایی هەفتە بێزارکەرترە.", "Arkadaşlar olmadan hafta sonu daha sıkıcı.", "The weekend is more boring without friends."]
+    ],
+    "am langweiligsten": [
+      ["Im Winter ist es hier am langweiligsten.", "Зимой здесь скучнее всего.", "Узимку тут найнудніше.", "الشتاء هو أكثر الأوقات مللًا هنا.", "بالشتي هون أكتر وقت بيملّل.", "لە زستاندا ئێرە لە هەموو کاتێک بێزارکەرترە.", "Burası en çok kışın sıkıcı.", "It's most boring here in winter."],
+      ["Das Warten finde ich am langweiligsten.", "По-моему, скучнее всего ждать.", "Як на мене, найнудніше — чекати.", "أجد الانتظار أكثر الأشياء مللًا.", "بلاقي الانتظار أكتر شي بيملّل.", "بەلای منەوە چاوەڕوانی لە هەموو شتێک بێزارکەرترە.", "Bence en sıkıcısı beklemek.", "I find waiting the most boring thing."]
+    ],
+    "niedrig": [
+      ["Die Decke im Keller ist niedrig.", "Потолок в подвале низкий.", "Стеля в підвалі низька.", "سقف القبو منخفض.", "سقف القبو واطي.", "سەقفی ژێرزەمینەکە نزمە.", "Bodrumun tavanı alçak.", "The ceiling in the cellar is low."],
+      ["Die Miete ist nicht so niedrig wie früher.", "Аренда уже не такая низкая, как раньше.", "Оренда вже не така низька, як раніше.", "الإيجار ليس منخفضًا كما كان في السابق.", "الأجار مو واطي متل قبل.", "کرێ وەک جاران نزم نییە.", "Kira eskisi kadar düşük değil.", "The rent isn't as low as it used to be."]
+    ],
+    "niedriger": [
+      ["Im Januar sind die Temperaturen niedriger als im Oktober.", "В январе температура ниже, чем в октябре.", "У січні температура нижча, ніж у жовтні.", "درجات الحرارة في يناير أدنى منها في أكتوبر.", "الحرارة بكانون التاني أوطى من تشرين الأول.", "پلەی گەرما لە کانوونی دووەم لە تشرینی یەکەم نزمترە.", "Ocakta sıcaklıklar ekimdekinden daha düşük.", "Temperatures are lower in January than in October."],
+      ["Auf dem Dorf ist die Miete niedriger.", "В деревне аренда ниже.", "У селі оренда нижча.", "الإيجار في القرية أقل.", "الأجار بالضيعة أوطى.", "لە گوند کرێ نزمترە.", "Köyde kira daha düşük.", "The rent is lower in the village."]
+    ],
+    "am niedrigsten": [
+      ["In der Nacht ist die Temperatur am niedrigsten.", "Ночью температура самая низкая.", "Уночі температура найнижча.", "تكون درجة الحرارة في أدنى مستوياتها ليلًا.", "الحرارة بالليل أوطى شي.", "شەوانە پلەی گەرما لە هەموو کاتێک نزمترە.", "Sıcaklık en düşük gece olur.", "The temperature is lowest at night."],
+      ["In diesem Haus sind die Kosten am niedrigsten.", "В этом доме расходы самые низкие.", "У цьому будинку витрати найнижчі.", "التكاليف في هذا المبنى هي الأدنى.", "بهالبناية المصاريف أوطى شي.", "لەم خانووەدا تێچوون لە هەمووان نزمترە.", "Bu binada giderler en düşük.", "The costs are lowest in this building."]
+    ],
+    "schwer": [
+      ["Der Koffer ist schwer.", "Чемодан тяжёлый.", "Валіза важка.", "الحقيبة ثقيلة.", "الشنطة تقيلة.", "جانتاکە قورسە.", "Bavul ağır.", "The suitcase is heavy."],
+      ["Die Prüfung war nicht so schwer wie der Test.", "Экзамен был не такой трудный, как тест.", "Іспит був не такий складний, як тест.", "لم يكن الامتحان صعبًا مثل الاختبار.", "الفحص ما كان صعب متل التست.", "تاقیکردنەوەکە وەک تێستەکە قورس نەبوو.", "Sınav test kadar zor değildi.", "The exam wasn't as difficult as the test."]
+    ],
+    "schwerer": [
+      ["Der Schrank ist schwerer als der Tisch.", "Шкаф тяжелее стола.", "Шафа важча за стіл.", "الخزانة أثقل من الطاولة.", "الخزانة أتقل من الطاولة.", "دۆڵابەکە لە مێزەکە قورسترە.", "Dolap masadan daha ağır.", "The cupboard is heavier than the table."],
+      ["Schreiben finde ich schwerer als Lesen.", "Писать, по-моему, труднее, чем читать.", "Писати, як на мене, важче, ніж читати.", "أجد الكتابة أصعب من القراءة.", "بلاقي الكتابة أصعب من القراية.", "بەلای منەوە نووسین لە خوێندنەوە قورسترە.", "Yazmayı okumaktan daha zor buluyorum.", "I find writing harder than reading."]
+    ],
+    "am schwersten": [
+      ["Die Artikel sind für mich am schwersten.", "Артикли для меня труднее всего.", "Артиклі для мене найважчі.", "أدوات التعريف هي الأصعب لي.", "أدوات التعريف أصعب شي عليّ.", "ئامرازەکانی ناساندن بۆ من لە هەموو شتێک قورسترن.", "Benim için en zoru artikeller.", "The articles are the hardest thing for me."],
+      ["Der rote Koffer ist am schwersten.", "Красный чемодан самый тяжёлый.", "Червона валіза найважча.", "الحقيبة الحمراء هي الأثقل.", "الشنطة الحمرا أتقل وحدة.", "جانتا سوورەکە لە هەمووان قورسترە.", "Kırmızı bavul en ağırı.", "The red suitcase is the heaviest."]
+    ],
+    "interessant": [
+      ["Das Museum ist interessant.", "Музей интересный.", "Музей цікавий.", "المتحف مثير للاهتمام.", "المتحف حلو وبيشدّ.", "مۆزەخانەکە سەرنجڕاکێشە.", "Müze ilginç.", "The museum is interesting."],
+      ["Das Buch ist so interessant wie der Film.", "Книга такая же интересная, как фильм.", "Книжка така сама цікава, як фільм.", "الكتاب مثير للاهتمام مثل الفيلم.", "الكتاب بيشدّ متل الفيلم.", "کتێبەکە وەک فیلمەکە سەرنجڕاکێشە.", "Kitap film kadar ilginç.", "The book is as interesting as the film."]
+    ],
+    "interessanter": [
+      ["Dieser Film ist interessanter als das Buch.", "Этот фильм интереснее, чем книга.", "Цей фільм цікавіший, ніж книжка.", "هذا الفيلم أكثر إثارة للاهتمام من الكتاب.", "هالفيلم بيشدّ أكتر من الكتاب.", "ئەم فیلمە لە کتێبەکە سەرنجڕاکێشترە.", "Bu film kitaptan daha ilginç.", "This film is more interesting than the book."],
+      ["Mit Beispielen wird der Unterricht interessanter.", "С примерами урок становится интереснее.", "З прикладами урок стає цікавішим.", "يصبح الدرس أكثر تشويقًا مع الأمثلة.", "مع الأمثلة بيصير الدرس بيشدّ أكتر.", "بە نموونە وانەکە سەرنجڕاکێشتر دەبێت.", "Örneklerle ders daha ilginç oluyor.", "Lessons get more interesting with examples."]
+    ],
+    "am interessantesten": [
+      ["Den letzten Teil fand ich am interessantesten.", "Последняя часть показалась мне самой интересной.", "Остання частина здалася мені найцікавішою.", "وجدت الجزء الأخير هو الأكثر إثارة للاهتمام.", "آخر قسم لقيته أكتر شي بيشدّ.", "بەشی کۆتاییم لە هەمووان سەرنجڕاکێشتر بوو.", "Son bölümü en ilginç buldum.", "I found the last part the most interesting."],
+      ["Für die Kinder waren die Tiere am interessantesten.", "Детям интереснее всего были животные.", "Дітям найцікавішими були тварини.", "كانت الحيوانات أكثر ما أثار اهتمام الأطفال.", "الحيوانات كانت أكتر شي شدّ الولاد.", "بۆ منداڵەکان ئاژەڵەکان لە هەموو شتێک سەرنجڕاکێشتر بوون.", "Çocuklar için en ilginci hayvanlardı.", "The animals were the most interesting thing for the children."]
+    ],
+    "leicht": [
+      ["Die Tasche ist leicht.", "Сумка лёгкая.", "Сумка легка.", "الحقيبة خفيفة.", "الشنطة خفيفة.", "جانتاکە سووکە.", "Çanta hafif.", "The bag is light."],
+      ["Die zweite Übung ist so leicht wie die erste.", "Второе упражнение такое же лёгкое, как первое.", "Друга вправа така сама легка, як перша.", "التمرين الثاني سهل مثل الأول.", "التمرين التاني سهل متل الأول.", "ڕاهێنانی دووەم وەک یەکەم ئاسانە.", "İkinci alıştırma birincisi kadar kolay.", "The second exercise is as easy as the first."]
+    ],
+    "leichter": [
+      ["Der neue Laptop ist leichter als der alte.", "Новый ноутбук легче старого.", "Новий ноутбук легший за старий.", "الحاسوب المحمول الجديد أخف من القديم.", "اللابتوب الجديد أخف من القديم.", "لاپتۆپە نوێیەکە لە کۆنەکە سووکترە.", "Yeni dizüstü bilgisayar eskisinden daha hafif.", "The new laptop is lighter than the old one."],
+      ["Mit einer Liste ist das Einkaufen leichter.", "Со списком ходить за покупками легче.", "Зі списком ходити по покупки легше.", "التسوق أسهل مع قائمة.", "مع قائمة المشتريات أسهل.", "بە لیستێک بازاڕکردن ئاسانترە.", "Listeyle alışveriş yapmak daha kolay.", "Shopping is easier with a list."]
+    ],
+    "am leichtesten": [
+      ["Die erste Aufgabe war am leichtesten.", "Первое задание было самым лёгким.", "Перше завдання було найлегшим.", "كانت المهمة الأولى هي الأسهل.", "أول مهمة كانت أسهل وحدة.", "ئەرکی یەکەم لە هەمووان ئاسانتر بوو.", "İlk görev en kolayıydı.", "The first task was the easiest."],
+      ["Im Gespräch lerne ich neue Wörter am leichtesten.", "Новые слова мне легче всего учить в разговоре.", "Нові слова мені найлегше вчити в розмові.", "أتعلم الكلمات الجديدة بأسهل ما يكون أثناء الحديث.", "بالحكي بتعلّم الكلمات الجديدة أسهل شي.", "لە گفتوگۆدا وشەی نوێ ئاسانتر لە هەر شێوەیەکی تر فێر دەبم.", "Yeni kelimeleri en kolay konuşurken öğreniyorum.", "I learn new words most easily in conversation."]
+    ],
     "schnell": [
       ["Das Auto ist schnell.", "Машина быстрая.", "Машина швидка.", "السيارة سريعة.", "السيارة سريعة.", "ئۆتۆمبێلەکە خێرایە.", "Araba hızlı.", "The car is fast."],
       ["Sie lernt so schnell wie ihr Bruder.", "Она учится так же быстро, как её брат.", "Вона вчиться так само швидко, як її брат.", "تتعلم بسرعة مثل أخيها.", "بتتعلم بسرعة متل أخوها.", "بە خێرایی براکەی فێر دەبێت.", "Kardeşi kadar hızlı öğreniyor.", "She learns as fast as her brother."]

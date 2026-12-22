@@ -235,6 +235,7 @@ window.UI = {
     "lx.lead": "Слова, которые берём в работу. Поиск идёт по немецкому и по переводу, можно с опечаткой.",
     "lx.find": "Слово или перевод, например Pflege",
     "rd.find": "Фраза или перевод, например Termin",
+    "vg.est": "Лишняя <i>e</i> есть и в <i>am interessantesten</i>. А у длинных слов на <i>-end</i> её нет: <i>am anstrengendsten</i>. Ещё одно исключение — <i>groß</i>: <i>am größten</i>.",
     "ws.m6": "und, aber, oder, denn: место 0, порядок не меняется",
     "zl.am": "am dritten, zum dritten",
     "zl.am.p": "Правило: <i>am</i> … <i>-ten</i>, <i>zum</i> … <i>-ten</i>, а с 20 — <i>-sten</i>. Почему так: в <i>am</i> и <i>zum</i> спрятан артикль <i>dem</i>. Это дательный падеж (Dativ), мужской или средний род, а после <i>dem</i> порядковое число и прилагательное всегда получают <i>-en</i>. То же с <i>im</i>, <i>vom</i>, <i>beim</i> и в <i>am schnellsten</i>.",

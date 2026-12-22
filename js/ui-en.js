@@ -234,6 +234,7 @@ UI.en = {
   "lx.lead": "The words we work with. The search covers German and the translation, typos included.",
   "lx.find": "Word or translation, for example Pflege",
   "rd.find": "Sentence or translation, for example Termin",
+  "vg.est": "The extra <i>e</i> is also there in <i>am interessantesten</i>. Long words ending in <i>-end</i> don't have it: <i>am anstrengendsten</i>. Another exception is <i>groß</i>: <i>am größten</i>.",
   "ws.m6": "und, aber, oder, denn: position 0, normal word order",
   "zl.am": "am dritten, zum dritten",
   "zl.am.p": "The rule: <i>am</i> … <i>-ten</i>, <i>zum</i> … <i>-ten</i>, from 20 on <i>-sten</i>. The reason: <i>am</i> and <i>zum</i> contain the article <i>dem</i>. That is the dative, masculine or neuter, and after <i>dem</i> ordinal numbers and adjectives always take <i>-en</i>. The same goes for <i>im</i>, <i>vom</i>, <i>beim</i> and for <i>am schnellsten</i>.",

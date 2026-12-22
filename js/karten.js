@@ -880,9 +880,9 @@ window.KARTEN = [
     id: "vg.forms", kind: "table", title: "vg.forms", page: "vg.h",
     href: "/lernen/integration/regeln/vergleich.html#vg.forms",
     near: ["vg.als", "vg.am"],
-    keys: ["vg.forms.n"],
+    keys: ["vg.forms.n", "vg.est"],
     bits: [
-      ["Positiv Komparativ Superlativ schneller am schnellsten länger besser am besten lieber am liebsten mehr am meisten höher näher am nächsten"]
+      ["Positiv Komparativ Superlativ schneller am schnellsten länger besser am besten lieber am liebsten mehr am meisten höher näher am nächsten weniger am wenigsten langweiliger niedriger schwerer leichter am leichtesten interessanter am interessantesten anstrengender am anstrengendsten"]
     ]
   },
   {

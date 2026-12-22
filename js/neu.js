@@ -2,6 +2,10 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr, en. */
 window.NEU = [
+  { v: "1.15.1", d: "2026-12-22", items: [
+    { u: "/lernen/integration/regeln/vergleich.html#vg.forms", t: ["Сравнение: ещё семь прилагательных с примерами", "Порівняння: ще сім прикметників із прикладами", "Vergleich: sieben weitere Adjektive mit Beispielen", "المقارنة: سبع صفات أخرى مع أمثلة", "المقارنة: سبع صفات كمان مع أمثلة", "بەراورد: حەوت هاوەڵناوی تر لەگەڵ نموونە", "Karşılaştırma: örneklerle yedi sıfat daha", "Comparisons: seven more adjectives with examples"] },
+    { u: "/lernen/integration/lexikon/index.html?q=anstrengend", t: ["Словарь: anstrengend", "Словник: anstrengend", "Wortschatz: anstrengend", "القاموس: anstrengend", "القاموس: anstrengend", "فەرهەنگ: anstrengend", "Sözlük: anstrengend", "Dictionary: anstrengend"] }
+  ] },
   { v: "1.15.0", d: "2026-12-22", items: [
     { u: "/en/lernen/integration/", t: ["Английский: сайт теперь на восьми языках", "Англійська: сайт тепер вісьмома мовами", "Englisch: die Website gibt es jetzt in acht Sprachen", "الإنجليزية: الموقع الآن بثماني لغات", "الإنكليزي: الموقع صار بتمن لغات", "ئینگلیزی: ماڵپەڕەکە ئێستا بە هەشت زمانە", "İngilizce: site artık sekiz dilde", "English: the site now comes in eight languages"] }
   ] },
