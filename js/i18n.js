@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.15.2";
+  var VERSION = "1.15.3";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -239,6 +239,8 @@
       }
       if (value == null) value = ruPack()[key];
       if (value == null) return;
+      // Первая страница открыта для Google: имя сайта стоит в заголовке на любом языке.
+      if (el.dataset.name && value !== el.dataset.full) value += " · " + el.dataset.name;
       if (el.hasAttribute("data-i18n-aria")) el.setAttribute("aria-label", value);
       if (el.hasAttribute("data-i18n-html")) el.innerHTML = value;
       else if (!el.hasAttribute("data-i18n-aria") || !el.children.length) el.textContent = value;
@@ -288,7 +290,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261222f";
+    tag.src = "/js/ue.js?v=20261222g";
     document.head.appendChild(tag);
   }
 
@@ -480,7 +482,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261222f";
+        tag.src = "/js/" + file + "?v=20261222g";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -2755,7 +2757,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261222f";
+    tag.src = "/js/begriffe.js?v=20261222g";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

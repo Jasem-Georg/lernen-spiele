@@ -1,6 +1,6 @@
 """Собирает sitemap.xml из страниц сайта. Запускается при публикации.
 
-В Google идут раздел PART и ветки OPEN; главная раздела PART там считается началом сайта.
+В Google идут первая страница сайта (с неё берётся имя), раздел PART и ветки OPEN; главная раздела PART там считается началом сайта.
 Остальные страницы открыты людям, но закрыты от поиска через noindex.
 Адрес берётся из rel="canonical". Страница с noindex в карту не попадает.
 Без описания, основного адреса или noindex вне раздела публикация останавливается.
@@ -28,7 +28,7 @@ for page in sorted(root.rglob("*.html")):
     head = text.split("</head>")[0]
     if re.search(r'<meta name="robots"[^>]*noindex', head):
         continue
-    if not re.sub(rf"^({'|'.join(LANGS)})/", "", page.relative_to(root).as_posix()).startswith(OPEN):
+    if page != root / "index.html" and not re.sub(rf"^({'|'.join(LANGS)})/", "", page.relative_to(root).as_posix()).startswith(OPEN):
         bad.append(f"{page.relative_to(root)} (нужен noindex)")
         continue
     url = re.search(r'<link rel="canonical" href="([^"]+)"', head)
