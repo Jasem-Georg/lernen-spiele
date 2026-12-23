@@ -33,7 +33,10 @@
         parts: [["#ab.main", "ab.main"], ["#ab.extra", "ab.extra"], ["#ab.vow", "ab.vow"], ["#ab.comb", "ab.comb"], ["#ab.spell", "ab.spell"]] }
     ] },
     { id: "g-wort", t: "bg.h", sub: [
-      idea("nomen", "das Nomen", "a1"),
+      idea("nomen", "das Nomen", "a1", [
+        { h: "regeln/genus.html", tab: 1, t: "rule.ge.t", k: "rule.ks.k", d: "rule.ge.d",
+          parts: [["#ge.end", "ge.end"], ["#ge.der", "ge.der"], ["#ge.die", "ge.die"], ["#ge.das", "ge.das"], ["#ge.tip", "ge.tip"]] }
+      ]),
       idea("artikel", "der Artikel", "a1", [
         { h: "regeln/kasus.html", tab: 1, t: "rule.ks.t", k: "rule.ks.k", d: "rule.ks.d", lv: "a1",
           parts: [["#ks.der", "ks.der"], ["#ks.ein", "ks.ein"], ["#ks.kein", "ks.kein"], ["#ks.null", "ks.null"], ["#ks.noun", "ks.noun"], ["#ks.err", "sz.err"]] },

@@ -49,6 +49,7 @@ regeln/zahlen.html | German numbers: rules and pronunciation | German numbers fr
 regeln/zeit.html | Days of the week, times of day and frequency in German | How to say “when” and “how often” in German: days, times of day and adverbs of frequency with translation and examples.
 regeln/alle.html | Alle, alles, ganz, jeder: all, everything, whole, every | All day is den ganzen Tag, not “alle Tag”. When to use alle, alles, ganz or jeder: a table, examples and common mistakes.
 regeln/masse.html | Units of measurement in German: abbreviations and examples | German units and abbreviations: cm, kg, m², Std., EL. How to read them aloud and use them with a number.
+regeln/genus.html | Der, die or das? How to tell German noun gender | How to work out German gender: -ung is almost always die, -chen is das, days and months are der. Tables with examples and exceptions.
 regeln/ziel.html | Purpose in German: um … zu and damit | How to say “in order to” and “so that” in German: when to use um … zu, when damit, and where the verb goes.
 tabellen/index.html | German grammar tables | German grammar tables on one page: cases, articles, pronouns, conjugation and more.
 trainer/index.html | German trainers online | Free German trainers: numbers, the clock, prepositions of place and movement, and interactive diagrams.

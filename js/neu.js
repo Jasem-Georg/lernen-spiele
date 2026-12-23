@@ -2,6 +2,10 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr, en. */
 window.NEU = [
+  { v: "1.16.0", d: "2026-12-23", items: [
+    { u: "/lernen/integration/regeln/genus.html", t: ["Род существительных: der, die, das по окончанию и значению", "Рід іменників: der, die, das за закінченням і значенням", "Genus der Nomen: der, die, das nach Endung und Bedeutung", "جنس الأسماء: der, die, das حسب النهاية والمعنى", "جنس الأسماء: der, die, das حسب النهاية والمعنى", "ڕەگەزی ناوەکان: der, die, das بەپێی کۆتایی و واتا", "İsimlerin cinsiyeti: sonuna ve anlamına göre der, die, das", "Noun gender: der, die, das by ending and meaning"] },
+    { u: "/lernen/integration/regeln/alphabet.html#ab.comb", t: ["Алфавит: новые буквосочетания nk, th, dt, ks, ss и другие", "Алфавіт: нові буквосполучення nk, th, dt, ks, ss та інші", "Alphabet: neue Buchstabengruppen nk, th, dt, ks, ss und andere", "الأبجدية: تراكيب جديدة nk, th, dt, ks, ss وغيرها", "الأبجدية: تراكيب جديدة nk, th, dt, ks, ss وغيرها", "ئەلفوبێ: کۆمەڵە پیتی نوێ nk, th, dt, ks, ss و هیتر", "Alfabe: yeni harf birleşimleri nk, th, dt, ks, ss ve diğerleri", "Alphabet: new letter combinations nk, th, dt, ks, ss and more"] }
+  ] },
   { v: "1.15.2", d: "2026-12-22", items: [
     { u: "/lernen/integration/index.html", t: ["У сайта появилось имя: Ach so, Jasem!", "У сайту з’явилося ім’я: Ach so, Jasem!", "Die Website hat jetzt einen Namen: Ach so, Jasem!", "صار للموقع اسم: Ach so, Jasem!", "صار للموقع اسم: Ach so, Jasem!", "ماڵپەڕەکە ئێستا ناوی هەیە: Ach so, Jasem!", "Sitenin artık bir adı var: Ach so, Jasem!", "The site now has a name: Ach so, Jasem!"] }
   ] },

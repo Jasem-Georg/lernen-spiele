@@ -49,6 +49,7 @@ regeln/zahlen.html | Almanca sayılar: kurallar ve okunuş | Sıfırdan googol'e
 regeln/zeit.html | Almanca günler, günün bölümleri ve sıklık | Almancada «ne zaman» ve «ne sıklıkta»: günler, günün bölümleri ve sıklık zarfları, çeviri ve örneklerle.
 regeln/alle.html | Alle, alles, ganz, jeder: bir «bütün», dört kelime | «Bütün gün» ve «bütün insanlar» Almancada ayrı kelimelerdir. Ne zaman alle, alles, ganz ya da jeder: tablo, örnekler ve sık hatalar.
 regeln/masse.html | Almanca ölçü birimleri: kısaltmalar ve örnekler | Almanca ölçü birimleri ve kısaltmalar: cm, kg, m², Std., EL. Nasıl okunur, sayıyla nasıl söylenir.
+regeln/genus.html | Der, die, das? Almancada ismin cinsiyeti nasıl anlaşılır | Almancada artikel ipuçları: -ung neredeyse hep die, -chen das, günler ve aylar der. Örnekli ve istisnalı tablolar.
 regeln/ziel.html | Almancada amaç: um … zu ve damit | Almancada «için» nasıl söylenir: ne zaman um … zu, ne zaman damit ve fiil nerede durur.
 tabellen/index.html | Almanca dil bilgisi tabloları | Almanca dil bilgisi tabloları tek sayfada: hâller, artikeller, zamirler, fiil çekimi ve diğerleri.
 trainer/index.html | Çevrim içi Almanca alıştırmaları | Ücretsiz Almanca alıştırmaları: sayılar, saat, yer ve hareket edatları, ayrıca etkileşimli şemalar.

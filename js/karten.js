@@ -711,7 +711,7 @@ window.KARTEN = [
     near: ["ab.main"],
     keys: ["ab.vow.p"],
     bits: [
-      ["Vokale lang kurz i ie ih ee eh ah oh uh Aussprache"]
+      ["Vokale lang kurz i ie ih ee eh ah oh uh öh oe üh y Aussprache"]
     ]
   },
   {
@@ -756,7 +756,7 @@ window.KARTEN = [
     near: ["ab.main", "ab.extra"],
     keys: ["ab.comb.p"],
     bits: [
-      ["Aussprache sch ch ei ie eu äu au sp st tsch ck chs ph qu ng ig er z tz"]
+      ["Aussprache sch ch ei ai ie eu äu au sp st tsch ck chs ks x ph f ff v qu ng nk th dt pp b ss ß ig er z tz"]
     ]
   },
   {
@@ -1001,6 +1001,51 @@ window.KARTEN = [
     keys: ["wg.phr.p"],
     bits: [
       ["Gehen Sie geradeaus Geh geradeaus Biegen Sie links ab zum zur durch den Park am Park vorbei über die Brücke"]
+    ]
+  },
+  {
+    id: "ge.end", kind: "table", title: "ge.end", page: "ge.h",
+    href: "/lernen/integration/regeln/genus.html#ge.end",
+    near: ["at.rule"],
+    keys: [],
+    bits: [
+      ["-ig -är -et -ant -ent -ling -eur -ist -loge -or -ismus -ei -heit -keit -ung -age -schaft -ät -enz -ie -ion -ik -il -ma -um -ett -lein -chen -ment Suffix Endung Genus Geschlecht"]
+    ]
+  },
+  {
+    id: "ge.der", kind: "table", title: "ge.der", page: "ge.h",
+    href: "/lernen/integration/regeln/genus.html#ge.der",
+    near: ["ge.end"],
+    keys: ["ge.m.season", "ge.m.month", "ge.m.day", "ge.m.money"],
+    bits: [
+      ["maskulin männlich Monate Wochentage Jahreszeiten Himmelsrichtungen Automarken der Mond der Wein der Euro"]
+    ]
+  },
+  {
+    id: "ge.die", kind: "table", title: "ge.die", page: "ge.h",
+    href: "/lernen/integration/regeln/genus.html#ge.die",
+    near: ["ge.end"],
+    keys: ["ge.f.tree", "ge.f.flower", "ge.f.fruit"],
+    bits: [
+      ["feminin weiblich Bäume Blumen Beeren Obst Gemüse die Rose die Birke die Kuh"]
+    ]
+  },
+  {
+    id: "ge.das", kind: "table", title: "ge.das", page: "ge.h",
+    href: "/lernen/integration/regeln/genus.html#ge.das",
+    near: ["ge.end"],
+    keys: ["ge.das.p", "ge.n.land", "ge.n.city", "ge.n.metal"],
+    bits: [
+      ["neutral sächlich Länder Städte Metalle Kontinente das Gold das Kind Polen in der Schweiz"]
+    ]
+  },
+  {
+    id: "ge.tip", kind: "rule", title: "ge.tip", page: "ge.h",
+    href: "/lernen/integration/regeln/genus.html#ge.tip",
+    near: ["ge.end", "at.h"],
+    keys: ["ge.tip.p", "ge.lead"],
+    bits: [
+      ["das Mädchen das Weinglas zusammengesetzte Wörter Genus erkennen"]
     ]
   },
   {
