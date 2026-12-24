@@ -32,10 +32,22 @@
     ["if-3", "If-clauses, type 3", "g"],
     ["wishes", "I wish, if only", "w"],
     ["linking", "however, therefore: linking ideas", "w"],
-    ["words-7", "Word trainer 7", "a"]] }];
+    ["words-7", "Word trainer 7", "a"]] },
+    { g: 8, s: [
+    ["gerund", "Gerund: Swimming is fun", "g"],
+    ["infinitive", "Infinitive: to, in order to", "g"],
+    ["gerund-infinitive", "stop doing or stop to do?", "g"],
+    ["passive", "Passive: is made, was built", "g"],
+    ["passive-2", "Passive: all tenses", "g"],
+    ["two-objects", "Give me the book, give it to me", "g"],
+    ["articles-2", "the or no the?", "g"],
+    ["adverb-position", "Where do adverbs go?", "g"],
+    ["linking-2", "moreover, frankly, all in all", "w"],
+    ["british-american", "British and American English", "w"],
+    ["formal-informal", "Formal and informal English", "w"],
+    ["words-8", "Word trainer 8", "a"]] }];
   // Что ещё впереди по программе. Готовый лист отсюда убирается.
   var NEXT = [
-    [8, ["Gerund and infinitive", "Passive", "Verbs with two objects", "More on articles", "Position of adverbs"]],
     [9, ["Reported speech", "Non-defining relative clauses", "Participle constructions", "used to, would", "Tenses: overview", "Emphasis with do"]],
     [10, ["Tenses, passive, if-clauses, reported speech: revision"]],
     [11, ["Gerund and participle constructions", "Aspect", "Cleft sentences, emphatic pronouns"]]];

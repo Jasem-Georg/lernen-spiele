@@ -1977,6 +1977,66 @@ window.KARTEN = [
     near: [], keys: ["en.d.words-7", "eng.h"], bits: [["vocabulary Vokabeln America USA media history feelings English words 7"]]
   },
   {
+    id: "eng.gerund", kind: "rule", titleText: "Gerund: Swimming is fun", title: "", page: "eng.h",
+    href: "/lernen/englisch/gerund.html",
+    near: [], keys: ["en.d.gerund", "eng.h"], bits: [["gerund ing form Gerundium look forward to enjoy avoid good at"]]
+  },
+  {
+    id: "eng.infinitive", kind: "rule", titleText: "Infinitive: to, in order to", title: "", page: "eng.h",
+    href: "/lernen/englisch/infinitive.html",
+    near: [], keys: ["en.d.infinitive", "eng.h"], bits: [["infinitive Infinitiv in order to um zu want sb to how to"]]
+  },
+  {
+    id: "eng.gerund-infinitive", kind: "rule", titleText: "stop doing or stop to do?", title: "", page: "eng.h",
+    href: "/lernen/englisch/gerund-infinitive.html",
+    near: [], keys: ["en.d.gerund-infinitive", "eng.h"], bits: [["gerund infinitive remember forget try stop doing to do"]]
+  },
+  {
+    id: "eng.passive", kind: "rule", titleText: "Passive: is made, was built", title: "", page: "eng.h",
+    href: "/lernen/englisch/passive.html",
+    near: [], keys: ["en.d.passive", "eng.h"], bits: [["passive voice Passiv by is made was built"]]
+  },
+  {
+    id: "eng.passive-2", kind: "rule", titleText: "Passive: all tenses", title: "", page: "eng.h",
+    href: "/lernen/englisch/passive-2.html",
+    near: [], keys: ["en.d.passive-2", "eng.h"], bits: [["passive Passiv has been made being made will be must be done"]]
+  },
+  {
+    id: "eng.two-objects", kind: "rule", titleText: "Give me the book, give it to me", title: "", page: "eng.h",
+    href: "/lernen/englisch/two-objects.html",
+    near: [], keys: ["en.d.two-objects", "eng.h"], bits: [["two objects direct indirect object zwei Objekte Dativ to for explain"]]
+  },
+  {
+    id: "eng.articles-2", kind: "rule", titleText: "the or no the?", title: "", page: "eng.h",
+    href: "/lernen/englisch/articles-2.html",
+    near: [], keys: ["en.d.articles-2", "eng.h"], bits: [["article Artikel the news police information advice the rich the poor uncountable"]]
+  },
+  {
+    id: "eng.adverb-position", kind: "rule", titleText: "Where do adverbs go?", title: "", page: "eng.h",
+    href: "/lernen/englisch/adverb-position.html",
+    near: [], keys: ["en.d.adverb-position", "eng.h"], bits: [["adverb position word order Stellung Adverb always luckily really"]]
+  },
+  {
+    id: "eng.linking-2", kind: "rule", titleText: "moreover, frankly, all in all", title: "", page: "eng.h",
+    href: "/lernen/englisch/linking-2.html",
+    near: [], keys: ["en.d.linking-2", "eng.h"], bits: [["linking words moreover on the one hand chart diagram Diagramm describe presentation to sum up"]]
+  },
+  {
+    id: "eng.british-american", kind: "rule", titleText: "British and American English", title: "", page: "eng.h",
+    href: "/lernen/englisch/british-american.html",
+    near: [], keys: ["en.d.british-american", "eng.h"], bits: [["British American English autumn fall lift elevator colour color spelling"]]
+  },
+  {
+    id: "eng.formal-informal", kind: "rule", titleText: "Formal and informal English", title: "", page: "eng.h",
+    href: "/lernen/englisch/formal-informal.html",
+    near: [], keys: ["en.d.formal-informal", "eng.h"], bits: [["formal informal letter email Brief dear sir yours sincerely idiom piece of cake"]]
+  },
+  {
+    id: "eng.words-8", kind: "rule", titleText: "Word trainer 8", title: "", page: "eng.h",
+    href: "/lernen/englisch/words-8.html",
+    near: [], keys: ["en.d.words-8", "eng.h"], bits: [["vocabulary Vokabeln London politics Canada digital chart words 8"]]
+  },
+  {
     id: "eng.irregular-6", kind: "rule", titleText: "Irregular verbs: go, went, gone", title: "", page: "eng.h",
     href: "/lernen/englisch/irregular-6.html",
     near: [], keys: ["en.d.irregular-6", "eng.h"], bits: [["irregular verbs past participle third form done gone seen unregelm\u00e4\u00dfige Verben dritte Form"]]

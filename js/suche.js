@@ -250,7 +250,7 @@
       L.forEach(function (code, i) { var item = line(mean[i], "body", code); if (item) lines.push(item); });
       addCard({ id: id, href: href, kind: "lex", titleKey: "", titleText: title, page: page, lines: lines, field: "" });
     }
-    [["ENGLISCH_WOERTER", "words"], ["ENGLISCH_WOERTER_6", "words-6"], ["ENGLISCH_WOERTER_7", "words-7"]].forEach(function (set) {
+    [["ENGLISCH_WOERTER", "words"], ["ENGLISCH_WOERTER_6", "words-6"], ["ENGLISCH_WOERTER_7", "words-7"], ["ENGLISCH_WOERTER_8", "words-8"]].forEach(function (set) {
       (root[set[0]] || []).forEach(function (group) {
         group[1].forEach(function (row) {
           put("ew-" + row[0], row[0], [], row.slice(1), ENG + set[1] + ".html#" + encodeURIComponent("w-" + row[0]), "eng.f." + group[0]);
