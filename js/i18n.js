@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.23.0";
+  var VERSION = "1.23.1";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -227,6 +227,20 @@
   function feedbackHref(word) {
     return "/feedback.html#von=" + encodeURIComponent(location.pathname) + (word ? "&wort=" + encodeURIComponent(word) : "");
   }
+  // Раздел, в котором открыта страница: [адрес, ключ названия, папка раздела, если она другая]. На главной раздела нет.
+  function sitePart() {
+    return [
+      ["/lernen/integration/", "crumb.course"], ["/lernen/grundschule/", "crumb.school"],
+      ["/lernen/gymnasium/", "crumb.gym"], ["/lernen/englisch/", "crumb.eng"], ["/lernen/russisch/", "crumb.rus"],
+      ["/lernen/ukrainisch/", "crumb.ukr"], ["/lernen/", "crumb.learn"],
+      ["/spiele/", "crumb.game"], ["/bulls_cows", "crumb.game", "/spiele/"]
+    ].filter(function (row) { return plain(location.pathname).indexOf(row[0]) === 0; })[0];
+  }
+  // Якорь раздела на страницах «Структура сайта» и «О сайте»: #lernen-englisch.
+  function partHash() {
+    var part = sitePart();
+    return part ? "#" + (part[2] || part[0]).replace(/^\/|\/$/g, "").replace(/\//g, "-") : "";
+  }
   window.feedbackHref = feedbackHref;
   window.SITE_VERSION = VERSION;
 
@@ -293,7 +307,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261224j";
+    tag.src = "/js/ue.js?v=20261225a";
     document.head.appendChild(tag);
   }
 
@@ -486,7 +500,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261224j";
+        tag.src = "/js/" + file + "?v=20261225a";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -862,12 +876,7 @@
       var home = item(ico.home, tr("menu.home"), "a");
       home.href = "/";
       // Начало раздела, в котором открыта страница. На главной раздела нет.
-      var part = [
-        ["/lernen/integration/", "crumb.course"], ["/lernen/grundschule/", "crumb.school"],
-        ["/lernen/gymnasium/", "crumb.gym"], ["/lernen/englisch/", "crumb.eng"], ["/lernen/russisch/", "crumb.rus"],
-        ["/lernen/ukrainisch/", "crumb.ukr"], ["/lernen/", "crumb.learn"],
-        ["/spiele/", "crumb.game"], ["/bulls_cows", "crumb.game", "/spiele/"]
-      ].filter(function (row) { return plain(location.pathname).indexOf(row[0]) === 0; })[0];
+      var part = sitePart();
       var start = null;
       if (part) {
         start = item(ico.home, tr("menu.start", { n: tr(part[1]) }), "a");
@@ -926,11 +935,11 @@
       });
       // Структура всего сайта; раздел открытой страницы там сразу раскрыт.
       var map = item(ico.map, tr("site.map"), "a");
-      map.href = "/karte.html" + (part ? "#" + (part[2] || part[0]).replace(/^\/|\/$/g, "").replace(/\//g, "-") : "");
+      map.href = "/karte.html" + partHash();
       var mail = item(ico.mail, tr("fb.h"), "a");
       mail.href = feedbackHref();
-      var about = item(ico.info, tr("about.h"), "a");
-      about.href = "/about.html";
+      var about = item(ico.info, tr(partHash() ? "about.h.sec" : "about.h"), "a");
+      about.href = "/about.html" + partHash();
       var neu = item(ico.spark, tr("neu.h"), "a");
       neu.href = "/neu.html";
       var sep = document.createElement("span");
@@ -1095,7 +1104,7 @@
     status.appendChild(ver);
     var legal = document.createElement("p");
     legal.className = "site-legal";
-    [[feedbackHref(), tr("fb.h"), ""], ["/neu.html", tr("neu.h"), ""], ["/about.html", tr("about.h"), ""], ["/impressum.html", "Impressum", "de"], ["/datenschutz.html", tr("dp.h"), ""]].forEach(function (row) {
+    [[feedbackHref(), tr("fb.h"), ""], ["/neu.html", tr("neu.h"), ""], ["/about.html" + partHash(), tr(partHash() ? "about.h.sec" : "about.h"), ""], ["/impressum.html", "Impressum", "de"], ["/datenschutz.html", tr("dp.h"), ""]].forEach(function (row) {
       var a = document.createElement("a");
       a.href = row[0];
       a.textContent = row[1];
@@ -2775,7 +2784,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261224j";
+    tag.src = "/js/begriffe.js?v=20261225a";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

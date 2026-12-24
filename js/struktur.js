@@ -3,7 +3,8 @@
  * COURSE — «Интеграционный курс» внутри него. Страница, которой здесь нет, публикацию остановит.
  *
  * SITE: h — адрес от корня; dir — это раздел, у него свой поиск (свои: он сам и всё ниже,
- *       чужие: всё остальное); d, keys, bits — что ещё видит поиск; more — адреса раздела вне его папки.
+ *       чужие: всё остальное); d, keys, bits — что ещё видит поиск; more — адреса раздела вне его папки;
+ *       act (тренажёр или схема) и game (игра) — для счёта на странице «О сайте».
  * Отсюда строятся карточки грамматики, крошки, карта, «Дальше», «Таблицы»,
  * «Тренажёры и схемы» и «Случайная статья».
  * Новая страница добавляется сюда одной записью внутрь своего раздела (COURSE)
@@ -203,17 +204,17 @@
         { h: "/lernen/ukrainisch/z-chy-s.html", t: "us.zs.h", d: "us.zs.d", keys: ["us.zs.lead", "us.zs.rule.p"] }
       ] },
       { h: "/lernen/grundschule/index.html", t: "gs.h", d: "gs.lead", keys: ["learn.gs.k", "gs.t", "gs.d"], dir: "/lernen/grundschule/", sub: [
-        { h: "/lernen/grundschule/sonnensystem.html", t: "sol.card", d: "sol.cardd", keys: ["sol.h", "sol.lead"],
+        { h: "/lernen/grundschule/sonnensystem.html", act: 1, t: "sol.card", d: "sol.cardd", keys: ["sol.h", "sol.lead"],
           bits: ["Sonne Merkur Venus Erde Mars Jupiter Saturn Uranus Neptun Planet Planeten Sonnensystem"] }
       ] },
       { h: "/lernen/gymnasium/index.html", t: "gym.h", d: "learn.gym.d", keys: ["learn.gym.k"], dir: "/lernen/gymnasium/", sub: [
-        { h: "/lernen/gymnasium/mathe/index.html", t: "gym.math.t", d: "gym.math.d", bits: ["Mathematik Betrag Potenzen Runden Verschieben"] },
+        { h: "/lernen/gymnasium/mathe/index.html", act: 1, t: "gym.math.t", d: "gym.math.d", bits: ["Mathematik Betrag Potenzen Runden Verschieben"] },
         { h: "/lernen/gymnasium/teilbarkeit.html", t: "gym.div.t", d: "gym.div.d", bits: ["Teilbarkeit Teilbarkeitsregeln"] },
         { h: "/lernen/englisch/index.html", t: "eng.h", ref: 1 }
       ] }
     ] },
     { h: "/spiele/index.html", t: "sp.h", d: "sp.lead", dir: "/spiele/", more: ["/bulls_cows"], open: 1, sub: [
-      { h: "/bulls_cows_strategic.html", t: "sp.t", d: "sp.d", bits: ["Bulls and Cows"] }
+      { h: "/bulls_cows_strategic.html", game: 1, t: "sp.t", d: "sp.d", bits: ["Bulls and Cows"] }
     ] },
     { h: "/about.html", t: "about.h", d: "about.lead" },
     { h: "/neu.html", t: "neu.h", d: "neu.lead" },

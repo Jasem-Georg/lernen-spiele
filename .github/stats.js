@@ -7,7 +7,7 @@ const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 global.window = global;
 global.document = { documentElement: {}, addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; }, readyState: "complete" };
 global.location = { pathname: "/", search: "" };
-for (const f of ["struktur.js", "lex.js", "rede.js"]) require(path.join(root, "js", f));
+for (const f of fs.readdirSync(path.join(root, "js")).filter((x) => /^englisch.*\.js$/.test(x)).concat("struktur.js", "lex.js", "rede.js")) require(path.join(root, "js", f));
 
 // Страницы курса: обход структуры, ссылки (ref) и разделы-узлы (hub) не считаются статьями.
 const pages = new Map();
@@ -52,13 +52,57 @@ for (const [file, list] of [["js/ui-lang.js", ["uk", "de", "ar"]], ["js/ui-more.
     langs[l] = Math.floor(have / ru.size * 1000) / 10;
   });
 }
+// Английский: листы по классам (ENGLISCH_PLAN), слова — в файле тренажёра того же класса.
+const plan = ENGLISCH_PLAN.plan;
+function englisch(grades) {
+  const n = { sections: grades.length, articles: 0, grammar: 0, trainers: 0, tables: 0, quiz: 0, words: 0, topics: 0, irr: 0, examples: 0 };
+  const list = [], byGrade = [];
+  for (const c of plan.filter((x) => grades.includes(x.g))) for (const [id, , kind] of c.s) {
+    if (kind === "a") n.trainers++; else { n.articles++; if (kind === "g") n.grammar++; }
+    const sheet = ENGLISCH[id];
+    if (sheet) { n.quiz += sheet.q.length; for (const b of sheet.b) { if (b.t) n.tables++; n.examples += (b.ex || []).length; } }
+    if (id === "irregular") n.irr = ENGLISCH_VERBEN.length;
+    const m = /^words(?:-(\d+))?$/.exec(id);
+    if (m) {
+      const groups = global["ENGLISCH_WOERTER" + (m[1] ? "_" + m[1] : "")];
+      let words = 0;
+      for (const g of groups) { list.push([g[0], g[1].length, id]); words += g[1].length; }
+      n.words += words; n.topics += groups.length; byGrade.push([c.g, words, id]);
+    }
+  }
+  return { n, topics: list.sort((a, b) => b[1] - a[1]), byGrade };
+}
+const eng = englisch(plan.map((c) => c.g));
+
+// Своё наполнение каждого раздела сайта, без вложенных. Ветку складывает страница «О сайте»:
+// открытый раздел и всё, что ниже, — как в поиске.
+const BASE = "/lernen/integration/", ENG = "/lernen/englisch/";
+const sec = {};
+(function leaf(node, dir) {
+  if (node.ref || node.off) return;
+  if (node.dir) { dir = node.dir; sec[dir] = { t: node.t, n: {} }; }
+  if (dir === BASE || dir === ENG) return;
+  const n = sec[dir].n, add = (k, v) => { if (v) n[k] = (n[k] || 0) + v; };
+  // Начальные страницы разделов и служебные страницы главной материалом не считаются.
+  if (!node.dir && dir !== "/") {
+    add(node.game ? "games" : node.act ? "trainers" : "articles", 1);
+    add("tables", (read(node.h.slice(1)).match(/<table[\s>]/g) || []).length);
+  }
+  for (const x of Array.isArray(node.sub) ? node.sub : []) leaf(x, dir);
+})(STRUKTUR.site, "/");
+// Разделы внутри раздела: у курса — его главные разделы, у английского — классы.
+// Вложенные разделы сайта страница прибавляет сама.
+sec[BASE].n = { sections: STRUKTUR.course.filter((x) => !x.tool).length, articles, grammar, trainers, tables, letters, tasks, words: LEX.length, topics: topics.length,
+  verbs, phrases: REDE.length, situations: Object.keys(count(REDE, "field")).length, examples };
+sec[ENG].n = eng.n;
+
 const VERSION = (read("js/i18n.js").match(/VERSION = "([^"]+)"/) || [])[1];
 const out = {
   version: VERSION, date: new Date().toISOString().slice(0, 10),
   articles, grammar, trainers, tables, letters, tasks,
   words: LEX.length, wordLv: count(LEX, "lv"), wordPos: count(LEX, "pos"), topics,
   verbs, phrases: REDE.length, situations: Object.keys(count(REDE, "field")).length, examples,
-  lines: ru.size, langs
+  lines: ru.size, langs, sec, eng: { topics: eng.topics, byGrade: eng.byGrade }
 };
 
 // Прошлые цифры (hist) — для прироста за сутки в жетонах. Берём их из последнего коммита, то есть из
@@ -69,10 +113,13 @@ let old = {};
 try { old = parse(require("child_process").execFileSync("git", ["show", "HEAD:js/stats.js"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })); } catch (e) {}
 if (!old.hist) try { old = parse(read("js/stats.js")); } catch (e) {}
 const past = old.hist || [];
+// Счёт по разделам (s) появился в 1.23.1: пока его нет в коммите, прошлые записи берут его из рабочего файла.
+if (past.some((h) => !h.s)) try { const now = parse(read("js/stats.js")).hist || []; for (const h of past) if (!h.s) h.s = (now.find((x) => x.v === h.v) || {}).s; } catch (e) {}
 const same = past.find((h) => h.v === VERSION);
 const snap = { v: VERSION, t: same ? same.t : new Date().toISOString().slice(0, 19) + "Z", n: {
   articles, grammar, trainers, tables, letters, tasks, words: out.words, topics: topics.length,
-  verbs, phrases: out.phrases, situations: out.situations, examples, langs: Object.keys(langs).length, lines: out.lines } };
+  verbs, phrases: out.phrases, situations: out.situations, examples, langs: Object.keys(langs).length, lines: out.lines },
+  s: Object.fromEntries(Object.entries(sec).map(([dir, x]) => [dir, x.n])) };
 const hist = past.filter((h) => h.v !== VERSION).concat(snap);
 const edge = Date.parse(snap.t) - 864e5;
 while (hist.length > 1 && Date.parse(hist[1].t) <= edge) hist.shift();

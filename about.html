@@ -8,10 +8,10 @@
 	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="/css/portal.css?v=20261224j">
+	<link rel="stylesheet" href="/css/portal.css?v=20261225a">
 	<title data-i18n="about.h">О сайте</title>
 	<meta name="robots" content="noindex">
-	<meta name="description" content="Сколько на сайте статей, листов грамматики, таблиц, слов, фраз и примеров и насколько полон перевод на семь языков.">
+	<meta name="description" content="Сколько на сайте статей, листов грамматики, таблиц, слов, фраз и примеров и насколько полон перевод на восемь языков: весь сайт или отдельный раздел.">
 	<link rel="canonical" href="https://jasem.tastevault.online/about.html">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://jasem.tastevault.online/about.html">
@@ -46,14 +46,15 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261224j"></script>
-<script src="/js/ui-lang.js?v=20261224j"></script>
-<script src="/js/ui-more.js?v=20261224j"></script>
-<script src="/js/ui-en.js?v=20261224j"></script>
-<script src="/js/gloss.js?v=20261224j"></script>
-<script src="/js/letters.js?v=20261224j"></script>
-<script src="/js/stats.js?v=20261224j"></script>
-<script src="/js/i18n.js?v=20261224j"></script>
+<script src="/js/ui.js?v=20261225a"></script>
+<script src="/js/ui-lang.js?v=20261225a"></script>
+<script src="/js/ui-more.js?v=20261225a"></script>
+<script src="/js/ui-en.js?v=20261225a"></script>
+<script src="/js/gloss.js?v=20261225a"></script>
+<script src="/js/letters.js?v=20261225a"></script>
+<script src="/js/rus.js?v=20261225a"></script>
+<script src="/js/stats.js?v=20261225a"></script>
+<script src="/js/i18n.js?v=20261225a"></script>
 <style>
 .ab-sec{margin:28px 0 0}
 .ab-sec h2{font-size:1.15rem;margin:0 0 12px}
@@ -71,13 +72,17 @@
 .ab-bar i{display:block;height:100%;border-radius:5px;background:var(--link)}
 .ab-bars .ab-n{text-align:end;color:var(--muted);font-variant-numeric:tabular-nums}
 .ab-foot{margin-top:28px;font-size:.85rem;color:var(--muted)}
+.ab-path{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.95rem;color:var(--muted)}
+.ab-path a{color:var(--link);text-decoration:none}
+.ab-path a:hover{text-decoration:underline}
+.ab-path b{color:var(--ink)}
 </style>
 </head>
 <body>
 	<main class="wrap sheet" data-no-tools>
 		<p class="crumb"><a href="/" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><span data-i18n="about.h">О сайте</span></p>
 		<h1 data-i18n="about.h">О сайте</h1>
-		<p class="lead" data-i18n="about.lead">Бесплатный сайт для тех, кто учит немецкий для интеграционного курса A1–B1.</p>
+		<p class="lead" data-i18n="about.lead">Бесплатный сайт для учёбы: немецкий для интеграционного курса A1–B1, английский для гимназии, материалы для школьников и игры. Цифры ниже считаются автоматически при каждом обновлении сайта.</p>
 		<div id="ab-out"></div>
 	</main>
 <script>
@@ -87,50 +92,113 @@
   if (!S || !out) return;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function sec(key) { var s = el("section", "ab-sec"); s.appendChild(el("h2", "", tr(key))); out.appendChild(s); return s; }
+  // Охват как у поиска: раздел, из которого пришли (#lernen-englisch), и всё, что ниже него. Без якоря — весь сайт.
+  var SEC = S.sec, DIRS = Object.keys(SEC), GER = "/lernen/integration/", ENG = "/lernen/englisch/";
+  function idOf(dir) { return dir.replace(/^\/|\/$/g, "").replace(/\//g, "-"); }
+  function nameOf(dir) { return tr(dir === "/" ? "about.whole" : SEC[dir].t); }
+  function below(dir) { return [dir].concat(DIRS.filter(function (d) { return d !== dir && d.indexOf(dir) === 0; })); }
+  function above(dir) { return DIRS.filter(function (d) { return d !== dir && dir.indexOf(d) === 0; }).sort(function (a, b) { return a.length - b.length; }); }
+  function sum(from, dirs) {
+    var n = {};
+    dirs.forEach(function (d, i) {
+      var x = from[d];
+      if (!x) return;
+      for (var k in x) n[k] = (n[k] || 0) + x[k];
+      // Первым идёт сам открытый раздел, остальные лежат в нём.
+      if (i) n.sections = (n.sections || 0) + 1;
+    });
+    return n;
+  }
   // Прирост за сутки: разница с последней версией, которой уже больше суток. Без изменений — без скобок.
-  var base = null, any = false;
-  (S.hist || []).forEach(function (h) { if (Date.parse(h.t) <= Date.now() - 864e5) base = h.n; });
+  var old = null, now = {}, base = null, any = false;
+  (S.hist || []).forEach(function (h) { if (Date.parse(h.t) <= Date.now() - 864e5) old = h; });
   function delta(b, key) {
-    var now = S.hist && S.hist[S.hist.length - 1].n, d = base && key in base ? now[key] - base[key] : 0;
+    var d = base ? (now[key] || 0) - (base[key] || 0) : 0;
     if (!d) return;
     any = true;
     b.appendChild(document.createTextNode(" "));
     b.appendChild(el("small", "", "(" + (d > 0 ? "+" : "\u2212") + Math.abs(d) + ")")).dir = "ltr";
   }
-  function tiles(box, rows) {
-    var ul = el("ul", "ab-tiles");
-    rows.forEach(function (r) { var li = el("li"); var b = li.appendChild(el("b", "", String(r[0]))); delta(b, r[1].slice(6)); li.appendChild(el("span", "", tr(r[1]))); ul.appendChild(li); });
+  // Чего в разделе нет, то и не показывается.
+  function tiles(title, keys) {
+    keys = keys.filter(function (k) { return now[k]; });
+    if (!keys.length) return null;
+    var box = sec("about." + title), ul = el("ul", "ab-tiles");
+    keys.forEach(function (k) { var li = el("li"); var b = li.appendChild(el("b", "", String(now[k]))); delta(b, k); li.appendChild(el("span", "", tr("about." + k))); ul.appendChild(li); });
     box.appendChild(ul);
+    return box;
   }
   function bars(box, title, rows, max, unit) {
+    max = max || Math.max.apply(null, rows.map(function (r) { return r[1]; }));
     box.appendChild(el("h3", "ab-sub", tr(title)));
     var ul = el("ul", "ab-bars");
     rows.forEach(function (r) {
       var li = el("li");
       var name = r[2] ? el("a", "", r[0]) : el("span", "", r[0]);
       if (r[2]) name.href = r[2];
-      if (r[3]) { name.lang = r[3]; name.dir = "ltr"; }
       var bar = el("span", "ab-bar"); var fill = el("i"); fill.style.width = Math.max(1, r[1] / max * 100) + "%"; bar.appendChild(fill);
       li.appendChild(name); li.appendChild(bar); li.appendChild(el("span", "ab-n", r[1] + (unit || "")));
       ul.appendChild(li);
     });
     box.appendChild(ul);
   }
-  tiles(sec("about.mat"), [[S.articles, "about.articles"], [S.grammar, "about.grammar"], [S.trainers, "about.trainers"], [S.tables, "about.tables"], [S.letters, "about.letters"], [S.tasks, "about.tasks"]]);
-  var d = sec("about.dict");
-  tiles(d, [[S.words, "about.words"], [S.topics.length, "about.topics"], [S.verbs, "about.verbs"]]);
-  var lv = ["A1", "A2", "B1", "-"].filter(function (k) { return S.wordLv[k]; }).map(function (k) { return [k === "-" ? tr("lx.lv.none") : k, S.wordLv[k]]; });
-  bars(d, "about.bylv", lv, Math.max.apply(null, lv.map(function (r) { return r[1]; })));
-  var POS = { n: "pos.nomen", v: "lang.verb", adj: "pos.adjektiv", adv: "pos.adverb", konj: "pos.konjunktion", chunk: "about.chunk" };
-  var pos = Object.keys(S.wordPos).sort(function (a, b) { return S.wordPos[b] - S.wordPos[a]; }).map(function (k) { return [POS[k] ? tr(POS[k]) : k, S.wordPos[k]]; });
-  bars(d, "about.bypos", pos, pos[0][1]);
-  bars(d, "about.bytopic", S.topics.map(function (t) { return [tr("lx.f." + t[0]), t[1], "/lernen/integration/lexikon/index.html?f=" + encodeURIComponent(t[0])]; }), S.topics[0][1]);
-  tiles(sec("about.speech"), [[S.phrases, "about.phrases"], [S.situations, "about.situations"], [S.examples, "about.examples"]]);
-  var l = sec("about.langs");
-  tiles(l, [[Object.keys(S.langs).length, "about.langs"], [S.lines, "about.lines"]]);
-  bars(l, "about.full", ["ru", "uk", "de", "ar", "sy", "ku", "tr", "en"].map(function (k) { return [tr("lang." + k), S.langs[k], ""]; }), 100, "%");
-  if (any) out.appendChild(el("p", "ab-foot", tr("about.delta")));
-  out.appendChild(el("p", "ab-foot", tr("about.ver", { v: S.version, d: S.date.split("-").reverse().join(".") })));
+  function german(d) {
+    bars(d, "about.bylv", ["A1", "A2", "B1", "-"].filter(function (k) { return S.wordLv[k]; }).map(function (k) { return [k === "-" ? tr("lx.lv.none") : k, S.wordLv[k]]; }));
+    var POS = { n: "pos.nomen", v: "lang.verb", adj: "pos.adjektiv", adv: "pos.adverb", konj: "pos.konjunktion", chunk: "about.chunk" };
+    bars(d, "about.bypos", Object.keys(S.wordPos).sort(function (a, b) { return S.wordPos[b] - S.wordPos[a]; }).map(function (k) { return [POS[k] ? tr(POS[k]) : k, S.wordPos[k]]; }));
+    bars(d, "about.bytopic", S.topics.map(function (t) { return [tr("lx.f." + t[0]), t[1], GER + "lexikon/index.html?f=" + encodeURIComponent(t[0])]; }));
+  }
+  function english(d) {
+    bars(d, "about.bygrade", S.eng.byGrade.map(function (g) { return [tr("eng.class", { n: g[0] }), g[1], ENG + g[2] + ".html"]; }));
+    bars(d, "about.bytopic", S.eng.topics.map(function (t) { return [tr("eng.f." + t[0]), t[1], ENG + t[2] + ".html"]; }));
+  }
+  function pagesOf(dir) { var n = sum(mapN(), below(dir)); return (n.articles || 0) + (n.trainers || 0) + (n.games || 0); }
+  function mapN() { var m = {}; DIRS.forEach(function (d) { m[d] = SEC[d].n; }); return m; }
+
+  function paint() {
+    var here = DIRS.filter(function (d) { return d !== "/" && idOf(d) === location.hash.slice(1); })[0] || "/";
+    var dirs = below(here), whole = here === "/";
+    out.textContent = "";
+    any = false;
+    now = sum(mapN(), dirs);
+    base = old && old.s ? sum(old.s, dirs) : null;
+    if (whole) { now.langs = Object.keys(S.langs).length; now.lines = S.lines; if (base) { base.langs = old.n.langs; base.lines = old.n.lines; } }
+    // В разделе страница называется «О разделе», от корня — «О сайте».
+    var title = tr(whole ? "about.h" : "about.h.sec");
+    document.title = whole ? title : title + ": " + nameOf(here);
+    document.querySelectorAll("h1, .crumb span:last-child").forEach(function (e) { e.removeAttribute("data-i18n"); e.textContent = title; });
+    var lead = document.querySelector(".lead");
+    lead.removeAttribute("data-i18n");
+    lead.textContent = whole ? tr("about.lead") : tr("about.lead.sec", { n: nameOf(here) });
+
+    var path = el("nav", "ab-path");
+    path.setAttribute("aria-label", tr("about.scope"));
+    above(here).concat(here).forEach(function (d, i) {
+      if (i) path.appendChild(el("span", "", "/")).setAttribute("aria-hidden", "true");
+      var a = path.appendChild(el(d === here ? "b" : "a", "", nameOf(d)));
+      if (d === here) a.setAttribute("aria-current", "true"); else a.href = "#" + idOf(d);
+    });
+    out.appendChild(path);
+
+    var kids = dirs.filter(function (d) { return d !== here && above(d).pop() === here; }).map(function (d) { return [nameOf(d), pagesOf(d), "#" + idOf(d)]; });
+    var mat = tiles("mat", ["sections", "articles", "grammar", "trainers", "games", "tables", "quiz", "letters", "tasks"]);
+    if (mat && kids.length) bars(mat, "about.bysec", kids.sort(function (a, b) { return b[1] - a[1]; }));
+
+    var dict = tiles("dict", ["words", "topics", "verbs", "irr"]);
+    var books = [[GER, german], [ENG, english]].filter(function (x) { return dirs.indexOf(x[0]) >= 0; });
+    books.forEach(function (x) {
+      var box = dict;
+      if (here !== x[0]) { box = el("section", "ab-sec"); box.appendChild(el("h2", "", tr("about.dictof", { n: nameOf(x[0]) }))); out.appendChild(box); }
+      x[1](box);
+    });
+    tiles("speech", ["phrases", "situations", "examples"]);
+    var l = tiles("langs", ["langs", "lines"]);
+    if (l) bars(l, "about.full", ["ru", "uk", "de", "ar", "sy", "ku", "tr", "en"].map(function (k) { return [tr("lang." + k), S.langs[k], ""]; }), 100, "%");
+    if (any) out.appendChild(el("p", "ab-foot", tr("about.delta")));
+    out.appendChild(el("p", "ab-foot", tr("about.ver", { v: S.version, d: S.date.split("-").reverse().join(".") })));
+  }
+  paint();
+  window.addEventListener("hashchange", function () { paint(); window.scrollTo(0, 0); });
 })();
 </script>
 </body>
