@@ -8,7 +8,7 @@
 	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../css/portal.css?v=20261224e">
+	<link rel="stylesheet" href="../../css/portal.css?v=20261224f">
 	<title data-i18n="int.h">Немецкий A1–B1 для интеграционного курса: когда наконец понятно · Ach so, Jasem!</title>
 	<meta name="description" content="Учебник объяснил, а всё равно непонятно? Немецкий A1–B1 простыми словами: грамматика в схемах, слова, письма, экзамен и тренажёры. Бесплатно, на восьми языках.">
 	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/">
@@ -46,22 +46,22 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261224e"></script>
-<script src="/js/ui-lang.js?v=20261224e"></script>
-<script src="/js/ui-more.js?v=20261224e"></script>
-<script src="/js/ui-en.js?v=20261224e"></script>
-<script src="/js/gloss.js?v=20261224e"></script>
-<script src="/js/gloss-sheets.js?v=20261224e"></script>
-<script src="/js/lex.js?v=20261224e"></script>
-<script src="/js/rede.js?v=20261224e"></script>
-<script src="/js/verben.js?v=20261224e"></script>
-<script src="/js/karten.js?v=20261224e"></script>
-<script src="/js/dialekt.js?v=20261224e"></script>
-<script src="/js/begriffe.js?v=20261224e"></script>
-<script src="/js/suche.js?v=20261224e"></script>
-<script src="/js/letters.js?v=20261224e"></script>
-<script src="/js/struktur.js?v=20261224e"></script>
-<script src="/js/i18n.js?v=20261224e"></script>
+<script src="/js/ui.js?v=20261224f"></script>
+<script src="/js/ui-lang.js?v=20261224f"></script>
+<script src="/js/ui-more.js?v=20261224f"></script>
+<script src="/js/ui-en.js?v=20261224f"></script>
+<script src="/js/gloss.js?v=20261224f"></script>
+<script src="/js/gloss-sheets.js?v=20261224f"></script>
+<script src="/js/lex.js?v=20261224f"></script>
+<script src="/js/rede.js?v=20261224f"></script>
+<script src="/js/verben.js?v=20261224f"></script>
+<script src="/js/karten.js?v=20261224f"></script>
+<script src="/js/dialekt.js?v=20261224f"></script>
+<script src="/js/begriffe.js?v=20261224f"></script>
+<script src="/js/suche.js?v=20261224f"></script>
+<script src="/js/letters.js?v=20261224f"></script>
+<script src="/js/struktur.js?v=20261224f"></script>
+<script src="/js/i18n.js?v=20261224f"></script>
 </head>
 <body>
 
@@ -99,61 +99,6 @@
 			<p><a class="vb-go" href="/feedback.html" data-i18n="fb.h">Обратная связь</a></p>
 		</section>
 	</main>
-<script>
-(function () {
-  var box = document.getElementById("hits");
-  var count = document.getElementById("su-count");
-  function esc(s) {
-    return String(s || "").replace(/[&<>]/g, function (c) {
-      return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;";
-    });
-  }
-  function fold(s) {
-    return String(s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ş/g, "s").replace(/ç/g, "c").replace(/\u0307/g, "");
-  }
-  function words(s) {
-    return fold(s).split(/[^a-z0-9\u0400-\u04ff\u0600-\u06ff\u0750-\u077f]+/).filter(function (w) { return w.length >= 2; });
-  }
-  function flex(token) {
-    return token.replace(/ss/g, "(?:ss|ß)").replace(/a/g, "[aä]").replace(/o/g, "[oö]").replace(/u/g, "[uü]");
-  }
-  function mark(s, raw) {
-    var html = esc(s);
-    words(raw).forEach(function (token) {
-      var re = new RegExp(flex(token), "gi");
-      html = html.replace(re, function (m) { return "<mark>" + m + "</mark>"; });
-    });
-    return html;
-  }
-  function draw(raw) {
-    raw = String(raw || "").trim();
-    if (!raw) {
-      box.innerHTML = "";
-      count.textContent = "";
-      return;
-    }
-    var hits = (window.SUCHE && SUCHE.search(raw)) || [];
-    count.textContent = hits.length ? tr("su.n", { n: hits.length }) : tr("su.empty") + " ";
-    if (!hits.length) {
-      var ask = document.createElement("a");
-      ask.href = feedbackHref(raw);
-      ask.textContent = tr("fb.ask");
-      count.appendChild(ask);
-    }
-    box.innerHTML = hits.map(function (hit) {
-      var kicker = hit.via === "graph" ? tr("su.near") + " · " + hit.page : hit.page;
-      var text = hit.snippet ? "<span class=\"text\">" + mark(hit.snippet, raw) + "</span>" : "";
-      var quiet = hit.via === "graph" ? " quiet" : "";
-      return "<a class=\"card learn fit-" + (hit.grade || 4) + quiet + "\" href=\"" + esc(window.hitHref ? hitHref(hit, raw) : hit.href) + "\"><span class=\"kicker\">" + esc(kicker) + "</span><span class=\"title\">" + mark(hit.title, raw) + "</span>" + text + "</a>";
-    }).join("");
-  }
-  function start() {
-    var params = new URLSearchParams(location.search);
-    draw(params.get("q") || "");
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
-})();
-</script>
+<script src="/js/treffer.js?v=20261224f"></script>
 </body>
 </html>

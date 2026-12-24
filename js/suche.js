@@ -8,6 +8,12 @@
     werden: 1, auch: 1, noch: 1, man: 1, aus: 1, bei: 1, nach: 1, vor: 1, uber: 1, unter: 1,
     ohne: 1, gegen: 1, durch: 1, kein: 1, keine: 1, einen: 1, sich: 1, dass: 1, wie: 1, was: 1
   };
+  // Разделы со своим поиском. Код "eng" у строк — английский текст как предмет, "en" — перевод на английский.
+  var HOME = { de: "/lernen/integration/index.html", eng: "/lernen/englisch/index.html" };
+  var NAME = { de: "int.h", eng: "eng.h" };
+  function branchOf(path) { return /\/lernen\/englisch(\/|$)/.test(path) ? "eng" : /\/lernen\/integration(\/|$)/.test(path) ? "de" : ""; }
+  // Раздел открытой страницы; пусто — общая страница, где равны оба.
+  function here() { try { return branchOf(location.pathname); } catch (e) { return ""; } }
   var cards = null;
   var edges = null;
 
@@ -100,6 +106,7 @@
   }
 
   function addCard(card) {
+    card.branch = branchOf(card.href) || "de";
     cards.push(card);
   }
 
@@ -113,7 +120,8 @@
     (root.KARTEN || []).forEach(function (row) {
       var lines = [];
       var headRole = row.title && row.title === row.page ? "section" : "title";
-      if (row.titleText) lines.push(line(row.titleText, headRole, "de"));
+      var own = branchOf(row.href) === "eng" ? "eng" : "de";
+      if (row.titleText) lines.push(line(row.titleText, headRole, own));
       else if (row.title) allPacks(row.title).forEach(function (item) {
         item.role = headRole;
         lines.push(item);
@@ -125,7 +133,7 @@
         glossLines(id).forEach(function (item) { lines.push(item); });
       });
       (row.bits || []).forEach(function (bit) {
-        var de = line(bit[0], "body", "de");
+        var de = line(bit[0], "body", own);
         if (de) lines.push(de);
         for (var i = 1; i < bit.length; i++) glossLines(bit[i]).forEach(function (item) { lines.push(item); });
       });
@@ -230,6 +238,28 @@
         lines: lines,
         field: row.field || ""
       });
+    });
+  }
+
+  // Слова и неправильные глаголы раздела «Английский язык».
+  function buildEnglisch() {
+    var L = ["ru", "uk", "de", "ar", "sy", "ku", "tr"];
+    function put(id, title, forms, mean, href, page) {
+      var lines = [line(title, "title", "eng")];
+      forms.forEach(function (f) { lines.push(line(f, "body", "eng")); });
+      L.forEach(function (code, i) { var item = line(mean[i], "body", code); if (item) lines.push(item); });
+      addCard({ id: id, href: href, kind: "lex", titleKey: "", titleText: title, page: page, lines: lines, field: "" });
+    }
+    [["ENGLISCH_WOERTER", "words"], ["ENGLISCH_WOERTER_6", "words-6"]].forEach(function (set) {
+      (root[set[0]] || []).forEach(function (group) {
+        group[1].forEach(function (row) {
+          put("ew-" + row[0], row[0], [], row.slice(1), HOME.eng.replace("index", set[1]) + "#" + encodeURIComponent("w-" + row[0]), "eng.f." + group[0]);
+        });
+      });
+    });
+    (root.ENGLISCH_VERBEN || []).forEach(function (row) {
+      var f = row[0];
+      put("ev-" + f[0], f.join(", ").replace(/\//g, " / "), [], row[1], HOME.eng.replace("index", "irregular") + "#" + encodeURIComponent("v-" + f[0]), "en.d.irregular");
     });
   }
 
@@ -369,7 +399,7 @@
   }
 
   function buildPages() {
-    var home = { "vb.h": "/lernen/integration/regeln/konjugation/index.html", "eng.h": "/lernen/englisch/index.html" };
+    var home = { "vb.h": "/lernen/integration/regeln/konjugation/index.html", "eng.h": HOME.eng };
     var titled = {};
     cards.forEach(function (card) {
       if (card.titleKey) titled[card.titleKey] = 1;
@@ -450,6 +480,7 @@
     buildRede();
     buildBegriffe();
     buildVerbs();
+    buildEnglisch();
     buildLetters();
     buildTopics();
     buildPages();
@@ -539,13 +570,14 @@
   }
 
   function findOpt() {
-    var opt = { de: true, tr: true, fit: "typo", order: "rank" };
+    var opt = { de: true, tr: true, fit: "typo", order: "rank", side: false };
     var fits = { word: 1, start: 1, part: 1, typo: 1 };
     var orders = { rank: 1, mentions: 1 };
     try {
       var saved = JSON.parse(localStorage.getItem("jasem-find-opt") || "");
       if (saved && saved.de === false) opt.de = false;
       if (saved && saved.tr === false) opt.tr = false;
+      if (saved && saved.side === true) opt.side = true;
       if (saved && fits[saved.fit]) opt.fit = saved.fit;
       if (saved && orders[saved.order]) opt.order = saved.order;
     } catch (e) {}
@@ -553,6 +585,7 @@
   }
 
   function lineOn(item, opt) {
+    if (item.lang === "eng") return true;
     if (!item.lang || item.lang === "de") return opt.de;
     return opt.tr;
   }
@@ -602,8 +635,26 @@
     (book.know || []).forEach(pair);
   }
 
-  function search(raw) {
+  // Ответ: сначала свой раздел, потом соседний (hit.far), если он включён в настройках или страница общая.
+  // out.rest — сколько нашлось в соседнем, когда он выключен; out.side — его код.
+  function search(raw, all) {
     ensure();
+    var mine = here();
+    var first = mine || "de";
+    var second = first === "de" ? "eng" : "de";
+    var out = find(raw, first);
+    var far = find(raw, second);
+    out.side = second;
+    out.rest = 0;
+    out.equal = !mine;
+    out.first = first;
+    if (!mine || all || findOpt().side) {
+      far.slice(0, 10).forEach(function (hit) { if (hit.via !== "graph") { hit.far = true; out.push(hit); } });
+    } else out.rest = far.filter(function (hit) { return hit.via !== "graph"; }).length;
+    return out;
+  }
+
+  function find(raw, branch) {
     var opt = findOpt();
     var tokens = words(raw).filter(function (token) { return token.length >= 2; });
     var content = tokens.filter(function (token) { return !SKIP[token]; });
@@ -611,7 +662,7 @@
     if (!need.length) return [];
     var direct = [];
     function mentionsOf(token, item, fit) {
-      if (item.lang && item.lang !== "de" && item.lang !== lang()) return 0;
+      if (item.lang && item.lang !== "de" && item.lang !== "eng" && item.lang !== lang()) return 0;
       var n = 0;
       wordsOf(item).forEach(function (word) {
         if (scoreWord(token, word, "body", fit)) n += 1;
@@ -619,6 +670,7 @@
       return n;
     }
     cards.forEach(function (card) {
+      if (card.branch !== branch) return;
       var sum = 0;
       var hits = 0;
       var bestLine = null;
@@ -658,7 +710,7 @@
     });
     function own(hit) {
       var code = hit.line && hit.line.lang;
-      return !code || code === "de" || code === lang() ? 1 : 0;
+      return !code || code === "de" || code === "eng" || code === lang() ? 1 : 0;
     }
     direct.sort(function (a, b) {
       if (opt.order === "mentions" && b.hits !== a.hits) return b.hits - a.hits;
@@ -684,7 +736,7 @@
         if (shown[id] || bag[id] < 2) return;
         var card = null;
         cards.some(function (item) { if (item.id === id) { card = item; return true; } });
-        if (!card) return;
+        if (!card || card.branch !== branch) return;
         near.push(card);
       });
       near.sort(function (a, b) {
@@ -737,5 +789,8 @@
     };
   }
 
-  root.SUCHE = { search: search };
+  function sideName(code) { return packText(NAME[code]); }
+  function sideHref(code, raw) { return HOME[code] + "?q=" + encodeURIComponent(raw); }
+
+  root.SUCHE = { search: search, name: sideName, home: sideHref };
 })(typeof window !== "undefined" ? window : globalThis);

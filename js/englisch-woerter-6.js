@@ -1,6 +1,6 @@
 /* Слова 6-го класса: [английское, ru, uk, de, ar, sy, ku, tr]. Темы — по LehrplanPLUS 6 (Themengebiete), названия тем — ключи eng.f.*.
    Слова 5-го класса и неправильные глаголы лежат в englisch-woerter.js. */
-window.ENGLISCH_WOERTER = [
+window.ENGLISCH_WOERTER_6 = [
   ["travel", [
     ["airport", "аэропорт", "аеропорт", "der Flughafen", "مطار", "مطار", "فڕۆکەخانە", "havalimanı"],
     ["plane", "самолёт", "літак", "das Flugzeug", "طائرة", "طيارة", "فڕۆکە", "uçak"],

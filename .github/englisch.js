@@ -50,8 +50,8 @@ ${data.map((f) => `<script src="/js/${f}.js?v=${tag}"></script>\n`).join("")}<sc
 			${hub ? `<h1 data-i18n="eng.h">${ru("eng.h")}</h1>` : `<h1 lang="en" dir="ltr">${esc(name)}</h1>`}
 		</div>
 		<p class="lead" data-i18n="${lead}">${esc(ru(lead))}</p>
-${hub ? "" : `		<p class="hint say-none" data-i18n="eng.novoice"></p>\n`}		<div id="englisch" data-id="${id}" data-ue="off"></div>
-	</main>
+${hub ? "" : `		<p class="hint say-none" data-i18n="eng.novoice"></p>\n`}${hub ? `		<p class="vb-meta" id="su-count"></p>\n		<div class="su-hits cards" id="hits"></div>\n` : ""}		<div id="englisch" data-id="${id}" data-ue="off"></div>
+	</main>${hub ? `\n<script src="/js/treffer.js?v=${tag}"></script>` : ""}
 </body>
 </html>
 `;

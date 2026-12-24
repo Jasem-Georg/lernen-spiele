@@ -155,6 +155,11 @@ h1 {
 .su-hits .title { font-size: 1.28rem; }
 .su-hits .text { color: var(--ink); }
 .su-hits mark { background: transparent; color: var(--link); font-weight: 650; }
+/* Соседний раздел: внизу, отдельно и тише своего. */
+.su-hits .far-lab { grid-column: 1 / -1; margin: 22px 0 0; padding-top: 14px; border-top: 2px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.su-hits .card.far { --stripe: var(--line); }
+.su-hits .card.far :is(.title, .text, .kicker, mark) { color: var(--muted); }
+.su-hits .card.far .title { font-size: 1.05rem; }
 h1, h2, h3, .vb-rule, .found { scroll-margin-top: 64px; }
 
 .found {

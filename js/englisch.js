@@ -224,8 +224,8 @@
     shuffle(pool.slice()).concat(shuffle(all.slice())).some(function (y) { if (out.indexOf(f(y)) < 0) out.push(f(y)); return out.length === 4; });
     return out;
   }
-  function wordTrainer(box) {
-    var groups = (window.ENGLISCH_WOERTER || []).map(function (g) {
+  function wordTrainer(box, list) {
+    var groups = (list || []).map(function (g) {
       return [g[0], t("eng.f." + g[0]), g[1].map(function (r) { return { id: "w." + r[0], en: r[0], my: mean(r), f: g[0] }; })];
     });
     var all = groups.reduce(function (s, g) { return s.concat(g[2]); }, []);
@@ -243,7 +243,7 @@
       return o;
     }, "<h2>" + esc(t("eng.all")) + "</h2>" + groups.map(function (g) {
       return "<details class=\"en-det\"><summary>" + esc(g[1]) + " · " + g[2].length + "</summary><ul class=\"en-ex en-two\">" + g[2].map(function (x) {
-        return "<li><span lang=\"en\" dir=\"ltr\">" + esc(x.en) + say(x.en) + "</span><small dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</small></li>"; }).join("") + "</ul></details>";
+        return "<li id=\"w-" + esc(x.en) + "\"><span lang=\"en\" dir=\"ltr\">" + esc(x.en) + say(x.en) + "</span><small dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</small></li>"; }).join("") + "</ul></details>";
     }).join(""));
   }
   // third — 6-й класс: спрашиваем третью форму, память отдельная.
@@ -259,7 +259,7 @@
       }
       return o;
     }, "<h2>" + esc(t("eng.table")) + "</h2><p class=\"prose en-p\">" + esc(t(third ? "eng.v6" : "eng.v3")) + "</p><div class=\"vb-scroll\"><table class=\"vb-table en-t\" dir=\"ltr\"><thead><tr lang=\"en\"><th scope=\"col\">infinitive</th><th scope=\"col\">simple past</th><th scope=\"col\">past participle</th><th scope=\"col\">" + esc(t("lt.to")) + "</th></tr></thead><tbody>" +
-      list.map(function (x) { return "<tr><th scope=\"row\" lang=\"en\">" + esc(x.f[0]) + say(x.f.join(", ").replace(/\//g, ", ")) + "</th><td lang=\"en\">" + esc(x.f[1]) + "</td><td lang=\"en\">" + esc(x.f[2]) + "</td><td dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</td></tr>"; }).join("") + "</tbody></table></div>");
+      list.map(function (x) { return "<tr id=\"v-" + esc(x.f[0]) + "\"><th scope=\"row\" lang=\"en\">" + esc(x.f[0]) + say(x.f.join(", ").replace(/\//g, ", ")) + "</th><td lang=\"en\">" + esc(x.f[1]) + "</td><td lang=\"en\">" + esc(x.f[2]) + "</td><td dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</td></tr>"; }).join("") + "</tbody></table></div>");
   }
 
   function cards(list) {
@@ -289,8 +289,22 @@
     if (!box) return;
     var id = box.getAttribute("data-id");
     if (id === "hub") { hub(box); return; }
-    if (/^words/.test(id)) wordTrainer(box); else if (/^irregular/.test(id)) verbTrainer(box, id === "irregular-6"); else sheet(id, box);
+    if (/^words/.test(id)) wordTrainer(box, id === "words-6" ? window.ENGLISCH_WOERTER_6 : window.ENGLISCH_WOERTER); else if (/^irregular/.test(id)) verbTrainer(box, id === "irregular-6"); else sheet(id, box);
     follow(id, box);
+    show();
+    window.addEventListener("hashchange", show);
+  }
+  // Поиск ведёт к слову (#w-…) или глаголу (#v-…): раскрыть его тему и показать строку.
+  function show() {
+    var id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    var row = /^[wv]-/.test(id) && document.getElementById(id);
+    if (!row) return;
+    var box = row.closest("details");
+    if (box) box.open = true;
+    Array.prototype.forEach.call(document.querySelectorAll(".en-hit"), function (x) { x.classList.remove("en-hit"); });
+    row.classList.add("en-hit");
+    setTimeout(function () { row.scrollIntoView({ block: "center" }); }, 350);
   }
   window.ENGLISCH_PLAN = { plan: PLAN, next: NEXT };
   if (typeof document === "undefined" || !document.getElementById) return;
