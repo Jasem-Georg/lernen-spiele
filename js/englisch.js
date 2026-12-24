@@ -20,10 +20,21 @@
     ["if-1", "If-clauses, type 1", "g"], ["relative", "Relative clauses: who, which, that", "g"], ["conjunctions", "although, so that, while", "g"],
     ["question-tags", "Question tags: isn’t it?", "g"], ["question-prepositions", "Who are you waiting for?", "g"],
     ["travel-phrases", "On the move: useful phrases", "w"], ["pictures", "Describing a picture", "w"],
-    ["words-6", "Word trainer 6", "a"], ["irregular-6", "Irregular verbs: go, went, gone", "a"]] }];
+    ["words-6", "Word trainer 6", "a"], ["irregular-6", "Irregular verbs: go, went, gone", "a"]] },
+    { g: 7, s: [
+    ["adverbs", "Adverbs: quickly, well", "g"],
+    ["adjective-adverb", "Adjective or adverb?", "g"],
+    ["reflexive", "myself, yourself, each other", "g"],
+    ["ones-mine", "one, ones; mine, yours", "g"],
+    ["present-perfect-progressive", "Present perfect progressive", "g"],
+    ["past-perfect", "Past perfect", "g"],
+    ["if-2", "If-clauses, type 2", "g"],
+    ["if-3", "If-clauses, type 3", "g"],
+    ["wishes", "I wish, if only", "w"],
+    ["linking", "however, therefore: linking ideas", "w"],
+    ["words-7", "Word trainer 7", "a"]] }];
   // Что ещё впереди по программе. Готовый лист отсюда убирается.
   var NEXT = [
-    [7, ["Adverbs", "Adjective or adverb?", "Reflexive pronouns, each other", "one, ones; mine, yours", "Present perfect progressive", "Past perfect", "If-clauses types 2 and 3"]],
     [8, ["Gerund and infinitive", "Passive", "Verbs with two objects", "More on articles", "Position of adverbs"]],
     [9, ["Reported speech", "Non-defining relative clauses", "Participle constructions", "used to, would", "Tenses: overview", "Emphasis with do"]],
     [10, ["Tenses, passive, if-clauses, reported speech: revision"]],
@@ -289,7 +300,7 @@
     if (!box) return;
     var id = box.getAttribute("data-id");
     if (id === "hub") { hub(box); return; }
-    if (/^words/.test(id)) wordTrainer(box, id === "words-6" ? window.ENGLISCH_WOERTER_6 : window.ENGLISCH_WOERTER); else if (/^irregular/.test(id)) verbTrainer(box, id === "irregular-6"); else sheet(id, box);
+    if (/^words/.test(id)) wordTrainer(box, window["ENGLISCH_WOERTER" + id.slice(5).replace("-", "_")]); else if (/^irregular/.test(id)) verbTrainer(box, id === "irregular-6"); else sheet(id, box);
     follow(id, box);
     show();
     window.addEventListener("hashchange", show);

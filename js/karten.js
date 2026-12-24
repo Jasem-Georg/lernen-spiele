@@ -1922,6 +1922,61 @@ window.KARTEN = [
     near: [], keys: ["en.d.words-6", "eng.h"], bits: [["vocabulary Vokabeln travel health sport history English words 6"]]
   },
   {
+    id: "eng.adverbs", kind: "rule", titleText: "Adverbs: quickly, well", title: "", page: "eng.h",
+    href: "/lernen/englisch/adverbs.html",
+    near: [], keys: ["en.d.adverbs", "eng.h"], bits: [["adverb Adverb Steigerung quickly well badly carefully"]]
+  },
+  {
+    id: "eng.adjective-adverb", kind: "rule", titleText: "Adjective or adverb?", title: "", page: "eng.h",
+    href: "/lernen/englisch/adjective-adverb.html",
+    near: [], keys: ["en.d.adjective-adverb", "eng.h"], bits: [["adjective adverb Adjektiv Adverb good well hardly look sound taste smell feel"]]
+  },
+  {
+    id: "eng.reflexive", kind: "rule", titleText: "myself, yourself, each other", title: "", page: "eng.h",
+    href: "/lernen/englisch/reflexive.html",
+    near: [], keys: ["en.d.reflexive", "eng.h"], bits: [["reflexive pronouns Reflexivpronomen himself herself themselves ourselves each other"]]
+  },
+  {
+    id: "eng.ones-mine", kind: "rule", titleText: "one, ones; mine, yours", title: "", page: "eng.h",
+    href: "/lernen/englisch/ones-mine.html",
+    near: [], keys: ["en.d.ones-mine", "eng.h"], bits: [["possessive pronouns Possessivpronomen mine yours his hers ours theirs one ones"]]
+  },
+  {
+    id: "eng.present-perfect-progressive", kind: "rule", titleText: "Present perfect progressive", title: "", page: "eng.h",
+    href: "/lernen/englisch/present-perfect-progressive.html",
+    near: [], keys: ["en.d.present-perfect-progressive", "eng.h"], bits: [["present perfect continuous for since have been doing"]]
+  },
+  {
+    id: "eng.past-perfect", kind: "rule", titleText: "Past perfect", title: "", page: "eng.h",
+    href: "/lernen/englisch/past-perfect.html",
+    near: [], keys: ["en.d.past-perfect", "eng.h"], bits: [["past perfect Plusquamperfekt had done after before Vorvergangenheit"]]
+  },
+  {
+    id: "eng.if-2", kind: "rule", titleText: "If-clauses, type 2", title: "", page: "eng.h",
+    href: "/lernen/englisch/if-2.html",
+    near: [], keys: ["en.d.if-2", "eng.h"], bits: [["conditional would if clause Bedingungssatz Konditionalsatz II If I were you"]]
+  },
+  {
+    id: "eng.if-3", kind: "rule", titleText: "If-clauses, type 3", title: "", page: "eng.h",
+    href: "/lernen/englisch/if-3.html",
+    near: [], keys: ["en.d.if-3", "eng.h"], bits: [["conditional perfect would have if clause Konditionalsatz III mixed"]]
+  },
+  {
+    id: "eng.wishes", kind: "rule", titleText: "I wish, if only", title: "", page: "eng.h",
+    href: "/lernen/englisch/wishes.html",
+    near: [], keys: ["en.d.wishes", "eng.h"], bits: [["wish wishes Wunsch Wünsche I wish I knew if only"]]
+  },
+  {
+    id: "eng.linking", kind: "rule", titleText: "however, therefore: linking ideas", title: "", page: "eng.h",
+    href: "/lernen/englisch/linking.html",
+    near: [], keys: ["en.d.linking", "eng.h"], bits: [["linking words connectives however therefore in my opinion finally for example on the one hand"]]
+  },
+  {
+    id: "eng.words-7", kind: "rule", titleText: "Word trainer 7", title: "", page: "eng.h",
+    href: "/lernen/englisch/words-7.html",
+    near: [], keys: ["en.d.words-7", "eng.h"], bits: [["vocabulary Vokabeln America USA media history feelings English words 7"]]
+  },
+  {
     id: "eng.irregular-6", kind: "rule", titleText: "Irregular verbs: go, went, gone", title: "", page: "eng.h",
     href: "/lernen/englisch/irregular-6.html",
     near: [], keys: ["en.d.irregular-6", "eng.h"], bits: [["irregular verbs past participle third form done gone seen unregelm\u00e4\u00dfige Verben dritte Form"]]

@@ -2,6 +2,9 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr, en. */
 window.NEU = [
+  { v: "1.22.0", d: "2026-12-24", items: [
+    { u: "/lernen/englisch/index.html#g7", t: ["Английский для 7-го класса: 8 тем грамматики, желания и связки, 97 новых слов, 88 заданий", "Англійська для 7-го класу: 8 тем граматики, бажання та зв’язки, 97 нових слів, 88 завдань", "Englisch für die 7. Klasse: 8 Grammatikthemen, Wünsche und Verknüpfungen, 97 neue Wörter, 88 Aufgaben", "الإنجليزية للصف السابع: 8 مواضيع قواعد، التمني وكلمات الربط، 97 كلمة جديدة، 88 تمرينًا", "الإنكليزي للصف السابع: 8 مواضيع قواعد، التمني وكلمات الربط، 97 كلمة جديدة، 88 تمرين", "ئینگلیزی بۆ پۆلی ٧: ٨ بابەتی ڕێزمان، خۆزگە و وشەی بەستنەوە، ٩٧ وشەی نوێ، ٨٨ ڕاهێنان", "7. sınıf için İngilizce: 8 dil bilgisi konusu, dilekler ve bağlaçlar, 97 yeni kelime, 88 alıştırma", "English for grade 7: 8 grammar topics, wishes and linking words, 97 new words, 88 exercises"] }
+  ] },
   { v: "1.21.0", d: "2026-12-24", items: [
     { u: "/karte.html", t: ["Структура сайта: все разделы и страницы одним деревом. Поиск идёт по нему: сначала открытый раздел и всё, что ниже", "Структура сайту: усі розділи й сторінки одним деревом. Пошук іде за ним: спершу відкритий розділ і все, що нижче", "Aufbau der Website: alle Bereiche und Seiten in einem Baum. Die Suche folgt ihm: zuerst der geöffnete Bereich und alles darunter", "بنية الموقع: كل الأقسام والصفحات في شجرة واحدة. والبحث يتبعها: القسم المفتوح وما تحته أولًا", "أقسام الموقع كلها بشجرة وحدة. والبحث بيمشي عليها: القسم المفتوح ويلي تحته بالأول", "پێکهاتەی ماڵپەڕ: هەموو بەش و پەڕەکان لە یەک دارەدا. گەڕانیش بەپێی ئەوەیە: سەرەتا بەشی کراوە و هەرچی لە ژێریدایە", "Site yapısı: tüm bölümler ve sayfalar tek bir ağaçta. Arama da ona göre çalışır: önce açık bölüm ve altındakiler", "Site structure: all sections and pages in one tree. Search follows it: first the open section and everything below it"] }
   ] },

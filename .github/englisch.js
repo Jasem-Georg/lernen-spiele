@@ -60,6 +60,6 @@ const dir = path.join(root, "lernen/englisch");
 fs.writeFileSync(path.join(dir, "index.html"), page("hub", "", []));
 let n = 1;
 for (const c of ENGLISCH_PLAN.plan) for (const [id, name] of c.s) {
-  fs.writeFileSync(path.join(dir, id + ".html"), page(id, name, id === "words-6" ? ["englisch-woerter-6"] : /^(words|irregular)/.test(id) ? ["englisch-woerter"] : ["englisch-" + c.g])); n++;
+  fs.writeFileSync(path.join(dir, id + ".html"), page(id, name, /^words-/.test(id) ? ["englisch-woerter-" + id.slice(6)] : /^(words|irregular)/.test(id) ? ["englisch-woerter"] : ["englisch-" + c.g])); n++;
 }
 console.log("englisch:", n, "страниц");
