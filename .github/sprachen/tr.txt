@@ -9,6 +9,8 @@ index.html | Entegrasyon kursu için Almanca A1–B1: sonunda anlaşılır | Kit
 interview/index.html | Almanca kendini tanıtma: A1–B1 sınavı paniksiz | «Erzählen Sie etwas über sich» dediler ve kafan boşaldı mı? A1, A2 ve B1 için sınav soruları ve hazır cevaplar, çevirisiyle.
 karte.html | Entegrasyon kursu haritası: bütün Almanca konuları | Bölümün bütün sayfaları tek haritada: dil bilgisi, kelimeler, mektuplar, sözlü sınav ve alıştırmalar.
 lexikon/familie.html | Almanca aile: şemada akrabalar | Akrabalara Almanca ne denir: etkileşimli aile ağacı. Bir kişiye dokun, sana neyin olduğunu gör.
+lexikon/trainer.html | Almanca kelime alıştırması A1–B1: derste 10 kelime | Kelimeler akılda kalmıyor mu? 10 kelimelik kısa dersler: çeviriyi seç, eşleştir, yaz, harflerden kur. Yanlışlar öğrenene kadar geri gelir.
+lexikon/umgang.html | Noch mal, doch, halt, ach so: konuşma Almancası | halt ne demek, ricada mal neden kullanılır? 30'dan fazla günlük Almanca söz ve kısa yanıt, çevirisi ve örnekleriyle.
 lexikon/index.html | Konulara göre Almanca kelimeler A1–B1: yazım hatasıyla da bulur | Nasıl yazıldığını hatırlamıyor musun? Almanca ya da Türkçe ara, yazım hatası olsa da bulur. Artikel, çeviri ve örneklerle 1400'den fazla kelime.
 perfekt/index.html | Almancada Perfekt: haben mi, sein mı? Basit kural | Ich habe gegangen mi, ich bin gegangen mi? Ne zaman haben, ne zaman sein ve ge- ne zaman düşer. Kural, örnekler ve çeviri.
 praxis/folge.html | deshalb, darum, deswegen ve sodass alıştırmaları | 25 alıştırma: iki Almanca cümleyi deshalb, darum, deswegen, sodass ya da so … dass ile birleştirin. Cevap hemen kontrol edilir, isterseniz yapay zekâ ile.
@@ -40,6 +42,7 @@ regeln/reflexiv.html | Almancada edatlı dönüşlü fiiller: sich interessieren
 regeln/satzzeichen.html | Almancada virgül: noktalama kuralları | Almancada noktalama işaretleri: virgül nereye konur, nereye konmaz. 2024 resmi kurallarına göre, örneklerle.
 regeln/sonst.html | Almancada sonst, trotzdem, außerdem: anlam ve sözcük sırası | Almancada «yoksa», «yine de» ve «ayrıca» nasıl söylenir: sonst, trotzdem, außerdem, fiilin yeri ve trotzdem ile obwohl farkı.
 regeln/tun-machen.html | Almancada machen ve tun: hangi fiil ne zaman | machen ile tun arasındaki fark: olağan «yapmak» ve Es tut mir leid, Das macht nichts gibi kalıplar, iki fiilin çekimi ve sık yapılan hatalar.
+regeln/nehmen.html | nehmen, holen, halten: Almancada almak, yakalamak, tutmak | Almak, yanına almak, yakalamak, tutmak, saklamak: tek tabloda 18 Almanca fiil, geçmiş zaman biçimleri, örnekler ve sık yapılan hatalar.
 regeln/vergleich.html | Almancada karşılaştırma: als, so … wie, am …sten | Almancada karşılaştırma: sıfatların üç derecesi, als, so … wie, am …sten, örnekler ve sık yapılan hata.
 regeln/weg-trainer.html | Almanca yol tarifi: şehirde kaybolma | Yol sordular, sen yalnız links ve rechts mi biliyorsun? Şehir haritasında yürü, tramvaya ve metroya bin, aktarma yap ve yolu anlat.
 regeln/wortstellung.html | Almancada söz dizimi: üçgen, ok, daire | Fiil nereye gelir? Şekillere bak: üçgen özne, ok fiil, daire geri kalanı. Cümleler, sorular, weil ve deshalb için şemalar.

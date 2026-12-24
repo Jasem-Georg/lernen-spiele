@@ -81,7 +81,9 @@
         { h: "regeln/reflexiv.html", tab: 1, t: "rule.rx.t", k: "lang.verb", d: "rule.rx.d",
           parts: [["#rx.pron", "rx.pron"], ["#rx.prep", "rx.prep"], ["#rx.ask", "rx.ask"], ["#rx.pos", "rx.pos"], ["#rx.dat", "rx.dat"], ["#rx.err", "sz.err"]] },
         { h: "regeln/tun-machen.html", tab: 1, t: "rule.tm.t", k: "lang.verb", d: "rule.tm.d",
-          parts: [["#tm.main", "tm.main"], ["#tm.mach", "tm.mach"], ["#tm.tun", "tm.tun"], ["#tm.err", "sz.err"]] }
+          parts: [["#tm.main", "tm.main"], ["#tm.mach", "tm.mach"], ["#tm.tun", "tm.tun"], ["#tm.err", "sz.err"]] },
+        { h: "regeln/nehmen.html", tab: 1, t: "rule.nh.t", k: "lang.verb", d: "rule.nh.d",
+          parts: [["#nh.all", "nh.all"], ["#nh.fix", "nh.fix"], ["#nh.err", "sz.err"]] }
       ], "lang.verb"),
       idea("adverb", "das Adverb", "a1", [
         { h: "regeln/zeit.html", tab: 1, t: "rule.zt.t", k: "rule.zt.k", d: "rule.zt.d", lv: "a1",
@@ -138,7 +140,10 @@
     ] },
     { h: "lexikon/index.html", t: "int.lex.t", hub: 1,
       parts: [["#abbr-fold", "lx.abbr"], ["#dk-fr", "dk.fr"], ["#dk-ba", "dk.ba"]], sub: [
-        { h: "lexikon/familie.html", act: 1, t: "vw.h", k: "vw.k", d: "vw.card", lv: "a1" }
+        { h: "lexikon/trainer.html", act: 1, t: "lt.h", k: "ug.k", d: "lt.card" },
+        { h: "lexikon/familie.html", act: 1, t: "vw.h", k: "vw.k", d: "vw.card", lv: "a1" },
+        { h: "lexikon/umgang.html", tab: 1, t: "ug.h", k: "ug.k", d: "ug.card",
+          parts: [["#ug.mal", "ug.mal"], ["#ug.ton", "ug.ton"], ["#ug.antw", "ug.antw"], ["#ug.alltag", "ug.alltag"], ["#ug.kurz", "ug.kurz"], ["#ug.err", "sz.err"]] }
       ] },
     { h: "rede/index.html", t: "int.rede.t",
       parts: [["#rd.sol", "rd.sol", [["#rd.make", "rd.make"], ["#rd.yes", "rd.yes"], ["#rd.no", "rd.no"]]],
@@ -193,7 +198,7 @@
     ["see.verb", [
       ["regeln/konjugation/index.html", "rule.kon.t"], ["regeln/konjugation/tafeln.html", "vb.nav.sheet", "rule.kon.t"],
       ["regeln/konjugation/lexikon.html", "vb.nav.dict"], ["regeln/konjugation/trainer.html", "kt.h"], ["regeln/modalverben.html", "rule.mv.t"], ["regeln/imperativ.html", "rule.im.t"],
-      ["perfekt/index.html", "int.pf.t"], ["regeln/konjunktiv.html", "rule.kj.t"], ["regeln/reflexiv.html", "rule.rx.t"], ["regeln/tun-machen.html", "rule.tm.t"]]],
+      ["perfekt/index.html", "int.pf.t"], ["regeln/konjunktiv.html", "rule.kj.t"], ["regeln/reflexiv.html", "rule.rx.t"], ["regeln/tun-machen.html", "rule.tm.t"], ["regeln/nehmen.html", "rule.nh.t"]]],
     ["rule.kon.t", [
       ["regeln/konjugation/index.html", "rule.kon.t"], ["regeln/konjugation/regelmaessig.html", "vb.reg.h"],
       ["regeln/konjugation/unregelmaessig.html", "vb.irr.h"], ["regeln/konjugation/schemen.html", "vb.rules"],

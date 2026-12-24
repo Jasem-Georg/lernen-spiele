@@ -1559,6 +1559,75 @@ window.KARTEN = [
     ]
   },
   {
+    id: "lt.h", kind: "rule", title: "lt.h", page: "lt.h",
+    href: "/lernen/integration/lexikon/trainer.html",
+    near: ["ug.mal"],
+    keys: ["lt.card", "lt.lead"],
+    bits: [["Wörter üben Vokabeltrainer Wortschatz lernen Vokabeln"]]
+  },
+  {
+    id: "ug.mal", kind: "table", title: "ug.mal", page: "ug.h",
+    href: "/lernen/integration/lexikon/umgang.html#ug.mal",
+    near: ["ug.ton"],
+    keys: ["ug.lead", "ug.card", "ug.w.1", "ug.w.2", "ug.w.3", "ug.w.4", "ug.w.5", "ug.w.6"],
+    bits: [
+      ["noch mal Wie war … noch mal? mal erst mal schon mal Guck mal! noch einmal nochmal Umgangssprache"]
+    ]
+  },
+  {
+    id: "ug.ton", kind: "table", title: "ug.ton", page: "ug.h",
+    href: "/lernen/integration/lexikon/umgang.html#ug.ton",
+    near: ["ug.mal"],
+    keys: ["ug.w.7", "ug.w.8", "ug.w.9", "ug.w.10", "ug.w.11", "ug.w.12", "ug.w.13", "ug.w.14", "ug.w.15"],
+    bits: [
+      ["doch denn halt, eben ja bloß sowieso übrigens ziemlich irgendwie"]
+    ]
+  },
+  {
+    id: "ug.antw", kind: "table", title: "ug.antw", page: "ug.h",
+    href: "/lernen/integration/lexikon/umgang.html#ug.antw",
+    near: ["ug.ton"],
+    keys: ["ug.w.16", "ug.w.17", "ug.w.18", "ug.w.19", "ug.w.20", "ug.w.21", "ug.w.22", "ug.w.23", "ug.w.24", "ug.w.25", "ug.w.26", "ug.w.27"],
+    bits: [
+      ["Ach so! Genau! Stimmt! Na klar! Alles klar! Echt? Na ja … Schade! Egal! Quatsch! Keine Ahnung! Moment mal!"]
+    ]
+  },
+  {
+    id: "ug.alltag", kind: "table", title: "ug.alltag", page: "ug.h",
+    href: "/lernen/integration/lexikon/umgang.html#ug.alltag",
+    near: ["ug.ton"],
+    keys: ["ug.w.28", "ug.w.29", "ug.w.30", "ug.w.31", "ug.w.32"],
+    bits: [
+      ["Was ist los? Bescheid sagen klappen Lust haben rein, raus"]
+    ]
+  },
+  {
+    id: "ug.kurz", kind: "table", title: "ug.kurz", page: "ug.h",
+    href: "/lernen/integration/lexikon/umgang.html#ug.kurz",
+    near: ["ug.mal"], keys: ["ug.kurz.p"],
+    bits: [["hab ’ne ’nen nix was gibt’s Umgangssprache"]]
+  },
+  {
+    id: "nh.all", kind: "table", title: "nh.all", page: "nh.h",
+    href: "/lernen/integration/regeln/nehmen.html#nh.all",
+    near: ["nh.fix", "tm.main"],
+    keys: ["nh.lead", "rule.nh.t", "rule.nh.d", "nh.note", "nh.v.1", "nh.v.2", "nh.v.3", "nh.v.4", "nh.v.5", "nh.v.6", "nh.v.7", "nh.v.8", "nh.v.9", "nh.v.10", "nh.v.11", "nh.v.12", "nh.v.13", "nh.v.14", "nh.v.15", "nh.v.16", "nh.v.17", "nh.v.18", "nh.mit"],
+    bits: [
+      ["bringen mitbringen nehmen mitnehmen wegnehmen holen abholen ausleihen bekommen kriegen greifen nach anfassen fangen aufheben halten festhalten behalten tragen"],
+      ["Es regnet, nimm einen Schirm mit!"],
+      ["Kannst du kurz meine Tasche halten?"]
+    ]
+  },
+  {
+    id: "nh.fix", kind: "table", title: "nh.fix", page: "nh.h",
+    href: "/lernen/integration/regeln/nehmen.html#nh.fix",
+    near: ["nh.all"],
+    keys: ["nh.fix.p", "nh.f.1", "nh.f.2", "nh.f.3", "nh.f.4", "nh.f.5", "nh.f.6"],
+    bits: [
+      ["den Bus nehmen Tabletten nehmen Platz nehmen teilnehmen sich an Regeln halten"]
+    ]
+  },
+  {
     id: "sn.sonst", kind: "table", title: "sn.sonst", page: "sn.h",
     href: "/lernen/integration/regeln/sonst.html#sn.sonst",
     near: ["sn.trotz", "sn.more"],

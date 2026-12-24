@@ -9,6 +9,8 @@ index.html | German A1–B1 for the integration course: when it finally clicks |
 interview/index.html | Introducing yourself in German: the A1–B1 exam without panic | “Erzählen Sie etwas über sich”, and your mind goes blank? Ready examiner's questions and answers for A1, A2 and B1 with translation.
 karte.html | Map of the integration course section: all German topics | Every page of the section on one map: grammar, vocabulary, letters, the speaking exam and trainers.
 lexikon/familie.html | Family in German: relatives on a family tree | What relatives are called in German: an interactive family tree. Click a person and find out how they are related to you.
+lexikon/trainer.html | German vocabulary trainer A1–B1: 10 words a round | Words won't stick? Short rounds of 10: choose the translation, match pairs, write, build from letters. Mistakes come back until you know them.
+lexikon/umgang.html | Noch mal, doch, halt, ach so: everyday spoken German | What does halt mean, and why add mal to a request? Over 30 spoken German words and short replies with translations and examples.
 lexikon/index.html | German words A1–B1 by topic: it finds them even with typos | Not sure how it's spelled? Type what you hear, in German or English, even with a mistake. Over 1,400 words A1–B1 with article, translation and examples.
 perfekt/index.html | Perfekt in German: haben or sein? One simple rule | Ich habe gegangen or ich bin gegangen? When to use haben, when sein, and where ge- disappears. The rule, examples and translation.
 praxis/folge.html | Exercises on deshalb, darum, deswegen and sodass with checking | 25 exercises: join two German sentences with deshalb, darum, deswegen, sodass or so … dass. Your answer is checked at once, with AI if you like.
@@ -40,6 +42,7 @@ regeln/reflexiv.html | German reflexive verbs with prepositions: sich interessie
 regeln/satzzeichen.html | The comma in German: punctuation rules | Punctuation in German: where a comma goes and where it doesn't. Based on the official rules of 2024, with examples.
 regeln/sonst.html | sonst, trotzdem, außerdem: meaning and word order in German | How to say “otherwise”, “all the same” and “besides” in German: sonst, trotzdem, außerdem, where the verb goes and how trotzdem differs from obwohl.
 regeln/tun-machen.html | machen or tun: which verb to use in German | Both mean “do”, so what is the difference? Everyday machen, fixed phrases such as Es tut mir leid and Das macht nichts, the forms and common mistakes.
+regeln/nehmen.html | nehmen, holen, halten: take, grab and hold in German | Take, take along, pick up, catch, hold, keep: 18 German verbs in one table with past forms, examples and common mistakes.
 regeln/vergleich.html | Comparison in German: als, so … wie, am …sten | How to compare in German: the three degrees, als, so … wie, am …sten, examples and a common mistake.
 regeln/weg-trainer.html | Asking the way in German: don't get lost in the city | Somebody asks you the way and all you know is links and rechts? Guide a little figure across the city map, take the tram and the underground, change lines and explain the route.
 regeln/wortstellung.html | German word order: triangle, arrow, circle | Where does the verb go? Look at the shapes: the triangle is who, the arrow is the verb, the circle is the rest. Diagrams for statements, questions, weil and deshalb.

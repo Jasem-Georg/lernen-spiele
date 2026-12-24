@@ -37,13 +37,15 @@
     "regeln/grund.html": "grund",
     "regeln/sonst.html": "sonst",
     "regeln/tun-machen.html": "tun-machen",
+    "regeln/nehmen.html": "nehmen",
+    "lexikon/umgang.html": "umgang",
     "regeln/zahlen.html": "zahlen",
     "uhr/index.html": "uhr",
     "regeln/alphabet.html": "alphabet",
     "regeln/praepositionen.html": "praepositionen",
     "regeln/pronomen.html": "pronomen"
   };
-  var VERSION = "20261223a";
+  var VERSION = "20261224a";
   var dict = {};
   var pop = null;
 

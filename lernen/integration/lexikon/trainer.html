@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../../css/portal.css?v=20261224b">
+	<title data-i18n="lt.h">Тренажёр немецких слов A1–B1: 10 слов за урок · Ach so, Jasem!</title>
+	<meta name="description" content="Слова не держатся в голове? Короткие уроки по 10 слов: выбери перевод, соедини пары, напиши, собери из букв. Ошибки возвращаются, пока не запомнишь.">
+	<link rel="canonical" href="https://jasem.tastevault.online/lernen/integration/lexikon/trainer.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Ach so, Jasem!">
+	<meta property="og:url" content="https://jasem.tastevault.online/lernen/integration/lexikon/trainer.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share-deutsch.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Wörter üben: Deutsch A1–B1">
+	<meta property="og:description" content="Kurze Runden mit 10 Wörtern, nach Thema und Niveau.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261224b"></script>
+<script src="/js/ui-lang.js?v=20261224b"></script>
+<script src="/js/ui-more.js?v=20261224b"></script>
+<script src="/js/ui-en.js?v=20261224b"></script>
+<script src="/js/gloss.js?v=20261224b"></script>
+<script src="/js/gloss-sheets.js?v=20261224b"></script>
+<script src="/js/struktur.js?v=20261224b"></script>
+<script src="/js/i18n.js?v=20261224b"></script>
+<script src="/js/stimme.js?v=20261216f"></script>
+<script src="/js/lex.js?v=20261224b"></script>
+<style>
+.tt button{font:600 1rem/1.25 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;touch-action:manipulation;min-height:44px;padding:6px 12px}
+.tt button:hover:not(:disabled){border-color:var(--link)}
+.tt button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.tt button:disabled{opacity:.45;cursor:default}
+.tt button[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 22%,var(--card))}
+.tt-seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tt-filt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0 12px;font-size:.9rem;color:var(--muted)}
+.tt-filt select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;max-width:100%}
+.tt-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;margin:8px 0}
+.tt-meta{font-size:.85rem;color:var(--muted);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.tt-tr{font-size:1.05rem;color:var(--muted);margin:0 0 4px}
+.tt-word{font:600 1.7rem/1.3 var(--serif);color:var(--ink);overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;margin:2px 0 12px}
+.tt-opts{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.tt-opts button{flex:1 1 7rem;font-size:1.15rem;direction:ltr;unicode-bidi:isolate}
+.tt-opts button.ok{border-color:#3fa34d;background:color-mix(in srgb,#3fa34d 25%,var(--card))}
+.tt-opts button.no{border-color:#e0605a;background:color-mix(in srgb,#e0605a 22%,var(--card))}
+.tt-opts button.ok,.tt-opts button.no{opacity:1}
+.tt-res{min-height:1.4em;margin:12px 0 0;font-size:1rem}
+.tt-res .good{color:#3fa34d;font-weight:600}
+.tt-res .bad{color:#e0605a;font-weight:600}
+.tt-ans{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font:600 1.15rem var(--serif);direction:ltr;unicode-bidi:isolate}
+.tt-ans .say{margin:0}
+.tt-tip{margin-top:8px;font-size:.92rem;color:var(--muted)}
+.tt-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:12px}
+.tt-score{font-size:.9rem;color:var(--muted)}
+.tt-none{color:var(--muted)}
+.g-der{color:#4a8fe0}.g-die{color:#e0605a}.g-das{color:#3fa34d}
+html[data-theme="light"] .g-der{color:#1f63b5}html[data-theme="light"] .g-die{color:#b8322c}html[data-theme="light"] .g-das{color:#23803a}
+.tt-opts button.g-der,.tt-opts button.g-die,.tt-opts button.g-das{font-weight:700}
+.kt-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr}
+.kt-pro{font:600 1.2rem var(--serif);color:var(--ink);direction:ltr}
+.kt-in input{flex:1 1 12rem;min-width:0;padding:8px 10px;font:600 1.2rem/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;direction:ltr;text-align:left}
+.kt-in input:focus{outline:2px solid var(--link);outline-offset:1px}
+.kt-in input.ok{border-color:#3fa34d}.kt-in input.no{border-color:#e0605a}
+.kt-uml{display:flex;gap:6px;margin:8px 0;direction:ltr}
+.kt-uml button{min-width:44px;font-size:1.1rem}
+.kt-tab{border-collapse:collapse;margin-top:10px;font-size:1rem;direction:ltr}
+.kt-tab td{padding:3px 12px 3px 0;border-bottom:1px solid var(--line)}
+.kt-tab td:first-child{color:var(--muted)}
+.kt-tab tr.cur td{font-weight:700;color:var(--ink)}
+.kt-you{text-decoration:line-through;color:#e0605a;font-weight:400}
+.lt-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.lt-bar i{display:block;height:100%;width:0;background:var(--link);transition:width .2s}
+.lt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:8px}
+.lt-opts button{text-align:start;font-weight:500}
+.lt-pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lt-pairs div{display:grid;gap:8px;grid-auto-rows:1fr;min-width:0}
+.lt-pairs button{font-size:.95rem;font-weight:500;overflow-wrap:anywhere;padding:6px 8px}
+.tt #lt-box button.ok{border-color:#3fa34d;background:color-mix(in srgb,#3fa34d 25%,var(--card));opacity:1}
+.tt #lt-box button.no{border-color:#e0605a;background:color-mix(in srgb,#e0605a 22%,var(--card));opacity:1}
+.tt #lt-box .lt-pairs button.ok,.tt .lt-pairs button.ok{opacity:.55}
+.lt-got{font:600 1.5rem/1.4 var(--serif);min-height:1.4em;overflow-wrap:anywhere;margin-bottom:10px}
+.lt-got.ok{color:#3fa34d}.lt-got.no{color:#e0605a}
+.lt-gap{color:var(--muted);font-weight:400}
+.lt-tiles{display:flex;flex-wrap:wrap;gap:6px}
+.lt-tiles button{min-width:44px;font-size:1.15rem}
+.lt-ex{font-family:var(--serif);font-size:1rem}
+.lt-sum{font-size:1.1rem;margin:0 0 8px}
+.lt-lost{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:4px}
+.lt-lost li{display:flex;flex-wrap:wrap;gap:2px 12px;border-bottom:1px solid var(--line);padding:3px 0}
+.lt-lost [lang="de"]{font-weight:600}
+.lt-lost [dir]{color:var(--muted)}
+.tt .lt-go{background:color-mix(in srgb,var(--link) 22%,var(--card));border-color:var(--link)}
+.tt .lt-quiet{font-size:.8rem;font-weight:500;color:var(--muted);background:none;min-height:36px}
+.tt [hidden]{display:none!important}
+</style>
+</head>
+<body>
+	<main class="wrap wide sheet">
+		<p class="crumb"><a href="../../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.course">Интеграционный курс</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.lex">Активная лексика</a><span aria-hidden="true">/</span><span data-i18n="lt.h">Тренажёр слов</span></p>
+		<div class="sheet-head">
+			<h1 id="lt.h" data-i18n="lt.h">Тренажёр слов</h1>
+		</div>
+		<p class="lead" data-i18n="lt.lead">Выбери тему и начни урок из 10 слов. Слова с ошибками вернутся раньше, выученные — позже.</p>
+		<div class="tt" data-ue="off">
+			<div class="tt-card" id="lt-set">
+				<div class="tt-filt">
+					<label><span data-i18n="tt.topic">Тема</span> <select id="tt-topic"><option value="" data-i18n="tt.alltopics">Все темы</option></select></label>
+					<label><span data-i18n="tt.lv">Уровень</span> <select id="tt-lv"><option value="" data-i18n="tt.all">Все</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option></select></label>
+					<label><span data-i18n="lt.kind">Упражнение</span> <select id="lt-kind"><option value="mix" data-i18n="lt.mix">Вперемешку</option><option value="choose" data-i18n="lt.choose">Выбрать перевод</option><option value="pairs" data-i18n="lt.pairs">Соединить пары</option><option value="write" data-i18n="lt.write">Написать слово</option><option value="build" data-i18n="lt.build">Собрать из букв</option></select></label>
+					<label id="lt-tol" hidden><span data-i18n="lt.to">Перевод</span> <select id="lt-to"></select></label>
+				</div>
+				<p class="tt-tip" id="lt-prog"></p>
+				<div class="tt-foot">
+					<button type="button" class="lt-go" id="lt-go" data-i18n="lt.start">Начать урок</button>
+					<button type="button" class="lt-quiet" id="lt-reset" data-i18n="lt.reset" hidden>Сбросить прогресс</button>
+				</div>
+			</div>
+			<div class="tt-card" id="lt-run" hidden>
+				<div class="lt-bar" aria-hidden="true"><i id="lt-bar"></i></div>
+				<div class="tt-meta" id="tt-meta"></div>
+				<p class="tt-tr" id="tt-tr"></p>
+				<div class="tt-word" id="tt-word"></div>
+				<div id="lt-box"></div>
+				<div class="tt-res" id="tt-res" aria-live="polite"></div>
+				<div class="tt-foot">
+					<button type="button" class="lt-quiet" id="lt-stop" data-i18n="lt.set">К выбору темы</button>
+					<button type="button" id="tt-next" data-i18n="rm.next">Дальше</button>
+				</div>
+			</div>
+		</div>
+
+		<section class="sheet-screen">
+		<div class="card-head"><h2 id="lt.how" data-i18n="lt.how">Как это работает</h2></div>
+		<p class="prose" data-i18n="lt.how.p">Слово с ошибкой придёт ещё раз в конце урока и снова в следующем. Верный ответ отодвигает повторение: на 1, 3, 7, 16 и 35 дней. После четырёх верных уроков подряд слово считается выученным. Прогресс хранится только в этом браузере и на другое устройство не переносится.</p>
+		</section>
+	</main>
+	<script>
+	(function () {
+		var lang = document.documentElement.lang, KEY = "jasem-woerter", DAYS = [0, 1, 3, 7, 16, 35], KNOWN = 4, SIZE = 10;
+		var $ = function (id) { return document.getElementById(id); };
+		function t(k, o) { return typeof window.tr === "function" ? window.tr(k, o) : k; }
+		function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]; }); }
+		function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+		function sayBtn(text) { return "<button type=\"button\" class=\"say\" data-say=\"" + esc(text) + "\" aria-label=\"" + esc(t("zl.listen") + ": " + text) + "\"><span aria-hidden=\"true\">▶</span></button>"; }
+		// Память: id слова → [ступень, день последнего ответа]. Только в этом браузере.
+		var mem = {}, cfg = {};
+		try { var raw = JSON.parse(localStorage.getItem(KEY) || "{}"); mem = raw.w || {}; cfg = raw.c || {}; } catch (e) {}
+		function save() { try { localStorage.setItem(KEY, JSON.stringify({w: mem, c: cfg})); } catch (e) {} }
+		// День по местному времени: повторение приходит с новым днём, а не через 24 часа.
+		function today() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+
+		var ALL = window.LEX || [];
+		var lvSel = $("tt-lv"), topSel = $("tt-topic"), kindSel = $("lt-kind"), toSel = $("lt-to");
+		var LANGS = {en: "English", uk: "Українська", ru: "Русский", ar: "العربية", sy: "العربية (سوريا)", ku: "کوردی", tr: "Türkçe"};
+		function to() { return lang === "de" ? toSel.value : lang; }
+		function mean(x) { return x[to()] || x.ru || ""; }
+		function dir() { return /^(ar|sy|ku)$/.test(to()) ? "rtl" : "ltr"; }
+		function same(a, b) { return mean(a).toLowerCase() === mean(b).toLowerCase(); }
+		// Писать и собирать можно только одиночные слова, фразы идут в выбор и пары.
+		function single(x) { return /^((der|die|das) )?[A-Za-zÄÖÜäöüß]+$/.test(x.de) && bare(x).length > 2 && bare(x).length < 15; }
+		function art(x) { var m = x.de.match(/^(der|die|das) /); return x.pos === "n" && m ? m[1] : ""; }
+		function bare(x) { return art(x) ? x.de.slice(4) : x.de; }
+		function full(x) { return (art(x) ? "<span class=\"g-" + art(x) + "\">" + art(x) + "</span> " : "") + esc(bare(x)); }
+
+		function pool() {
+			return ALL.filter(function (x) { return (!lvSel.value || x.lv === lvSel.value) && (!topSel.value || x.field === topSel.value); });
+		}
+		function due(x) { var m = mem[x.id]; return m && today() - m[1] >= DAYS[m[0]]; }
+		// Урок: до шести слов на повторение (сначала с ошибками), остальное новые, от A1 к B1.
+		function pick(p) {
+			var rank = {A1: 0, A2: 1, B1: 2};
+			var old = shuffle(p.filter(due)).sort(function (a, b) { return mem[a.id][0] - mem[b.id][0]; });
+			var fresh = shuffle(p.filter(function (x) { return !mem[x.id]; })).sort(function (a, b) {
+				var q = rank[a.lv], r = rank[b.lv]; return (q == null ? 3 : q) - (r == null ? 3 : r);
+			});
+			var rest = shuffle(p.filter(function (x) { return mem[x.id] && !due(x); })).sort(function (a, b) { return mem[a.id][0] - mem[b.id][0]; });
+			var out = old.slice(0, 6);
+			out = out.concat(fresh.slice(0, SIZE - out.length));
+			out = out.concat(old.slice(6, 6 + SIZE - out.length));
+			out = out.concat(rest.slice(0, SIZE - out.length));
+			return shuffle(out);
+		}
+
+		var words = [], tasks = [], at = 0, total = 0, bad = {}, cur = null, done = false;
+		function plan(list, kind) {
+			var one = ["choose", "build", "write"], out = [];
+			function pairs() {
+				// В одной пятёрке не должно быть двух слов с одним переводом.
+				var left = list.slice();
+				while (left.length) {
+					var g = [];
+					left = left.filter(function (x) {
+						if (g.length < 5 && !g.some(function (y) { return same(x, y) || x.de === y.de; })) { g.push(x); return false; }
+						return true;
+					});
+					if (g.length > 1) out.push({k: "pairs", g: g}); else out.push({k: "choose", x: g[0]});
+				}
+			}
+			if (kind === "pairs") { pairs(); return out; }
+			if (kind === "mix") pairs();
+			list.forEach(function (x, i) { out.push({k: kind === "mix" ? one[i % 3] : kind, x: x}); });
+			return out;
+		}
+		function begin(list) {
+			words = list; bad = {}; at = 0;
+			tasks = plan(words, kindSel.value); total = tasks.length;
+			$("lt-set").hidden = true; $("lt-run").hidden = false;
+			show();
+		}
+		function miss(x, task) {
+			if (!bad[x.id]) bad[x.id] = x;
+			if (task) tasks.push(task);
+		}
+		function foot(on) { $("tt-next").disabled = !on; if (on) $("tt-next").focus({preventScroll: true}); }
+		function result(ok, x, note) {
+			done = true;
+			var pl = x.pl ? " · <span class=\"g-die\">die</span> " + esc(x.pl.replace(/^die /, "")) : "";
+			$("tt-res").innerHTML = "<span class=\"" + (ok ? "good" : "bad") + "\">" + esc(note && ok ? note : t(ok ? "tt.right" : "tt.wrong")) + "</span>" + (note && !ok ? " <span>" + esc(note) + "</span>" : "") +
+				"<div class=\"tt-ans\"><span lang=\"de\">" + full(x) + pl + "</span>" + sayBtn(x.de) + "</div><div class=\"tt-tip\" dir=\"" + dir() + "\">" + esc(mean(x)) + "</div>" +
+				(x.ex ? "<div class=\"tt-tip lt-ex\" lang=\"de\" dir=\"ltr\">" + esc(x.ex[0]) + "</div>" : "");
+			if (!ok) miss(x, cur);
+			foot(true);
+		}
+
+		function show() {
+			if (at >= tasks.length) { finish(); return; }
+			cur = tasks[at]; done = false;
+			var x = cur.x, k = cur.k;
+			if (x && (k === "write" || k === "build") && !single(x)) k = "choose";
+			$("tt-res").innerHTML = ""; foot(false);
+			$("tt-meta").textContent = t("lt.step", {i: at + 1, n: tasks.length}) + " · " + t("lt." + k);
+			$("lt-bar").style.width = Math.round(at / tasks.length * 100) + "%";
+			var w = $("tt-word"), q = $("tt-tr"), box = $("lt-box");
+			box.className = ""; w.hidden = false;
+			if (k === "pairs") { w.hidden = true; q.textContent = t("lt.q.pairs"); pairs(box); return; }
+			if (k === "choose") { w.dir = "ltr"; w.lang = "de"; w.innerHTML = full(x) + sayBtn(x.de); q.textContent = t("lt.q.choose"); choose(box, x); return; }
+			w.dir = dir(); w.removeAttribute("lang"); w.textContent = mean(x);
+			if (k === "write") { q.textContent = t("lt.q.write", {l: bare(x).charAt(0)}); write(box, x); }
+			else { q.textContent = t("lt.q.build"); build(box, x); }
+		}
+
+		function choose(box, x) {
+			var other = shuffle(ALL.filter(function (y) { return y !== x && y.de !== x.de && y.pos === x.pos && !same(x, y); }));
+			other.sort(function (a, b) { return (b.field === x.field) - (a.field === x.field); });
+			var opts = [x];
+			other.some(function (y) { if (!opts.some(function (z) { return same(z, y); })) opts.push(y); return opts.length === 4; });
+			box.className = "lt-opts"; box.dir = dir();
+			box.innerHTML = shuffle(opts).map(function (y) { return "<button type=\"button\" data-id=\"" + y.id + "\">" + esc(mean(y)) + "</button>"; }).join("");
+			box.onclick = function (e) {
+				var b = e.target.closest("button[data-id]"); if (!b || done) return;
+				var ok = b.getAttribute("data-id") === x.id;
+				Array.prototype.forEach.call(box.children, function (c) {
+					c.disabled = true;
+					if (c.getAttribute("data-id") === x.id) c.classList.add("ok"); else if (c === b) c.classList.add("no");
+				});
+				result(ok, x);
+			};
+		}
+
+		function pairs(box) {
+			var g = cur.g, sel = null, left = g.length, wrong = {};
+			box.className = "lt-pairs"; box.dir = "ltr";
+			function col(list, side) { return "<div>" + list.map(function (x) { return "<button type=\"button\" aria-pressed=\"false\" data-s=\"" + side + "\" data-id=\"" + x.id + "\"" + (side === "d" ? " lang=\"de\">" + full(x) : " dir=\"" + dir() + "\">" + esc(mean(x))) + "</button>"; }).join("") + "</div>"; }
+			box.innerHTML = col(shuffle(g.slice()), "d") + col(shuffle(g.slice()), "t");
+			box.onclick = function (e) {
+				var b = e.target.closest("button[data-id]"); if (!b || b.disabled) return;
+				if (sel === b) { b.setAttribute("aria-pressed", "false"); sel = null; return; }
+				if (!sel || sel.getAttribute("data-s") === b.getAttribute("data-s")) {
+					if (sel) sel.setAttribute("aria-pressed", "false");
+					sel = b; b.setAttribute("aria-pressed", "true"); return;
+				}
+				var a = sel; sel = null; a.setAttribute("aria-pressed", "false");
+				if (a.getAttribute("data-id") === b.getAttribute("data-id")) {
+					[a, b].forEach(function (c) { c.classList.remove("no"); c.classList.add("ok"); c.disabled = true; });
+					if (!--left) {
+						done = true;
+						var lost = g.filter(function (x) { return wrong[x.id]; });
+						lost.forEach(function (x) { miss(x, {k: "choose", x: x}); });
+						$("tt-res").innerHTML = "<span class=\"good\">" + esc(t("tt.right")) + "</span>";
+						foot(true);
+					}
+				} else {
+					// Ошибкой считается немецкое слово, к которому искали перевод.
+					wrong[(a.getAttribute("data-s") === "d" ? a : b).getAttribute("data-id")] = 1;
+					[a, b].forEach(function (c) { c.classList.add("no"); setTimeout(function () { c.classList.remove("no"); }, 700); });
+				}
+			};
+		}
+
+		function norm(s) { return s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim(); }
+		function write(box, x) {
+			box.dir = "ltr"; box.onclick = null;
+			box.innerHTML = "<div class=\"kt-in\"><input id=\"lt-ans\" type=\"text\" lang=\"de\" autocomplete=\"off\" autocapitalize=\"off\" autocorrect=\"off\" spellcheck=\"false\" aria-label=\"" + esc(t("kt.ans")) + "\"><button type=\"button\" data-go=\"1\">" + esc(t("kt.check")) + "</button></div>" +
+				"<div class=\"kt-uml\">" + ["ä", "ö", "ü", "ß"].map(function (c) { return "<button type=\"button\" data-c=\"" + c + "\">" + c + "</button>"; }).join("") + "<button type=\"button\" data-skip=\"1\">" + esc(t("kt.skip")) + "</button></div>";
+			var input = $("lt-ans");
+			if (matchMedia("(pointer:fine)").matches) input.focus({preventScroll: true});
+			function check(skip) {
+				if (done) return;
+				var you = input.value.trim();
+				if (!skip && !you) { input.focus(); return; }
+				var m = you.match(/^(der|die|das)\s+(.+)$/i), a = art(x) && m ? m[1].toLowerCase() : "", v = a ? m[2] : you, note = "";
+				var hit = function (y) { return norm(v) === norm(bare(y)); };
+				// Другое слово с тем же переводом тоже верно.
+				var y = hit(x) ? x : ALL.filter(function (z) { return same(z, x) && hit(z); })[0];
+				var ok = !skip && !!y;
+				if (ok && a && a !== art(y)) { ok = false; note = t("lt.artbad"); }
+				if (ok && y.pos === "n" && v.charAt(0) !== v.charAt(0).toUpperCase()) note = t("lt.big");
+				input.disabled = true; input.className = ok ? "ok" : "no";
+				Array.prototype.forEach.call(box.querySelectorAll("button"), function (b) { b.disabled = true; });
+				result(ok, x, note);
+			}
+			box.onclick = function (e) {
+				var b = e.target.closest("button"); if (!b || done) return;
+				if (b.hasAttribute("data-go")) check(false);
+				else if (b.hasAttribute("data-skip")) check(true);
+				else {
+					var s = input.selectionStart, en = input.selectionEnd;
+					input.value = input.value.slice(0, s) + b.getAttribute("data-c") + input.value.slice(en);
+					input.focus(); input.setSelectionRange(s + 1, s + 1);
+				}
+			};
+			input.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); check(false); } };
+		}
+
+		function build(box, x) {
+			var goal = bare(x), got = [], tiles = shuffle(goal.split("")), n = 0;
+			while (tiles.join("") === goal && n++ < 9) shuffle(tiles);
+			box.dir = "ltr";
+			box.innerHTML = "<div class=\"lt-got\" lang=\"de\" aria-live=\"polite\"></div><div class=\"lt-tiles\" lang=\"de\">" + tiles.map(function (c, i) { return "<button type=\"button\" data-i=\"" + i + "\">" + esc(c) + "</button>"; }).join("") +
+				"</div><div class=\"kt-uml\"><button type=\"button\" data-undo=\"1\">⌫ " + esc(t("lt.undo")) + "</button><button type=\"button\" data-skip=\"1\">" + esc(t("kt.skip")) + "</button></div>";
+			function draw() {
+				box.querySelector(".lt-got").innerHTML = (art(x) ? "<span class=\"g-" + art(x) + "\">" + art(x) + "</span> " : "") + esc(got.map(function (i) { return tiles[i]; }).join("")) + "<span class=\"lt-gap\">" + new Array(goal.length - got.length + 1).join("_ ") + "</span>";
+				Array.prototype.forEach.call(box.querySelectorAll("[data-i]"), function (b) { b.disabled = done || got.indexOf(+b.getAttribute("data-i")) >= 0; });
+				box.querySelector("[data-undo]").disabled = done || !got.length;
+				box.querySelector("[data-skip]").disabled = done;
+			}
+			function end(ok) { result(ok, x); draw(); box.querySelector(".lt-got").classList.add(ok ? "ok" : "no"); }
+			box.onclick = function (e) {
+				var b = e.target.closest("button"); if (!b || done) return;
+				if (b.hasAttribute("data-skip")) { end(false); return; }
+				if (b.hasAttribute("data-undo")) got.pop(); else got.push(+b.getAttribute("data-i"));
+				draw();
+				if (got.length === goal.length) end(got.map(function (i) { return tiles[i]; }).join("") === goal);
+			};
+			draw();
+		}
+
+		function finish() {
+			var lost = Object.keys(bad).map(function (id) { return bad[id]; });
+			words.forEach(function (x) {
+				var m = mem[x.id], d = today();
+				if (bad[x.id]) mem[x.id] = [0, d];
+				// Второй верный урок за тот же день ступень не поднимает.
+				else if (!m) mem[x.id] = [1, d];
+				else if (m[0] === 0 || d - m[1] >= DAYS[m[0]]) mem[x.id] = [Math.min(m[0] + 1, DAYS.length - 1), d];
+			});
+			save();
+			$("lt-bar").style.width = "100%";
+			$("tt-meta").textContent = ""; $("tt-tr").textContent = "";
+			var w = $("tt-word"), box = $("lt-box"); w.hidden = false; w.removeAttribute("lang"); w.dir = document.documentElement.dir || "ltr"; w.textContent = t("lt.done");
+			box.className = ""; box.removeAttribute("dir");
+			box.innerHTML = "<p class=\"lt-sum\">" + esc(t("lt.sum", {r: words.length - lost.length, n: words.length})) + "</p>" +
+				(lost.length ? "<p class=\"tt-tip\">" + esc(t("lt.bad")) + "</p><ul class=\"lt-lost\">" + lost.map(function (x) { return "<li><span lang=\"de\">" + full(x) + "</span> <span dir=\"" + dir() + "\">" + esc(mean(x)) + "</span></li>"; }).join("") + "</ul>" : "") +
+				"<div class=\"tt-seg\"><button type=\"button\" data-new=\"1\">" + esc(t("lt.new")) + "</button>" + (lost.length ? "<button type=\"button\" data-rep=\"1\">" + esc(t("lt.again")) + "</button>" : "") + "<button type=\"button\" data-set=\"1\">" + esc(t("lt.set")) + "</button></div>";
+			box.onclick = function (e) {
+				var b = e.target.closest("button"); if (!b) return;
+				if (b.hasAttribute("data-new")) begin(pick(pool()));
+				else if (b.hasAttribute("data-rep")) begin(shuffle(lost.slice()));
+				else setup();
+			};
+			$("tt-res").innerHTML = ""; $("tt-next").hidden = true;
+			box.querySelector("button").focus({preventScroll: true});
+		}
+
+		function count() {
+			var p = pool(), k = 0, w = 0;
+			p.forEach(function (x) { var m = mem[x.id]; if (m) { if (m[0] >= KNOWN) k++; else w++; } });
+			$("lt-prog").textContent = p.length ? t("lt.prog", {n: p.length, k: k, w: w}) : t("tt.none");
+			$("lt-go").disabled = !p.length;
+			$("lt-reset").hidden = !Object.keys(mem).length;
+		}
+		function setup() { $("lt-run").hidden = true; $("lt-set").hidden = false; count(); }
+
+		$("lt-go").addEventListener("click", function () { begin(pick(pool())); });
+		$("lt-stop").addEventListener("click", setup);
+		$("tt-next").addEventListener("click", function () { if (done) { at++; show(); } });
+		$("lt-reset").addEventListener("click", function () { if (window.confirm(t("lt.reset.q"))) { mem = {}; save(); count(); } });
+		[lvSel, topSel, kindSel, toSel].forEach(function (s) {
+			s.addEventListener("change", function () { cfg = {lv: lvSel.value, f: topSel.value, k: kindSel.value, to: toSel.value}; save(); count(); });
+		});
+		function start() {
+			var n = {};
+			ALL.forEach(function (x) { if (x.field) n[x.field] = (n[x.field] || 0) + 1; });
+			Object.keys(n).map(function (f) { return [f, t("lx.f." + f)]; }).sort(function (a, b) { return a[1].localeCompare(b[1], lang); })
+				.forEach(function (f) { var o = document.createElement("option"); o.value = f[0]; o.textContent = f[1] + " (" + n[f[0]] + ")"; topSel.appendChild(o); });
+			Object.keys(LANGS).forEach(function (l) { var o = document.createElement("option"); o.value = l; o.textContent = LANGS[l]; toSel.appendChild(o); });
+			$("lt-tol").hidden = lang !== "de";
+			function put(sel, v) { if (v && Array.prototype.some.call(sel.options, function (o) { return o.value === v; })) sel.value = v; }
+			var q = new URLSearchParams(location.search);
+			put(kindSel, cfg.k); put(toSel, cfg.to);
+			if (q.get("f") || q.get("lv")) { put(topSel, q.get("f")); put(lvSel, (q.get("lv") || "").toUpperCase()); }
+			else { put(lvSel, cfg.lv); put(topSel, cfg.f); }
+			setup();
+		}
+		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+	})();
+	</script>
+</body>
+</html>

@@ -9,6 +9,8 @@ index.html | Deutsch A1–B1 im Integrationskurs: endlich verständlich | Das Le
 interview/index.html | Sich vorstellen auf Deutsch: Prüfung A1–B1 ohne Panik | „Erzählen Sie etwas über sich“, und der Kopf ist leer? Fragen der Prüfer und fertige Antworten für A1, A2 und B1.
 karte.html | Übersicht zum Integrationskurs: alle Themen | Alle Seiten auf einen Blick: Grammatik, Wortschatz, Briefe, mündliche Prüfung und Übungen.
 lexikon/familie.html | Familie auf Deutsch: Verwandte im Stammbaum | Wie heißen die Verwandten auf Deutsch? Interaktiver Stammbaum: Person antippen und sehen, wie man sie nennt.
+lexikon/trainer.html | Wörter üben: Vokabeltrainer Deutsch A1–B1 | Kurze Runden mit 10 Wörtern nach Thema und Niveau: Übersetzung wählen, Paare finden, schreiben, aus Buchstaben bauen. Fehler kommen wieder.
+lexikon/umgang.html | noch mal, doch, halt, ach so: Wörter aus dem Alltag | Was bedeutet halt, und warum sagt man mal? Über 30 Wörter und kurze Antworten aus der gesprochenen Sprache mit Beispielen.
 lexikon/index.html | Deutsche Wörter A1–B1 nach Themen: findet auch Tippfehler | Nicht sicher, wie man es schreibt? Die Suche findet das Wort auch mit Tippfehler. Über 1400 Wörter A1–B1 mit Artikel, Übersetzung und Beispielen.
 perfekt/index.html | Perfekt: haben oder sein? Die einfache Regel | Ich habe gegangen oder ich bin gegangen? Wann haben, wann sein und wann das ge- wegfällt. Regel und Beispiele.
 praxis/folge.html | Übungen zu deshalb, darum, deswegen und sodass mit Kontrolle | 25 Übungen: zwei deutsche Sätze mit deshalb, darum, deswegen, sodass oder so … dass verbinden. Sofortige Kontrolle, auf Wunsch mit KI.
@@ -40,6 +42,7 @@ regeln/reflexiv.html | Reflexive Verben mit Präpositionen: sich interessieren f
 regeln/satzzeichen.html | Kommaregeln im Deutschen: Zeichensetzung einfach erklärt | Satzzeichen im Deutschen: wo ein Komma steht und wo nicht. Nach dem amtlichen Regelwerk von 2024, mit Beispielen.
 regeln/sonst.html | sonst, trotzdem, außerdem: Bedeutung und Wortstellung | Zwei Sätze mit sonst, trotzdem oder außerdem verbinden: Bedeutung, Stellung des Verbs und der Unterschied zwischen trotzdem und obwohl.
 regeln/tun-machen.html | machen und tun: Wann sagt man was? | Der Unterschied zwischen machen und tun: das normale Verb für Tätigkeiten, feste Ausdrücke wie Es tut mir leid und Das macht nichts, Formen und typische Fehler.
+regeln/nehmen.html | nehmen, holen, halten, behalten: Was passt wann? | 18 ähnliche Verben in einer Tabelle: nehmen, mitnehmen, holen, greifen, halten, behalten und mehr, mit Perfekt, Beispielen und typischen Fehlern.
 regeln/vergleich.html | Adjektive steigern: als, so … wie, am …sten | Vergleiche im Deutschen: Komparativ, Superlativ, als, so … wie und am …sten mit Beispielen und einem typischen Fehler.
 regeln/weg-trainer.html | Wegbeschreibung auf Deutsch: Verlauf dich nicht! | Jemand fragt nach dem Weg, und du kennst nur links und rechts? Geh über den Stadtplan, fahr mit Tram und U-Bahn, steig um und erklär den Weg.
 regeln/wortstellung.html | Wortstellung im Deutschen: Dreieck, Pfeil, Kreis | Wohin mit dem Verb? Die Formen zeigen es: Dreieck für das Subjekt, Pfeil für das Verb, Kreis für den Rest. Schemas für Sätze, Fragen, weil und deshalb.
