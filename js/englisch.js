@@ -48,6 +48,20 @@
   function mean(row) { return row[lang === "en" ? 3 : at + 1]; }
   var tdir = /^(ar|sy|ku)$/.test(lang) ? "rtl" : "ltr", tlang = { en: "de", sy: "ar", ku: "ckb" }[lang] || lang;
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  // Объяснение на языке с письмом справа налево: каждый английский кусок отдельно, иначе слова и точки меняются местами.
+  // Целое предложение забирает свой знак в конце, у отдельных слов он остаётся в общем тексте.
+  function mixed(text) {
+    if (tdir !== "rtl") return esc(text);
+    var re = /[-’]?[A-Za-z][A-Za-z0-9 ,.!?’'\/+\-–—→…]*/g, out = "", at = 0, m;
+    text = String(text).replace(/\u200e/g, "");
+    while ((m = re.exec(text))) {
+      var run = m[0].replace(/[^A-Za-z0-9’…]+$/, ""), end = /^[.!?]/.exec(m[0].slice(run.length));
+      if (end && (end[0] === "." ? /^[A-Z].* / : / /).test(run)) run += end[0];
+      out += esc(text.slice(at, m.index)) + "<bdi class=\"en-in" + (/^[^A-Z]/.test(run) && run.length > 30 ? " en-list" : "") + "\" lang=\"en\" dir=\"ltr\">" + esc(run) + "</bdi>";
+      at = re.lastIndex = m.index + run.length;
+    }
+    return (out + esc(text.slice(at))).replace(/\u200f/g, "");
+  }
   function say(text) { return "<button type=\"button\" class=\"say\" data-say=\"" + esc(text) + "\" aria-label=\"" + esc(t("zl.listen") + ": " + text) + "\"><span aria-hidden=\"true\">▶</span></button>"; }
   function same(s) { return String(s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.!?,]+/g, "").replace(/\s+/g, " ").trim(); }
 
@@ -163,7 +177,7 @@
     var data = (window.ENGLISCH || {})[id], h = "";
     if (!data) return;
     data.b.forEach(function (b) {
-      if (b.p) h += "<p class=\"prose en-p\">" + esc(b.p[at]) + "</p>";
+      if (b.p) h += "<p class=\"prose en-p\">" + mixed(b.p[at]) + "</p>";
       if (b.t) h += table(b.t);
       if (b.ex) h += "<h2 id=\"ex\">" + esc(t("eng.ex")) + "</h2><ul class=\"en-ex\">" + b.ex.map(function (r) {
         return "<li><span lang=\"en\" dir=\"ltr\">" + esc(r[0]) + say(r[0]) + "</span><small lang=\"" + tlang + "\" dir=\"" + tdir + "\">" + esc(mean(r)) + "</small></li>";
@@ -269,7 +283,7 @@
         [base + (/e$/.test(base) ? "d" : "ed"), x.f[3 - n], base].concat(shuffle(list.map(function (y) { return y.f[n]; }))).some(function (s) { if (o.o.indexOf(s) < 0) o.o.push(s); return o.o.length === 3; });
       }
       return o;
-    }, "<h2>" + esc(t("eng.table")) + "</h2><p class=\"prose en-p\">" + esc(t(third ? "eng.v6" : "eng.v3")) + "</p><div class=\"vb-scroll\"><table class=\"vb-table en-t\" dir=\"ltr\"><thead><tr lang=\"en\"><th scope=\"col\">infinitive</th><th scope=\"col\">simple past</th><th scope=\"col\">past participle</th><th scope=\"col\">" + esc(t("lt.to")) + "</th></tr></thead><tbody>" +
+    }, "<h2>" + esc(t("eng.table")) + "</h2><p class=\"prose en-p\">" + mixed(t(third ? "eng.v6" : "eng.v3")) + "</p><div class=\"vb-scroll\"><table class=\"vb-table en-t\" dir=\"ltr\"><thead><tr lang=\"en\"><th scope=\"col\">infinitive</th><th scope=\"col\">simple past</th><th scope=\"col\">past participle</th><th scope=\"col\">" + esc(t("lt.to")) + "</th></tr></thead><tbody>" +
       list.map(function (x) { return "<tr id=\"v-" + esc(x.f[0]) + "\"><th scope=\"row\" lang=\"en\">" + esc(x.f[0]) + say(x.f.join(", ").replace(/\//g, ", ")) + "</th><td lang=\"en\">" + esc(x.f[1]) + "</td><td lang=\"en\">" + esc(x.f[2]) + "</td><td dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</td></tr>"; }).join("") + "</tbody></table></div>");
   }
 
