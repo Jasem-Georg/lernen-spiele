@@ -2,6 +2,9 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr, en. */
 window.NEU = [
+  { v: "1.18.0", d: "2026-12-24", items: [
+    { u: "/lernen/grundschule/sonnensystem.html", t: ["Солнечная система для 2–4 класса: планеты в движении со светящимся следом", "Сонячна система для 2–4 класу: планети в русі зі сяйним слідом", "Das Sonnensystem für die 2.–4. Klasse: Planeten in Bewegung mit Leuchtspur", "النظام الشمسي للصفوف 2–4: كواكب تتحرّك وتترك أثرًا مضيئًا", "النظام الشمسي للصفوف 2–4: كواكب عم تتحرّك وتترك أثر مضوّي", "کۆمەڵەی خۆر بۆ پۆلی ٢–٤: هەسارەکان لە جووڵەدا بە شوێنێکی درەوشاوەوە", "2.–4. sınıflar için Güneş sistemi: parlak izli, hareketli gezegenler", "The solar system for grades 2–4: moving planets with glowing trails"] }
+  ] },
   { v: "1.17.0", d: "2026-12-24", items: [
     { u: "/lernen/integration/lexikon/trainer.html", t: ["Тренажёр слов: короткие уроки по 10 слов, четыре упражнения", "Тренажер слів: короткі уроки по 10 слів, чотири вправи", "Wörter üben: kurze Runden mit 10 Wörtern, vier Übungen", "تمرين المفردات: دروس قصيرة من 10 كلمات وأربعة تمارين", "تمرين الكلمات: دروس قصيرة من 10 كلمات وأربع تمارين", "ڕاهێنانی وشە: وانەی کورتی ١٠ وشەیی و چوار ڕاهێنان", "Kelime alıştırması: 10 kelimelik kısa dersler, dört alıştırma", "Vocabulary trainer: short rounds of 10 words, four exercises"] },
     { u: "/lernen/integration/lexikon/umgang.html", t: ["Разговорные слова: noch mal, doch, halt, ach so и другие", "Розмовні слова: noch mal, doch, halt, ach so та інші", "Wörter aus dem Alltag: noch mal, doch, halt, ach so und mehr", "كلمات من الكلام اليومي: noch mal, doch, halt, ach so وغيرها", "كلمات من الحكي اليومي: noch mal, doch, halt, ach so وغيرها", "وشەکانی قسەکردنی ڕۆژانە: noch mal, doch, halt, ach so و هی تر", "Konuşma dili sözleri: noch mal, doch, halt, ach so ve diğerleri", "Everyday spoken words: noch mal, doch, halt, ach so and more"] },

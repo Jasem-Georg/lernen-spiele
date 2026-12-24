@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../../css/portal.css?v=20261224c">
+	<title data-i18n="sol.h">Солнечная система: планеты в движении</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Живая модель Солнечной системы для начальной школы: настоящие орбиты планет, светящийся след, размеры и расстояния.">
+	<link rel="canonical" href="https://jasem.tastevault.online/lernen/grundschule/sonnensystem.html">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jasem.tastevault.online/lernen/grundschule/sonnensystem.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Das Sonnensystem: Planeten in Bewegung">
+	<meta property="og:description" content="Bewegtes Modell für die Grundschule, 2.–4. Klasse.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261224c"></script>
+<script src="/js/ui-lang.js?v=20261224c"></script>
+<script src="/js/ui-more.js?v=20261224c"></script>
+<script src="/js/ui-en.js?v=20261224c"></script>
+<script src="/js/gloss.js?v=20261224c"></script>
+<script src="/js/letters.js?v=20261224c"></script>
+<script src="/js/i18n.js?v=20261224c"></script>
+<script src="/js/stimme.js?v=20261224c"></script>
+<style>
+html.sol-lock,html.sol-lock body{overflow:hidden}
+#sol button{font:600 1rem/1.25 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;touch-action:manipulation;min-height:44px;padding:6px 12px}
+#sol button:hover{border-color:var(--link)}
+#sol button:focus-visible,#sol-cv:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+#sol button[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 22%,var(--card))}
+.sol-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.sol-row[hidden]{display:none}
+#sol-stage{position:relative;overflow:hidden;border-radius:14px;background:#02030a;height:min(68vh,640px);min-height:380px;direction:ltr}
+#sol-stage.off{height:auto;min-height:0}
+#sol-stage.off>:not(#sol-no){display:none}
+#sol-no{padding:24px;color:#f4efe6;margin:0}
+#sol-cv{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#sol-cv:active{cursor:grabbing}
+#sol-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sol-tag{position:absolute;left:0;top:0;font:600 .82rem/1.2 var(--sans);color:#eef3ff;text-shadow:0 0 4px #000,0 1px 3px #000;white-space:nowrap;transition:opacity .25s;opacity:0}
+#sol-date{position:absolute;left:14px;top:10px;margin:0;color:#dfe8ff;font:600 1.05rem/1.3 var(--sans);font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000;pointer-events:none}
+.sol-tools{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#sol .sol-tools button{width:44px;padding:0;font-size:1.3rem;color:#eef3ff;background:rgba(18,24,44,.62);border-color:rgba(160,185,235,.35)}
+#sol-text{margin:8px 0;max-width:46rem;min-height:3em}
+#sol-chips button{display:inline-flex;align-items:center;gap:7px;padding:6px 10px}
+#sol-chips i{width:12px;height:12px;border-radius:50%;flex:none}
+#sol-chips b{min-width:2.1em;text-align:end;font-weight:600;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#sol-chips.nolaps b{display:none}
+.sol-note{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+#sol-card{margin:12px 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#sol-card[hidden]{display:none}
+.sol-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.sol-top h2{margin:0}
+#sol-de{color:var(--muted);font-family:var(--serif);font-size:1.15rem}
+#sol-fact{margin:8px 0;font-size:1.08rem;max-width:46rem}
+#sol-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:0}
+#sol-rows dt{color:var(--muted);font-size:.88rem}
+#sol-rows dd{margin:0;font-weight:600}
+.sol-q{margin:8px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.sol-q summary{cursor:pointer;font-weight:600}
+.sol-q p{margin:8px 0 0}
+#sol.big{position:fixed;inset:0;z-index:999;background:#02030a;display:flex;flex-direction:column;color:#f4efe6;overflow:auto;padding:0 10px env(safe-area-inset-bottom)}
+#sol.big #sol-stage{flex:1 0 58%;height:auto;min-height:0;border-radius:0;margin:0 -10px}
+#sol.big #sol-cv{touch-action:none;position:absolute;inset:0}
+#sol.big .sol-note,#sol.big #sol-text{display:none}
+#sol.big .sol-row{margin:5px 0;flex-wrap:nowrap;overflow-x:auto;flex:none}
+#sol.big .sol-row>*{flex:none}
+#sol.big #sol-card{margin:5px 0;padding:8px 12px;flex:none}
+#sol.big #sol-rows{display:none}
+@media (min-width:860px){#sol-stage{height:min(72vh,720px)}}
+</style>
+</head>
+<body>
+
+	<main class="wrap wide">
+		<p class="crumb"><a href="../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="learn.gs.k">Грундшуле</a><span aria-hidden="true">/</span><span data-i18n="sol.card">Солнечная система</span></p>
+		<h1 data-i18n="sol.h">Солнечная система: планеты в движении</h1>
+		<p class="lead"><b data-i18n="sol.age">2–4 класс</b>. <span data-i18n="sol.lead">Крути космос пальцем, нажми на планету и лети к ней.</span></p>
+		<div id="sol">
+			<div class="sol-row" id="sol-views"><button type="button" data-v="orbit" aria-pressed="false" data-i18n="sol.v.orbit"></button><button type="button" data-v="real" aria-pressed="false" data-i18n="sol.v.real"></button><button type="button" data-v="size" aria-pressed="false" data-i18n="sol.v.size"></button><button type="button" data-v="dance" aria-pressed="false" data-i18n="sol.v.dance"></button><button type="button" data-v="fly" aria-pressed="false" data-i18n="sol.v.fly"></button></div>
+			<div id="sol-stage">
+				<canvas id="sol-cv" tabindex="0" role="img"></canvas>
+				<div id="sol-tags" aria-hidden="true"></div>
+				<p id="sol-date"></p>
+				<div class="sol-tools">
+					<button type="button" id="sol-full" aria-pressed="false">⛶</button>
+					<button type="button" id="sol-in">+</button>
+					<button type="button" id="sol-out">−</button>
+					<button type="button" id="sol-home">⌂</button>
+				</div>
+				<p id="sol-no" data-i18n="sol.no" hidden></p>
+			</div>
+			<div id="sol-time">
+				<div class="sol-row"><button type="button" id="sol-play"></button><button type="button" id="sol-zero" data-i18n="sol.zero"></button></div>
+				<div class="sol-row" id="sol-speed"><span data-i18n="sol.sec"></span><button type="button" data-v="1/365.25" aria-pressed="false" data-i18n="sol.s1"></button><button type="button" data-v="7/365.25" aria-pressed="false" data-i18n="sol.s2"></button><button type="button" data-v="1/12" aria-pressed="false" data-i18n="sol.s3"></button><button type="button" data-v="0.5" aria-pressed="false" data-i18n="sol.s4"></button><button type="button" data-v="2" aria-pressed="false" data-i18n="sol.s5"></button></div>
+			</div>
+			<p id="sol-text" aria-live="polite"></p>
+			<div class="sol-row" id="sol-chips" role="group"></div>
+			<p class="sol-note" data-i18n="sol.laps"></p>
+			<section id="sol-card" hidden>
+				<div class="sol-top"><h2 id="sol-name"></h2><span id="sol-de"></span><button type="button" id="sol-say" hidden>🔊</button></div>
+				<p id="sol-fact"></p>
+				<dl id="sol-rows"></dl>
+			</section>
+		</div>
+		<h2 data-i18n="sol.q">Посмотри и ответь</h2>
+		<details class="sol-q"><summary data-i18n="sol.q1"></summary><p data-i18n="sol.a1"></p></details>
+		<details class="sol-q"><summary data-i18n="sol.q2"></summary><p data-i18n="sol.a2"></p></details>
+		<details class="sol-q"><summary data-i18n="sol.q3"></summary><p data-i18n="sol.a3"></p></details>
+		<h2 data-i18n="sol.true">Что здесь по-настоящему</h2>
+		<p data-i18n="sol.true1"></p>
+		<p data-i18n="sol.true2"></p>
+	</main>
+<script src="/js/sonne.js?v=20261224c"></script>
+</body>
+</html>
