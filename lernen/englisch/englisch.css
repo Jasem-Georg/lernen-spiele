@@ -45,3 +45,6 @@ html[data-theme="light"] .en-ok{color:#23803a}html[data-theme="light"] .en-no{co
 @media (max-width:480px){.vb-scroll .vb-table.en-t td,.vb-scroll .vb-table.en-t th{white-space:normal;padding:7px 8px;font-size:.95rem;overflow-wrap:break-word}.vb-scroll .vb-table.en-t{width:100%}}
 #englisch .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:10px}
 #englisch .cards .card{margin:0;height:100%}
+.en-jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.en-jump a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none}
+#englisch h2[id]{scroll-margin-top:76px}

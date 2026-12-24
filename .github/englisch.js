@@ -15,7 +15,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g
 const SITE = "https://jasem.tastevault.online/lernen/englisch/";
 function page(id, name, data) {
   const hub = id === "hub", file = hub ? "index.html" : id + ".html", url = SITE + (hub ? "" : file);
-  const lead = hub ? "eng.lead" : "en.d." + id, title = hub ? ru("eng.h") + ": 5-й класс гимназии, Бавария" : name + " · " + ru("eng.h");
+  const lead = hub ? "eng.lead" : "en.d." + id, title = hub ? ru("eng.h") + ": 5-й и 6-й класс гимназии, Бавария" : name + " · " + ru("eng.h");
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -35,7 +35,7 @@ function page(id, name, data) {
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Ach so, Jasem!">
 	<meta property="og:url" content="${url}">
-	<meta property="og:title" content="${esc(hub ? "Englisch, 5. Klasse Gymnasium" : name)}">
+	<meta property="og:title" content="${esc(hub ? "Englisch, 5. und 6. Klasse Gymnasium" : name)}">
 	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
 ${boot}
 ${["ui", "ui-lang", "ui-more", "ui-en", "i18n"].map((f) => `<script src="/js/${f}.js?v=${tag}"></script>`).join("\n")}
@@ -60,6 +60,6 @@ const dir = path.join(root, "lernen/englisch");
 fs.writeFileSync(path.join(dir, "index.html"), page("hub", "", []));
 let n = 1;
 for (const c of ENGLISCH_PLAN.plan) for (const [id, name] of c.s) {
-  fs.writeFileSync(path.join(dir, id + ".html"), page(id, name, id === "words" || id === "irregular" ? ["englisch-woerter"] : ["englisch-" + c.g])); n++;
+  fs.writeFileSync(path.join(dir, id + ".html"), page(id, name, id === "words-6" ? ["englisch-woerter-6"] : /^(words|irregular)/.test(id) ? ["englisch-woerter"] : ["englisch-" + c.g])); n++;
 }
 console.log("englisch:", n, "страниц");

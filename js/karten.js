@@ -1850,5 +1850,80 @@ window.KARTEN = [
     id: "eng.irregular", kind: "rule", titleText: "Irregular verbs", title: "", page: "eng.h",
     href: "/lernen/englisch/irregular.html",
     near: [], keys: ["en.d.irregular", "eng.h"], bits: [["irregular verbs unregelm\u00e4\u00dfige Verben go went gone see saw seen"]]
+  },
+  {
+    id: "eng.comparison", kind: "rule", titleText: "Comparison: bigger, the best", title: "", page: "eng.h",
+    href: "/lernen/englisch/comparison.html",
+    near: [], keys: ["en.d.comparison", "eng.h"], bits: [["comparative superlative than as as older oldest better best worse more most Steigerung Vergleich"]]
+  },
+  {
+    id: "eng.indefinites", kind: "rule", titleText: "every, each, both, another", title: "", page: "eng.h",
+    href: "/lernen/englisch/indefinites.html",
+    near: [], keys: ["en.d.indefinites", "eng.h"], bits: [["everybody everything every each both all most another other a few a little"]]
+  },
+  {
+    id: "eng.present-perfect", kind: "rule", titleText: "Present perfect", title: "", page: "eng.h",
+    href: "/lernen/englisch/present-perfect.html",
+    near: [], keys: ["en.d.present-perfect", "eng.h"], bits: [["have has already just ever never yet done seen Perfekt"]]
+  },
+  {
+    id: "eng.past-progressive", kind: "rule", titleText: "Past progressive", title: "", page: "eng.h",
+    href: "/lernen/englisch/past-progressive.html",
+    near: [], keys: ["en.d.past-progressive", "eng.h"], bits: [["past continuous was were -ing when while Verlaufsform Vergangenheit"]]
+  },
+  {
+    id: "eng.future", kind: "rule", titleText: "Future: going to and will", title: "", page: "eng.h",
+    href: "/lernen/englisch/future.html",
+    near: [], keys: ["en.d.future", "eng.h"], bits: [["going to will won't timetable tomorrow Zukunft Futur"]]
+  },
+  {
+    id: "eng.modals-2", kind: "rule", titleText: "should, could, may, might", title: "", page: "eng.h",
+    href: "/lernen/englisch/modals-2.html",
+    near: [], keys: ["en.d.modals-2", "eng.h"], bits: [["should could may might be able to be allowed to have to Modalverben Ersatzformen"]]
+  },
+  {
+    id: "eng.if-1", kind: "rule", titleText: "If-clauses, type 1", title: "", page: "eng.h",
+    href: "/lernen/englisch/if-1.html",
+    near: [], keys: ["en.d.if-1", "eng.h"], bits: [["conditional if will type 1 Bedingungssatz when"]]
+  },
+  {
+    id: "eng.relative", kind: "rule", titleText: "Relative clauses: who, which, that", title: "", page: "eng.h",
+    href: "/lernen/englisch/relative.html",
+    near: [], keys: ["en.d.relative", "eng.h"], bits: [["who which that whose relative clause contact clause Relativsatz"]]
+  },
+  {
+    id: "eng.conjunctions", kind: "rule", titleText: "although, so that, while", title: "", page: "eng.h",
+    href: "/lernen/englisch/conjunctions.html",
+    near: [], keys: ["en.d.conjunctions", "eng.h"], bits: [["although so that while because until obwohl damit w\u00e4hrend"]]
+  },
+  {
+    id: "eng.question-tags", kind: "rule", titleText: "Question tags: isn’t it?", title: "", page: "eng.h",
+    href: "/lernen/englisch/question-tags.html",
+    near: [], keys: ["en.d.question-tags", "eng.h"], bits: [["isn't it don't you aren't you doesn't he question tag oder nicht wahr"]]
+  },
+  {
+    id: "eng.question-prepositions", kind: "rule", titleText: "Who are you waiting for?", title: "", page: "eng.h",
+    href: "/lernen/englisch/question-prepositions.html",
+    near: [], keys: ["en.d.question-prepositions", "eng.h"], bits: [["who for what about where from preposition at the end listen to"]]
+  },
+  {
+    id: "eng.travel-phrases", kind: "rule", titleText: "On the move: useful phrases", title: "", page: "eng.h",
+    href: "/lernen/englisch/travel-phrases.html",
+    near: [], keys: ["en.d.travel-phrases", "eng.h"], bits: [["station ticket platform doctor headache directions museum turn left Bahnhof Arzt"]]
+  },
+  {
+    id: "eng.pictures", kind: "rule", titleText: "Describing a picture", title: "", page: "eng.h",
+    href: "/lernen/englisch/pictures.html",
+    near: [], keys: ["en.d.pictures", "eng.h"], bits: [["picture description foreground background on the left Bildbeschreibung"]]
+  },
+  {
+    id: "eng.words-6", kind: "rule", titleText: "Word trainer 6", title: "", page: "eng.h",
+    href: "/lernen/englisch/words-6.html",
+    near: [], keys: ["en.d.words-6", "eng.h"], bits: [["vocabulary Vokabeln travel health sport history English words 6"]]
+  },
+  {
+    id: "eng.irregular-6", kind: "rule", titleText: "Irregular verbs: go, went, gone", title: "", page: "eng.h",
+    href: "/lernen/englisch/irregular-6.html",
+    near: [], keys: ["en.d.irregular-6", "eng.h"], bits: [["irregular verbs past participle third form done gone seen unregelm\u00e4\u00dfige Verben dritte Form"]]
   }
 ];

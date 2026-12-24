@@ -2,6 +2,9 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr, en. */
 window.NEU = [
+  { v: "1.20.0", d: "2026-12-24", items: [
+    { u: "/lernen/englisch/index.html#g6", t: ["Английский для 6-го класса: 11 тем грамматики, 127 новых слов, третья форма глаголов, фразы в дороге", "Англійська для 6-го класу: 11 тем граматики, 127 нових слів, третя форма дієслів, фрази в дорозі", "Englisch für die 6. Klasse: 11 Grammatikthemen, 127 neue Wörter, dritte Verbform, Sätze für unterwegs", "الإنجليزية للصف السادس: 11 موضوع قواعد و127 كلمة جديدة والتصريف الثالث للأفعال وجمل للسفر", "الإنكليزي للصف السادس: 11 موضوع قواعد و127 كلمة جديدة والتصريف التالت للأفعال وجمل للسفر", "ئینگلیزی بۆ پۆلی ٦: ١١ بابەتی ڕێزمان، ١٢٧ وشەی نوێ، شێوەی سێیەمی کردار و ڕستەی سەفەر", "6. sınıf için İngilizce: 11 dil bilgisi konusu, 127 yeni kelime, fiillerin üçüncü biçimi, yolculuk cümleleri", "English for grade 6: 11 grammar topics, 127 new words, the third verb form, phrases for travelling"] }
+  ] },
   { v: "1.19.0", d: "2026-12-24", items: [
     { u: "/lernen/englisch/index.html", t: ["Английский язык для 5-го класса гимназии: 12 тем грамматики, 356 слов, неправильные глаголы и задания", "Англійська мова для 5-го класу гімназії: 12 тем граматики, 356 слів, неправильні дієслова та завдання", "Englisch für die 5. Klasse Gymnasium: 12 Grammatikthemen, 356 Wörter, unregelmäßige Verben und Übungen", "الإنجليزية للصف الخامس في الثانوية: 12 موضوع قواعد و356 كلمة وأفعال شاذة وتمارين", "الإنكليزي للصف الخامس بالجيمنازيوم: 12 موضوع قواعد و356 كلمة وأفعال شاذة وتمارين", "ئینگلیزی بۆ پۆلی ٥ی گیمنازیۆم: ١٢ بابەتی ڕێزمان، ٣٥٦ وشە، کرداری ناڕێک و ڕاهێنان", "Gymnasium 5. sınıf için İngilizce: 12 dil bilgisi konusu, 356 kelime, düzensiz fiiller ve alıştırmalar", "English for grade 5 at Gymnasium: 12 grammar topics, 356 words, irregular verbs and exercises"] }
   ] },

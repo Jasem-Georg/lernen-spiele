@@ -13,10 +13,16 @@
     ["simple-present", "Simple present", "g"], ["present-progressive", "Present progressive", "g"], ["simple-past", "Simple past", "g"],
     ["questions", "Questions and short answers", "g"], ["imperative", "Imperatives: Sit down!", "g"], ["word-order", "Word order", "g"],
     ["phrases", "Classroom phrases", "w"], ["false-friends", "False friends", "w"],
-    ["words", "Word trainer", "a"], ["irregular", "Irregular verbs", "a"]] }];
+    ["words", "Word trainer", "a"], ["irregular", "Irregular verbs", "a"]] },
+    { g: 6, s: [
+    ["comparison", "Comparison: bigger, the best", "g"], ["indefinites", "every, each, both, another", "g"], ["present-perfect", "Present perfect", "g"],
+    ["past-progressive", "Past progressive", "g"], ["future", "Future: going to and will", "g"], ["modals-2", "should, could, may, might", "g"],
+    ["if-1", "If-clauses, type 1", "g"], ["relative", "Relative clauses: who, which, that", "g"], ["conjunctions", "although, so that, while", "g"],
+    ["question-tags", "Question tags: isn’t it?", "g"], ["question-prepositions", "Who are you waiting for?", "g"],
+    ["travel-phrases", "On the move: useful phrases", "w"], ["pictures", "Describing a picture", "w"],
+    ["words-6", "Word trainer 6", "a"], ["irregular-6", "Irregular verbs: go, went, gone", "a"]] }];
   // Что ещё впереди по программе. Готовый лист отсюда убирается.
   var NEXT = [
-    [6, ["Comparison of adjectives", "Relative clauses, contact clauses", "Present perfect", "Past progressive", "Future: going to, will, timetable", "could, may, might, should", "If-clauses type 1", "Question tags", "although, so that, while"]],
     [7, ["Adverbs", "Adjective or adverb?", "Reflexive pronouns, each other", "one, ones; mine, yours", "Present perfect progressive", "Past perfect", "If-clauses types 2 and 3"]],
     [8, ["Gerund and infinitive", "Passive", "Verbs with two objects", "More on articles", "Position of adverbs"]],
     [9, ["Reported speech", "Non-defining relative clauses", "Participle constructions", "used to, would", "Tenses: overview", "Emphasis with do"]],
@@ -240,18 +246,19 @@
         return "<li><span lang=\"en\" dir=\"ltr\">" + esc(x.en) + say(x.en) + "</span><small dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</small></li>"; }).join("") + "</ul></details>";
     }).join(""));
   }
-  function verbTrainer(box) {
-    var list = (window.ENGLISCH_VERBEN || []).map(function (r) { return { id: "v." + r[0][0], f: r[0], my: mean([""].concat(r[1])) }; });
+  // third — 6-й класс: спрашиваем третью форму, память отдельная.
+  function verbTrainer(box, third) {
+    var list = (window.ENGLISCH_VERBEN || []).map(function (r) { return { id: (third ? "p." : "v.") + r[0][0], f: r[0], my: mean([""].concat(r[1])) }; });
     trainer(box, [["v", "", list]], function (x, i) {
-      var past = x.f[1].split("/"), base = x.f[0];
-      var o = { id: x.id, tip: x.my, say: base + ", " + past[0] + ", " + x.f[2].split("/")[0], full: x.f.join(" – "), q: base + " → ___ (simple past)", hint: t(i % 2 ? "eng.type" : "eng.pick") };
-      if (i % 2) { o.k = "type"; o.a = past.concat(x.f[1]); }
+      var n = third ? 2 : 1, past = x.f[n].split("/"), base = x.f[0];
+      var o = { id: x.id, tip: x.my, say: x.f.map(function (s) { return s.split("/")[0]; }).join(", "), full: x.f.join(" – "), q: third ? base + ", " + x.f[1] + ", ___" : base + " → ___ (simple past)", hint: t(i % 2 ? "eng.type" : "eng.pick") };
+      if (i % 2) { o.k = "type"; o.a = past.concat(x.f[n]); }
       else {
-        o.k = "pick"; o.a = [x.f[1]]; o.o = [x.f[1]];
-        [base + (/e$/.test(base) ? "d" : "ed"), x.f[2], base].concat(shuffle(list.map(function (y) { return y.f[1]; }))).some(function (s) { if (o.o.indexOf(s) < 0) o.o.push(s); return o.o.length === 3; });
+        o.k = "pick"; o.a = [x.f[n]]; o.o = [x.f[n]];
+        [base + (/e$/.test(base) ? "d" : "ed"), x.f[3 - n], base].concat(shuffle(list.map(function (y) { return y.f[n]; }))).some(function (s) { if (o.o.indexOf(s) < 0) o.o.push(s); return o.o.length === 3; });
       }
       return o;
-    }, "<h2>" + esc(t("eng.table")) + "</h2><p class=\"prose en-p\">" + esc(t("eng.v3")) + "</p><div class=\"vb-scroll\"><table class=\"vb-table en-t\" dir=\"ltr\"><thead><tr lang=\"en\"><th scope=\"col\">infinitive</th><th scope=\"col\">simple past</th><th scope=\"col\">past participle</th><th scope=\"col\">" + esc(t("lt.to")) + "</th></tr></thead><tbody>" +
+    }, "<h2>" + esc(t("eng.table")) + "</h2><p class=\"prose en-p\">" + esc(t(third ? "eng.v6" : "eng.v3")) + "</p><div class=\"vb-scroll\"><table class=\"vb-table en-t\" dir=\"ltr\"><thead><tr lang=\"en\"><th scope=\"col\">infinitive</th><th scope=\"col\">simple past</th><th scope=\"col\">past participle</th><th scope=\"col\">" + esc(t("lt.to")) + "</th></tr></thead><tbody>" +
       list.map(function (x) { return "<tr><th scope=\"row\" lang=\"en\">" + esc(x.f[0]) + say(x.f.join(", ").replace(/\//g, ", ")) + "</th><td lang=\"en\">" + esc(x.f[1]) + "</td><td lang=\"en\">" + esc(x.f[2]) + "</td><td dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</td></tr>"; }).join("") + "</tbody></table></div>");
   }
 
@@ -262,7 +269,7 @@
     }).join("") + "</nav>";
   }
   function hub(box) {
-    box.innerHTML = PLAN.map(function (c) {
+    box.innerHTML = "<p class=\"en-jump\">" + PLAN.map(function (c) { return "<a href=\"#g" + c.g + "\">" + esc(t("eng.class", { n: c.g })) + "</a>"; }).join("") + "</p>" + PLAN.map(function (c) {
       return "<h2 id=\"g" + c.g + "\">" + esc(t("eng.class", { n: c.g })) + "</h2>" + [["a", "eng.train"], ["g", "eng.gram"], ["w", "eng.words"]].map(function (k) {
         var l = c.s.filter(function (s) { return s[2] === k[0]; });
         return l.length ? "<h3>" + esc(t(k[1])) + "</h3>" + cards(l) : "";
@@ -282,7 +289,7 @@
     if (!box) return;
     var id = box.getAttribute("data-id");
     if (id === "hub") { hub(box); return; }
-    if (id === "words") wordTrainer(box); else if (id === "irregular") verbTrainer(box); else sheet(id, box);
+    if (/^words/.test(id)) wordTrainer(box); else if (/^irregular/.test(id)) verbTrainer(box, id === "irregular-6"); else sheet(id, box);
     follow(id, box);
   }
   window.ENGLISCH_PLAN = { plan: PLAN, next: NEXT };
