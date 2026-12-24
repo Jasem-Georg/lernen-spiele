@@ -5,10 +5,13 @@
  *   <button class="say" data-say-all=".ab-grid [data-say]">▶</button> — всё подряд, второе нажатие останавливает
  *   <p class="hint say-none" data-i18n="say.none"></p> — видно, только если немецкого голоса нет
  *   STIMME.say("sechzehn"), STIMME.ready(fn)
+ * Другой язык: window.STIMME_LANG = "en" до этого файла (раздел «Английский»).
  * Нет немецкого голоса — кнопок не видно (у html нет класса has-voice, есть no-voice).
  */
 (function () {
   var synth = window.speechSynthesis;
+  // Язык чтения и предпочтительный вариант: немецкий из Германии, английский британский.
+  var LANG = window.STIMME_LANG || "de", BEST = LANG === "en" ? "en-GB" : "de-DE";
   var root = document.documentElement;
   var voice = null;
   var loose = false;
@@ -35,8 +38,8 @@
   }
   function find() {
     if (voice || !synth) return;
-    var list = synth.getVoices().filter(function (v) { return /^de([-_]|$)/i.test(v.lang); });
-    voice = list.filter(function (v) { return /^de[-_]DE/i.test(v.lang); })[0] || list[0] || null;
+    var list = synth.getVoices().filter(function (v) { return v.lang.toLowerCase().split(/[-_]/)[0] === LANG; });
+    voice = list.filter(function (v) { return v.lang.replace("_", "-").slice(0, 5).toLowerCase() === BEST.toLowerCase(); })[0] || list[0] || null;
     if (voice) on();
   }
 
@@ -73,7 +76,7 @@
       if (!queue.length) { end(); if (then) then(); return; }
       var u = new SpeechSynthesisUtterance(queue.shift());
       if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "de-DE";
+      u.lang = voice ? voice.lang : BEST;
       u.rate = 0.85;
       u.onend = next;
       u.onerror = function (e) {

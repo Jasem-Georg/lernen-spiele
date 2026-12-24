@@ -1,0 +1,47 @@
+/* Раздел «Английский язык». Общие стили сайта — css/portal.css. */
+.en-p{max-width:46rem;margin:12px 0}
+.en-t{margin-top:0}
+.vb-scroll{margin:10px 0 16px}
+.vb-scroll .vb-table.en-t tbody th{color:var(--ink);font-weight:600}
+.en-ex,.en-err,.en-plan{list-style:none;margin:8px 0 16px;padding:0;display:grid;gap:8px;max-width:46rem}
+.en-ex li{display:grid;gap:2px;border-inline-start:3px solid var(--stripe);padding-inline-start:12px}
+.en-ex span{font:600 1.08rem/1.4 var(--serif);unicode-bidi:isolate;justify-self:start}
+.en-ex small{font-size:.92rem;color:var(--muted)}
+.en-two{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));max-width:none}
+.en-err s{color:#e0605a;margin-right:10px}.en-err b{color:#3fa34d}
+html[data-theme="light"] .en-err s{color:#b8322c}html[data-theme="light"] .en-err b{color:#23803a}
+.en-plan{gap:4px;padding:4px 12px}
+.en-card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;margin:10px 0;max-width:46rem}
+.en-card button:not(.say){font:600 1.05rem/1.25 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;touch-action:manipulation;min-height:48px;padding:8px 14px}
+.en-card button:hover:not(:disabled){border-color:var(--link)}
+.en-card button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.en-card button:disabled{cursor:default;opacity:.6}
+.en-card button.ok,.en-card input.ok,.en-got.ok button{border-color:#3fa34d!important;background:color-mix(in srgb,#3fa34d 25%,var(--card))!important;opacity:1}
+.en-card button.no,.en-card input.no,.en-got.no button{border-color:#e0605a!important;background:color-mix(in srgb,#e0605a 22%,var(--card))!important;opacity:1}
+.en-card .en-go,.en-card .en-next:not(:disabled){background:color-mix(in srgb,var(--link) 22%,var(--card));border-color:var(--link)}
+.en-card .en-skip{font-size:.85rem;font-weight:500;color:var(--muted);margin-inline-start:8px}
+.en-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.en-bar i{display:block;height:100%;width:0;background:#3fa34d;transition:width .25s}
+.en-meta{font-size:.88rem;color:var(--muted);margin:8px 0}
+.en-q{font:600 1.45rem/1.35 var(--serif);margin:4px 0 14px;overflow-wrap:anywhere}
+.en-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:8px}
+.en-type{display:flex;flex-wrap:wrap;gap:8px}
+.en-type input{flex:1 1 12rem;min-width:0;min-height:48px;padding:8px 12px;font:600 1.2rem/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.en-got,.en-words{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.en-got{min-height:62px;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+.en-res{min-height:5.4em;margin-top:12px}.en-res p{margin:0 0 4px}
+.en-ok{color:#3fa34d;font-weight:700}.en-no{color:#e0605a;font-weight:700}
+html[data-theme="light"] .en-ok{color:#23803a}html[data-theme="light"] .en-no{color:#b8322c}
+.en-line{font:600 1.15rem/1.5 var(--serif);unicode-bidi:isolate}
+.en-tr{color:var(--muted);margin:6px 0 12px}
+.en-foot{display:flex;justify-content:flex-end}
+.en-sum{font-size:1.2rem;margin:4px 0 14px}
+.en-set{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted)}
+.en-set select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;max-width:100%}
+.en-det{border-top:1px solid var(--line);padding:4px 0;max-width:46rem}
+.en-det summary{cursor:pointer;padding:10px 0;font-weight:600}
+.en-star{font:600 .8rem var(--sans);color:#3fa34d;white-space:nowrap}
+.en-follow{margin-top:24px}
+@media (max-width:480px){.vb-scroll .vb-table.en-t td,.vb-scroll .vb-table.en-t th{white-space:normal;padding:7px 8px;font-size:.95rem;overflow-wrap:break-word}.vb-scroll .vb-table.en-t{width:100%}}
+#englisch .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:10px}
+#englisch .cards .card{margin:0;height:100%}

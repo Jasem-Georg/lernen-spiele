@@ -369,7 +369,7 @@
   }
 
   function buildPages() {
-    var home = { "vb.h": "/lernen/integration/regeln/konjugation/index.html" };
+    var home = { "vb.h": "/lernen/integration/regeln/konjugation/index.html", "eng.h": "/lernen/englisch/index.html" };
     var titled = {};
     cards.forEach(function (card) {
       if (card.titleKey) titled[card.titleKey] = 1;

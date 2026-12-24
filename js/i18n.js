@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.18.0";
+  var VERSION = "1.19.0";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -291,7 +291,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261224c";
+    tag.src = "/js/ue.js?v=20261224d";
     document.head.appendChild(tag);
   }
 
@@ -483,7 +483,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261224c";
+        tag.src = "/js/" + file + "?v=20261224d";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -854,7 +854,7 @@
       // Начало раздела, в котором открыта страница. На главной раздела нет.
       var part = [
         ["/lernen/integration/", "crumb.course"], ["/lernen/grundschule/", "crumb.school"],
-        ["/lernen/gymnasium/", "crumb.gym"], ["/lernen/russisch/", "crumb.rus"],
+        ["/lernen/gymnasium/", "crumb.gym"], ["/lernen/englisch/", "crumb.eng"], ["/lernen/russisch/", "crumb.rus"],
         ["/lernen/ukrainisch/", "crumb.ukr"], ["/lernen/", "crumb.learn"],
         ["/spiele/", "crumb.game"], ["/bulls_cows", "crumb.game", "/spiele/"]
       ].filter(function (row) { return plain(location.pathname).indexOf(row[0]) === 0; })[0];
@@ -2764,7 +2764,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261224c";
+    tag.src = "/js/begriffe.js?v=20261224d";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

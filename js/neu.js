@@ -2,6 +2,9 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr, en. */
 window.NEU = [
+  { v: "1.19.0", d: "2026-12-24", items: [
+    { u: "/lernen/englisch/index.html", t: ["Английский язык для 5-го класса гимназии: 12 тем грамматики, 356 слов, неправильные глаголы и задания", "Англійська мова для 5-го класу гімназії: 12 тем граматики, 356 слів, неправильні дієслова та завдання", "Englisch für die 5. Klasse Gymnasium: 12 Grammatikthemen, 356 Wörter, unregelmäßige Verben und Übungen", "الإنجليزية للصف الخامس في الثانوية: 12 موضوع قواعد و356 كلمة وأفعال شاذة وتمارين", "الإنكليزي للصف الخامس بالجيمنازيوم: 12 موضوع قواعد و356 كلمة وأفعال شاذة وتمارين", "ئینگلیزی بۆ پۆلی ٥ی گیمنازیۆم: ١٢ بابەتی ڕێزمان، ٣٥٦ وشە، کرداری ناڕێک و ڕاهێنان", "Gymnasium 5. sınıf için İngilizce: 12 dil bilgisi konusu, 356 kelime, düzensiz fiiller ve alıştırmalar", "English for grade 5 at Gymnasium: 12 grammar topics, 356 words, irregular verbs and exercises"] }
+  ] },
   { v: "1.18.0", d: "2026-12-24", items: [
     { u: "/lernen/grundschule/sonnensystem.html", t: ["Солнечная система для 2–4 класса: планеты в движении со светящимся следом", "Сонячна система для 2–4 класу: планети в русі зі сяйним слідом", "Das Sonnensystem für die 2.–4. Klasse: Planeten in Bewegung mit Leuchtspur", "النظام الشمسي للصفوف 2–4: كواكب تتحرّك وتترك أثرًا مضيئًا", "النظام الشمسي للصفوف 2–4: كواكب عم تتحرّك وتترك أثر مضوّي", "کۆمەڵەی خۆر بۆ پۆلی ٢–٤: هەسارەکان لە جووڵەدا بە شوێنێکی درەوشاوەوە", "2.–4. sınıflar için Güneş sistemi: parlak izli, hareketli gezegenler", "The solar system for grades 2–4: moving planets with glowing trails"] }
   ] },

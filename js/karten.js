@@ -1770,5 +1770,85 @@ window.KARTEN = [
     bits: [
       ["Übungen deshalb darum deswegen sodass so … dass"]
     ]
+  },
+  {
+    id: "eng.nouns", kind: "rule", titleText: "Nouns and articles", title: "", page: "eng.h",
+    href: "/lernen/englisch/nouns.html",
+    near: [], keys: ["en.d.nouns", "eng.h"], bits: [["plural children mice feet knives a an the Plural Artikel"]]
+  },
+  {
+    id: "eng.genitive", kind: "rule", titleText: "Tom’s bike: ’s and of", title: "", page: "eng.h",
+    href: "/lernen/englisch/genitive.html",
+    near: [], keys: ["en.d.genitive", "eng.h"], bits: [["genitive possessive s-Genitiv whose"]]
+  },
+  {
+    id: "eng.pronouns", kind: "rule", titleText: "Pronouns: I, me, my", title: "", page: "eng.h",
+    href: "/lernen/englisch/pronouns.html",
+    near: [], keys: ["en.d.pronouns", "eng.h"], bits: [["I me my he him his she her they them their this that these those Pronomen"]]
+  },
+  {
+    id: "eng.some-any", kind: "rule", titleText: "much, many, some, any", title: "", page: "eng.h",
+    href: "/lernen/englisch/some-any.html",
+    near: [], keys: ["en.d.some-any", "eng.h"], bits: [["much many a lot of some any something anything nothing somebody nobody"]]
+  },
+  {
+    id: "eng.be-have", kind: "rule", titleText: "be and have got", title: "", page: "eng.h",
+    href: "/lernen/englisch/be-have.html",
+    near: [], keys: ["en.d.be-have", "eng.h"], bits: [["am is are have got has got sein haben"]]
+  },
+  {
+    id: "eng.modals", kind: "rule", titleText: "can, must, needn’t, mustn’t", title: "", page: "eng.h",
+    href: "/lernen/englisch/modals.html",
+    near: [], keys: ["en.d.modals", "eng.h"], bits: [["can can't must mustn't needn't modal verbs Modalverben"]]
+  },
+  {
+    id: "eng.simple-present", kind: "rule", titleText: "Simple present", title: "", page: "eng.h",
+    href: "/lernen/englisch/simple-present.html",
+    near: [], keys: ["en.d.simple-present", "eng.h"], bits: [["present simple do does doesn't always often never every day Gegenwart"]]
+  },
+  {
+    id: "eng.present-progressive", kind: "rule", titleText: "Present progressive", title: "", page: "eng.h",
+    href: "/lernen/englisch/present-progressive.html",
+    near: [], keys: ["en.d.present-progressive", "eng.h"], bits: [["present continuous am is are -ing now at the moment Verlaufsform"]]
+  },
+  {
+    id: "eng.simple-past", kind: "rule", titleText: "Simple past", title: "", page: "eng.h",
+    href: "/lernen/englisch/simple-past.html",
+    near: [], keys: ["en.d.simple-past", "eng.h"], bits: [["past simple did didn't was were yesterday ago Vergangenheit"]]
+  },
+  {
+    id: "eng.questions", kind: "rule", titleText: "Questions and short answers", title: "", page: "eng.h",
+    href: "/lernen/englisch/questions.html",
+    near: [], keys: ["en.d.questions", "eng.h"], bits: [["who what where when why how which whose do does did question words Fragen short answers"]]
+  },
+  {
+    id: "eng.imperative", kind: "rule", titleText: "Imperatives: Sit down!", title: "", page: "eng.h",
+    href: "/lernen/englisch/imperative.html",
+    near: [], keys: ["en.d.imperative", "eng.h"], bits: [["imperative don't let's Befehl Bitte"]]
+  },
+  {
+    id: "eng.word-order", kind: "rule", titleText: "Word order", title: "", page: "eng.h",
+    href: "/lernen/englisch/word-order.html",
+    near: [], keys: ["en.d.word-order", "eng.h"], bits: [["SVO place time because when that before after Satzbau Wortstellung"]]
+  },
+  {
+    id: "eng.phrases", kind: "rule", titleText: "Classroom phrases", title: "", page: "eng.h",
+    href: "/lernen/englisch/phrases.html",
+    near: [], keys: ["en.d.phrases", "eng.h"], bits: [["classroom English phrases Unterricht"]]
+  },
+  {
+    id: "eng.false-friends", kind: "rule", titleText: "False friends", title: "", page: "eng.h",
+    href: "/lernen/englisch/false-friends.html",
+    near: [], keys: ["en.d.false-friends", "eng.h"], bits: [["become bekommen who where also gift handy chef happy lucky drive ride go falsche Freunde"]]
+  },
+  {
+    id: "eng.words", kind: "rule", titleText: "Word trainer", title: "", page: "eng.h",
+    href: "/lernen/englisch/words.html",
+    near: [], keys: ["en.d.words", "eng.h"], bits: [["vocabulary Vokabeln English words"]]
+  },
+  {
+    id: "eng.irregular", kind: "rule", titleText: "Irregular verbs", title: "", page: "eng.h",
+    href: "/lernen/englisch/irregular.html",
+    near: [], keys: ["en.d.irregular", "eng.h"], bits: [["irregular verbs unregelm\u00e4\u00dfige Verben go went gone see saw seen"]]
   }
 ];
