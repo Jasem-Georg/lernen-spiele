@@ -1,5 +1,9 @@
 /*
- * Структура «Интеграционного курса». Единственное место, где она записана.
+ * Структура сайта. Единственное место, где она записана: SITE — весь сайт от главной,
+ * COURSE — «Интеграционный курс» внутри него. Страница, которой здесь нет, публикацию остановит.
+ *
+ * SITE: h — адрес от корня; dir — это раздел, у него свой поиск (свои: он сам и всё ниже,
+ *       чужие: всё остальное); d, keys, bits — что ещё видит поиск; more — адреса раздела вне его папки.
  * Отсюда строятся карточки грамматики, крошки, карта, «Дальше», «Таблицы»,
  * «Тренажёры и схемы» и «Случайная статья».
  * Новая страница добавляется сюда одной записью внутрь своего раздела (COURSE)
@@ -178,6 +182,86 @@
     { h: "karte.html", t: "menu.map", tool: 1, off: true }
   ];
 
+  // Листы английского берутся из js/englisch.js (на странице структуры он подключён).
+  function english() {
+    var out = [];
+    ((window.ENGLISCH_PLAN || {}).plan || []).forEach(function (c) {
+      c.s.forEach(function (row) { out.push({ h: "/lernen/englisch/" + row[0] + ".html", t: "en:" + row[1] }); });
+    });
+    return out;
+  }
+
+  var SITE = { h: "/index.html", t: "crumb.home", dir: "/", sub: [
+    { h: "/lernen/index.html", t: "learn.h", d: "learn.lead", dir: "/lernen/", open: 1, sub: [
+      { h: "/lernen/integration/index.html", t: "int.h", d: "learn.int.d", keys: ["learn.int.k"], dir: BASE, sub: COURSE },
+      { h: "/lernen/englisch/index.html", t: "eng.h", d: "eng.card", dir: "/lernen/englisch/", sub: english },
+      { h: "/lernen/russisch/index.html", t: "rs.h", d: "rs.lead", dir: "/lernen/russisch/", sub: [
+        { h: "/lernen/russisch/zdes.html", t: "rs.zd.h", d: "rs.zd.d", keys: ["rs.zd.lead", "rs.zd.rule.p"] },
+        { h: "/lernen/russisch/sdelal.html", t: "rs.sd.h", d: "rs.sd.d", keys: ["rs.sd.lead", "rs.sd.rule.p"] }
+      ] },
+      { h: "/lernen/ukrainisch/index.html", t: "us.h", d: "us.lead", dir: "/lernen/ukrainisch/", sub: [
+        { h: "/lernen/ukrainisch/z-chy-s.html", t: "us.zs.h", d: "us.zs.d", keys: ["us.zs.lead", "us.zs.rule.p"] }
+      ] },
+      { h: "/lernen/grundschule/index.html", t: "gs.h", d: "gs.lead", keys: ["learn.gs.k", "gs.t", "gs.d"], dir: "/lernen/grundschule/", sub: [
+        { h: "/lernen/grundschule/sonnensystem.html", t: "sol.card", d: "sol.cardd", keys: ["sol.h", "sol.lead"],
+          bits: ["Sonne Merkur Venus Erde Mars Jupiter Saturn Uranus Neptun Planet Planeten Sonnensystem"] }
+      ] },
+      { h: "/lernen/gymnasium/index.html", t: "gym.h", d: "learn.gym.d", keys: ["learn.gym.k"], dir: "/lernen/gymnasium/", sub: [
+        { h: "/lernen/gymnasium/mathe/index.html", t: "gym.math.t", d: "gym.math.d", bits: ["Mathematik Betrag Potenzen Runden Verschieben"] },
+        { h: "/lernen/gymnasium/teilbarkeit.html", t: "gym.div.t", d: "gym.div.d", bits: ["Teilbarkeit Teilbarkeitsregeln"] },
+        { h: "/lernen/englisch/index.html", t: "eng.h", ref: 1 }
+      ] }
+    ] },
+    { h: "/spiele/index.html", t: "sp.h", d: "sp.lead", dir: "/spiele/", more: ["/bulls_cows"], open: 1, sub: [
+      { h: "/bulls_cows_strategic.html", t: "sp.t", d: "sp.d", bits: ["Bulls and Cows"] }
+    ] },
+    { h: "/about.html", t: "about.h", d: "about.lead" },
+    { h: "/neu.html", t: "neu.h", d: "neu.lead" },
+    { h: "/feedback.html", t: "fb.h", d: "fb.lead" },
+    { h: "/datenschutz.html", t: "dp.h" },
+    { h: "/impressum.html", t: "imp.h" },
+    { h: "/karte.html", t: "site.map", d: "site.map.d", off: true }
+  ] };
+
+  function subs(node) { return typeof node.sub === "function" ? node.sub() : node.sub || []; }
+  function url(h) { return h.charAt(0) === "/" ? h : BASE + h; }
+
+  // Разделы сайта (узлы с dir).
+  var SECTIONS = [];
+  (function walk(node) {
+    if (node.ref) return;
+    if (node.dir) SECTIONS.push(node);
+    if (Array.isArray(node.sub) && node.sub !== COURSE) node.sub.forEach(walk);
+  })(SITE);
+  function section(dir) { return SECTIONS.filter(function (n) { return n.dir === dir; })[0] || null; }
+  // Раздел, в котором лежит страница: самый глубокий подходящий.
+  function scope(path) {
+    path = path.replace(/^\/[a-z]{2}(?=\/lernen\/integration(\/|$))/, "");
+    var best = "/";
+    SECTIONS.forEach(function (n) {
+      if ([n.dir].concat(n.more || []).some(function (p) { return (path + "/").indexOf(p) === 0; }) && n.dir.length > best.length) best = n.dir;
+    });
+    return best;
+  }
+  // Все страницы вне курса — для поиска: [узел, родитель].
+  function pages() {
+    var out = [];
+    (function walk(node, up) {
+      if (node.ref) return;
+      out.push([node, up]);
+      if (Array.isArray(node.sub) && node.sub !== COURSE) node.sub.forEach(function (x) { walk(x, node); });
+    })(SITE, null);
+    return out;
+  }
+  // Все адреса сайта: ими проверяется полнота (.github/struktur.js).
+  function files() {
+    var out = [];
+    (function walk(list) {
+      list.forEach(function (n) { if (n.h) out.push(url(n.h).split("#")[0]); walk(subs(n)); });
+    })([SITE]);
+    return out;
+  }
+
   // Перекрёстные ссылки «По теме». Тема: ключ заголовка и список листов.
   // Лист: [адрес от /lernen/integration/, ключ названия, ключ надписи над ним].
   // Лист с якорем привязывает к теме и свою страницу; адрес с «?» — только ссылка.
@@ -319,6 +403,7 @@
   }
 
   function text(key) {
+    if (key.indexOf("en:") === 0) return " lang=\"en\" dir=\"ltr\">" + key.slice(3);
     return key.charAt(0) === ":" ? " lang=\"de\">" + key.slice(1) : " data-i18n=\"" + key + "\">";
   }
 
@@ -345,11 +430,14 @@
     }).join("");
   }
 
+  // /lernen/englisch/ -> lernen-englisch: якорь раздела на странице структуры.
+  function mapId(dir) { return dir.replace(/^\/|\/$/g, "").replace(/\//g, "-"); }
+
   function map(list) {
     return list.map(function (node) {
       if (node.off) return "";
-      var sub = (node.h ? mapParts(node.h, node.parts) : "") + map(node.sub || []);
-      return "<li>" + (sub ? TOG : "") + "<a href=\"" + BASE + (node.h || HOME + "#" + node.id) + "\"" + text(node.t) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
+      var sub = (node.h ? mapParts(node.h, node.parts) : "") + map(node.ref ? [] : subs(node));
+      return "<li" + (node.dir ? " id=\"" + mapId(node.dir) + "\"" : "") + (node.open ? " data-open" : "") + ">" + (sub ? TOG : "") + "<a href=\"" + url(node.h || HOME + "#" + node.id) + "\"" + text(node.t) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
     }).join("");
   }
 
@@ -398,6 +486,14 @@
       });
     }
     all(on);
+    if (!on) box.querySelectorAll("li[data-open]").forEach(function (li) { open(li, true); });
+    // Пришли из меню раздела: раскрыть его и показать.
+    var at = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (at && box.contains(at)) {
+      for (var li = at; li && li !== box; li = li.parentNode) if (li.tagName === "LI") open(li, true);
+      at.classList.add("map-here");
+      setTimeout(function () { at.scrollIntoView({ block: "start" }); }, 300);
+    }
   }
 
   // Места на страницах: data-struktur="cards" — весь раздел, "map" — карта,
@@ -414,6 +510,9 @@
       } else if (kind === "map") {
         box.innerHTML = map(COURSE);
         foldMap(box);
+      } else if (kind === "site") {
+        box.innerHTML = map(SITE.sub);
+        foldMap(box);
       } else if (kind === "sub") {
         var line = trail(location.pathname);
         if (line) box.insertAdjacentHTML("afterbegin", cards(line[line.length - 1].sub || []));
@@ -422,7 +521,7 @@
     crumb();
   }
 
-  window.STRUKTUR = { course: COURSE, grammar: GRAMMAR, chain: chain, trail: trail, tables: tables, related: related };
+  window.STRUKTUR = { site: SITE, scope: scope, section: section, pages: pages, files: files, mapId: mapId, course: COURSE, grammar: GRAMMAR, chain: chain, trail: trail, tables: tables, related: related };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill);
   else fill();

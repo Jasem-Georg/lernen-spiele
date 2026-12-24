@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="/css/portal.css?v=20261224g">
+	<title data-i18n="site.map">Структура сайта</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Все разделы и страницы сайта одним деревом, начиная с главной.">
+	<link rel="canonical" href="https://jasem.tastevault.online/karte.html">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jasem.tastevault.online/karte.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Aufbau der Website">
+	<meta property="og:description" content="Alle Bereiche und Seiten auf einen Blick.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261224g"></script>
+<script src="/js/ui-lang.js?v=20261224g"></script>
+<script src="/js/ui-more.js?v=20261224g"></script>
+<script src="/js/ui-en.js?v=20261224g"></script>
+<script src="/js/rus.js?v=20261224g"></script>
+<script src="/js/englisch.js?v=20261224g"></script>
+<script src="/js/struktur.js?v=20261224g"></script>
+<script src="/js/i18n.js?v=20261224g"></script>
+<style>
+.ab-sec{margin:28px 0 0}
+.ab-sec h2{font-size:1.15rem;margin:0 0 12px}
+.ab-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ab-tiles li{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ab-tiles b{display:block;font-family:var(--serif);font-size:1.9rem;line-height:1.1;color:var(--ink)}
+.ab-tiles b small{font-family:var(--sans,inherit);font-size:.95rem;font-weight:600;color:var(--link);white-space:nowrap}
+.ab-tiles span{font-size:.9rem;color:var(--muted)}
+.ab-sub{margin:18px 0 8px;font-size:.95rem;font-weight:600;color:var(--muted)}
+.ab-bars{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ab-bars li{display:grid;grid-template-columns:minmax(7rem,38%) 1fr 3.2rem;align-items:center;gap:10px;font-size:.92rem}
+.ab-bars a{color:var(--link);text-decoration:none}
+.ab-bars a:hover{text-decoration:underline}
+.ab-bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.ab-bar i{display:block;height:100%;border-radius:5px;background:var(--link)}
+.ab-bars .ab-n{text-align:end;color:var(--muted);font-variant-numeric:tabular-nums}
+.ab-foot{margin-top:28px;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+	<main class="wrap">
+		<p class="crumb"><a href="/" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><span data-i18n="site.map">Структура сайта</span></p>
+		<h1 data-i18n="site.map">Структура сайта</h1>
+		<p class="lead" data-i18n="site.map.d">Все разделы и страницы, начиная с главной.</p>
+		<p class="vb-meta" id="su-count"></p>
+		<div class="su-hits cards" id="hits"></div>
+		<label class="map-all"><input type="checkbox" id="map-all"> <span data-i18n="map.all">Развернуть всё</span></label>
+		<p class="map-root"><a href="/" data-i18n="crumb.home">Главная</a></p>
+		<nav class="sec-map" data-i18n="site.map" data-i18n-aria>
+			<ul data-struktur="site"></ul>
+		</nav>
+	</main>
+<script src="/js/treffer.js?v=20261224g"></script>
+</body>
+</html>

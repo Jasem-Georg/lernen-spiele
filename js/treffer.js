@@ -1,4 +1,4 @@
-/* Страница результатов поиска (?q=…): главная интеграционного курса и главная английского. Блоки #su-count и #hits. */
+/* Страница результатов поиска (?q=…): главная интеграционного курса, главная английского и /karte.html. Блоки #su-count и #hits. */
 (function () {
   var box = document.getElementById("hits");
   var count = document.getElementById("su-count");
@@ -24,14 +24,17 @@
     });
     return html;
   }
+  // Общая страница результатов (/karte.html): раздел приходит в адресе, ?s=/lernen/.
+  var scope = new URLSearchParams(location.search).get("s") || "";
   function draw(raw) {
+    if (scope && !(window.STRUKTUR && STRUKTUR.section(scope))) scope = "";
     raw = String(raw || "").trim();
     if (!raw) {
       box.innerHTML = "";
       count.textContent = "";
       return;
     }
-    var hits = (window.SUCHE && SUCHE.search(raw)) || [];
+    var hits = (window.SUCHE && SUCHE.search(raw, scope)) || [];
     var own = hits.filter(function (hit) { return !hit.far; });
     var far = hits.filter(function (hit) { return hit.far; });
     count.textContent = own.length ? tr("su.n", { n: own.length }) : tr("su.empty") + " ";
@@ -48,8 +51,8 @@
       return "<a class=\"card learn " + (hit.far ? "far" : "fit-" + (hit.grade || 4)) + quiet + "\" href=\"" + esc(window.hitHref ? hitHref(hit, raw) : hit.href) + "\"><span class=\"kicker\">" + esc(kicker) + "</span><span class=\"title\">" + mark(hit.title, raw) + "</span>" + text + "</a>";
     }
     var html = own.map(card).join("");
-    if (far.length) html += "<p class=\"far-lab\">" + esc(tr("su.far", { s: SUCHE.name(hits.side) })) + "</p>" + far.map(card).join("");
-    else if (!own.length && hits.rest) html += "<p class=\"far-lab\"><a href=\"" + esc(SUCHE.home(hits.side, raw)) + "\">" + esc(tr("su.far.n", { s: SUCHE.name(hits.side), n: hits.rest })) + "</a></p>";
+    if (far.length) html += "<p class=\"far-lab\">" + esc(tr("su.far")) + "</p>" + far.map(card).join("");
+    else if (!own.length && hits.rest) html += "<p class=\"far-lab\"><a href=\"" + esc(SUCHE.home("/", raw)) + "\">" + esc(tr("su.far.n", { n: hits.rest })) + "</a></p>";
     box.innerHTML = html;
   }
   function start() {

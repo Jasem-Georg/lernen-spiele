@@ -13,6 +13,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 # Цифры для страницы «О сайте» считаются при каждой публикации.
 subprocess.run(["node", str(root / ".github/stats.js")], check=True, stdout=subprocess.DEVNULL)
+# Каждая страница должна стоять в структуре сайта.
+subprocess.run(["node", str(root / ".github/struktur.js")], check=True)
 PART = "lernen/integration/"
 # Ветки без языковых копий: в Google идут как есть, без hreflang.
 OPEN = (PART, "lernen/russisch/", "lernen/ukrainisch/")

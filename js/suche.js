@@ -8,12 +8,12 @@
     werden: 1, auch: 1, noch: 1, man: 1, aus: 1, bei: 1, nach: 1, vor: 1, uber: 1, unter: 1,
     ohne: 1, gegen: 1, durch: 1, kein: 1, keine: 1, einen: 1, sich: 1, dass: 1, wie: 1, was: 1
   };
-  // Разделы со своим поиском. Код "eng" у строк — английский текст как предмет, "en" — перевод на английский.
-  var HOME = { de: "/lernen/integration/index.html", eng: "/lernen/englisch/index.html" };
-  var NAME = { de: "int.h", eng: "eng.h" };
-  function branchOf(path) { return /\/lernen\/englisch(\/|$)/.test(path) ? "eng" : /\/lernen\/integration(\/|$)/.test(path) ? "de" : ""; }
-  // Раздел открытой страницы; пусто — общая страница, где равны оба.
-  function here() { try { return branchOf(location.pathname); } catch (e) { return ""; } }
+  // Разделы сайта берутся из js/struktur.js. Свой раздел — он сам и всё, что ниже; остальное чужое.
+  // Код "eng" у строк — английский текст как предмет, "en" — перевод на английский.
+  var ENG = "/lernen/englisch/";
+  var ALL = "/karte.html";
+  function scopeOf(path) { return root.STRUKTUR ? STRUKTUR.scope(path) : "/"; }
+  function here() { try { return scopeOf(location.pathname); } catch (e) { return "/"; } }
   var cards = null;
   var edges = null;
 
@@ -106,7 +106,7 @@
   }
 
   function addCard(card) {
-    card.branch = branchOf(card.href) || "de";
+    card.scope = scopeOf(card.href.split(/[?#]/)[0]);
     cards.push(card);
   }
 
@@ -120,7 +120,7 @@
     (root.KARTEN || []).forEach(function (row) {
       var lines = [];
       var headRole = row.title && row.title === row.page ? "section" : "title";
-      var own = branchOf(row.href) === "eng" ? "eng" : "de";
+      var own = row.href.indexOf(ENG) === 0 ? "eng" : "de";
       if (row.titleText) lines.push(line(row.titleText, headRole, own));
       else if (row.title) allPacks(row.title).forEach(function (item) {
         item.role = headRole;
@@ -253,13 +253,13 @@
     [["ENGLISCH_WOERTER", "words"], ["ENGLISCH_WOERTER_6", "words-6"]].forEach(function (set) {
       (root[set[0]] || []).forEach(function (group) {
         group[1].forEach(function (row) {
-          put("ew-" + row[0], row[0], [], row.slice(1), HOME.eng.replace("index", set[1]) + "#" + encodeURIComponent("w-" + row[0]), "eng.f." + group[0]);
+          put("ew-" + row[0], row[0], [], row.slice(1), ENG + set[1] + ".html#" + encodeURIComponent("w-" + row[0]), "eng.f." + group[0]);
         });
       });
     });
     (root.ENGLISCH_VERBEN || []).forEach(function (row) {
       var f = row[0];
-      put("ev-" + f[0], f.join(", ").replace(/\//g, " / "), [], row[1], HOME.eng.replace("index", "irregular") + "#" + encodeURIComponent("v-" + f[0]), "en.d.irregular");
+      put("ev-" + f[0], f.join(", ").replace(/\//g, " / "), [], row[1], ENG + "irregular.html#" + encodeURIComponent("v-" + f[0]), "en.d.irregular");
     });
   }
 
@@ -398,8 +398,21 @@
     });
   }
 
+  // Разделы и страницы вне курса и английского: по дереву сайта.
+  function buildSite() {
+    if (!root.STRUKTUR) return;
+    STRUKTUR.pages().forEach(function (pair) {
+      var node = pair[0];
+      if (node.dir === "/") return;
+      var lines = allPacks(node.t).map(function (item) { item.role = node.dir ? "section" : "title"; return item; });
+      [node.d].concat(node.keys || []).forEach(function (key) { if (key) lines = lines.concat(allPacks(key)); });
+      (node.bits || []).forEach(function (bit) { lines.push(line(bit, "body", "de")); });
+      addCard({ id: "site-" + node.h, href: node.h, kind: "rule", titleKey: node.t, titleText: "", page: pair[1] && pair[1].dir !== "/" ? pair[1].t : "", lines: lines, field: "" });
+    });
+  }
+
   function buildPages() {
-    var home = { "vb.h": "/lernen/integration/regeln/konjugation/index.html", "eng.h": HOME.eng };
+    var home = { "vb.h": "/lernen/integration/regeln/konjugation/index.html", "eng.h": ENG + "index.html" };
     var titled = {};
     cards.forEach(function (card) {
       if (card.titleKey) titled[card.titleKey] = 1;
@@ -481,6 +494,7 @@
     buildBegriffe();
     buildVerbs();
     buildEnglisch();
+    buildSite();
     buildLetters();
     buildTopics();
     buildPages();
@@ -635,26 +649,27 @@
     (book.know || []).forEach(pair);
   }
 
-  // Ответ: сначала свой раздел, потом соседний (hit.far), если он включён в настройках или страница общая.
-  // out.rest — сколько нашлось в соседнем, когда он выключен; out.side — его код.
-  function search(raw, all) {
+  // Ответ: сначала своё, потом чужое (hit.far), если оно включено в настройках.
+  // out.scope — раздел, где искали; out.rest — сколько нашлось в чужих, когда они выключены.
+  function search(raw, scope) {
     ensure();
-    var mine = here();
-    var first = mine || "de";
-    var second = first === "de" ? "eng" : "de";
-    var out = find(raw, first);
-    var far = find(raw, second);
-    out.side = second;
+    var mine = scope || here();
+    function own(card) { return card.scope.indexOf(mine) === 0; }
+    var out = find(raw, own);
+    var far = mine === "/" ? [] : find(raw, function (card) { return !own(card); }).filter(function (hit) { return hit.via !== "graph"; });
+    out.scope = mine;
     out.rest = 0;
-    out.equal = !mine;
-    out.first = first;
-    if (!mine || all || findOpt().side) {
-      far.slice(0, 10).forEach(function (hit) { if (hit.via !== "graph") { hit.far = true; out.push(hit); } });
-    } else out.rest = far.filter(function (hit) { return hit.via !== "graph"; }).length;
+    if (findOpt().side) far.slice(0, 10).forEach(function (hit) { hit.far = true; out.push(hit); });
+    else out.rest = far.length;
+    // Откуда находка — если она не из самого открытого раздела.
+    out.forEach(function (hit) {
+      var name = hit.scope === mine ? "" : sideName(hit.scope);
+      if (name && name !== hit.title && name !== hit.page) hit.page = hit.page ? name + " · " + hit.page : name;
+    });
     return out;
   }
 
-  function find(raw, branch) {
+  function find(raw, mine) {
     var opt = findOpt();
     var tokens = words(raw).filter(function (token) { return token.length >= 2; });
     var content = tokens.filter(function (token) { return !SKIP[token]; });
@@ -670,7 +685,7 @@
       return n;
     }
     cards.forEach(function (card) {
-      if (card.branch !== branch) return;
+      if (!mine(card)) return;
       var sum = 0;
       var hits = 0;
       var bestLine = null;
@@ -736,7 +751,7 @@
         if (shown[id] || bag[id] < 2) return;
         var card = null;
         cards.some(function (item) { if (item.id === id) { card = item; return true; } });
-        if (!card || card.branch !== branch) return;
+        if (!card || !mine(card)) return;
         near.push(card);
       });
       near.sort(function (a, b) {
@@ -782,6 +797,7 @@
       title: title,
       snippet: snippet,
       page: pageOf(card),
+      scope: card.scope,
       via: via,
       from: from || "",
       score: score,
@@ -789,8 +805,13 @@
     };
   }
 
-  function sideName(code) { return packText(NAME[code]); }
-  function sideHref(code, raw) { return HOME[code] + "?q=" + encodeURIComponent(raw); }
+  function sideName(dir) { var node = dir !== "/" && STRUKTUR.section(dir); return node ? packText(node.t) : ""; }
+  // Страница результатов: у курса и английского своя, у остальных разделов общая.
+  function sideHref(dir, raw) {
+    var q = "?q=" + encodeURIComponent(raw);
+    if (dir === "/lernen/integration/" || dir === ENG) return dir + "index.html" + q;
+    return ALL + q + (dir === "/" ? "" : "&s=" + encodeURIComponent(dir));
+  }
 
   root.SUCHE = { search: search, name: sideName, home: sideHref };
 })(typeof window !== "undefined" ? window : globalThis);

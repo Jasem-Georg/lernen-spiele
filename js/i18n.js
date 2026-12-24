@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.20.1";
+  var VERSION = "1.21.0";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -293,7 +293,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261224f";
+    tag.src = "/js/ue.js?v=20261224g";
     document.head.appendChild(tag);
   }
 
@@ -479,14 +479,14 @@
         (file === "begriffe.js" && window.BEGRIFFE) ||
         (file === "struktur.js" && window.STRUKTUR) ||
         (file === "ki.js" && window.KI) ||
-        (file === "suche.js" && window.SUCHE) ||
+        (file === "suche.js" && window.SUCHE) || (file === "rus.js" && window.UI && UI.ru && UI.ru["rs.h"]) ||
         (file === "englisch-woerter.js" && window.ENGLISCH_WOERTER) || (file === "englisch-woerter-6.js" && window.ENGLISCH_WOERTER_6);
     }
     function loadOne(file) {
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261224f";
+        tag.src = "/js/" + file + "?v=20261224g";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -497,7 +497,7 @@
       searchWait = loadOne("gloss.js").then(function () {
         return loadOne("gloss-sheets.js");
       }).then(function () {
-        return Promise.all(["lex.js", "rede.js", "verben.js", "karten.js", "dialekt.js", "begriffe.js", "englisch-woerter.js", "englisch-woerter-6.js", "suche.js"].map(loadOne));
+        return Promise.all(["lex.js", "rede.js", "verben.js", "karten.js", "dialekt.js", "begriffe.js", "englisch-woerter.js", "englisch-woerter-6.js", "struktur.js", "rus.js", "suche.js"].map(loadOne));
       });
       return searchWait;
     }
@@ -582,18 +582,15 @@
         var far = found.filter(function (hit) { return hit.far; });
         if (!own.length) html += "<small>" + esc(tr("su.empty")) + "</small><a class=\"top-more\" href=\"" + esc(feedbackHref(raw)) + "\">" + esc(tr("fb.ask")) + "</a>";
         // Своего нет, а соседний раздел выключен: одна тихая ссылка туда.
-        if (!own.length && found.rest) html += "<a class=\"top-hit top-pick far\" href=\"" + esc(SUCHE.home(found.side, raw)) + "\">" + esc(tr("su.far.n", { s: SUCHE.name(found.side), n: found.rest })) + "</a>";
+        if (!own.length && found.rest) html += "<a class=\"top-hit top-pick far\" href=\"" + esc(SUCHE.home("/", raw)) + "\">" + esc(tr("su.far.n", { n: found.rest })) + "</a>";
         var row = function (hit) {
             var note = hit.page ? "<small>" + esc(hit.page) + "</small>" : "";
             var snip = hit.snippet ? "<small>" + esc(hit.snippet) + "</small>" : "";
-            return "<a class=\"top-hit top-pick fit-" + (hit.grade || 4) + (hit.far && !found.equal ? " far" : "") + "\" href=\"" + esc(hitHref(hit, raw)) + "\">" + esc(hit.title) + note + snip + "</a>";
+            return "<a class=\"top-hit top-pick fit-" + (hit.grade || 4) + (hit.far ? " far" : "") + "\" href=\"" + esc(hitHref(hit, raw)) + "\">" + esc(hit.title) + note + snip + "</a>";
         };
         html += own.slice(0, 8).map(row).join("");
-        if (own.length) html += "<a class=\"top-more\" href=\"" + esc(SUCHE.home(found.first, raw)) + "\">" + esc(tr("su.n", { n: own.length })) + "</a>";
-        if (far.length) {
-          html += "<small class=\"top-lab far-lab\">" + esc(found.equal ? SUCHE.name(found.side) : tr("su.far", { s: SUCHE.name(found.side) })) + "</small>" + far.slice(0, 4).map(row).join("");
-          if (found.equal) html += "<a class=\"top-more\" href=\"" + esc(SUCHE.home(found.side, raw)) + "\">" + esc(tr("su.n", { n: far.length })) + "</a>";
-        }
+        if (own.length) html += "<a class=\"top-more\" href=\"" + esc(SUCHE.home(found.scope, raw)) + "\">" + esc(tr("su.n", { n: own.length })) + "</a>";
+        if (far.length) html += "<small class=\"top-lab far-lab\">" + esc(tr("su.far")) + "</small>" + far.slice(0, 4).map(row).join("");
       }
       hits.innerHTML = html;
       hits.hidden = false;
@@ -746,7 +743,7 @@
       remember(raw);
       loadSearch().then(function () {
         var found = (window.SUCHE && SUCHE.search(raw)) || [];
-        var go = new URL(found[0] && (!found[0].far || found.equal) ? hitHref(found[0], raw) : SUCHE.home(found.first, raw), location.origin);
+        var go = new URL(found[0] && !found[0].far ? hitHref(found[0], raw) : SUCHE.home(found.scope, raw), location.origin);
         location.href = inLang(go.pathname, document.documentElement.lang) + go.search + go.hash;
       });
     });
@@ -927,8 +924,9 @@
         favPanel.hidden = false;
         favBtn.setAttribute("aria-expanded", "true");
       });
-      var map = item(ico.map, tr("menu.map"), "a");
-      map.href = "/lernen/integration/karte.html";
+      // Структура всего сайта; раздел открытой страницы там сразу раскрыт.
+      var map = item(ico.map, tr("site.map"), "a");
+      map.href = "/karte.html" + (part ? "#" + (part[2] || part[0]).replace(/^\/|\/$/g, "").replace(/\//g, "-") : "");
       var mail = item(ico.mail, tr("fb.h"), "a");
       mail.href = feedbackHref();
       var about = item(ico.info, tr("about.h"), "a");
@@ -2777,7 +2775,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261224f";
+    tag.src = "/js/begriffe.js?v=20261224g";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

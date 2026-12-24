@@ -504,6 +504,9 @@ html.col-drag, html.col-drag * { cursor: col-resize !important; }
 .map-all { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 12px; color: var(--muted); font-size: 0.8rem; font-weight: 400; cursor: pointer; }
 .map-all input { width: 13px; height: 13px; margin: 0; accent-color: var(--link); }
 .sec-map li:has(> .map-tog) { list-style: none; }
+.sec-map .map-here > a { font-weight: 650; }
+.map-root { margin: 0 0 8px; font-weight: 650; }
+.map-root a { text-decoration: none; }
 .map-tog { display: inline-flex; align-items: center; justify-content: center; width: 1.4em; height: 1.4em; margin-inline-start: -1.4em; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; vertical-align: baseline; }
 .map-tog span { display: inline-block; font-size: 1.25em; line-height: 1; transition: transform .15s; }
 .map-tog[aria-expanded="true"] span { transform: rotate(90deg); }
