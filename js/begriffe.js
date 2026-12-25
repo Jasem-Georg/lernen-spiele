@@ -467,7 +467,7 @@ window.BEGRIFFE = [
 
   function hrefFor(id) {
     if (location.pathname.indexOf("/begriffe/") >= 0) return "#" + id;
-    return "/lernen/integration/begriffe/index.html#" + id;
+    return "/lernen/integration/begriffe/#" + id;
   }
 
   function matchAt(text, low, i, skipId) {

@@ -2,10 +2,10 @@ begriffe/index.html | Almancada sözcük türleri: basit anlatım | Almancada s�
 briefe/aufbau.html | Almanca resmi mektup: DIN 5008'e göre yapı ve örnek | Almanca resmi mektup nasıl yazılır: bölümlerin sırası, konu, hitap, kapanış ve DIN 5008'e göre boşluklar. Hazır örnekle.
 briefe/aufgaben/index.html | Almanca mektup yazma ödevleri, çevirisiyle | Almanca sınavına hazırlık için mektup konuları: kime yazılacak ve mutlaka ne söylenecek. Yaklaşık 40–60 kelime, çeviriyle.
 briefe/index.html | Almanca mektup A2 ve B1: boş kâğıtta nereden başlamalı | Sınav, boş kâğıt ve 30 dakika mı? Çevirisiyle hazır A2 ve B1 mektup örnekleri, alıştırma görevleri ve her konuya uyan bir plan.
-briefe/proben/b1.html | B1 düzeyinde Almanca mektup örnekleri, çevirisiyle | B1 düzeyinde altı hazır Almanca mektup, yanında çevirisiyle. Yazılı sınava hazırlık için.
+briefe/proben/b1.html | Almanca B1 mektup örnekleri, Türkçe çevirisiyle | B1 düzeyinde altı hazır Almanca mektup örneği, yanında Türkçe çevirisi. Sınavın yazma bölümüne hazırlık için.
 briefe/proben/index.html | A2 düzeyinde 20 Almanca mektup örneği, çevirisiyle | A2 düzeyinde yirmi hazır Almanca mektup, yanında çevirisiyle. Yazılı sınava hazırlık için.
 briefe/umschlag.html | Almanya'da zarf nasıl yazılır: adres, gönderen, pul | Almanya'da mektup zarfı nasıl yazılır: gönderen ve alıcı nereye, pul nereye, adres satırları hangi sırayla. Örneklerle.
-index.html | Entegrasyon kursu için Almanca A1–B1: sonunda anlaşılır | Kitap anlattı ama hâlâ anlaşılmadı mı? Sade sözlerle Almanca A1–B1: şemalarla dil bilgisi, kelimeler, mektuplar, sınav ve alıştırmalar. Ücretsiz, sekiz dilde.
+index.html | Almanca gramer A1–B1: tablolarla, sade anlatım | Almanca için başvuru kaynağı ve özetler: zor konular kısa ve sade. Tablolar, konulara göre kelime listesi, mektup örnekleri, DTZ hazırlığı, alıştırmalar. Ücretsiz.
 interview/index.html | Almanca kendini tanıtma: A1–B1 sınavı paniksiz | «Erzählen Sie etwas über sich» dediler ve kafan boşaldı mı? A1, A2 ve B1 için sınav soruları ve hazır cevaplar, çevirisiyle.
 karte.html | Entegrasyon kursu haritası: bütün Almanca konuları | Bölümün bütün sayfaları tek haritada: dil bilgisi, kelimeler, mektuplar, sözlü sınav ve alıştırmalar.
 lexikon/familie.html | Almanca aile: şemada akrabalar | Akrabalara Almanca ne denir: etkileşimli aile ağacı. Bir kişiye dokun, sana neyin olduğunu gör.
@@ -23,7 +23,7 @@ regeln/folge.html | Almancada sonuç bildirme: deshalb, sodass ve sözcük sıra
 regeln/fragen.html | Almanca soru sözcükleri ve anlamları | Almanca soru sözcükleri: her sözcüğün anlamı, çevirisi ve bir örnek.
 regeln/grund.html | Weil, da, denn: fiil nereye kaçıyor? | weil'den sonra fiil sona kaçar, denn'den sonra yerinde kalır. Almancada «çünkü» nasıl denir ve weil ile deshalb nasıl karıştırılmaz.
 regeln/imperativ.html | Almancada Imperativ: emir kipi kuralları | Almancada emir kipi: du, ihr ve Sie biçimleri, sein ve haben fiilleri, kibar ricalar ve sık yapılan hatalar.
-regeln/index.html | Almanca dil bilgisi A1–B1: kurallar ve özetler | A1–B1 için konulara göre Almanca dil bilgisi: hâller, fiiller, edatlar, sözcük sırası, sayılar ve noktalama.
+regeln/index.html | Almanca gramer konuları A1–B1, sade anlatım | A1, A2 ve B1 Almanca gramer konuları sade bir dille: hâller, fiiller, edatlar, cümle yapısı. Her konuda tablo ya da şema ve örnekler.
 regeln/kasus.html | Almancada hâller: der, ein, kein artikel tablosu | Almancanın dört hâli ve der, ein, kein artikellerinin çekimi: tablolar ve Türkçe açıklama.
 regeln/konjugation/index.html | Almanca fiil çekimi: kurallar, tablolar, sözlük | Almancada fiil çekimi: düzenli ve düzensiz fiiller, sein, haben, modal fiiller, tablolar ve fiil sözlüğü.
 regeln/konjugation/lexikon.html | Almanca fiil sözlüğü: bütün biçimler, çeviri, örnekler | Almanca fiillerde arama: zamanlara göre biçimler, yardımcı fiil, çeviri ve örnekler. Tür ve zamana göre filtre.
@@ -54,7 +54,7 @@ regeln/alle.html | Alle, alles, ganz, jeder: bir «bütün», dört kelime | «B
 regeln/masse.html | Almanca ölçü birimleri: kısaltmalar ve örnekler | Almanca ölçü birimleri ve kısaltmalar: cm, kg, m², Std., EL. Nasıl okunur, sayıyla nasıl söylenir.
 regeln/genus.html | Der, die, das? Almancada ismin cinsiyeti nasıl anlaşılır | Almancada artikel ipuçları: -ung neredeyse hep die, -chen das, günler ve aylar der. Örnekli ve istisnalı tablolar.
 regeln/ziel.html | Almancada amaç: um … zu ve damit | Almancada «için» nasıl söylenir: ne zaman um … zu, ne zaman damit ve fiil nerede durur.
-tabellen/index.html | Almanca dil bilgisi tabloları | Almanca dil bilgisi tabloları tek sayfada: hâller, artikeller, zamirler, fiil çekimi ve diğerleri.
+tabellen/index.html | Almanca gramer tablosu: bütün tablolar tek sayfada | Almanca gramer tabloları tek sayfada: hâllere göre artikeller, zamirler, sıfat ekleri ve fiil çekimi. Yazdırılabilir.
 trainer/index.html | Çevrim içi Almanca alıştırmaları | Ücretsiz Almanca alıştırmaları: sayılar, saat, yer ve hareket edatları, ayrıca etkileşimli şemalar.
 trennbare/index.html | Almancada ayrılabilen fiiller: kural ve örnekler | Almancada ön eki ayrılan fiiller: ön ek cümlede nereye gider. Çevirili örnekler.
 uhr/index.html | Almanca saatler: halb drei neden 2:30? | halb drei dediler, sen 3:30'da mı geldin? Almancada saat nasıl sorulur ve söylenir: halb, Viertel, resmî ve günlük dilde.

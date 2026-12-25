@@ -1,18 +1,21 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.27.0";
+  var VERSION = "1.28.0";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
   // Страницы собирает .github/sprachen.js. На таком адресе язык задан адресом, а не выбором.
   var OWN = ["uk", "de", "en", "tr", "ar"];
   var PART = "/lernen/integration/";
+  // Английский для школы: по-немецки на своём адресе /de/lernen/englisch/, остальные языки — выбором.
+  var OWN_ENG = ["de"], ENG = "/lernen/englisch/";
+  function ownIn(path) { return path.indexOf(PART) === 0 ? OWN : path.indexOf(ENG) === 0 ? OWN_ENG : []; }
   var FIXED = document.documentElement.getAttribute("data-page-lang") || "";
   // Адрес без языка: по нему сверяются меню, «Дальше», избранное.
-  function plain(path) { return path.replace(/^\/[a-z]{2}(?=\/lernen\/integration(\/|$))/, ""); }
+  function plain(path) { return path.replace(/^\/[a-z]{2}(?=\/lernen\/(integration|englisch)(\/|$))/, ""); }
   function inLang(path, lang) {
     path = plain(path);
-    return OWN.indexOf(lang) >= 0 && path.indexOf(PART) === 0 ? "/" + lang + path : path;
+    return ownIn(path).indexOf(lang) >= 0 ? "/" + lang + path : path;
   }
   function ownHref(a) {
     var raw = a.getAttribute("href");
@@ -54,7 +57,13 @@
         if (/^(uk|ua|ru|de|ar|apc|ku|kmr|ckb)/.test(code)) { english = false; break; }
         if (code.indexOf("en") === 0) english = true;
       }
-      if (!want && english && location.pathname.indexOf(PART) !== 0) want = "en";
+      // На английском разделе — только если человек уже пришёл сюда с нашей английской страницы.
+      var here = location.pathname, came = false;
+      try { came = sessionStorage.getItem("jasem-en") === "1"; } catch (err) {}
+      if (!want && english && here.indexOf(PART) !== 0 && (here.indexOf(ENG) !== 0 || came)) {
+        want = "en";
+        try { sessionStorage.setItem("jasem-en", "1"); } catch (err) {}
+      }
     }
     if (want) {
       document.documentElement.lang = want;
@@ -340,7 +349,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261225e";
+    tag.src = "/js/ue.js?v=20261225f";
     document.head.appendChild(tag);
   }
 
@@ -408,6 +417,8 @@
 
   function shell() {
     if (document.querySelector(".topbar")) return;
+    // Готовый список языков из HTML заменяет выбор в шапке.
+    document.querySelectorAll(".st-langs").forEach(function (el) { el.remove(); });
     var bar = document.createElement("header");
     bar.className = "topbar";
     var form = document.createElement("form");
@@ -463,10 +474,10 @@
     (PAGE_LANGS.length ? PAGE_LANGS : CODES).forEach(function (code) {
       var item = document.createElement("li");
       // Языки со своим адресом стоят ссылками: так их находит и поиск.
-      var link = plain(location.pathname).indexOf(PART) === 0 && (code === "ru" || OWN.indexOf(code) >= 0);
+      var own = ownIn(plain(location.pathname)), link = own.length > 0 && (code === "ru" || own.indexOf(code) >= 0);
       var btn = document.createElement(link ? "a" : "button");
       if (link) {
-        btn.href = inLang(location.pathname, code);
+        btn.href = inLang(location.pathname, code).replace(/\/index\.html$/, "/");
         btn.hreflang = code;
       } else btn.type = "button";
       btn.textContent = codeLabel(code);
@@ -533,7 +544,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261225e";
+        tag.src = "/js/" + file + "?v=20261225f";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -919,7 +930,7 @@
         start = item(ico.home, tr("menu.start", { n: tr(part[1]) }), "a");
         start.classList.add("work-start");
         start.title = tr(part[1]);
-        start.href = (part[2] || part[0]) + "index.html";
+        start.href = part[2] || part[0];
       }
       // То же, что «Назад» в браузере: на первой странице вкладки возвращаться некуда.
       var back = item(ico.back, tr("menu.back"));
@@ -2829,7 +2840,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261225e";
+    tag.src = "/js/begriffe.js?v=20261225f";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

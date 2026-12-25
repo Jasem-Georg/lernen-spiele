@@ -145,9 +145,8 @@
     return "<div class=\"vb-scroll\"><table class=\"vb-table en-t\" dir=\"ltr\" lang=\"en\"><thead><tr>" + rows[0].map(function (c) { return "<th scope=\"col\">" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       rows.slice(1).map(function (r) { return "<tr>" + r.map(function (c, i) { return i ? "<td>" + esc(c) + "</td>" : "<th scope=\"row\">" + esc(c) + "</th>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
-  function sheet(id, box) {
+  function text(id) {
     var data = (window.ENGLISCH || {})[id], h = "";
-    if (!data) return;
     data.b.forEach(function (b) {
       if (b.p) h += "<p class=\"prose en-p\">" + mixed(b.p[at]) + "</p>";
       if (b.t) h += table(b.t);
@@ -156,8 +155,12 @@
       }).join("") + "</ul>";
       if (b.err) h += "<h2 id=\"err\">" + esc(t("sz.err")) + "</h2><ul class=\"en-err\" lang=\"en\" dir=\"ltr\">" + b.err.map(function (r) { return "<li><s>" + esc(r[0]) + "</s> <b>" + esc(r[1]) + "</b></li>"; }).join("") + "</ul>";
     });
-    h += "<h2 id=\"quiz\">" + esc(t("eng.quiz")) + "</h2><div class=\"en-card\"></div>";
-    box.innerHTML = h;
+    return h + "<h2 id=\"quiz\">" + esc(t("eng.quiz")) + "</h2><div class=\"en-card\"></div>";
+  }
+  function sheet(id, box) {
+    var data = (window.ENGLISCH || {})[id];
+    if (!data) return;
+    box.innerHTML = text(id);
     var card = box.querySelector(".en-card");
     (function start() {
       run(card, data.q.map(parse), function (right, bad, end) {
@@ -224,20 +227,22 @@
     shuffle(pool.slice()).concat(shuffle(all.slice())).some(function (y) { if (out.indexOf(f(y)) < 0) out.push(f(y)); return out.length === 4; });
     return out;
   }
-  function wordTrainer(box) {
-    var v = STRUKTUR.focus(BASE);
-    var groups = allWords().map(function (g) {
+  function wordGroups(v) {
+    return allWords().map(function (g) {
       return [g[0], t("eng.f." + g[0]), g[1].map(function (r) { return { id: "w." + r[0], en: r[0], my: mean(r), f: g[0] }; }), !!v && g[2] !== v, g[2], g[3]];
     });
-    // Список слов: по группам тем, у темы её класс.
-    function listOf(part) {
-      var head = "";
-      return part.map(function (g) {
-        var h = g[5] !== head ? "<h3>" + esc(t(head = g[5])) + "</h3>" : "";
-        return h + "<details class=\"en-det\" id=\"f-" + g[0] + "\"><summary>" + esc(g[1]) + " · " + g[2].length + " <small class=\"en-lv\">" + esc(STRUKTUR.lvName(g[4])) + "</small></summary><ul class=\"en-ex en-two\">" + g[2].map(function (x) {
-          return "<li id=\"w-" + esc(x.en) + "\"><span lang=\"en\" dir=\"ltr\">" + esc(x.en) + say(x.en) + "</span><small dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</small></li>"; }).join("") + "</ul></details>";
-      }).join("");
-    }
+  }
+  // Список слов: по группам тем, у темы её класс.
+  function listOf(part) {
+    var head = "";
+    return part.map(function (g) {
+      var h = g[5] !== head ? "<h3>" + esc(t(head = g[5])) + "</h3>" : "";
+      return h + "<details class=\"en-det\" id=\"f-" + g[0] + "\"><summary>" + esc(g[1]) + " · " + g[2].length + " <small class=\"en-lv\">" + esc(STRUKTUR.lvName(g[4])) + "</small></summary><ul class=\"en-ex en-two\">" + g[2].map(function (x) {
+        return "<li id=\"w-" + esc(x.en) + "\"><span lang=\"en\" dir=\"ltr\">" + esc(x.en) + say(x.en) + "</span><small dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</small></li>"; }).join("") + "</ul></details>";
+    }).join("");
+  }
+  function wordTrainer(box) {
+    var v = STRUKTUR.focus(BASE), groups = wordGroups(v);
     var other = groups.filter(function (g) { return g[3]; });
     var all = groups.reduce(function (s, g) { return s.concat(g[2]); }, []);
     trainer(box, groups, function (x, i, pool) {
@@ -254,9 +259,16 @@
       return o;
     }, "<h2>" + esc(t("eng.all")) + "</h2>" + listOf(groups.filter(function (g) { return !g[3]; })) + (other.length ? "<details class=\"st-rest\"><summary>" + esc(t("st.rest.g")) + "</summary>" + listOf(other) + "</details>" : ""));
   }
+  function verbs(third) {
+    return (window.ENGLISCH_VERBEN || []).map(function (r) { return { id: (third ? "p." : "v.") + r[0][0], f: r[0], my: mean([""].concat(r[1])) }; });
+  }
+  function verbTable(list, third) {
+    return "<h2>" + esc(t("eng.table")) + "</h2><p class=\"prose en-p\">" + mixed(t(third ? "eng.v6" : "eng.v3")) + "</p><div class=\"vb-scroll\"><table class=\"vb-table en-t\" dir=\"ltr\"><thead><tr lang=\"en\"><th scope=\"col\">infinitive</th><th scope=\"col\">simple past</th><th scope=\"col\">past participle</th><th scope=\"col\">" + esc(t("lt.to")) + "</th></tr></thead><tbody>" +
+      list.map(function (x) { return "<tr id=\"v-" + esc(x.f[0]) + "\"><th scope=\"row\" lang=\"en\">" + esc(x.f[0]) + say(x.f.join(", ").replace(/\//g, ", ")) + "</th><td lang=\"en\">" + esc(x.f[1]) + "</td><td lang=\"en\">" + esc(x.f[2]) + "</td><td dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  }
   // third — 6-й класс: спрашиваем третью форму, память отдельная.
   function verbTrainer(box, third) {
-    var list = (window.ENGLISCH_VERBEN || []).map(function (r) { return { id: (third ? "p." : "v.") + r[0][0], f: r[0], my: mean([""].concat(r[1])) }; });
+    var list = verbs(third);
     trainer(box, [["v", "", list]], function (x, i) {
       var n = third ? 2 : 1, past = x.f[n].split("/"), base = x.f[0];
       var o = { id: x.id, tip: x.my, say: x.f.map(function (s) { return s.split("/")[0]; }).join(", "), full: x.f.join(" – "), q: third ? base + ", " + x.f[1] + ", ___" : base + " → ___ (simple past)", hint: t(i % 2 ? "eng.type" : "eng.pick") };
@@ -266,8 +278,7 @@
         [base + (/e$/.test(base) ? "d" : "ed"), x.f[3 - n], base].concat(shuffle(list.map(function (y) { return y.f[n]; }))).some(function (s) { if (o.o.indexOf(s) < 0) o.o.push(s); return o.o.length === 3; });
       }
       return o;
-    }, "<h2>" + esc(t("eng.table")) + "</h2><p class=\"prose en-p\">" + mixed(t(third ? "eng.v6" : "eng.v3")) + "</p><div class=\"vb-scroll\"><table class=\"vb-table en-t\" dir=\"ltr\"><thead><tr lang=\"en\"><th scope=\"col\">infinitive</th><th scope=\"col\">simple past</th><th scope=\"col\">past participle</th><th scope=\"col\">" + esc(t("lt.to")) + "</th></tr></thead><tbody>" +
-      list.map(function (x) { return "<tr id=\"v-" + esc(x.f[0]) + "\"><th scope=\"row\" lang=\"en\">" + esc(x.f[0]) + say(x.f.join(", ").replace(/\//g, ", ")) + "</th><td lang=\"en\">" + esc(x.f[1]) + "</td><td lang=\"en\">" + esc(x.f[2]) + "</td><td dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</td></tr>"; }).join("") + "</tbody></table></div>");
+    }, verbTable(list, third));
   }
 
   // Главная раздела: что ещё впереди по программе. Разделы и отбор по классу строит struktur.js.
@@ -278,21 +289,21 @@
     }).join("");
   }
   // Все таблицы грамматики по темам дерева; выбранный класс сверху, остальные свёрнуты ниже.
+  function draw(own) {
+    var html = "", last = "";
+    (function walk(list, head) {
+      list.forEach(function (n) {
+        var data = n.id && (window.ENGLISCH || {})[n.id], rows = data ? data.b.filter(function (b) { return b.t; }) : [];
+        if (rows.length && own(n)) {
+          if (head !== last) html += "<h2>" + esc(t(last = head)) + "</h2>";
+          html += "<h3><a href=\"" + BASE + n.id + ".html\" lang=\"en\" dir=\"ltr\">" + esc(n.t.slice(3)) + "</a> <small class=\"en-lv\">" + esc(STRUKTUR.lvName(n.lv)) + "</small></h3>" + rows.map(function (b) { return table(b.t); }).join("");
+        }
+        walk(n.sub || [], n.h && !n.hub ? head : n.t);
+      });
+    })(STRUKTUR.english, "");
+    return html;
+  }
   function tables(box) {
-    function draw(own) {
-      var html = "", last = "";
-      (function walk(list, head) {
-        list.forEach(function (n) {
-          var data = n.id && (window.ENGLISCH || {})[n.id], rows = data ? data.b.filter(function (b) { return b.t; }) : [];
-          if (rows.length && own(n)) {
-            if (head !== last) html += "<h2>" + esc(t(last = head)) + "</h2>";
-            html += "<h3><a href=\"" + BASE + n.id + ".html\" lang=\"en\" dir=\"ltr\">" + esc(n.t.slice(3)) + "</a> <small class=\"en-lv\">" + esc(STRUKTUR.lvName(n.lv)) + "</small></h3>" + rows.map(function (b) { return table(b.t); }).join("");
-          }
-          walk(n.sub || [], n.h && !n.hub ? head : n.t);
-        });
-      })(STRUKTUR.english, "");
-      return html;
-    }
     var v = STRUKTUR.focus(BASE);
     if (!v) { box.innerHTML = draw(function () { return true; }); return; }
     box.innerHTML = (draw(function (n) { return n.lv === v; }) || "<p class=\"hint\">" + esc(t("st.none")) + "</p>") + "<details class=\"st-rest\"><summary>" + esc(t("st.rest.g")) + "</summary>" + draw(function (n) { return n.lv !== v; }) + "</details>";
@@ -329,6 +340,12 @@
     row.classList.add("en-hit");
     setTimeout(function () { row.scrollIntoView({ block: "center" }); }, 350);
   }
+  // Содержание страницы строкой, для готового HTML: его видно и без скриптов. Кнопок озвучки там нет.
+  window.ENGLISCH_HTML = function (id) {
+    var h = (window.ENGLISCH || {})[id] ? text(id) : id === "tabellen" ? draw(function () { return true; }) :
+      id === "words" ? "<h2>" + esc(t("eng.all")) + "</h2>" + listOf(wordGroups("")) : /^irregular/.test(id) ? verbTable(verbs(id === "irregular-6"), id === "irregular-6") : "";
+    return h.replace(/<button[^>]*class="say"[\s\S]*?<\/button>/g, "").replace(/<h2 id="quiz">[^<]*<\/h2><div class="en-card"><\/div>/, "");
+  };
   window.ENGLISCH_PLAN = { next: NEXT };
   if (typeof document === "undefined" || !document.getElementById) return;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

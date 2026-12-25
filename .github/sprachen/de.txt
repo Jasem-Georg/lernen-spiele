@@ -2,10 +2,10 @@ begriffe/index.html | Wortarten im Deutschen einfach erklärt | Wortarten im Deu
 briefe/aufbau.html | Offiziellen Brief schreiben: Aufbau und Muster nach DIN 5008 | So schreibt man einen offiziellen Brief: Reihenfolge der Teile, Betreff, Anrede, Grußformel und Abstände nach DIN 5008. Mit fertigem Muster.
 briefe/aufgaben/index.html | Aufgaben zum Briefeschreiben für die Deutschprüfung | Themen für Briefe in der Deutschprüfung: an wen man schreibt und was im Brief stehen muss. Umfang etwa 40–60 Wörter.
 briefe/index.html | Briefe schreiben A2 und B1: vom leeren Blatt zum fertigen Brief | Prüfung, leeres Blatt, 30 Minuten? Musterbriefe A2 und B1 mit Übersetzung, Aufgaben zum Üben und ein Aufbau, der zu jedem Thema passt.
-briefe/proben/b1.html | Musterbriefe B1 für die Deutschprüfung | Sechs fertige Briefe auf dem Niveau B1. Zur Vorbereitung auf die schriftliche Prüfung.
+briefe/proben/b1.html | DTZ Brief schreiben: Beispiele B1 | Sechs fertige Beispielbriefe auf dem Niveau B1 zum Lernen und Üben. Zur Vorbereitung auf den schriftlichen Teil der Deutschprüfung.
 briefe/proben/index.html | 20 Musterbriefe A2 für die Deutschprüfung | Zwanzig fertige Briefe auf dem Niveau A2. Zur Vorbereitung auf die schriftliche Prüfung.
 briefe/umschlag.html | Briefumschlag richtig beschriften: Absender, Empfänger, Briefmarke | So beschriftet man einen Brief in Deutschland: wo Absender und Empfänger stehen, wohin die Briefmarke kommt und wie die Adresse aussieht. Mit Beispielen.
-index.html | Deutsch A1–B1 im Integrationskurs: endlich verständlich | Das Lehrbuch erklärt es, und trotzdem bleibt die Frage? Deutsch A1–B1 in einfachen Worten: Grammatik in Schemas, Wörter, Briefe, Prüfung und Übungen. Kostenlos, in acht Sprachen.
+index.html | Deutsche Grammatik A1–B1 einfach erklärt, mit Tabellen | Nachschlagen und Spickzettel für Deutsch: Schwieriges kurz und einfach erklärt. Tabellen, Wortschatz, Musterbriefe, Vorbereitung auf den DTZ und Übungen. Kostenlos.
 interview/index.html | Sich vorstellen auf Deutsch: Prüfung A1–B1 ohne Panik | „Erzählen Sie etwas über sich“, und der Kopf ist leer? Fragen der Prüfer und fertige Antworten für A1, A2 und B1.
 karte.html | Übersicht zum Integrationskurs: alle Themen | Alle Seiten auf einen Blick: Grammatik, Wortschatz, Briefe, mündliche Prüfung und Übungen.
 lexikon/familie.html | Familie auf Deutsch: Verwandte im Stammbaum | Wie heißen die Verwandten auf Deutsch? Interaktiver Stammbaum: Person antippen und sehen, wie man sie nennt.
@@ -23,7 +23,7 @@ regeln/folge.html | Folge ausdrücken: deshalb, sodass und die Wortstellung | Fo
 regeln/fragen.html | Fragewörter im Deutschen mit Beispielen | Die deutschen Fragewörter: Bedeutung und ein Beispiel zu jedem Wort.
 regeln/grund.html | Weil, da oder denn? Wohin das Verb läuft | Nach weil läuft das Verb ans Ende, nach denn bleibt es stehen. Gründe nennen und weil nicht mit deshalb verwechseln.
 regeln/imperativ.html | Imperativ im Deutschen: Formen und Regeln | Der Imperativ mit du, ihr und Sie, die Formen von sein und haben, höfliche Bitten und typische Fehler.
-regeln/index.html | Deutsche Grammatik A1–B1: Regeln und Übersichten | Regeln der deutschen Grammatik für A1–B1 nach Themen: Kasus, Verben, Präpositionen, Wortstellung, Zahlen und Zeichensetzung.
+regeln/index.html | Deutsche Grammatik: Übersicht A1–B1, einfach erklärt | Deutsche Grammatik einfach erklärt: Artikel und Fälle, Verben, Präpositionen, Wortstellung. Zu jedem Thema eine Tabelle oder ein Schema mit Beispielen.
 regeln/kasus.html | Die vier Fälle im Deutschen: Tabelle der, ein, kein | Nominativ, Genitiv, Dativ und Akkusativ: Tabellen zu den Artikeln der, ein und kein mit einfacher Erklärung.
 regeln/konjugation/index.html | Deutsche Verben konjugieren: Regeln, Tabellen, Wörterbuch | Konjugation im Deutschen: regelmäßige und unregelmäßige Verben, sein, haben, Modalverben, Tabellen und Verbwörterbuch.
 regeln/konjugation/lexikon.html | Wörterbuch der deutschen Verben: alle Formen mit Beispielen | Deutsche Verben suchen: Formen nach Zeiten, Hilfsverb und Beispiele. Mit Filter nach Verbtyp und Zeit.
@@ -54,7 +54,7 @@ regeln/alle.html | Alle, alles, ganz, jeder: vier Wörter, ein Durcheinander | A
 regeln/masse.html | Maßeinheiten und Abkürzungen auf Deutsch | cm, kg, m², Std., EL: Maßeinheiten, Abkürzungen und wie man sie mit Zahlen spricht.
 regeln/genus.html | Der, die oder das? Genus an Endung und Bedeutung erkennen | So erkennst du den Artikel: -ung fast immer die, -chen das, Tage und Monate der. Tabellen mit Beispielen und Ausnahmen.
 regeln/ziel.html | Ziel ausdrücken: um … zu und damit | Wann um … zu, wann damit? Ziel und Zweck auf Deutsch ausdrücken und wo das Verb steht.
-tabellen/index.html | Tabellen zur deutschen Grammatik | Alle Tabellen zur deutschen Grammatik auf einer Seite: Kasus, Artikel, Pronomen, Konjugation und mehr.
+tabellen/index.html | Deutsche Grammatik: Tabellen zum Ausdrucken, A1–B1 | Alle Tabellen zur deutschen Grammatik auf einer Seite: Artikel und Fälle, Pronomen, Adjektivendungen, Konjugation. Auch zum Ausdrucken.
 trainer/index.html | Deutsch üben: kostenlose Übungen online | Kostenlose Übungen für Deutsch: Zahlen, Uhrzeit, Präpositionen für Ort und Bewegung und interaktive Schemata.
 trennbare/index.html | Trennbare Verben im Deutschen: Regel und Beispiele | Verben mit trennbarer Vorsilbe: Wohin geht die Vorsilbe im Satz? Regel und Beispiele.
 uhr/index.html | Uhrzeit auf Deutsch: Warum halb drei 2:30 Uhr ist | Halb drei gesagt, um 3:30 Uhr gekommen? Nach der Uhrzeit fragen und sie nennen: halb, Viertel, offiziell und im Gespräch.

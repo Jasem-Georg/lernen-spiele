@@ -19,6 +19,10 @@ const WORDS = ["", "-6", "-7", "-8", "-9", "-10", "-11"].map((x) => "englisch-wo
 const card = (n) => { const id = n.h.split("/").pop(); return n.tool
   ? `\t\t\t<a class="card tool" href="${id}"><span class="title" data-i18n="${n.t}"></span><span class="text" data-i18n="${n.d}"></span></a>`
   : `\t\t\t<a class="card learn" href="${id}"><span class="kicker"><span lang="en">${LAT[id.slice(0, -5)]}</span></span><span class="title" data-i18n="${n.t}"></span><span class="text" data-i18n="${n.d}"></span></a>`; };
+const seo = require("./englisch-seo.js"), INFO = {};
+global.ENGLISCH = {};
+for (const g of [5, 6, 7, 8, 9, 10, 11]) require(path.join(root, `js/englisch-${g}.js`));
+for (const c of STRUKTUR.plan()) for (const [id, , kind] of c.s) INFO[id] = [c.g, kind, ((ENGLISCH[id] || {}).q || []).length, ((ENGLISCH[id] || {}).b || []).some((b) => b.t)];
 const parts = STRUKTUR.english.filter((n) => !n.off);
 function body(id, node) {
   if (id === "hub") return `		<p class="vb-meta" id="su-count"></p>
@@ -95,7 +99,8 @@ function page(id, name, data, node) {
   const hub = id === "hub", file = hub ? "index.html" : id + ".html", url = SITE + (hub ? "" : file);
   const key = node ? node.t : hub ? "eng.h" : "";
   if (node) name = ru(node.t);
-  const lead = hub ? "eng.lead" : node ? node.d : id === "words" ? "eng.s.trainer" : "en.d." + id, title = hub ? ru("eng.h") + ": 5–11 класс гимназии, Бавария" : name + " · " + ru("eng.h");
+  const lead = hub ? "eng.lead" : node ? node.d : id === "words" ? "eng.s.trainer" : "en.d." + id, info = INFO[id] || [];
+  const find = seo(hub ? "index" : id, "ru", name, info[0], info[1], ru(lead), info[2], info[3]), title = find.t + " · Ach so, Jasem!";
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -109,8 +114,7 @@ function page(id, name, data, node) {
 	<link rel="stylesheet" href="/css/portal.css?v=${tag}">
 	<link rel="stylesheet" href="/lernen/englisch/englisch.css?v=${tag}">
 ${style(id)}	<title>${esc(title)}</title>
-	<meta name="robots" content="noindex">
-	<meta name="description" content="${esc(ru(lead))}">
+	<meta name="description" content="${esc(find.d)}">
 	<link rel="canonical" href="${url}">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Ach so, Jasem!">
@@ -157,3 +161,5 @@ for (const g of [6, 7, 8, 9]) put("words-" + g, `<!doctype html>
 </html>
 `);
 console.log("englisch:", n, "страниц");
+// Содержание листов и ссылки в самом HTML.
+require("./statisch.js");

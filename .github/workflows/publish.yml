@@ -18,6 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Put links and texts into the pages
+        run: node .github/statisch.js
+
       - name: Build the language pages
         run: node .github/sprachen.js
 
@@ -47,3 +50,4 @@ jobs:
           curl -fsS https://jasem.tastevault.online/ | grep 'data-i18n="home.h"' > /dev/null
           curl -fsS https://jasem.tastevault.online/sitemap.xml | grep '<urlset' > /dev/null
           curl -fsS https://jasem.tastevault.online/uk/lernen/integration/ | grep 'data-page-lang="uk"' > /dev/null
+          curl -fsS https://jasem.tastevault.online/de/lernen/englisch/ | grep 'data-page-lang="de"' > /dev/null

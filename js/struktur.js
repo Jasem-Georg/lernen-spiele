@@ -411,7 +411,7 @@
   STUFEN[BASE] = { tree: COURSE, all: ["a1", "a2", "b1"], by: "st.by.lv", rest: "st.rest.lv" };
   STUFEN[ENG] = { tree: ENGLISH, all: ["5", "6", "7", "8", "9", "10", "11"], by: "st.by.g", rest: "st.rest.g" };
   function branchOf(path) {
-    path = path.replace(/^\/[a-z]{2}(?=\/lernen\/integration(\/|$))/, "");
+    path = path.replace(/^\/[a-z]{2}(?=\/lernen\/(integration|englisch)(\/|$))/, "");
     return Object.keys(STUFEN).filter(function (d) { return (path + "/").indexOf(d) === 0; })[0] || "";
   }
   function saved() { try { return JSON.parse(localStorage.getItem("jasem-stufe") || "{}") || {}; } catch (e) { return {}; } }
@@ -459,6 +459,8 @@
     return LVS[bare(path)] || "";
   }
   function url(h) { return h.charAt(0) === "/" ? h : BASE + h; }
+  // Адрес для ссылки: без index.html, иначе у страницы для поиска два адреса.
+  function link(h) { return url(h).replace(/\/index\.html(?=[?#]|$)/, "/"); }
 
   // Разделы сайта (узлы с dir).
   var SECTIONS = [];
@@ -470,7 +472,7 @@
   function section(dir) { return SECTIONS.filter(function (n) { return n.dir === dir; })[0] || null; }
   // Раздел, в котором лежит страница: самый глубокий подходящий.
   function scope(path) {
-    path = path.replace(/^\/[a-z]{2}(?=\/lernen\/integration(\/|$))/, "");
+    path = path.replace(/^\/[a-z]{2}(?=\/lernen\/(integration|englisch)(\/|$))/, "");
     var best = "/";
     SECTIONS.forEach(function (n) {
       if ([n.dir].concat(n.more || []).some(function (p) { return (path + "/").indexOf(p) === 0; }) && n.dir.length > best.length) best = n.dir;
@@ -558,7 +560,7 @@
   // Ссылка, что уже стоит в теме выше, второй раз не повторяется.
   function related(path) {
     if (branchOf(path) === ENG) return kin(path);
-    var here = bare(path.replace(/^\/[a-z]{2}(?=\/lernen\/integration\/)/, ""));
+    var here = bare(path.replace(/^\/[a-z]{2}(?=\/lernen\/(integration|englisch)\/)/, ""));
     var seen = {};
     var out = [];
     TOPICS.forEach(function (topic) {
@@ -646,7 +648,7 @@
   // ссылки (ref) не считаются: крошки ведут к основному месту страницы.
   function trail(path) {
     // У /uk/… и других языков структура та же.
-    var want = bare(path.replace(/^\/[a-z]{2}(?=\/lernen\/integration\/)/, ""));
+    var want = bare(path.replace(/^\/[a-z]{2}(?=\/lernen\/(integration|englisch)\/)/, ""));
     var found = null;
     (function walk(list, up) {
       list.forEach(function (node) {
@@ -674,7 +676,7 @@
 
   function card(node) {
     var up = node.de ? " lang=\"de\">" + node.de : node.k ? text(node.k) : node.lv ? text("lv:" + node.lv) : "";
-    return "<a class=\"card learn" + (node.de ? " is-idea" : "") + (node.lv ? " lv-" + node.lv : "") + "\" href=\"" + url(node.h) + "\">" +
+    return "<a class=\"card learn" + (node.de ? " is-idea" : "") + (node.lv ? " lv-" + node.lv : "") + "\" href=\"" + link(node.h) + "\">" +
       (up ? "<span class=\"kicker\"" + up + "</span>" : "") +
       "<span class=\"title\"" + text(node.t) + star(node) + "</span>" + (node.d ? "<span class=\"text\"" + text(node.d) + "</span>" : "") + "</a>";
   }
@@ -693,7 +695,7 @@
     function flush() {
       if (!run.length) return;
       html += run[0].word ? "<nav class=\"st-chips\">" + run.map(function (n) {
-        return "<a href=\"" + url(n.h) + "\"><span" + text(n.t) + "</span><small>" + lvName(n.lv) + "</small></a>";
+        return "<a href=\"" + link(n.h) + "\"><span" + text(n.t) + "</span><small>" + lvName(n.lv) + "</small></a>";
       }).join("") + "</nav>" : "<nav class=\"cards lang-pos\">" + cards(run) + "</nav>";
       run = [];
     }
@@ -717,7 +719,7 @@
   function mapParts(href, list) {
     return (list || []).map(function (part) {
       var sub = mapParts(href, part[2]);
-      return "<li>" + (sub ? TOG : "") + "<a href=\"" + BASE + href + part[0] + "\"" + text(part[1]) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
+      return "<li>" + (sub ? TOG : "") + "<a href=\"" + link(href + part[0]) + "\"" + text(part[1]) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
     }).join("");
   }
 
@@ -735,14 +737,14 @@
       if (node.off) return "";
       var at = node.hub ? url(node.h) : home || BASE + HOME;
       var sub = (node.h && !k ? mapParts(node.h, node.parts) : "") + map(node.ref ? [] : subs(node), k, at) + (node.dir && STUFEN[node.dir] ? steps(node.dir) : "");
-      return "<li" + (node.dir ? " id=\"" + mapId(node.dir) + "\"" : "") + (node.open ? " data-open" : "") + ">" + (sub ? TOG : "") + "<a href=\"" + withK(node.h ? url(node.h) : at + "#" + node.id, k) + "\"" + text(node.t) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
+      return "<li" + (node.dir ? " id=\"" + mapId(node.dir) + "\"" : "") + (node.open ? " data-open" : "") + ">" + (sub ? TOG : "") + "<a href=\"" + withK(link(node.h || at + "#" + node.id), k) + "\"" + text(node.t) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
     }).join("");
   }
   // Второй вид того же дерева: по классам или уровням, внутри — те же разделы.
   function steps(dir) {
     var S = STUFEN[dir];
-    return "<li class=\"map-by\">" + TOG + "<a href=\"" + dir + "index.html\"" + text(S.by) + "</a><ul hidden>" + S.all.map(function (v) {
-      return "<li>" + TOG + "<a href=\"" + dir + "index.html?k=" + v + "\"" + text("lv:" + v) + "</a><ul hidden>" + map(pick(S.tree, function (n) { return !n.lv || n.lv === v; }), v) + "</ul></li>";
+    return "<li class=\"map-by\">" + TOG + "<a href=\"" + dir + "\"" + text(S.by) + "</a><ul hidden>" + S.all.map(function (v) {
+      return "<li>" + TOG + "<a href=\"" + dir + "?k=" + v + "\"" + text("lv:" + v) + "</a><ul hidden>" + map(pick(S.tree, function (n) { return !n.lv || n.lv === v; }), v) + "</ul></li>";
     }).join("") + "</ul></li>";
   }
 
@@ -757,7 +759,7 @@
     while (course.nextSibling && course.nextSibling !== last) box.removeChild(course.nextSibling);
     var gap = "<span aria-hidden=\"true\">/</span>";
     last.insertAdjacentHTML("beforebegin", gap + line.slice(0, -1).map(function (node) {
-      return "<a href=\"" + url(node.h) + "\"" + text(node.t) + "</a>" + gap;
+      return "<a href=\"" + link(node.h) + "\"" + text(node.t) + "</a>" + gap;
     }).join(""));
   }
 
@@ -836,6 +838,7 @@
           return "<details class=\"st-part\" open><summary" + text(part.t) + "</summary>" + (part.hub ? blocks(part.sub, 3, false) : "<nav class=\"cards\">" + card(part) + "</nav>") + "</details>";
         }).join("") : "";
       } else if (kind === "sub") {
+        box.querySelectorAll("[data-st]").forEach(function (x) { x.remove(); });
         if (node) box.insertAdjacentHTML("afterbegin", cards(node.sub || []));
       }
     });
@@ -857,7 +860,7 @@
   // и там, где страница просит сама (data-stufe).
   function bar(dir) {
     var line = trail(location.pathname), node = line && line[line.length - 1];
-    var top = bare(location.pathname.replace(/^\/[a-z]{2}(?=\/lernen\/integration\/)/, "")) === bare(dir);
+    var top = bare(location.pathname.replace(/^\/[a-z]{2}(?=\/lernen\/(integration|englisch)\/)/, "")) === bare(dir);
     var main = document.querySelector("main");
     if (!main) return;
     var want = top || document.querySelector("[data-stufe]") || (node && (node.hub || node.tool) && (document.querySelector("[data-struktur], #tb-host") || main.querySelector(".card[class*=\" lv-\"]")));
@@ -908,6 +911,12 @@
     q.delete("k");
     try { history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + hash); } catch (e) {}
   }
+  // То же содержание строкой, для готового HTML (.github/baum.js): без скриптов в странице должны быть ссылки.
+  function html(kind, path) {
+    var dir = branchOf(path), line = trail(path), node = line && line[line.length - 1];
+    return kind === "cards" ? blocks(GRAMMAR, 2, true) : kind === "part" ? blocks(subs(node || {}), 2, true) : kind === "acts" ? cards(acts(dir)) :
+      kind === "map" ? map(STUFEN[dir].tree) : kind === "sub" && node ? cards(subs(node)) : "";
+  }
   function start() {
     var dir = branchOf(location.pathname);
     if (dir) bar(dir);
@@ -940,7 +949,7 @@
     return out;
   }
 
-  window.STRUKTUR = { site: SITE, scope: scope, section: section, pages: pages, files: files, mapId: mapId, course: COURSE, grammar: GRAMMAR, chain: chain, trail: trail, tables: tables, related: related,
+  window.STRUKTUR = { html: html, site: SITE, scope: scope, section: section, pages: pages, files: files, mapId: mapId, course: COURSE, grammar: GRAMMAR, chain: chain, trail: trail, tables: tables, related: related,
     english: ENGLISH, plan: plan, fields: fields, topic: topicOf, focus: focus, branch: branchOf, level: levelOf, lvName: lvName, label: label };
   var dirNow = branchOf(location.pathname);
   if (dirNow) enter(dirNow);

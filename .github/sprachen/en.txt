@@ -5,7 +5,7 @@ briefe/index.html | German letters A2 and B1: how to start when the page is blan
 briefe/proben/b1.html | Sample German letters at B1 level with translation | Six ready German letters at B1 level with the English translation beside them. For the writing part of the exam.
 briefe/proben/index.html | 20 sample German letters at A2 level with translation | Twenty ready German letters at A2 level with the English translation beside them. For the writing part of the exam.
 briefe/umschlag.html | How to address an envelope in Germany: address, sender, stamp | How to address a letter in Germany: where the sender and the recipient go, where to put the stamp, and the order of the address lines. With examples.
-index.html | German A1–B1 for the integration course: when it finally clicks | The textbook explained it and it still makes no sense? German A1–B1 in plain words: grammar in diagrams, vocabulary, letters, the exam and trainers. Free, in eight languages.
+index.html | German grammar A1–B1 explained easily: tables and cheat sheets | German reference and cheat sheets: the hard parts, short and in plain English. Tables, vocabulary by topic, sample letters, DTZ exam practice, exercises. Free.
 interview/index.html | Introducing yourself in German: the A1–B1 exam without panic | “Erzählen Sie etwas über sich”, and your mind goes blank? Ready examiner's questions and answers for A1, A2 and B1 with translation.
 karte.html | Map of the integration course section: all German topics | Every page of the section on one map: grammar, vocabulary, letters, the speaking exam and trainers.
 lexikon/familie.html | Family in German: relatives on a family tree | What relatives are called in German: an interactive family tree. Click a person and find out how they are related to you.
@@ -23,7 +23,7 @@ regeln/folge.html | Result in German: deshalb, sodass and word order | How to sa
 regeln/fragen.html | German question words with translation | German question words: meaning, translation and an example for each one.
 regeln/grund.html | Weil, da or denn? Where the verb runs off to | After weil the verb runs to the end, after denn it stays put. How to say “because” in German and not mix up weil and deshalb.
 regeln/imperativ.html | Imperativ in German: how to give commands and make requests | The imperative in German: the forms for du, ihr and Sie, the verbs sein and haben, polite requests and common mistakes.
-regeln/index.html | German grammar A1–B1: rules and cheat sheets | German grammar rules for levels A1–B1 by topic: cases, verbs, prepositions, word order, numbers and punctuation.
+regeln/index.html | German grammar topics A1–B1, explained easily | A1, A2 and B1 German grammar topics in plain English: cases, verbs, prepositions, word order. Each topic has a table or a diagram and examples.
 regeln/kasus.html | German cases: table of the articles der, ein, kein | The four German cases and how the articles der, ein and kein change: tables and explanations in English.
 regeln/konjugation/index.html | German verb conjugation: rules, tables, dictionary | Conjugation in German: regular and irregular verbs, sein, haben, modal verbs, tables and a dictionary of forms.
 regeln/konjugation/lexikon.html | German verb dictionary: all forms, translation, examples | Look up German verbs: forms by tense, auxiliary verb, translation and examples. With filters for type and tense.
@@ -54,7 +54,7 @@ regeln/alle.html | Alle, alles, ganz, jeder: all, everything, whole, every | All
 regeln/masse.html | Units of measurement in German: abbreviations and examples | German units and abbreviations: cm, kg, m², Std., EL. How to read them aloud and use them with a number.
 regeln/genus.html | Der, die or das? How to tell German noun gender | How to work out German gender: -ung is almost always die, -chen is das, days and months are der. Tables with examples and exceptions.
 regeln/ziel.html | Purpose in German: um … zu and damit | How to say “in order to” and “so that” in German: when to use um … zu, when damit, and where the verb goes.
-tabellen/index.html | German grammar tables | German grammar tables on one page: cases, articles, pronouns, conjugation and more.
+tabellen/index.html | German grammar cheat sheet: all tables on one page | German grammar cheat sheet for A1–B1: articles by case, pronouns, adjective endings and conjugation on one page. You can print it.
 trainer/index.html | German trainers online | Free German trainers: numbers, the clock, prepositions of place and movement, and interactive diagrams.
 trennbare/index.html | Separable verbs in German: the rule and examples | Verbs with separable prefixes in German: where the prefix goes in the sentence. Examples with translation.
 uhr/index.html | Telling the time in German: why halb drei is 2:30 | They said halb drei and you turned up at 3:30? How to ask and tell the time in German: halb, Viertel, official and everyday.
