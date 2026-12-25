@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../css/portal.css?v=20261225h">
+	<title data-i18n="bk.h">Блоки</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Игра «Блоки» в браузере: ставь фигуры на поле 8 на 8 и собирай полные ряды. Бесплатно, без регистрации и рекламы.">
+	<link rel="canonical" href="https://jasem.tastevault.online/spiele/bloecke.html">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jasem.tastevault.online/spiele/bloecke.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Blöcke">
+	<meta property="og:description" content="Formen setzen, Reihen füllen: ohne Anmeldung, ohne Werbung.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261225h"></script>
+<script src="/js/ui-lang.js?v=20261225h"></script>
+<script src="/js/ui-more.js?v=20261225h"></script>
+<script src="/js/ui-en.js?v=20261225h"></script>
+<script src="/js/gloss.js?v=20261225h"></script>
+<script src="/js/letters.js?v=20261225h"></script>
+<script src="/js/i18n.js?v=20261225h"></script>
+<style>
+.gm{max-width:480px;margin:0 auto}
+.gm-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:8px 0}
+.gm-row p{margin:0}
+.gm-row b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.gm-btn{font:600 .92rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+.gm-btn:hover{border-color:var(--link)}
+.gm-btn:disabled{opacity:.45;cursor:default}
+.gm-btn[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 22%,var(--card))}
+.gm :focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.gm-say{min-height:1.5em;margin:6px 0;text-align:center;font-weight:600}
+.gm-end{text-align:center;padding:14px;margin:8px 0;border:1px solid var(--stripe,#7dcea0);border-radius:14px;background:var(--card)}
+.gm-end[hidden]{display:none}
+.gm-end p{margin:0 0 10px;font-size:1.15rem;font-weight:600}
+@media (min-width:700px){#bk{max-width:min(480px,max(300px,100vh - 500px))}}
+#bk-board{direction:ltr;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line);gap:1px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#bk-board i{background:var(--card);display:block;min-width:0}
+.bk-c1{--k:#e2574c}.bk-c2{--k:#f09a36}.bk-c3{--k:#e5c02f}.bk-c4{--k:#4fae5f}.bk-c5{--k:#36a9b5}.bk-c6{--k:#4c80dd}.bk-c7{--k:#a066d3}
+#bk-board i[class*="bk-c"],.bk-shape i{background:var(--k);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.22);border-radius:4px}
+#bk-board i.gh{background:color-mix(in srgb,var(--link) 55%,var(--card))}
+#bk-board i.bad{background:color-mix(in srgb,#e2574c 45%,var(--card))}
+#bk-board i.will{filter:brightness(1.35);box-shadow:inset 0 0 0 2px var(--ink)}
+#bk-board i.pop{animation:bkpop .38s ease-out}
+@keyframes bkpop{0%{background:#fff;transform:scale(1.1)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#bk-board i.pop{animation:none}}
+.bk-tray{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.bk-tray button{--c:clamp(16px,4.9vw,24px);height:calc(var(--c)*5 + 16px);display:grid;place-items:center;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bk-tray button[aria-pressed="true"]{border-color:var(--link);box-shadow:0 0 0 2px var(--link)}
+.bk-tray button:disabled{cursor:default;opacity:.5}
+.bk-tray button.no .bk-shape{opacity:.35}
+.bk-tray button.off .bk-shape{visibility:hidden}
+.bk-shape{display:grid;grid-auto-rows:var(--c);gap:0;pointer-events:none}
+.bk-shape i{display:block;margin:.5px}
+.bk-fly{position:fixed;left:0;top:0;z-index:1000;opacity:.92;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+</style>
+</head>
+<body>
+
+	<main class="wrap">
+		<p class="crumb"><a href="../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.game">Игры</a><span aria-hidden="true">/</span><span data-i18n="bk.h">Блоки</span></p>
+		<h1 data-i18n="bk.h">Блоки</h1>
+		<p class="lead" data-i18n="bk.lead">Перетащи фигуру на поле.</p>
+		<div class="gm" id="bk">
+			<div class="gm-row"><p><span data-i18n="bk.score">Очки</span>: <b id="bk-score">0</b></p><p><span data-i18n="bk.best">Рекорд</span>: <b id="bk-best">0</b></p><button class="gm-btn" type="button" id="bk-new" data-i18n="bk.new">Новая игра</button></div>
+			<div id="bk-board" role="application" tabindex="0" data-i18n-aria="bk.board" aria-label="Поле 8 на 8"></div>
+			<p class="gm-say" id="bk-say" role="status"></p>
+			<div class="gm-end" id="bk-over" hidden><p id="bk-end"></p><button class="gm-btn" type="button" id="bk-again" data-i18n="bk.new">Новая игра</button></div>
+			<div class="bk-tray"><button type="button" id="bk-p0"></button><button type="button" id="bk-p1"></button><button type="button" id="bk-p2"></button></div>
+		</div>
+		<h2 data-i18n="gm.how">Как играть</h2>
+		<ul><li data-i18n="bk.r1"></li><li data-i18n="bk.r2"></li><li data-i18n="bk.r3"></li><li data-i18n="gm.save"></li></ul>
+	</main>
+<script src="/js/bloecke.js?v=20261225h"></script>
+</body>
+</html>
