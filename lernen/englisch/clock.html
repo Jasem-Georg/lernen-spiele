@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="/css/portal.css?v=20261225e">
+	<link rel="stylesheet" href="/lernen/englisch/englisch.css?v=20261225e">
+<style>
+.uh-train{display:grid;gap:8px 32px;align-items:start;margin-top:8px}
+@media (min-width:760px){.uh-train{grid-template-columns:minmax(0,26.4rem) minmax(0,1fr)}}
+.uh-say h2{margin:12px 0 10px;font-size:1.15rem;display:flex;gap:.5em;align-items:baseline;flex-wrap:wrap}
+.uh-now{font-variant-numeric:tabular-nums;color:var(--muted)}
+.uh-vars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.uh-v{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.uh-v .de{font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
+.uh-v.is-main{border-color:var(--lv,var(--line));border-width:2px}
+.uh-v.is-main .de{font-size:1.25rem;font-weight:600}
+.uh-tags{display:flex;flex-wrap:wrap;gap:4px}
+.uh-tag{font-size:.78rem;line-height:1.4;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;white-space:nowrap}
+.uh-tag:hover,.uh-tag:focus-visible{color:var(--link);border-color:var(--link)}
+.uh-tag.k-reg,.uh-tag.k-halb{border-style:dashed}
+.uh-tag.k-off{color:var(--ink)}
+.z-nach{--z:#4fae6f}.z-vor{--z:#e09a3e}.z-kurz{--z:#b48be0}.z-genau{--z:#e8e2d6}.z-viertel{--z:#5c9be0}.z-halb{--z:#e0605a}
+.uhr-zone-g .uhr-zone{fill:var(--z);opacity:.22;transition:opacity .15s}
+.uhr-zone-g.on .uhr-zone{opacity:.75}
+.uhr-zone-g .uhr-zone-label{font-size:9px;fill:var(--muted)}
+.uhr-zone-g.on .uhr-zone-label{fill:var(--ink)}
+.uh-train.no-zones .uhr-layer-zones{display:none}
+.uh-zh{margin:20px 0 8px;font-size:1.05rem}
+.uh-show{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;color:var(--muted);cursor:pointer}
+.uh-zones{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:6px}
+.uh-z{display:flex;width:100%;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.92rem;color:var(--ink);background:none;text-align:start;cursor:pointer;touch-action:manipulation}
+.uh-z:hover{border-color:var(--z)}
+.uh-z[aria-pressed="true"]{outline:2px solid var(--z);outline-offset:1px}
+.uh-z::before{content:"";flex:none;width:12px;height:12px;border-radius:3px;background:var(--z);opacity:.5}
+.uh-z .de{color:var(--muted);font-size:.85rem}
+.uh-z.on{border-color:var(--z);background:color-mix(in srgb,var(--z) 14%,transparent)}
+.uh-z.on::before{opacity:1}
+.uh-train.picking .uhr-zone-g .uhr-zone{opacity:.07}
+.uh-train.picking .uhr-zone-g.pick .uhr-zone{opacity:.9;stroke:var(--ink);stroke-width:1}
+.uh-train.picking .uhr-zone-g .uhr-zone-label{fill:var(--muted)}
+.uh-train.picking .uhr-zone-g.pick .uhr-zone-label{fill:var(--ink);font-weight:600}
+.uh-train.no-zones .uh-zones,.uh-train.no-zones .uh-znote{opacity:.45}
+</style>
+	<title>What time is it? · Английский язык</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Ставь стрелки и смотри, как сказать время. Потом поставь названное время сам">
+	<link rel="canonical" href="https://jasem.tastevault.online/lernen/englisch/clock.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Ach so, Jasem!">
+	<meta property="og:url" content="https://jasem.tastevault.online/lernen/englisch/clock.html">
+	<meta property="og:title" content="What time is it?">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261225e"></script>
+<script src="/js/ui-lang.js?v=20261225e"></script>
+<script src="/js/ui-more.js?v=20261225e"></script>
+<script src="/js/ui-en.js?v=20261225e"></script>
+<script src="/js/struktur.js?v=20261225e"></script>
+<script src="/js/i18n.js?v=20261225e"></script>
+<script>window.STIMME_LANG="en";</script>
+<script src="/js/stimme.js?v=20261225e"></script>
+<script src="/js/zahl-text.js?v=20261225e"></script>
+<script src="/js/uhr.js?v=20261225e"></script>
+<script src="/js/englisch-trainer.js?v=20261225e"></script>
+<script src="/js/englisch.js?v=20261225e"></script>
+</head>
+<body>
+	<main class="wrap wide sheet">
+		<p class="crumb"><a href="/index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="/lernen/index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="/lernen/englisch/index.html" data-i18n="crumb.eng">Английский</a><span aria-hidden="true">/</span><span lang="en" dir="ltr">What time is it?</span></p>
+		<div class="sheet-head">
+			<h1 lang="en" dir="ltr">What time is it?</h1>
+		</div>
+		<p class="lead" data-i18n="en.d.clock">Ставь стрелки и смотри, как сказать время. Потом поставь названное время сам</p>
+		<p class="hint say-none" data-i18n="eng.novoice"></p>
+		<div id="englisch" data-id="clock" data-ue="off"></div>
+	</main>
+</body>
+</html>

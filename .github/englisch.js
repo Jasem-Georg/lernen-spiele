@@ -40,12 +40,57 @@ ${parts.filter((n) => n.tool).map(card).join("\n")}
 			<ul data-struktur="map"></ul>
 		</nav>
 `;
+  if (id === "trainer") return `		<nav class="cards" data-struktur="acts"></nav>\n`;
+  if (BORROW[id]) return borrow(id);
   if (id === "tabellen") return `		<div id="englisch" data-id="tabellen" data-ue="off" data-stufe></div>\n`;
   if (node && node.hub) return `		<div data-struktur="part"></div>\n`;
   return `		<p class="hint say-none" data-i18n="eng.novoice"></p>
 		<div id="englisch" data-id="${id}" data-ue="off"${id === "words" ? " data-stufe" : ""}></div>
 `;
 }
+// Тренажёры на движке курса: разметку и сценарий берём у немецкой страницы, фразы — js/englisch-trainer.js.
+// [страница курса, откуда вырезать, что заменить]; замена, которая не нашлась, останавливает сборку.
+const EN = [[/lang=(\\?)"de(\\?)"/g, 'lang=$1"en$2"'], [/\.lang = "de"/g, '.lang = "en"']];
+const BORROW = {
+  places: ["regeln/raum-trainer", '<div class="rm">', ["raum"], [
+    [/\t*<button type="button" data-m="art"[^\n]*\n/, ""],
+    [/if \(w\.id === "links"[^\n]*\n\s*return w\.de;/, 'return w.id === s.w && s.lab || w.de;'], ...EN]],
+  directions: ["regeln/weg-trainer", '<div class="wg"', ["weg"], [
+    [/\s*<section class="sheet-screen">[\s\S]*?<\/section>/, ""], ['" Richtung "', '" towards "'],
+    ["← links", "← left"], ["↑ geradeaus", "↑ straight on"], ["rechts →", "right →"], ["weiterfahren", "stay on"], ["hier aussteigen", "get off here"], ...EN]],
+  numbers: ["regeln/zahlen-trainer", '<div class="zt-in">', ["zahl-text"], [
+    ['ZahlText.group(d, "\\u202f")', 'ZahlText.group(d, ",")'], ['ZahlText.group(d, " ")', 'ZahlText.group(d, ",")'], ['d[0] + "," +', 'd[0] + "." +'],
+    ['main: "zl.k.main"', 'main: "en.num.main"'], ['name: "zl.k.name"', 'name: "zl.k.name", year: "zw.r.jahr"'], ['lang === "sy" ? "ar"', 'lang === "en" ? "de" : lang === "sy" ? "ar"'], ...EN]],
+  "family-tree": ["lexikon/familie", '<div class="vw-chips"', ["verwandt"], [
+    [/\s*<figure class="pic">[\s\S]*?<\/figure>/, ""],
+    ['return lang() === "de" ? "" : words[lang()] || words.ru;', 'return words[lang() === "de" ? "en" : lang()] || words.ru;'],
+    [/var TERM = \{[^}]*\}/, 'var TERM = { 1: "blood relatives", 2: "married couple", 3: "in-laws", 4: "" }'],
+    ['tr("vw.l" + level + ".d")', 'tr((level > 2 ? "en." : "") + "vw.l" + level + ".d")'],
+    ['k.code === "SBS" ? "vw.n.sbs" : ', ""], ["vw.n.oma", "en.vw.oma"], ["vw.n.ur", "en.vw.ur"], ["vw.n.long", "en.vw.long"], ...EN]]
+};
+function borrow(id) {
+  const [from, start, , swaps] = BORROW[id], html = fs.readFileSync(path.join(root, "lernen/integration", from + ".html"), "utf8").replace(/\r\n/g, "\n");
+  const end = html.indexOf("</main>"), a = html.indexOf(start), s = html.indexOf("<script>", end);
+  if (a < 0 || s < 0) throw new Error("Не нашёл начало тренажёра: " + from);
+  let out = "\t\t" + html.slice(a, end).trimEnd() + "\n" + html.slice(s, html.indexOf("</script>", s) + 9) + "\n";
+  for (const [x, y] of swaps) {
+    if (typeof x === "string" ? !out.includes(x) : out.search(x) < 0) { if (EN.some((e) => e[0] === x)) continue; throw new Error(from + ": не нашёл " + x); }
+    out = typeof x === "string" ? out.split(x).join(y) : out.replace(x, y);
+  }
+  return `\t\t<p class="hint say-none" data-i18n="eng.novoice"></p>\n` + out;
+}
+// Стили курсовых тренажёров лежат в самих страницах.
+function style(id) {
+  const from = id === "clock" ? ["uhr/trainer"] : BORROW[id] ? [BORROW[id][0]] : [];
+  return from.map((f) => {
+    const m = /[ \t]*<style>[\s\S]*?<\/style>\n/.exec(fs.readFileSync(path.join(root, "lernen/integration", f + ".html"), "utf8").replace(/\r\n/g, "\n"));
+    if (!m) throw new Error("Нет стилей: " + f);
+    return m[0];
+  }).join("");
+}
+// Что загрузить своим тренажёрам.
+const GAMES = { "number-writing": ["zahl-text"], "a-an": [], "verb-forms": ["englisch-woerter", "englisch-woerter-6", "englisch-woerter-7"], clock: ["zahl-text", "uhr"] };
+const load = (id, g) => BORROW[id] ? BORROW[id][2].concat("englisch-trainer") : GAMES[id] ? GAMES[id].concat("englisch-trainer") : /^irregular/.test(id) ? ["englisch-woerter"] : ["englisch-" + g];
 function page(id, name, data, node) {
   const hub = id === "hub", file = hub ? "index.html" : id + ".html", url = SITE + (hub ? "" : file);
   const key = node ? node.t : hub ? "eng.h" : "";
@@ -63,7 +108,7 @@ function page(id, name, data, node) {
 	<meta name="referrer" content="no-referrer">
 	<link rel="stylesheet" href="/css/portal.css?v=${tag}">
 	<link rel="stylesheet" href="/lernen/englisch/englisch.css?v=${tag}">
-	<title>${esc(title)}</title>
+${style(id)}	<title>${esc(title)}</title>
 	<meta name="robots" content="noindex">
 	<meta name="description" content="${esc(ru(lead))}">
 	<link rel="canonical" href="${url}">
@@ -96,7 +141,7 @@ let n = 0;
 put("index", page("hub", "", []));
 for (const node of parts) { const id = node.h.split("/").pop().slice(0, -5); put(id, page(id, "", id === "tabellen" ? [5, 6, 7, 8, 9, 10, 11].map((g) => "englisch-" + g) : [], node)); }
 put("words", page("words", "Word trainer", WORDS));
-for (const c of STRUKTUR.plan()) for (const [id, name] of c.s) put(id, page(id, name, /^irregular/.test(id) ? ["englisch-woerter"] : ["englisch-" + c.g]));
+for (const c of STRUKTUR.plan()) for (const [id, name] of c.s) put(id, page(id, name, load(id, c.g)));
 // Прежние тренажёры по классам: старые ссылки ведут в общий, слово из адреса сохраняется.
 for (const g of [6, 7, 8, 9]) put("words-" + g, `<!doctype html>
 <html lang="en">

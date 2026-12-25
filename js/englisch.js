@@ -187,7 +187,8 @@
     save();
   }
   function options(list) { return list.map(function (g) { return "<option value=\"" + g[0] + "\">" + esc(g[1]) + " (" + g[2].length + ")</option>"; }).join(""); }
-  function trainer(box, groups, make, extra) {
+  // plain — не слова (числа, формы): строка «слов выучено» не нужна.
+  function trainer(box, groups, make, extra, plain) {
     box.innerHTML = "<div class=\"en-card\"><div class=\"en-set\"></div></div>" + (extra || "");
     var card = box.querySelector(".en-card"), pickF = "";
     try { pickF = new URLSearchParams(location.search).get("f") || ""; } catch (e) {}
@@ -202,7 +203,7 @@
       function pool() { var g = groups.filter(function (x) { return x[0] === sel.value; })[0]; return g ? g[2] : all; }
       function count() {
         var p = pool(), k = p.filter(function (x) { return mem[x.id] && mem[x.id][0] >= 4; }).length, w = p.filter(function (x) { return mem[x.id]; }).length - k;
-        info.textContent = t("lt.prog", { n: p.length, k: k, w: w }); pickF = sel.value;
+        info.textContent = plain ? "" : t("lt.prog", { n: p.length, k: k, w: w }); pickF = sel.value;
       }
       sel.onchange = count; count();
       button(card, "lt.start", function () { go(lesson(pool()), pool()); });
@@ -309,6 +310,7 @@
     if (id === "hub") hub(box);
     else if (id === "tabellen") tables(box);
     else if (id === "words") wordTrainer(box);
+    else if ((window.ENGLISCH_SPIEL || {})[id]) ENGLISCH_SPIEL[id](box, { t: t, esc: esc, say: say, mean: mean, table: table, trainer: trainer });
     else if (/^irregular/.test(id)) verbTrainer(box, id === "irregular-6");
     else sheet(id, box);
     // Сменили класс на этой же странице: рисуем заново.

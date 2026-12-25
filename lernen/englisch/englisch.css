@@ -45,3 +45,8 @@ html[data-theme="light"] .en-ok{color:#23803a}html[data-theme="light"] .en-no{co
 #englisch h2[id]{scroll-margin-top:76px}
 .en-hit{background:color-mix(in srgb,var(--link) 16%,transparent);border-radius:6px}
 .en-lv{font:400 .78rem var(--sans);color:var(--muted)}
+.en-mode{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.en-mode button{font:600 .95rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+.en-mode button[aria-pressed="true"]{background:color-mix(in srgb,var(--link) 22%,var(--card));border-color:var(--link)}
+.en-mode button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.en-task[hidden],.en-look[hidden]{display:none}

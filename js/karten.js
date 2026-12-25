@@ -2192,6 +2192,51 @@ window.KARTEN = [
     near: [], keys: ["en.d.relative-3", "eng.h"], bits: [["relative clause which what whose whom Relativsatz"]]
   },
   {
+    id: "eng.a-an", kind: "rule", titleText: "a or an? one or two?", title: "", page: "eng.h",
+    href: "/lernen/englisch/a-an.html",
+    near: [], keys: ["en.d.a-an", "eng.h", "at.h", "at.m.pl"], bits: [["article a an plural plurals irregular children feet mice Artikel Mehrzahl Plural trainer Trainer"]]
+  },
+  {
+    id: "eng.verb-forms", kind: "rule", titleText: "Verb forms: she goes, she went", title: "", page: "eng.h",
+    href: "/lernen/englisch/verb-forms.html",
+    near: [], keys: ["en.d.verb-forms", "eng.h", "kt.h"], bits: [["verb forms tenses conjugation simple present past perfect progressive will Verbformen Zeiten trainer Trainer"]]
+  },
+  {
+    id: "eng.places", kind: "rule", titleText: "Where is the cat? Prepositions", title: "", page: "eng.h",
+    href: "/lernen/englisch/places.html",
+    near: [], keys: ["en.d.places", "eng.h", "rule.pp.t", "pp.h", "rm.h"], bits: [["prepositions of place on in under behind next to between through Präpositionen Ort trainer Trainer"]]
+  },
+  {
+    id: "eng.number-writing", kind: "rule", titleText: "Write the number", title: "", page: "eng.h",
+    href: "/lernen/englisch/number-writing.html",
+    near: [], keys: ["en.d.number-writing", "eng.h", "zl.h", "zw.h"], bits: [["write numbers years ordinals first second third spelling Zahlen schreiben Jahreszahlen Ordnungszahlen trainer Trainer"]]
+  },
+  {
+    id: "eng.numbers", kind: "rule", titleText: "Numbers in words", title: "", page: "eng.h",
+    href: "/lernen/englisch/numbers.html",
+    near: [], keys: ["en.d.numbers", "eng.h", "zl.h"], bits: [["numbers in words how to say Zahlen trainer Trainer"]]
+  },
+  {
+    id: "eng.clock", kind: "rule", titleText: "What time is it?", title: "", page: "eng.h",
+    href: "/lernen/englisch/clock.html",
+    near: [], keys: ["en.d.clock", "eng.h", "uh.h", "uh.tr.h"], bits: [["clock time half past quarter to o’clock am pm Uhrzeit Uhr trainer Trainer"]]
+  },
+  {
+    id: "eng.family-tree", kind: "rule", titleText: "Family tree: who is who?", title: "", page: "eng.h",
+    href: "/lernen/englisch/family-tree.html",
+    near: [], keys: ["en.d.family-tree", "eng.h", "vw.h"], bits: [["family tree relatives uncle aunt cousin mother-in-law Familie Verwandte Stammbaum trainer Trainer"]]
+  },
+  {
+    id: "eng.directions", kind: "rule", titleText: "Asking the way", title: "", page: "eng.h",
+    href: "/lernen/englisch/directions.html",
+    near: [], keys: ["en.d.directions", "eng.h", "wg.h"], bits: [["asking the way directions turn left right straight on tram bus change Wegbeschreibung nach dem Weg fragen trainer Trainer"]]
+  },
+  {
+    id: "eng.trainer", kind: "rule", title: "ia.h", page: "eng.h",
+    href: "/lernen/englisch/trainer.html",
+    near: [], keys: ["ia.d"], bits: [["English trainers Trainer Übungen interactive"]]
+  },
+  {
     id: "eng.cleft", kind: "rule", titleText: "It was Tom who called", title: "", page: "eng.h",
     href: "/lernen/englisch/cleft.html",
     near: [], keys: ["en.d.cleft", "eng.h"], bits: [["cleft sentence emphasis emphatic pronoun himself Hervorhebung Emphase"]]

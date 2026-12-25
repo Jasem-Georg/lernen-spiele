@@ -208,7 +208,11 @@
           en("genitive", "Tom’s bike: ’s and of", 5),
           en("some-any", "much, many, some, any", 5, null, [
             en("indefinites", "every, each, both, another", 6)
-          ])
+          ]),
+          en("a-an", "a or an? one or two?", 5, { act: 1 })
+        ] },
+        { id: "e-prep", t: "rule.pp.t", sub: [
+          en("places", "Where is the cat? Prepositions", 5, { act: 1 })
         ] },
         { id: "e-pron", t: "eng.t.pron", sub: [
           en("pronouns", "Pronouns: I, me, my", 5),
@@ -242,7 +246,8 @@
           en("aspect", "Simple or progressive: aspect", 11),
           en("irregular", "Irregular verbs", 5, { act: 1 }, [
             en("irregular-6", "Irregular verbs: go, went, gone", 6, { act: 1 })
-          ])
+          ]),
+          en("verb-forms", "Verb forms: she goes, she went", 5, { act: 1 })
         ] },
         { id: "e-verb", t: "eng.t.verb", sub: [
           en("modals", "can, must, needn’t, mustn’t", 5, null, [
@@ -301,7 +306,12 @@
     ] }),
     box("wortschatz", "eng.s.words.t", "eng.s.words", { hub: 1, sub: [
       { h: ENG + "words.html", id: "words", t: "en:Word trainer", d: "eng.s.trainer", act: 1, sub: [] },
-      { id: "e-me", t: "eng.w.me", sub: [field("family", 5), field("home", 5), field("food", 5), field("body", 5), field("clothes", 5), field("time", 5), field("hobbies", 5), field("sport", 6), field("health", 6), field("feelings", 7), field("youth", 10), field("consumer", 9)] },
+      { id: "e-num", t: "int.zz.t", sub: [
+        en("numbers", "Numbers in words", 5, { act: 1 }),
+        en("number-writing", "Write the number", 5, { act: 1 }),
+        en("clock", "What time is it?", 5, { act: 1 })
+      ] },
+      { id: "e-me", t: "eng.w.me", sub: [en("family-tree", "Family tree: who is who?", 5, { act: 1 }), field("family", 5), field("home", 5), field("food", 5), field("body", 5), field("clothes", 5), field("time", 5), field("hobbies", 5), field("sport", 6), field("health", 6), field("feelings", 7), field("youth", 10), field("consumer", 9)] },
       { id: "e-school", t: "eng.w.school", sub: [field("school", 5), field("usschool", 7), field("education", 9), field("job", 9), field("chart", 8)] },
       { id: "e-town", t: "eng.w.town", sub: [field("town", 5), field("way", 6), field("travel", 6), field("country", 6), field("london", 8), field("metropolis", 11)] },
       { id: "e-nature", t: "eng.w.nature", sub: [field("weather", 5), field("animals", 5), field("desert", 7), field("green", 9)] },
@@ -324,6 +334,7 @@
     box("sprechen", "eng.s.speak.t", "eng.s.speak", { hub: 1, sub: [
       en("phrases", "Classroom phrases", 5),
       en("travel-phrases", "On the move: useful phrases", 6),
+      en("directions", "Asking the way", 6, { act: 1 }),
       en("pictures", "Describing a picture", 6),
       en("work-phrases", "Applying for a job", 9),
       en("discussion", "Discussing and arguing", 10),
@@ -344,9 +355,16 @@
     box("praxis", "px.h", "eng.s.px", { hub: 1, sub: [
       { h: ENG + "words.html", ref: 1, t: "en:Word trainer", d: "eng.s.trainer" },
       { h: ENG + "irregular.html", ref: 1, t: "en:Irregular verbs", d: "en.d.irregular", lv: "5" },
-      { h: ENG + "irregular-6.html", ref: 1, t: "en:Irregular verbs: go, went, gone", d: "en.d.irregular-6", lv: "6" }
+      { h: ENG + "irregular-6.html", ref: 1, t: "en:Irregular verbs: go, went, gone", d: "en.d.irregular-6", lv: "6" },
+      { h: ENG + "verb-forms.html", ref: 1, t: "en:Verb forms: she goes, she went", d: "en.d.verb-forms", lv: "5" },
+      { h: ENG + "a-an.html", ref: 1, t: "en:a or an? one or two?", d: "en.d.a-an", lv: "5" },
+      { h: ENG + "places.html", ref: 1, t: "en:Where is the cat? Prepositions", d: "en.d.places", lv: "5" },
+      { h: ENG + "directions.html", ref: 1, t: "en:Asking the way", d: "en.d.directions", lv: "6" },
+      { h: ENG + "number-writing.html", ref: 1, t: "en:Write the number", d: "en.d.number-writing", lv: "5" },
+      { h: ENG + "clock.html", ref: 1, t: "en:What time is it?", d: "en.d.clock", lv: "5" }
     ] }),
     box("tabellen", "tb.h", "eng.s.tb", { tool: 1 }),
+    box("trainer", "ia.h", "ia.d", { tool: 1 }),
     box("karte", "menu.map", "eng.s.map", { tool: 1 })
   ].concat([6, 7, 8, 9].map(function (g) {
     // Старые адреса тренажёров по классам: ведут в общий.
@@ -612,9 +630,11 @@
   }
 
   // Тренажёры и схемы раздела (отметка act).
-  function acts() {
+  function acts(dir) {
     var out = [];
-    each(function (node) { if (node.act) out.push(copy(node, [])); });
+    (function walk(list) {
+      list.forEach(function (node) { if (node.ref) return; if (node.act) out.push(copy(node, [])); walk(subs(node)); });
+    })(STUFEN[dir].tree);
     return out;
   }
 
@@ -796,7 +816,7 @@
         s = split(kind === "cards" ? GRAMMAR : subs(node || {}), dir);
         box.innerHTML = (blocks(s.own, 2, true) || none()) + rest(dir, blocks(s.rest, 2, false));
       } else if (kind === "acts") {
-        s = split(acts(), dir);
+        s = split(acts(dir), dir);
         box.innerHTML = cards(s.own) + rest(dir, s.rest.length ? "<nav class=\"cards\">" + cards(s.rest) + "</nav>" : "");
       } else if (kind === "map" || kind === "site") {
         var old = box.parentNode.querySelector(".st-rest");
