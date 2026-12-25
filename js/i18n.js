@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.23.1";
+  var VERSION = "1.24.0";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
