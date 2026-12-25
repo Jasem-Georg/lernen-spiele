@@ -52,27 +52,23 @@ for (const [file, list] of [["js/ui-lang.js", ["uk", "de", "ar"]], ["js/ui-more.
     langs[l] = Math.floor(have / ru.size * 1000) / 10;
   });
 }
-// Английский: листы по классам (ENGLISCH_PLAN), слова — в файле тренажёра того же класса.
-const plan = ENGLISCH_PLAN.plan;
-function englisch(grades) {
-  const n = { sections: grades.length, articles: 0, grammar: 0, trainers: 0, tables: 0, quiz: 0, words: 0, topics: 0, irr: 0, examples: 0 };
-  const list = [], byGrade = [];
-  for (const c of plan.filter((x) => grades.includes(x.g))) for (const [id, , kind] of c.s) {
-    if (kind === "a") n.trainers++; else { n.articles++; if (kind === "g") n.grammar++; }
-    const sheet = ENGLISCH[id];
-    if (sheet) { n.quiz += sheet.q.length; for (const b of sheet.b) { if (b.t) n.tables++; n.examples += (b.ex || []).length; } }
-    if (id === "irregular") n.irr = ENGLISCH_VERBEN.length;
-    const m = /^words(?:-(\d+))?$/.exec(id);
-    if (m) {
-      const groups = global["ENGLISCH_WOERTER" + (m[1] ? "_" + m[1] : "")];
-      let words = 0;
-      for (const g of groups) { list.push([g[0], g[1].length, id]); words += g[1].length; }
-      n.words += words; n.topics += groups.length; byGrade.push([c.g, words, id]);
-    }
+// Английский: листы по классам и темы слов — из дерева (js/struktur.js), слова — в файлах по классам.
+const eng = (() => {
+  const n = { sections: STRUKTUR.english.filter((x) => x.hub).length, articles: 0, grammar: 0, trainers: 1, tables: 0, quiz: 0, words: 0, topics: 0, irr: ENGLISCH_VERBEN.length, examples: 0 };
+  for (const c of STRUKTUR.plan()) for (const [id, , kind] of c.s) {
+    if (kind === "a") { n.trainers++; continue; }
+    n.articles++; if (kind === "g") n.grammar++;
+    n.quiz += ENGLISCH[id].q.length;
+    for (const b of ENGLISCH[id].b) { if (b.t) n.tables++; n.examples += (b.ex || []).length; }
   }
-  return { n, topics: list.sort((a, b) => b[1] - a[1]), byGrade };
-}
-const eng = englisch(plan.map((c) => c.g));
+  const size = {}, by = {};
+  for (const x of ["", "_6", "_7", "_8", "_9", "_10"]) for (const g of global["ENGLISCH_WOERTER" + x]) size[g[0]] = g[1].length;
+  const list = STRUKTUR.fields().map(([id, lv]) => { by[lv] = (by[lv] || 0) + size[id]; n.words += size[id]; return [id, size[id]]; });
+  const lost = Object.keys(size).filter((id) => !list.some((x) => x[0] === id));
+  if (lost.length) throw new Error("Темы слов не внесены в структуру: " + lost.join(", "));
+  n.topics = list.length;
+  return { n, topics: list.sort((a, b) => b[1] - a[1]), byGrade: Object.keys(by).map((g) => [+g, by[g]]) };
+})();
 
 // Своё наполнение каждого раздела сайта, без вложенных. Ветку складывает страница «О сайте»:
 // открытый раздел и всё, что ниже, — как в поиске.
@@ -90,7 +86,7 @@ const sec = {};
   }
   for (const x of Array.isArray(node.sub) ? node.sub : []) leaf(x, dir);
 })(STRUKTUR.site, "/");
-// Разделы внутри раздела: у курса — его главные разделы, у английского — классы.
+// Разделы внутри раздела: главные разделы курса и английского, без инструментов.
 // Вложенные разделы сайта страница прибавляет сама.
 sec[BASE].n = { sections: STRUKTUR.course.filter((x) => !x.tool).length, articles, grammar, trainers, tables, letters, tasks, words: LEX.length, topics: topics.length,
   verbs, phrases: REDE.length, situations: Object.keys(count(REDE, "field")).length, examples };

@@ -5,64 +5,10 @@
  * Программа: LehrplanPLUS Bayern, Gymnasium, Englisch (1. Fremdsprache), раздел Grammatik.
  */
 (function () {
+  // Какие листы есть, где они лежат и с какого класса идут — js/struktur.js (ENGLISH).
   var BASE = "/lernen/englisch/";
-  // Лист: [id, название, вид]; g — грамматика, w — слова и фразы, a — тренажёр.
-  var PLAN = [{ g: 5, s: [
-    ["nouns", "Nouns and articles", "g"], ["genitive", "Tom’s bike: ’s and of", "g"], ["pronouns", "Pronouns: I, me, my", "g"],
-    ["some-any", "much, many, some, any", "g"], ["be-have", "be and have got", "g"], ["modals", "can, must, needn’t, mustn’t", "g"],
-    ["simple-present", "Simple present", "g"], ["present-progressive", "Present progressive", "g"], ["simple-past", "Simple past", "g"],
-    ["questions", "Questions and short answers", "g"], ["imperative", "Imperatives: Sit down!", "g"], ["word-order", "Word order", "g"],
-    ["phrases", "Classroom phrases", "w"], ["false-friends", "False friends", "w"],
-    ["words", "Word trainer", "a"], ["irregular", "Irregular verbs", "a"]] },
-    { g: 6, s: [
-    ["comparison", "Comparison: bigger, the best", "g"], ["indefinites", "every, each, both, another", "g"], ["present-perfect", "Present perfect", "g"],
-    ["past-progressive", "Past progressive", "g"], ["future", "Future: going to and will", "g"], ["modals-2", "should, could, may, might", "g"],
-    ["if-1", "If-clauses, type 1", "g"], ["relative", "Relative clauses: who, which, that", "g"], ["conjunctions", "although, so that, while", "g"],
-    ["question-tags", "Question tags: isn’t it?", "g"], ["question-prepositions", "Who are you waiting for?", "g"],
-    ["travel-phrases", "On the move: useful phrases", "w"], ["pictures", "Describing a picture", "w"],
-    ["words-6", "Word trainer 6", "a"], ["irregular-6", "Irregular verbs: go, went, gone", "a"]] },
-    { g: 7, s: [
-    ["adverbs", "Adverbs: quickly, well", "g"],
-    ["adjective-adverb", "Adjective or adverb?", "g"],
-    ["reflexive", "myself, yourself, each other", "g"],
-    ["ones-mine", "one, ones; mine, yours", "g"],
-    ["present-perfect-progressive", "Present perfect progressive", "g"],
-    ["past-perfect", "Past perfect", "g"],
-    ["if-2", "If-clauses, type 2", "g"],
-    ["if-3", "If-clauses, type 3", "g"],
-    ["wishes", "I wish, if only", "w"],
-    ["linking", "however, therefore: linking ideas", "w"],
-    ["words-7", "Word trainer 7", "a"]] },
-    { g: 8, s: [
-    ["gerund", "Gerund: Swimming is fun", "g"],
-    ["infinitive", "Infinitive: to, in order to", "g"],
-    ["gerund-infinitive", "stop doing or stop to do?", "g"],
-    ["passive", "Passive: is made, was built", "g"],
-    ["passive-2", "Passive: all tenses", "g"],
-    ["two-objects", "Give me the book, give it to me", "g"],
-    ["articles-2", "the or no the?", "g"],
-    ["adverb-position", "Where do adverbs go?", "g"],
-    ["linking-2", "moreover, frankly, all in all", "w"],
-    ["british-american", "British and American English", "w"],
-    ["formal-informal", "Formal and informal English", "w"],
-    ["words-8", "Word trainer 8", "a"]] },
-    { g: 9, s: [
-    ["reported-speech", "She said she was tired", "g"],
-    ["reported-questions", "She asked if I was ready", "g"],
-    ["relative-2", "My uncle, who lives in York", "g"],
-    ["participles", "Walking home, I met Tom", "g"],
-    ["used-to", "used to, would", "g"],
-    ["tenses", "All tenses: overview", "g"],
-    ["future-2", "Talking about the future", "g"],
-    ["ing-or-to", "-ing or to: overview", "g"],
-    ["emphasis", "I do like it!", "g"],
-    ["australian-english", "Australian English", "w"],
-    ["work-phrases", "Applying for a job", "w"],
-    ["text-talk", "Talking about stories and poems", "w"],
-    ["words-9", "Word trainer 9", "a"]] }];
   // Что ещё впереди по программе. Готовый лист отсюда убирается.
   var NEXT = [
-    [10, ["Tenses, passive, if-clauses, reported speech: revision"]],
     [11, ["Gerund and participle constructions", "Aspect", "Cleft sentences, emphatic pronouns"]]];
   var ORDER = ["ru", "uk", "de", "ar", "sy", "ku", "tr", "en"], KEY = "jasem-english", DAYS = [0, 1, 3, 7, 16, 35], SIZE = 10;
 
@@ -239,16 +185,18 @@
     });
     save();
   }
+  function options(list) { return list.map(function (g) { return "<option value=\"" + g[0] + "\">" + esc(g[1]) + " (" + g[2].length + ")</option>"; }).join(""); }
   function trainer(box, groups, make, extra) {
     box.innerHTML = "<div class=\"en-card\"><div class=\"en-set\"></div></div>" + (extra || "");
     var card = box.querySelector(".en-card"), pickF = "";
     try { pickF = new URLSearchParams(location.search).get("f") || ""; } catch (e) {}
     function setup() {
-      var all = groups.reduce(function (s, g) { return s.concat(g[2]); }, []);
+      // g[3] — тема чужого класса: в списке она есть, в «Все темы» не входит.
+      var all = groups.filter(function (g) { return !g[3]; }).reduce(function (s, g) { return s.concat(g[2]); }, []);
       card.innerHTML = "<label class=\"en-set\">" + esc(t("tt.topic")) + " <select></select></label><p class=\"en-tr\"></p>";
       var sel = card.querySelector("select"), info = card.querySelector("p");
       if (groups.length < 2) card.querySelector("label").hidden = true;
-      sel.innerHTML = "<option value=\"\">" + esc(t("tt.alltopics")) + "</option>" + groups.map(function (g) { return "<option value=\"" + g[0] + "\">" + esc(g[1]) + " (" + g[2].length + ")</option>"; }).join("");
+      sel.innerHTML = "<option value=\"\">" + esc(t("tt.alltopics")) + "</option>" + options(groups.filter(function (g) { return !g[3]; })) + (groups.some(function (g) { return g[3]; }) ? "<optgroup label=\"" + esc(t("st.rest.g")) + "\">" + options(groups.filter(function (g) { return g[3]; })) + "</optgroup>" : "");
       if (groups.some(function (g) { return g[0] === pickF; })) sel.value = pickF;
       function pool() { var g = groups.filter(function (x) { return x[0] === sel.value; })[0]; return g ? g[2] : all; }
       function count() {
@@ -274,10 +222,21 @@
     shuffle(pool.slice()).concat(shuffle(all.slice())).some(function (y) { if (out.indexOf(f(y)) < 0) out.push(f(y)); return out.length === 4; });
     return out;
   }
-  function wordTrainer(box, list) {
-    var groups = (list || []).map(function (g) {
-      return [g[0], t("eng.f." + g[0]), g[1].map(function (r) { return { id: "w." + r[0], en: r[0], my: mean(r), f: g[0] }; })];
+  function wordTrainer(box) {
+    var v = STRUKTUR.focus(BASE);
+    var groups = allWords().map(function (g) {
+      return [g[0], t("eng.f." + g[0]), g[1].map(function (r) { return { id: "w." + r[0], en: r[0], my: mean(r), f: g[0] }; }), !!v && g[2] !== v, g[2], g[3]];
     });
+    // Список слов: по группам тем, у темы её класс.
+    function listOf(part) {
+      var head = "";
+      return part.map(function (g) {
+        var h = g[5] !== head ? "<h3>" + esc(t(head = g[5])) + "</h3>" : "";
+        return h + "<details class=\"en-det\" id=\"f-" + g[0] + "\"><summary>" + esc(g[1]) + " · " + g[2].length + " <small class=\"en-lv\">" + esc(STRUKTUR.lvName(g[4])) + "</small></summary><ul class=\"en-ex en-two\">" + g[2].map(function (x) {
+          return "<li id=\"w-" + esc(x.en) + "\"><span lang=\"en\" dir=\"ltr\">" + esc(x.en) + say(x.en) + "</span><small dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</small></li>"; }).join("") + "</ul></details>";
+      }).join("");
+    }
+    var other = groups.filter(function (g) { return g[3]; });
     var all = groups.reduce(function (s, g) { return s.concat(g[2]); }, []);
     trainer(box, groups, function (x, i, pool) {
       var near = groups.filter(function (g) { return g[0] === x.f; })[0][2].filter(function (y) { return /^to /.test(y.en) === /^to /.test(x.en); });
@@ -291,10 +250,7 @@
         o.a = o.a.concat(o.a.map(function (s) { return s.replace(/^to /, ""); }));
       }
       return o;
-    }, "<h2>" + esc(t("eng.all")) + "</h2>" + groups.map(function (g) {
-      return "<details class=\"en-det\"><summary>" + esc(g[1]) + " · " + g[2].length + "</summary><ul class=\"en-ex en-two\">" + g[2].map(function (x) {
-        return "<li id=\"w-" + esc(x.en) + "\"><span lang=\"en\" dir=\"ltr\">" + esc(x.en) + say(x.en) + "</span><small dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</small></li>"; }).join("") + "</ul></details>";
-    }).join(""));
+    }, "<h2>" + esc(t("eng.all")) + "</h2>" + listOf(groups.filter(function (g) { return !g[3]; })) + (other.length ? "<details class=\"st-rest\"><summary>" + esc(t("st.rest.g")) + "</summary>" + listOf(other) + "</details>" : ""));
   }
   // third — 6-й класс: спрашиваем третью форму, память отдельная.
   function verbTrainer(box, third) {
@@ -312,35 +268,49 @@
       list.map(function (x) { return "<tr id=\"v-" + esc(x.f[0]) + "\"><th scope=\"row\" lang=\"en\">" + esc(x.f[0]) + say(x.f.join(", ").replace(/\//g, ", ")) + "</th><td lang=\"en\">" + esc(x.f[1]) + "</td><td lang=\"en\">" + esc(x.f[2]) + "</td><td dir=\"" + tdir + "\" lang=\"" + tlang + "\">" + esc(x.my) + "</td></tr>"; }).join("") + "</tbody></table></div>");
   }
 
-  function cards(list) {
-    return "<nav class=\"cards\">" + list.map(function (s) {
-      var p = mem["q." + s[0]];
-      return "<a class=\"card learn\" href=\"" + BASE + s[0] + ".html\"><span class=\"title\" lang=\"en\" dir=\"ltr\">" + esc(s[1]) + (p != null ? " <i class=\"en-star\">" + (p >= 90 ? "★ " : "") + p + " %</i>" : "") + "</span><span class=\"text\">" + esc(t("en.d." + s[0])) + "</span></a>";
-    }).join("") + "</nav>";
-  }
+  // Главная раздела: что ещё впереди по программе. Разделы и отбор по классу строит struktur.js.
   function hub(box) {
-    box.innerHTML = "<p class=\"en-jump\">" + PLAN.map(function (c) { return "<a href=\"#g" + c.g + "\">" + esc(t("eng.class", { n: c.g })) + "</a>"; }).join("") + "</p>" + PLAN.map(function (c) {
-      return "<h2 id=\"g" + c.g + "\">" + esc(t("eng.class", { n: c.g })) + "</h2>" + [["a", "eng.train"], ["g", "eng.gram"], ["w", "eng.words"]].map(function (k) {
-        var l = c.s.filter(function (s) { return s[2] === k[0]; });
-        return l.length ? "<h3>" + esc(t(k[1])) + "</h3>" + cards(l) : "";
-      }).join("");
-    }).join("") + "<h2 id=\"next\">" + esc(t("eng.next")) + "</h2><p class=\"prose en-p\">" + esc(t("eng.next.p")) + "</p>" + NEXT.map(function (c) {
+    box.innerHTML = "<h2 id=\"next\">" + esc(t("eng.next")) + "</h2><p class=\"prose en-p\">" + esc(t("eng.next.p")) + "</p>" + NEXT.map(function (c) {
       return "<details class=\"en-det\"><summary>" + esc(t("eng.class", { n: c[0] })) + "</summary><ul class=\"en-plan\" lang=\"en\" dir=\"ltr\">" + c[1].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></details>";
     }).join("");
   }
-  // Соседние листы внизу страницы.
-  function follow(id, box) {
-    var all = PLAN.reduce(function (s, c) { return s.concat(c.s); }, []), i = -1;
-    all.forEach(function (s, n) { if (s[0] === id) i = n; });
-    if (all[i + 1]) box.insertAdjacentHTML("afterend", "<p class=\"en-follow\"><a href=\"" + BASE + all[i + 1][0] + ".html\">" + esc(t("rm.next")) + ": <span lang=\"en\" dir=\"ltr\">" + esc(all[i + 1][1]) + "</span></a></p>");
+  // Все таблицы грамматики по темам дерева; выбранный класс сверху, остальные свёрнуты ниже.
+  function tables(box) {
+    function draw(own) {
+      var html = "", last = "";
+      (function walk(list, head) {
+        list.forEach(function (n) {
+          var data = n.id && (window.ENGLISCH || {})[n.id], rows = data ? data.b.filter(function (b) { return b.t; }) : [];
+          if (rows.length && own(n)) {
+            if (head !== last) html += "<h2>" + esc(t(last = head)) + "</h2>";
+            html += "<h3><a href=\"" + BASE + n.id + ".html\" lang=\"en\" dir=\"ltr\">" + esc(n.t.slice(3)) + "</a> <small class=\"en-lv\">" + esc(STRUKTUR.lvName(n.lv)) + "</small></h3>" + rows.map(function (b) { return table(b.t); }).join("");
+          }
+          walk(n.sub || [], n.h && !n.hub ? head : n.t);
+        });
+      })(STRUKTUR.english, "");
+      return html;
+    }
+    var v = STRUKTUR.focus(BASE);
+    if (!v) { box.innerHTML = draw(function () { return true; }); return; }
+    box.innerHTML = (draw(function (n) { return n.lv === v; }) || "<p class=\"hint\">" + esc(t("st.none")) + "</p>") + "<details class=\"st-rest\"><summary>" + esc(t("st.rest.g")) + "</summary>" + draw(function (n) { return n.lv !== v; }) + "</details>";
+  }
+  // Слова всех классов одним списком: [тема, строки, класс].
+  function allWords() {
+    var by = {};
+    ["", "_6", "_7", "_8", "_9", "_10"].forEach(function (x) { (window["ENGLISCH_WOERTER" + x] || []).forEach(function (g) { by[g[0]] = g[1]; }); });
+    return STRUKTUR.fields().map(function (f) { return [f[0], by[f[0]] || [], f[1], f[2]]; });
   }
   function start() {
     var box = document.getElementById("englisch");
     if (!box) return;
     var id = box.getAttribute("data-id");
-    if (id === "hub") { hub(box); return; }
-    if (/^words/.test(id)) wordTrainer(box, window["ENGLISCH_WOERTER" + id.slice(5).replace("-", "_")]); else if (/^irregular/.test(id)) verbTrainer(box, id === "irregular-6"); else sheet(id, box);
-    follow(id, box);
+    if (id === "hub") hub(box);
+    else if (id === "tabellen") tables(box);
+    else if (id === "words") wordTrainer(box);
+    else if (/^irregular/.test(id)) verbTrainer(box, id === "irregular-6");
+    else sheet(id, box);
+    // Сменили класс на этой же странице: рисуем заново.
+    if (id === "tabellen" || id === "words") document.addEventListener("stufe", function () { if (id === "words") wordTrainer(box); else tables(box); });
     show();
     window.addEventListener("hashchange", show);
   }
@@ -350,13 +320,12 @@
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
     var row = /^[wv]-/.test(id) && document.getElementById(id);
     if (!row) return;
-    var box = row.closest("details");
-    if (box) box.open = true;
+    for (var box = row.closest("details"); box; box = box.parentNode.closest("details")) box.open = true;
     Array.prototype.forEach.call(document.querySelectorAll(".en-hit"), function (x) { x.classList.remove("en-hit"); });
     row.classList.add("en-hit");
     setTimeout(function () { row.scrollIntoView({ block: "center" }); }, 350);
   }
-  window.ENGLISCH_PLAN = { plan: PLAN, next: NEXT };
+  window.ENGLISCH_PLAN = { next: NEXT };
   if (typeof document === "undefined" || !document.getElementById) return;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

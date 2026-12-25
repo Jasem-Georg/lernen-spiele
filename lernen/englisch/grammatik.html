@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="/css/portal.css?v=20261225c">
+	<link rel="stylesheet" href="/lernen/englisch/englisch.css?v=20261225c">
+	<title>Грамматика · Английский язык</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="Части речи, времена и предложение">
+	<link rel="canonical" href="https://jasem.tastevault.online/lernen/englisch/grammatik.html">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Ach so, Jasem!">
+	<meta property="og:url" content="https://jasem.tastevault.online/lernen/englisch/grammatik.html">
+	<meta property="og:title" content="Грамматика">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261225c"></script>
+<script src="/js/ui-lang.js?v=20261225c"></script>
+<script src="/js/ui-more.js?v=20261225c"></script>
+<script src="/js/ui-en.js?v=20261225c"></script>
+<script src="/js/struktur.js?v=20261225c"></script>
+<script src="/js/i18n.js?v=20261225c"></script>
+<script>window.STIMME_LANG="en";</script>
+<script src="/js/stimme.js?v=20261225c"></script>
+<script src="/js/englisch.js?v=20261225c"></script>
+</head>
+<body>
+	<main class="wrap wide sheet">
+		<p class="crumb"><a href="/index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="/lernen/index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="/lernen/englisch/index.html" data-i18n="crumb.eng">Английский</a><span aria-hidden="true">/</span><span data-i18n="int.rule.t">Грамматика</span></p>
+		<div class="sheet-head">
+			<h1 data-i18n="int.rule.t">Грамматика</h1>
+		</div>
+		<p class="lead" data-i18n="eng.s.gram">Части речи, времена и предложение</p>
+		<div data-struktur="part"></div>
+	</main>
+</body>
+</html>

@@ -1842,9 +1842,39 @@ window.KARTEN = [
     near: [], keys: ["en.d.false-friends", "eng.h"], bits: [["become bekommen who where also gift handy chef happy lucky drive ride go falsche Freunde"]]
   },
   {
+    id: "eng.s.grammatik", kind: "rule", title: "int.rule.t", page: "eng.h",
+    href: "/lernen/englisch/grammatik.html",
+    near: [], keys: ["eng.s.gram"], bits: [["English grammar Grammatik"]]
+  },
+  {
+    id: "eng.s.wortschatz", kind: "rule", title: "eng.s.words.t", page: "eng.h",
+    href: "/lernen/englisch/wortschatz.html",
+    near: [], keys: ["eng.s.words"], bits: [["English vocabulary Wortschatz"]]
+  },
+  {
+    id: "eng.s.sprechen", kind: "rule", title: "eng.s.speak.t", page: "eng.h",
+    href: "/lernen/englisch/sprechen.html",
+    near: [], keys: ["eng.s.speak"], bits: [["English speaking phrases Sprechen"]]
+  },
+  {
+    id: "eng.s.texte", kind: "rule", title: "eng.s.text.t", page: "eng.h",
+    href: "/lernen/englisch/texte.html",
+    near: [], keys: ["eng.s.text"], bits: [["English writing texts Schreiben"]]
+  },
+  {
+    id: "eng.s.praxis", kind: "rule", title: "px.h", page: "eng.h",
+    href: "/lernen/englisch/praxis.html",
+    near: [], keys: ["eng.s.px"], bits: [["English practice Üben"]]
+  },
+  {
+    id: "eng.s.tabellen", kind: "rule", title: "tb.h", page: "eng.h",
+    href: "/lernen/englisch/tabellen.html",
+    near: [], keys: ["eng.s.tb"], bits: [["English grammar tables Tabellen"]]
+  },
+  {
     id: "eng.words", kind: "rule", titleText: "Word trainer", title: "", page: "eng.h",
     href: "/lernen/englisch/words.html",
-    near: [], keys: ["en.d.words", "eng.h"], bits: [["vocabulary Vokabeln English words"]]
+    near: [], keys: ["eng.s.trainer", "eng.h"], bits: [["vocabulary Vokabeln English words"]]
   },
   {
     id: "eng.irregular", kind: "rule", titleText: "Irregular verbs", title: "", page: "eng.h",
@@ -1917,11 +1947,6 @@ window.KARTEN = [
     near: [], keys: ["en.d.pictures", "eng.h"], bits: [["picture description foreground background on the left Bildbeschreibung"]]
   },
   {
-    id: "eng.words-6", kind: "rule", titleText: "Word trainer 6", title: "", page: "eng.h",
-    href: "/lernen/englisch/words-6.html",
-    near: [], keys: ["en.d.words-6", "eng.h"], bits: [["vocabulary Vokabeln travel health sport history English words 6"]]
-  },
-  {
     id: "eng.adverbs", kind: "rule", titleText: "Adverbs: quickly, well", title: "", page: "eng.h",
     href: "/lernen/englisch/adverbs.html",
     near: [], keys: ["en.d.adverbs", "eng.h"], bits: [["adverb Adverb Steigerung quickly well badly carefully"]]
@@ -1970,11 +1995,6 @@ window.KARTEN = [
     id: "eng.linking", kind: "rule", titleText: "however, therefore: linking ideas", title: "", page: "eng.h",
     href: "/lernen/englisch/linking.html",
     near: [], keys: ["en.d.linking", "eng.h"], bits: [["linking words connectives however therefore in my opinion finally for example on the one hand"]]
-  },
-  {
-    id: "eng.words-7", kind: "rule", titleText: "Word trainer 7", title: "", page: "eng.h",
-    href: "/lernen/englisch/words-7.html",
-    near: [], keys: ["en.d.words-7", "eng.h"], bits: [["vocabulary Vokabeln America USA media history feelings English words 7"]]
   },
   {
     id: "eng.gerund", kind: "rule", titleText: "Gerund: Swimming is fun", title: "", page: "eng.h",
@@ -2030,11 +2050,6 @@ window.KARTEN = [
     id: "eng.formal-informal", kind: "rule", titleText: "Formal and informal English", title: "", page: "eng.h",
     href: "/lernen/englisch/formal-informal.html",
     near: [], keys: ["en.d.formal-informal", "eng.h"], bits: [["formal informal letter email Brief dear sir yours sincerely idiom piece of cake"]]
-  },
-  {
-    id: "eng.words-8", kind: "rule", titleText: "Word trainer 8", title: "", page: "eng.h",
-    href: "/lernen/englisch/words-8.html",
-    near: [], keys: ["en.d.words-8", "eng.h"], bits: [["vocabulary Vokabeln London politics Canada digital chart words 8"]]
   },
   {
     id: "eng.reported-speech", kind: "rule", titleText: "She said she was tired", title: "", page: "eng.h",
@@ -2097,9 +2112,59 @@ window.KARTEN = [
     near: [], keys: ["en.d.text-talk", "eng.h"], bits: [["author narrator setting plot poem short story Textanalyse Gedicht"]]
   },
   {
-    id: "eng.words-9", kind: "rule", titleText: "Word trainer 9", title: "", page: "eng.h",
-    href: "/lernen/englisch/words-9.html",
-    near: [], keys: ["en.d.words-9", "eng.h"], bits: [["vocabulary Vokabeln Australia job climate education literature words 9"]]
+    id: "eng.tenses-2", kind: "rule", titleText: "Tenses in a story", title: "", page: "eng.h",
+    href: "/lernen/englisch/tenses-2.html",
+    near: [], keys: ["en.d.tenses-2", "eng.h"], bits: [["tenses Zeitformen Zeitenfolge past perfect past progressive story"]]
+  },
+  {
+    id: "eng.passive-3", kind: "rule", titleText: "He is said to be rich", title: "", page: "eng.h",
+    href: "/lernen/englisch/passive-3.html",
+    near: [], keys: ["en.d.passive-3", "eng.h"], bits: [["passive Passiv is said to have something done machen lassen"]]
+  },
+  {
+    id: "eng.if-mixed", kind: "rule", titleText: "If-clauses: all types, unless", title: "", page: "eng.h",
+    href: "/lernen/englisch/if-mixed.html",
+    near: [], keys: ["en.d.if-mixed", "eng.h"], bits: [["conditional Bedingungssatz Konditionalsatz mixed unless in case as long as"]]
+  },
+  {
+    id: "eng.reporting-verbs", kind: "rule", titleText: "He promised to call", title: "", page: "eng.h",
+    href: "/lernen/englisch/reporting-verbs.html",
+    near: [], keys: ["en.d.reporting-verbs", "eng.h"], bits: [["reporting verbs indirekte Rede suggest admit deny warn accuse"]]
+  },
+  {
+    id: "eng.adjective-adverb-2", kind: "rule", titleText: "hard or hardly?", title: "", page: "eng.h",
+    href: "/lernen/englisch/adjective-adverb-2.html",
+    near: [], keys: ["en.d.adjective-adverb-2", "eng.h"], bits: [["adjective adverb Adjektiv Adverb hard hardly late lately nearly"]]
+  },
+  {
+    id: "eng.phrasal-verbs", kind: "rule", titleText: "call off, put up with", title: "", page: "eng.h",
+    href: "/lernen/englisch/phrasal-verbs.html",
+    near: [], keys: ["en.d.phrasal-verbs", "eng.h"], bits: [["phrasal verbs bring up call off put off turn down run out of"]]
+  },
+  {
+    id: "eng.false-friends-2", kind: "rule", titleText: "actually, eventually", title: "", page: "eng.h",
+    href: "/lernen/englisch/false-friends-2.html",
+    near: [], keys: ["en.d.false-friends-2", "eng.h"], bits: [["false friends falsche Freunde actually eventually sensible sympathetic"]]
+  },
+  {
+    id: "eng.scottish-english", kind: "rule", titleText: "Scottish English", title: "", page: "eng.h",
+    href: "/lernen/englisch/scottish-english.html",
+    near: [], keys: ["en.d.scottish-english", "eng.h"], bits: [["Scotland Ireland dialect accent Schottland Irland Dialekt wee aye loch"]]
+  },
+  {
+    id: "eng.register", kind: "rule", titleText: "Formal or informal?", title: "", page: "eng.h",
+    href: "/lernen/englisch/register.html",
+    near: [], keys: ["en.d.register", "eng.h"], bits: [["register formal informal slang gonna wanna Stil förmlich"]]
+  },
+  {
+    id: "eng.discussion", kind: "rule", titleText: "Discussing and arguing", title: "", page: "eng.h",
+    href: "/lernen/englisch/discussion.html",
+    near: [], keys: ["en.d.discussion", "eng.h"], bits: [["discussion essay argument Erörterung Diskussion opinion"]]
+  },
+  {
+    id: "eng.novel-film", kind: "rule", titleText: "Talking about novels and films", title: "", page: "eng.h",
+    href: "/lernen/englisch/novel-film.html",
+    near: [], keys: ["en.d.novel-film", "eng.h"], bits: [["novel film narrator close-up flashback Roman Filmanalyse"]]
   },
   {
     id: "eng.irregular-6", kind: "rule", titleText: "Irregular verbs: go, went, gone", title: "", page: "eng.h",

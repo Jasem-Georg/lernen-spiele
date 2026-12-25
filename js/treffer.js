@@ -50,7 +50,9 @@
       var quiet = hit.via === "graph" ? " quiet" : "";
       return "<a class=\"card learn " + (hit.far ? "far" : "fit-" + (hit.grade || 4)) + quiet + "\" href=\"" + esc(window.hitHref ? hitHref(hit, raw) : hit.href) + "\"><span class=\"kicker\">" + esc(kicker) + "</span><span class=\"title\">" + mark(hit.title, raw) + "</span>" + text + "</a>";
     }
-    var html = own.map(card).join("");
+    // Выбран класс или уровень: сначала он, под чертой остальное из раздела.
+    var step = own.filter(function (hit) { return hit.step; }), rest = own.filter(function (hit) { return !hit.step; });
+    var html = step.map(card).join("") + (step.length && rest.length ? "<p class=\"far-lab\">" + esc(tr(hits.restKey)) + "</p>" : "") + rest.map(card).join("");
     if (far.length) html += "<p class=\"far-lab\">" + esc(tr("su.far")) + "</p>" + far.map(card).join("");
     else if (!own.length && hits.rest) html += "<p class=\"far-lab\"><a href=\"" + esc(SUCHE.home("/", raw)) + "\">" + esc(tr("su.far.n", { n: hits.rest })) + "</a></p>";
     box.innerHTML = html;
@@ -64,6 +66,7 @@
       if (window.loadSearch) window.loadSearch().then(function () { draw(raw); });
       else setTimeout(wait, 40);
     })();
+    document.addEventListener("stufe", function () { draw(raw); });
     document.addEventListener("change", function (event) {
       if (event.target.getAttribute && event.target.getAttribute("data-opt")) setTimeout(function () { draw(raw); }, 0);
     });

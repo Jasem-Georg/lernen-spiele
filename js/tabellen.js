@@ -92,7 +92,13 @@
     }, 60);
   }
 
-  window.PAGE_READY = Promise.all(STRUKTUR.tables().map(grab)).then(function (sheets) {
+  // Выбранный уровень раздела — сверху, остальные таблицы за ним. Сменили уровень — собираем страницу заново.
+  var level = STRUKTUR.focus("/lernen/integration/");
+  function mine(sheet) { return !level || !sheet.lv || sheet.lv === level; }
+  document.addEventListener("stufe", function () { location.reload(); });
+  var order = STRUKTUR.tables();
+  order = order.filter(mine).concat(order.filter(function (s) { return !mine(s); }));
+  window.PAGE_READY = Promise.all(order.map(grab)).then(function (sheets) {
     if (document.readyState !== "loading") return build(sheets);
     return new Promise(function (ok) {
       document.addEventListener("DOMContentLoaded", function () { build(sheets); ok(); });

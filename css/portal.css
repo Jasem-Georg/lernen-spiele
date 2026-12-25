@@ -926,3 +926,28 @@ html[data-theme="light"] .z-genau { --z: #6f6658; }
 /* Имя сайта на главной курса */
 .site-name{margin:0 0 2px;color:var(--link);font-family:"Palatino Linotype",Palatino,serif;font-size:1.35rem;font-style:italic}
 .nav-name{color:var(--link);font-family:"Palatino Linotype",Palatino,serif;font-size:1.2rem;font-style:italic;font-weight:400;letter-spacing:0;text-transform:none;white-space:nowrap}
+
+/* Большие разделы: язык в целом или один класс/уровень (js/struktur.js) */
+.st-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 18px; font-size: 0.85rem; color: var(--muted); }
+.st-bar button { font: inherit; min-width: 36px; min-height: 36px; padding: 4px 12px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.st-bar button:hover { border-color: var(--link); }
+.st-bar button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.st-bar button[aria-pressed="true"] { border-color: var(--link); background: color-mix(in srgb, var(--link) 22%, var(--card)); font-weight: 650; }
+.st-bar span { margin-inline-start: 8px; }
+.st-rest { margin: 28px 0 0; padding-top: 12px; border-top: 2px solid var(--line); }
+.st-rest > summary { cursor: pointer; padding: 6px 0; font-weight: 600; color: var(--muted); }
+.st-rest .card { --stripe: var(--line); }
+.st-rest .card :is(.title, .kicker) { color: var(--muted); }
+.st-step:not(:empty) { margin-bottom: 30px; padding-bottom: 14px; border-bottom: 2px solid var(--line); }
+.st-part { margin: 8px 0; }
+.st-part > summary { cursor: pointer; padding: 8px 0; font: 600 1.15rem/1.3 var(--serif); }
+.st-part h3 { font-size: 1rem; margin: 14px 0 6px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+.st-chips a { display: inline-flex; gap: 8px; align-items: baseline; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; }
+.st-chips a:hover { border-color: var(--link); }
+.st-chips small { color: var(--muted); font-size: 0.78rem; }
+.st-star { font: 600 0.8rem var(--sans); color: #3fa34d; white-space: nowrap; }
+html[data-theme="light"] .st-star { color: #23803a; }
+.st-at { margin: 0 0 4px; font-size: 0.85rem; }
+.card.st-off { opacity: 0.6; }
+@media (max-width: 480px) { .st-bar { gap: 4px; } .st-bar button { min-width: 32px; padding: 4px 8px; } .st-bar span { margin-inline-start: 2px; } }

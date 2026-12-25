@@ -26,6 +26,7 @@
  */
 (function () {
   var BASE = "/lernen/integration/";
+  var ENG = "/lernen/englisch/";
   var HOME = "regeln/index.html";
 
   function idea(id, de, lv, sub, key) {
@@ -183,19 +184,167 @@
     { h: "karte.html", t: "menu.map", tool: 1, off: true }
   ];
 
-  // Листы английского берутся из js/englisch.js (на странице структуры он подключён).
-  function english() {
-    var out = [];
-    ((window.ENGLISCH_PLAN || {}).plan || []).forEach(function (c) {
-      c.s.forEach(function (row) { out.push({ h: "/lernen/englisch/" + row[0] + ".html", t: "en:" + row[1] }); });
-    });
-    return out;
+  // Английский язык. Те же разделы, что у курса; lv — класс, с которого тема идёт по программе.
+  // Лист лежит в /lernen/englisch/<id>.html (содержание — js/englisch-<класс>.js), страницы собирает .github/englisch.js.
+  // Тема слов — часть общего тренажёра, отдельной страницы у неё нет (word).
+  function en(id, name, lv, more, sub) {
+    var node = { h: ENG + id + ".html", id: id, t: "en:" + name, d: "en.d." + id, lv: String(lv), sub: sub || [] };
+    for (var k in more || {}) node[k] = more[k];
+    return node;
   }
+  function field(id, lv) { return { h: ENG + "words.html?f=" + id, word: id, t: "eng.f." + id, lv: String(lv) }; }
+  function box(file, t, d, more) {
+    var node = { h: ENG + file + ".html", t: t, d: d };
+    for (var k in more) node[k] = more[k];
+    return node;
+  }
+  var ENGLISH = [
+    box("grammatik", "int.rule.t", "eng.s.gram", { hub: 1, sub: [
+      { id: "e-wort", t: "bg.h", sub: [
+        { id: "e-noun", t: "eng.t.noun", sub: [
+          en("nouns", "Nouns and articles", 5, null, [
+            en("articles-2", "the or no the?", 8)
+          ]),
+          en("genitive", "Tom’s bike: ’s and of", 5),
+          en("some-any", "much, many, some, any", 5, null, [
+            en("indefinites", "every, each, both, another", 6)
+          ])
+        ] },
+        { id: "e-pron", t: "eng.t.pron", sub: [
+          en("pronouns", "Pronouns: I, me, my", 5),
+          en("reflexive", "myself, yourself, each other", 7),
+          en("ones-mine", "one, ones; mine, yours", 7)
+        ] },
+        { id: "e-adj", t: "eng.t.adj", sub: [
+          en("comparison", "Comparison: bigger, the best", 6),
+          en("adverbs", "Adverbs: quickly, well", 7),
+          en("adjective-adverb", "Adjective or adverb?", 7, null, [
+            en("adjective-adverb-2", "hard or hardly?", 10)
+          ]),
+          en("adverb-position", "Where do adverbs go?", 8)
+        ] },
+        { id: "e-tense", t: "eng.t.tense", sub: [
+          en("be-have", "be and have got", 5),
+          en("simple-present", "Simple present", 5),
+          en("present-progressive", "Present progressive", 5),
+          en("simple-past", "Simple past", 5),
+          en("past-progressive", "Past progressive", 6),
+          en("present-perfect", "Present perfect", 6),
+          en("present-perfect-progressive", "Present perfect progressive", 7),
+          en("past-perfect", "Past perfect", 7),
+          en("used-to", "used to, would", 9),
+          en("future", "Future: going to and will", 6, null, [
+            en("future-2", "Talking about the future", 9)
+          ]),
+          en("tenses", "All tenses: overview", 9, null, [
+            en("tenses-2", "Tenses in a story", 10)
+          ]),
+          en("irregular", "Irregular verbs", 5, { act: 1 }, [
+            en("irregular-6", "Irregular verbs: go, went, gone", 6, { act: 1 })
+          ])
+        ] },
+        { id: "e-verb", t: "eng.t.verb", sub: [
+          en("modals", "can, must, needn’t, mustn’t", 5, null, [
+            en("modals-2", "should, could, may, might", 6)
+          ]),
+          en("imperative", "Imperatives: Sit down!", 5),
+          en("two-objects", "Give me the book, give it to me", 8),
+          en("passive", "Passive: is made, was built", 8, null, [
+            en("passive-2", "Passive: all tenses", 8),
+            en("passive-3", "He is said to be rich", 10)
+          ]),
+          en("gerund", "Gerund: Swimming is fun", 8),
+          en("infinitive", "Infinitive: to, in order to", 8),
+          en("gerund-infinitive", "stop doing or stop to do?", 8, null, [
+            en("ing-or-to", "-ing or to: overview", 9)
+          ]),
+          en("participles", "Walking home, I met Tom", 9)
+        ] }
+      ] },
+      { id: "e-satz", t: "lang.g.satz", sub: [
+        { id: "e-order", t: "eng.t.order", sub: [
+          en("word-order", "Word order", 5),
+          en("questions", "Questions and short answers", 5),
+          en("question-tags", "Question tags: isn’t it?", 6),
+          en("question-prepositions", "Who are you waiting for?", 6),
+          en("emphasis", "I do like it!", 9)
+        ] },
+        { id: "e-clause", t: "eng.t.clause", sub: [
+          en("conjunctions", "although, so that, while", 6),
+          en("relative", "Relative clauses: who, which, that", 6, null, [
+            en("relative-2", "My uncle, who lives in York", 9)
+          ])
+        ] },
+        { id: "e-if", t: "eng.t.if", sub: [
+          en("if-1", "If-clauses, type 1", 6, null, [
+            en("if-2", "If-clauses, type 2", 7),
+            en("if-3", "If-clauses, type 3", 7),
+            en("if-mixed", "If-clauses: all types, unless", 10)
+          ]),
+          en("wishes", "I wish, if only", 7)
+        ] },
+        { id: "e-rep", t: "eng.t.rep", sub: [
+          en("reported-speech", "She said she was tired", 9, null, [
+            en("reported-questions", "She asked if I was ready", 9),
+            en("reporting-verbs", "He promised to call", 10)
+          ])
+        ] }
+      ] }
+    ] }),
+    box("wortschatz", "eng.s.words.t", "eng.s.words", { hub: 1, sub: [
+      { h: ENG + "words.html", id: "words", t: "en:Word trainer", d: "eng.s.trainer", act: 1, sub: [] },
+      { id: "e-me", t: "eng.w.me", sub: [field("family", 5), field("home", 5), field("food", 5), field("body", 5), field("clothes", 5), field("time", 5), field("hobbies", 5), field("sport", 6), field("health", 6), field("feelings", 7), field("youth", 10), field("consumer", 9)] },
+      { id: "e-school", t: "eng.w.school", sub: [field("school", 5), field("usschool", 7), field("education", 9), field("job", 9), field("chart", 8)] },
+      { id: "e-town", t: "eng.w.town", sub: [field("town", 5), field("way", 6), field("travel", 6), field("country", 6), field("london", 8)] },
+      { id: "e-nature", t: "eng.w.nature", sub: [field("weather", 5), field("animals", 5), field("desert", 7), field("green", 9)] },
+      { id: "e-lands", t: "eng.w.lands", sub: [field("land", 6), field("usa", 7), field("canada", 8), field("australia", 9), field("scotland", 10)] },
+      { id: "e-soc", t: "eng.w.soc", sub: [field("history", 6), field("past", 7), field("west2", 8), field("politics", 8), field("identity", 9), field("civilrights", 10), field("values", 10)] },
+      { id: "e-media", t: "eng.w.media", sub: [field("culture", 6), field("feast", 6), field("media", 7), field("digital", 8), field("literature", 9), field("musicians", 10), field("filming", 10)] },
+      { id: "e-lang", t: "eng.w.lang", sub: [field("verbs", 5), field("describe", 5), field("phrasal", 6), field("phrasal2", 7), field("how", 7), field("strong", 8), field("preps", 8), field("report", 9), field("phrasal3", 10), field("trap", 10)] },
+      { id: "e-trap", t: "eng.t.trap", sub: [
+        en("phrasal-verbs", "call off, put up with", 10),
+        en("false-friends", "False friends", 5),
+        en("false-friends-2", "actually, eventually", 10)
+      ] },
+      { id: "e-var", t: "eng.t.var", sub: [
+        en("british-american", "British and American English", 8),
+        en("australian-english", "Australian English", 9),
+        en("scottish-english", "Scottish English", 10)
+      ] }
+    ] }),
+    box("sprechen", "eng.s.speak.t", "eng.s.speak", { hub: 1, sub: [
+      en("phrases", "Classroom phrases", 5),
+      en("travel-phrases", "On the move: useful phrases", 6),
+      en("pictures", "Describing a picture", 6),
+      en("work-phrases", "Applying for a job", 9),
+      en("discussion", "Discussing and arguing", 10)
+    ] }),
+    box("texte", "eng.s.text.t", "eng.s.text", { hub: 1, sub: [
+      en("linking", "however, therefore: linking ideas", 7, null, [
+        en("linking-2", "moreover, frankly, all in all", 8)
+      ]),
+      en("formal-informal", "Formal and informal English", 8, null, [
+        en("register", "Formal or informal?", 10)
+      ]),
+      en("text-talk", "Talking about stories and poems", 9),
+      en("novel-film", "Talking about novels and films", 10)
+    ] }),
+    box("praxis", "px.h", "eng.s.px", { hub: 1, sub: [
+      { h: ENG + "words.html", ref: 1, t: "en:Word trainer", d: "eng.s.trainer" },
+      { h: ENG + "irregular.html", ref: 1, t: "en:Irregular verbs", d: "en.d.irregular", lv: "5" },
+      { h: ENG + "irregular-6.html", ref: 1, t: "en:Irregular verbs: go, went, gone", d: "en.d.irregular-6", lv: "6" }
+    ] }),
+    box("tabellen", "tb.h", "eng.s.tb", { tool: 1 }),
+    box("karte", "menu.map", "eng.s.map", { tool: 1 })
+  ].concat([6, 7, 8, 9].map(function (g) {
+    // Старые адреса тренажёров по классам: ведут в общий.
+    return { h: ENG + "words-" + g + ".html", t: "en:Word trainer", off: true };
+  }));
 
   var SITE = { h: "/index.html", t: "crumb.home", dir: "/", sub: [
     { h: "/lernen/index.html", t: "learn.h", d: "learn.lead", dir: "/lernen/", open: 1, sub: [
       { h: "/lernen/integration/index.html", t: "int.h", d: "learn.int.d", keys: ["learn.int.k"], dir: BASE, sub: COURSE },
-      { h: "/lernen/englisch/index.html", t: "eng.h", d: "eng.card", dir: "/lernen/englisch/", sub: english },
+      { h: "/lernen/englisch/index.html", t: "eng.h", d: "eng.card", dir: "/lernen/englisch/", sub: ENGLISH },
       { h: "/lernen/russisch/index.html", t: "rs.h", d: "rs.lead", dir: "/lernen/russisch/", sub: [
         { h: "/lernen/russisch/zdes.html", t: "rs.zd.h", d: "rs.zd.d", keys: ["rs.zd.lead", "rs.zd.rule.p"] },
         { h: "/lernen/russisch/sdelal.html", t: "rs.sd.h", d: "rs.sd.d", keys: ["rs.sd.lead", "rs.sd.rule.p"] }
@@ -224,7 +373,61 @@
     { h: "/karte.html", t: "site.map", d: "site.map.d", off: true }
   ] };
 
-  function subs(node) { return typeof node.sub === "function" ? node.sub() : node.sub || []; }
+  function subs(node) { return node.sub || []; }
+
+  // Большие разделы, у которых есть ступени: уровни курса и классы гимназии. Дерево одно,
+  // ступень только отбирает из него: своё сверху, остальное ниже. Без ступени (lv нет) — общее, видно всегда.
+  var STUFEN = {};
+  STUFEN[BASE] = { tree: COURSE, all: ["a1", "a2", "b1"], by: "st.by.lv", rest: "st.rest.lv" };
+  STUFEN[ENG] = { tree: ENGLISH, all: ["5", "6", "7", "8", "9", "10"], by: "st.by.g", rest: "st.rest.g" };
+  function branchOf(path) {
+    path = path.replace(/^\/[a-z]{2}(?=\/lernen\/integration(\/|$))/, "");
+    return Object.keys(STUFEN).filter(function (d) { return (path + "/").indexOf(d) === 0; })[0] || "";
+  }
+  function saved() { try { return JSON.parse(localStorage.getItem("jasem-stufe") || "{}") || {}; } catch (e) { return {}; } }
+  // Выбранная ступень раздела; "" — язык в целом.
+  function focus(dir) {
+    var v = STUFEN[dir] && saved()[dir];
+    return v && STUFEN[dir].all.indexOf(v) >= 0 ? v : "";
+  }
+  function setFocus(dir, v) {
+    var all = saved();
+    if (STUFEN[dir].all.indexOf(v) >= 0) all[dir] = v; else delete all[dir];
+    try { localStorage.setItem("jasem-stufe", JSON.stringify(all)); } catch (e) {}
+  }
+  function say(key, vars) { return typeof window.tr === "function" ? window.tr(key, vars) : key; }
+  function lvName(v) { return /^\d/.test(v) ? say("eng.class", { n: v }) : v.toUpperCase(); }
+  // Название узла словами: ключ надписи, английский текст (en:) или ступень (lv:).
+  function label(key) { return key.indexOf("en:") === 0 ? key.slice(3) : key.indexOf("lv:") === 0 ? lvName(key.slice(3)) : say(key); }
+  function copy(node, sub) { var out = {}; for (var k in node) out[k] = node[k]; out.sub = sub; return out; }
+  // Отбор из дерева: подходящий лист остаётся на своём месте, листы неподходящего поднимаются на его место.
+  function pick(list, test) {
+    var out = [];
+    list.forEach(function (node) {
+      if (node.off || node.tool) return;
+      var sub = pick(subs(node), test);
+      if (!node.h || node.hub) { if (sub.length) out.push(copy(node, sub)); }
+      else if (test(node)) out.push(copy(node, sub));
+      else out = out.concat(sub);
+    });
+    return out;
+  }
+  function split(list, dir) {
+    var v = focus(dir);
+    if (!v) return { own: list, rest: [] };
+    return { own: pick(list, function (n) { return !n.lv || n.lv === v; }), rest: pick(list, function (n) { return n.lv && n.lv !== v; }) };
+  }
+  // Ступень страницы сайта: { адрес: ступень }.
+  var LVS = null;
+  function levelOf(path) {
+    if (!LVS) {
+      LVS = {};
+      [COURSE, ENGLISH].forEach(function walk(list) {
+        list.forEach(function (n) { if (n.h && !n.ref && n.lv && !/[?#]/.test(n.h)) LVS[bare(url(n.h))] = n.lv; walk(subs(n)); });
+      });
+    }
+    return LVS[bare(path)] || "";
+  }
   function url(h) { return h.charAt(0) === "/" ? h : BASE + h; }
 
   // Разделы сайта (узлы с dir).
@@ -232,7 +435,7 @@
   (function walk(node) {
     if (node.ref) return;
     if (node.dir) SECTIONS.push(node);
-    if (Array.isArray(node.sub) && node.sub !== COURSE) node.sub.forEach(walk);
+    if (Array.isArray(node.sub) && node.sub !== COURSE && node.sub !== ENGLISH) node.sub.forEach(walk);
   })(SITE);
   function section(dir) { return SECTIONS.filter(function (n) { return n.dir === dir; })[0] || null; }
   // Раздел, в котором лежит страница: самый глубокий подходящий.
@@ -250,7 +453,7 @@
     (function walk(node, up) {
       if (node.ref) return;
       out.push([node, up]);
-      if (Array.isArray(node.sub) && node.sub !== COURSE) node.sub.forEach(function (x) { walk(x, node); });
+      if (Array.isArray(node.sub) && node.sub !== COURSE && node.sub !== ENGLISH) node.sub.forEach(function (x) { walk(x, node); });
     })(SITE, null);
     return out;
   }
@@ -324,6 +527,7 @@
   // Темы, к которым относится страница, и ссылки из них на другие страницы.
   // Ссылка, что уже стоит в теме выше, второй раз не повторяется.
   function related(path) {
+    if (branchOf(path) === ENG) return kin(path);
     var here = bare(path.replace(/^\/[a-z]{2}(?=\/lernen\/integration\/)/, ""));
     var seen = {};
     var out = [];
@@ -341,17 +545,37 @@
     return out;
   }
 
+  // Английский: связаны листы одной темы (группы дерева).
+  function kin(path) {
+    var want = bare(path), out = [];
+    (function walk(list, up) {
+      list.forEach(function (n) {
+        if (out.length || n.ref || n.word) return;
+        if (n.h && !n.hub && bare(url(n.h)) === want && up) {
+          var links = [];
+          (function all(l) { l.forEach(function (x) { if (x.h && !x.word && !x.off && bare(url(x.h)) !== want) links.push({ href: url(x.h), t: x.t, k: x.lv && "lv:" + x.lv }); all(subs(x)); }); })(subs(up));
+          if (links.length) out.push({ t: up.t, links: links });
+          return;
+        }
+        walk(subs(n), n.h && !n.hub ? up : n);
+      });
+    })(ENGLISH, null);
+    return out;
+  }
+
   // Все страницы курса подряд в порядке чтения: [адрес, ключ названия, раздел ли это].
   // Ссылки и инструменты в цепочку не входят: у каждой страницы одно место.
+  // Если выбрана ступень и открытая страница к ней относится, цепочка идёт по этой ступени.
   function chain() {
-    var out = [];
+    var dir = branchOf(location.pathname) || BASE, v = focus(dir), lv = levelOf(location.pathname);
+    var out = [], only = v && (!lv || lv === v);
     (function walk(list) {
       list.forEach(function (node) {
-        if (node.ref || node.tool) return;
-        if (node.h && !node.off) out.push([BASE + node.h, node.t, !!node.hub]);
-        walk(node.sub || []);
+        if (node.ref || node.tool || node.word) return;
+        if (node.h && !node.off && !(only && node.lv && node.lv !== v)) out.push([url(node.h), node.t, !!node.hub]);
+        walk(subs(node));
       });
-    })(COURSE);
+    })(STUFEN[dir].tree);
     return out;
   }
 
@@ -375,10 +599,10 @@
     return out;
   }
 
-  // Тренажёры и схемы со всего курса (отметка act).
+  // Тренажёры и схемы раздела (отметка act).
   function acts() {
     var out = [];
-    each(function (node) { if (node.act) out.push(node); });
+    each(function (node) { if (node.act) out.push(copy(node, [])); });
     return out;
   }
 
@@ -396,22 +620,31 @@
       list.forEach(function (node) {
         if (found || node.ref) return;
         var line = node.h ? up.concat(node) : up;
-        if (node.h && node.h.indexOf("#") < 0 && bare(BASE + node.h) === want) { found = line; return; }
+        if (node.h && node.h.indexOf("#") < 0 && bare(url(node.h)) === want) { found = line; return; }
         walk(node.sub || [], line);
       });
-    })(COURSE, []);
+    })(COURSE.concat(ENGLISH), []);
     return found;
   }
 
   function text(key) {
     if (key.indexOf("en:") === 0) return " lang=\"en\" dir=\"ltr\">" + key.slice(3);
+    if (key.indexOf("lv:") === 0) return ">" + lvName(key.slice(3));
     return key.charAt(0) === ":" ? " lang=\"de\">" + key.slice(1) : " data-i18n=\"" + key + "\">";
   }
 
+  // Лучший результат заданий листа (английский): его пишет js/englisch.js.
+  function star(node) {
+    if (!node.id) return "";
+    try { var p = (JSON.parse(localStorage.getItem("jasem-english") || "{}") || {})["q." + node.id]; } catch (e) {}
+    return p == null ? "" : " <i class=\"st-star\">" + (p >= 90 ? "★ " : "") + p + " %</i>";
+  }
+
   function card(node) {
-    return "<a class=\"card learn" + (node.de ? " is-idea" : "") + (node.lv ? " lv-" + node.lv : "") + "\" href=\"" + BASE + node.h + "\">" +
-      "<span class=\"kicker\"" + (node.de ? " lang=\"de\">" + node.de : text(node.k)) + "</span>" +
-      "<span class=\"title\"" + text(node.t) + "</span><span class=\"text\"" + text(node.d) + "</span></a>";
+    var up = node.de ? " lang=\"de\">" + node.de : node.k ? text(node.k) : node.lv ? text("lv:" + node.lv) : "";
+    return "<a class=\"card learn" + (node.de ? " is-idea" : "") + (node.lv ? " lv-" + node.lv : "") + "\" href=\"" + url(node.h) + "\">" +
+      (up ? "<span class=\"kicker\"" + up + "</span>" : "") +
+      "<span class=\"title\"" + text(node.t) + star(node) + "</span>" + (node.d ? "<span class=\"text\"" + text(node.d) + "</span>" : "") + "</a>";
   }
 
   function cards(list) {
@@ -421,6 +654,31 @@
       return sub ? "<div class=\"branch\">" + card(node) + "<div class=\"branch-next\"><nav class=\"cards\">" + sub + "</nav></div></div>" : card(node);
     }).join("");
   }
+
+  // Содержание раздела: темы — заголовки, листы — карточки, темы слов — короткие ссылки.
+  function blocks(list, depth, id) {
+    var html = "", run = [];
+    function flush() {
+      if (!run.length) return;
+      html += run[0].word ? "<nav class=\"st-chips\">" + run.map(function (n) {
+        return "<a href=\"" + url(n.h) + "\"><span" + text(n.t) + "</span><small>" + lvName(n.lv) + "</small></a>";
+      }).join("") + "</nav>" : "<nav class=\"cards lang-pos\">" + cards(run) + "</nav>";
+      run = [];
+    }
+    list.forEach(function (node) {
+      if (node.h) { if (run.length && !run[0].word !== !node.word) flush(); run.push(node); return; }
+      flush();
+      html += "<h" + depth + (id ? " id=\"" + node.id + "\"" : "") + text(node.t) + "</h" + depth + ">" + blocks(node.sub, depth + 1, id);
+    });
+    flush();
+    return html;
+  }
+
+  // Своё сверху, остальные ступени — ниже, свёрнуто.
+  function rest(dir, html) {
+    return html && "<details class=\"st-rest\"><summary data-i18n=\"" + STUFEN[dir].rest + "\"></summary>" + html + "</details>";
+  }
+  function none(dir) { return "<p class=\"hint\" data-i18n=\"st.none\"></p>"; }
 
   var TOG = "<button type=\"button\" class=\"map-tog\" aria-expanded=\"false\" data-i18n=\"map.tog\" data-i18n-aria><span aria-hidden=\"true\">▸</span></button>";
 
@@ -434,12 +692,26 @@
   // /lernen/englisch/ -> lernen-englisch: якорь раздела на странице структуры.
   function mapId(dir) { return dir.replace(/^\/|\/$/g, "").replace(/\//g, "-"); }
 
-  function map(list) {
+  // k — ступень: ссылки ведут на страницы уже с этим отбором; home — страница, где стоят заголовки тем.
+  function withK(href, k) {
+    if (!k) return href;
+    var p = href.split("#");
+    return p[0] + (p[0].indexOf("?") < 0 ? "?" : "&") + "k=" + k + (p[1] ? "#" + p[1] : "");
+  }
+  function map(list, k, home) {
     return list.map(function (node) {
       if (node.off) return "";
-      var sub = (node.h ? mapParts(node.h, node.parts) : "") + map(node.ref ? [] : subs(node));
-      return "<li" + (node.dir ? " id=\"" + mapId(node.dir) + "\"" : "") + (node.open ? " data-open" : "") + ">" + (sub ? TOG : "") + "<a href=\"" + url(node.h || HOME + "#" + node.id) + "\"" + text(node.t) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
+      var at = node.hub ? url(node.h) : home || BASE + HOME;
+      var sub = (node.h && !k ? mapParts(node.h, node.parts) : "") + map(node.ref ? [] : subs(node), k, at) + (node.dir && STUFEN[node.dir] ? steps(node.dir) : "");
+      return "<li" + (node.dir ? " id=\"" + mapId(node.dir) + "\"" : "") + (node.open ? " data-open" : "") + ">" + (sub ? TOG : "") + "<a href=\"" + withK(node.h ? url(node.h) : at + "#" + node.id, k) + "\"" + text(node.t) + "</a>" + (sub ? "<ul hidden>" + sub + "</ul>" : "") + "</li>";
     }).join("");
+  }
+  // Второй вид того же дерева: по классам или уровням, внутри — те же разделы.
+  function steps(dir) {
+    var S = STUFEN[dir];
+    return "<li class=\"map-by\">" + TOG + "<a href=\"" + dir + "index.html\"" + text(S.by) + "</a><ul hidden>" + S.all.map(function (v) {
+      return "<li>" + TOG + "<a href=\"" + dir + "index.html?k=" + v + "\"" + text("lv:" + v) + "</a><ul hidden>" + map(pick(S.tree, function (n) { return !n.lv || n.lv === v; }), v) + "</ul></li>";
+    }).join("") + "</ul></li>";
   }
 
   // Крошки: всё между «Интеграционный курс» и названием страницы строится по дереву.
@@ -447,13 +719,13 @@
     var line = trail(location.pathname);
     var box = document.querySelector(".crumb");
     if (!line || !box) return;
-    var course = box.querySelector("[data-i18n=\"crumb.course\"]");
+    var course = box.querySelector("[data-i18n=\"crumb.course\"], [data-i18n=\"crumb.eng\"]");
     var last = box.lastElementChild;
     if (!course || !last || course === last) return;
     while (course.nextSibling && course.nextSibling !== last) box.removeChild(course.nextSibling);
     var gap = "<span aria-hidden=\"true\">/</span>";
     last.insertAdjacentHTML("beforebegin", gap + line.slice(0, -1).map(function (node) {
-      return "<a href=\"" + BASE + node.h + "\"" + text(node.t) + "</a>" + gap;
+      return "<a href=\"" + url(node.h) + "\"" + text(node.t) + "</a>" + gap;
     }).join(""));
   }
 
@@ -466,10 +738,14 @@
       btn.setAttribute("aria-expanded", on ? "true" : "false");
       ul.hidden = !on;
     }
+    // Список и свёрнутый остаток под ним живут в одной обёртке.
+    box = box.parentNode;
     function all(on) {
       box.querySelectorAll("li").forEach(function (li) { open(li, on); });
     }
-    box.addEventListener("click", function (e) {
+    var first = !box.dataset.fold;
+    box.dataset.fold = "1";
+    if (first) box.addEventListener("click", function (e) {
       var btn = e.target.closest(".map-tog");
       if (!btn) return;
       open(btn.parentNode, btn.getAttribute("aria-expanded") !== "true");
@@ -481,7 +757,7 @@
     if (/[?&](hl|hv)=/.test(location.search)) on = true;
     if (check) {
       check.checked = on;
-      check.addEventListener("change", function () {
+      if (first) check.addEventListener("change", function () {
         all(check.checked);
         try { localStorage.setItem("jasem-map-open", check.checked ? "1" : "0"); } catch (err) {}
       });
@@ -489,7 +765,7 @@
     all(on);
     if (!on) box.querySelectorAll("li[data-open]").forEach(function (li) { open(li, true); });
     // Пришли из меню раздела: раскрыть его и показать.
-    var at = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var at = first && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (at && box.contains(at)) {
       for (var li = at; li && li !== box; li = li.parentNode) if (li.tagName === "LI") open(li, true);
       at.classList.add("map-here");
@@ -497,33 +773,146 @@
     }
   }
 
-  // Места на страницах: data-struktur="cards" — весь раздел, "map" — карта,
-  // "sub" — листы, вложенные в открытую страницу.
+  // Места на страницах: data-struktur="cards" — грамматика курса, "part" — содержание открытого раздела,
+  // "acts" — тренажёры курса, "map" — карта раздела, "site" — структура сайта,
+  // "step" — всё для выбранной ступени (на главной раздела), "sub" — листы, вложенные в открытую страницу.
   function fill() {
+    var dir = branchOf(location.pathname), line = trail(location.pathname), node = line && line[line.length - 1];
     document.querySelectorAll("[data-struktur]").forEach(function (box) {
-      var kind = box.getAttribute("data-struktur");
-      if (kind === "cards") {
-        box.innerHTML = GRAMMAR.map(function (group) {
-          return "<h2 id=\"" + group.id + "\"" + text(group.t) + "</h2><nav class=\"cards lang-pos\">" + cards(group.sub) + "</nav>";
-        }).join("");
+      var kind = box.getAttribute("data-struktur"), s;
+      if (kind === "cards" || kind === "part") {
+        s = split(kind === "cards" ? GRAMMAR : subs(node || {}), dir);
+        box.innerHTML = (blocks(s.own, 2, true) || none()) + rest(dir, blocks(s.rest, 2, false));
       } else if (kind === "acts") {
-        box.innerHTML = acts().map(card).join("");
-      } else if (kind === "map") {
-        box.innerHTML = map(COURSE);
+        s = split(acts(), dir);
+        box.innerHTML = cards(s.own) + rest(dir, s.rest.length ? "<nav class=\"cards\">" + cards(s.rest) + "</nav>" : "");
+      } else if (kind === "map" || kind === "site") {
+        var old = box.parentNode.querySelector(".st-rest");
+        if (old) old.remove();
+        if (kind === "site") box.innerHTML = map(SITE.sub);
+        else {
+          var v = focus(dir);
+          s = split(STUFEN[dir].tree, dir);
+          box.innerHTML = map(s.own, v) + (v ? "" : steps(dir));
+          if (v) box.insertAdjacentHTML("afterend", rest(dir, "<ul>" + map(s.rest) + "</ul>"));
+        }
         foldMap(box);
-      } else if (kind === "site") {
-        box.innerHTML = map(SITE.sub);
-        foldMap(box);
+        if (kind === "map" && focus(dir)) box.querySelectorAll(":scope > li > .map-tog[aria-expanded=false]").forEach(function (b) { b.click(); });
+      } else if (kind === "step") {
+        var k = focus(dir);
+        box.innerHTML = k ? "<h2" + text("lv:" + k) + "</h2><p class=\"hint\" data-i18n=\"st.step\"></p>" + pick(STUFEN[dir].tree, function (n) { return n.lv === k; }).map(function (part) {
+          return "<details class=\"st-part\" open><summary" + text(part.t) + "</summary>" + (part.hub ? blocks(part.sub, 3, false) : "<nav class=\"cards\">" + card(part) + "</nav>") + "</details>";
+        }).join("") : "";
       } else if (kind === "sub") {
-        var line = trail(location.pathname);
-        if (line) box.insertAdjacentHTML("afterbegin", cards(line[line.length - 1].sub || []));
+        if (node) box.insertAdjacentHTML("afterbegin", cards(node.sub || []));
       }
     });
+  }
+  // Готовые карточки в самой странице (Числа и время, Практика): свои вперёд, чужие ступени ниже и тише.
+  function sortReady(dir) {
+    var v = focus(dir);
+    document.querySelectorAll("main nav.cards:not([data-struktur])").forEach(function (nav) {
+      if (nav.closest("[data-struktur], .su-hits")) return;
+      Array.prototype.forEach.call(nav.children, function (c, i) { if (!c.dataset.nr) c.dataset.nr = i + 1; });
+      Array.prototype.slice.call(nav.children).map(function (c) {
+        var lv = (/(?:^| )lv-(\w+)/.exec(c.className) || [])[1];
+        c.classList.toggle("st-off", !!(v && lv && lv !== v));
+        return c;
+      }).sort(function (a, b) { return a.classList.contains("st-off") - b.classList.contains("st-off") || a.dataset.nr - b.dataset.nr; }).forEach(function (c) { nav.appendChild(c); });
+    });
+  }
+  // Полоса выбора: язык в целом или одна ступень. Стоит на главной раздела, на его разделах и инструментах
+  // и там, где страница просит сама (data-stufe).
+  function bar(dir) {
+    var line = trail(location.pathname), node = line && line[line.length - 1];
+    var top = bare(location.pathname.replace(/^\/[a-z]{2}(?=\/lernen\/integration\/)/, "")) === bare(dir);
+    var main = document.querySelector("main");
+    if (!main) return;
+    var want = top || document.querySelector("[data-stufe]") || (node && (node.hub || node.tool) && (document.querySelector("[data-struktur], #tb-host") || main.querySelector(".card[class*=\" lv-\"]")));
+    if (!want) {
+      // Лист английского: его класс, ссылка на раздел с этим отбором.
+      if (dir === ENG && node && node.lv && line.length > 1) {
+        var lead = main.querySelector(".lead");
+        if (lead) lead.insertAdjacentHTML("beforebegin", "<p class=\"st-at\"><a href=\"" + withK(url(line[0].h), node.lv) + "\"" + text("lv:" + node.lv) + "</a></p>");
+      }
+      return;
+    }
+    var S = STUFEN[dir], nav = document.createElement("div");
+    nav.className = "st-bar"; nav.setAttribute("role", "group"); nav.setAttribute("aria-label", say("st.l"));
+    [""].concat(S.all).forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = v ? (dir === ENG ? v : lvName(v)) : say("st.all"); b.dataset.v = v;
+      if (v) b.setAttribute("aria-label", lvName(v));
+      b.addEventListener("click", function () {
+        setFocus(dir, v); press(); refresh(dir);
+        document.dispatchEvent(new CustomEvent("stufe", { detail: v }));
+      });
+      nav.appendChild(b);
+      if (!v && dir === ENG) { var w = document.createElement("span"); w.textContent = say("st.class"); nav.appendChild(w); }
+    });
+    function press() { nav.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === focus(dir) ? "true" : "false"); }); }
+    press();
+    var after = main.querySelector(".lead") || main.querySelector("h1");
+    if (after) after.after(nav); else main.prepend(nav);
+  }
+  // Надписи после перерисовки ставим сами: общий проход i18n.js уже был.
+  function refresh(dir) {
+    fill();
+    sortReady(dir);
+    document.querySelectorAll("[data-struktur] [data-i18n], .st-rest [data-i18n]").forEach(function (el) {
+      var value = say(el.getAttribute("data-i18n"));
+      if (el.hasAttribute("data-i18n-aria")) el.setAttribute("aria-label", value); else el.textContent = value;
+    });
+  }
+  // Вход со ступени: ?k=6 или старый якорь #g6; ?k=all — язык в целом. Из адреса убираем, чтобы выбор можно было сменить.
+  function enter(dir) {
+    var k = "", hash = location.hash;
+    try { k = new URLSearchParams(location.search).get("k") || ""; } catch (e) {}
+    var g = dir === ENG && /^#g(\d+)$/.exec(hash);
+    if (g) { k = g[1]; hash = ""; }
+    if (!k) return;
+    setFocus(dir, k);
+    var q = new URLSearchParams(location.search);
+    q.delete("k");
+    try { history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + hash); } catch (e) {}
+  }
+  function start() {
+    var dir = branchOf(location.pathname);
+    if (dir) bar(dir);
+    if (dir) refresh(dir); else fill();
     crumb();
   }
 
-  window.STRUKTUR = { site: SITE, scope: scope, section: section, pages: pages, files: files, mapId: mapId, course: COURSE, grammar: GRAMMAR, chain: chain, trail: trail, tables: tables, related: related };
+  // Листы английского по классам: для сборки страниц и счёта. Вид: g — грамматика, w — остальное, a — тренажёр.
+  function plan() {
+    var by = {};
+    STUFEN[ENG].all.forEach(function (g) { by[g] = { g: +g, s: [] }; });
+    (function walk(list, gram) {
+      list.forEach(function (n) {
+        if (n.id && n.h && n.lv && !n.ref) by[n.lv].s.push([n.id, n.t.slice(3), n.act ? "a" : gram ? "g" : "w"]);
+        walk(subs(n), gram || n.h === ENG + "grammatik.html");
+      });
+    })(ENGLISH, false);
+    return STUFEN[ENG].all.map(function (g) { return by[g]; });
+  }
+  // Тема листа английского — ключ надписи группы, где он стоит: поиск находит лист и по ней.
+  function topicOf(path) {
+    var want = bare(path), found = "";
+    (function walk(list, up) { list.forEach(function (n) { if (n.id && n.h && !n.word && bare(url(n.h)) === want) found = up; walk(subs(n), n.h && !n.hub ? up : n.t); }); })(ENGLISH, "");
+    return found;
+  }
+  // Темы слов английского: [тема, класс, название группы].
+  function fields() {
+    var out = [];
+    (function walk(list, up) { list.forEach(function (n) { if (n.word) out.push([n.word, n.lv, up]); walk(subs(n), n.h ? up : n.t); }); })(ENGLISH, "");
+    return out;
+  }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill);
-  else fill();
+  window.STRUKTUR = { site: SITE, scope: scope, section: section, pages: pages, files: files, mapId: mapId, course: COURSE, grammar: GRAMMAR, chain: chain, trail: trail, tables: tables, related: related,
+    english: ENGLISH, plan: plan, fields: fields, topic: topicOf, focus: focus, branch: branchOf, level: levelOf, lvName: lvName, label: label };
+  var dirNow = branchOf(location.pathname);
+  if (dirNow) enter(dirNow);
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();

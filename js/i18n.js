@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.24.0";
+  var VERSION = "1.25.0";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -307,7 +307,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261225b";
+    tag.src = "/js/ue.js?v=20261225c";
     document.head.appendChild(tag);
   }
 
@@ -494,13 +494,13 @@
         (file === "struktur.js" && window.STRUKTUR) ||
         (file === "ki.js" && window.KI) ||
         (file === "suche.js" && window.SUCHE) || (file === "rus.js" && window.UI && UI.ru && UI.ru["rs.h"]) ||
-        (file === "englisch-woerter.js" && window.ENGLISCH_WOERTER) || (file === "englisch-woerter-6.js" && window.ENGLISCH_WOERTER_6) || (file === "englisch-woerter-7.js" && window.ENGLISCH_WOERTER_7) || (file === "englisch-woerter-8.js" && window.ENGLISCH_WOERTER_8) || (file === "englisch-woerter-9.js" && window.ENGLISCH_WOERTER_9);
+        (file === "englisch-woerter.js" && window.ENGLISCH_WOERTER) || (file === "englisch-woerter-6.js" && window.ENGLISCH_WOERTER_6) || (file === "englisch-woerter-7.js" && window.ENGLISCH_WOERTER_7) || (file === "englisch-woerter-8.js" && window.ENGLISCH_WOERTER_8) || (file === "englisch-woerter-9.js" && window.ENGLISCH_WOERTER_9) || (file === "englisch-woerter-10.js" && window.ENGLISCH_WOERTER_10);
     }
     function loadOne(file) {
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261225b";
+        tag.src = "/js/" + file + "?v=20261225c";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -511,7 +511,7 @@
       searchWait = loadOne("gloss.js").then(function () {
         return loadOne("gloss-sheets.js");
       }).then(function () {
-        return Promise.all(["lex.js", "rede.js", "verben.js", "karten.js", "dialekt.js", "begriffe.js", "englisch-woerter.js", "englisch-woerter-6.js", "englisch-woerter-7.js", "englisch-woerter-8.js", "englisch-woerter-9.js", "struktur.js", "rus.js", "suche.js"].map(loadOne));
+        return Promise.all(["lex.js", "rede.js", "verben.js", "karten.js", "dialekt.js", "begriffe.js", "englisch-woerter.js", "englisch-woerter-6.js", "englisch-woerter-7.js", "englisch-woerter-8.js", "englisch-woerter-9.js", "englisch-woerter-10.js", "struktur.js", "rus.js", "suche.js"].map(loadOne));
       });
       return searchWait;
     }
@@ -602,7 +602,11 @@
             var snip = hit.snippet ? "<small>" + esc(hit.snippet) + "</small>" : "";
             return "<a class=\"top-hit top-pick fit-" + (hit.grade || 4) + (hit.far ? " far" : "") + "\" href=\"" + esc(hitHref(hit, raw)) + "\">" + esc(hit.title) + note + snip + "</a>";
         };
-        html += own.slice(0, 8).map(row).join("");
+        // Выбран класс или уровень: сначала он, под чертой остальное из раздела.
+        var step = own.filter(function (hit) { return hit.step; }), rest = own.filter(function (hit) { return !hit.step; });
+        html += step.slice(0, 6).map(row).join("");
+        if (step.length && rest.length) html += "<small class=\"top-lab far-lab\">" + esc(tr(found.restKey)) + "</small>";
+        html += rest.slice(0, step.length ? 4 : 8).map(row).join("");
         if (own.length) html += "<a class=\"top-more\" href=\"" + esc(SUCHE.home(found.scope, raw)) + "\">" + esc(tr("su.n", { n: own.length })) + "</a>";
         if (far.length) html += "<small class=\"top-lab far-lab\">" + esc(tr("su.far")) + "</small>" + far.slice(0, 4).map(row).join("");
       }
@@ -2628,6 +2632,14 @@
     });
   }
 
+  // Название из структуры; английское стоит отдельным куском, чтобы в письме справа налево не рассыпалось.
+  function named(key) {
+    var text = STRUKTUR.label(key);
+    if (key.indexOf("en:") !== 0) return document.createTextNode(text);
+    var el = document.createElement("bdi");
+    el.lang = "en"; el.dir = "ltr"; el.textContent = text;
+    return el;
+  }
   // «По теме»: ссылки на связанные листы других страниц (список в struktur.js).
   function mountSee() {
     if (document.querySelector(".see-also")) return;
@@ -2646,19 +2658,19 @@
       var row = document.createElement("div");
       row.className = "see-row";
       var name = document.createElement("b");
-      name.textContent = tr(topic.t);
+      name.textContent = STRUKTUR.label(topic.t);
       row.appendChild(name);
       var list = document.createElement("nav");
-      list.setAttribute("aria-label", tr(topic.t));
+      list.setAttribute("aria-label", STRUKTUR.label(topic.t));
       topic.links.forEach(function (item) {
         var link = document.createElement("a");
         link.href = item.href;
         if (item.k) {
           var up = document.createElement("small");
-          up.textContent = tr(item.k);
+          up.textContent = STRUKTUR.label(item.k);
           link.appendChild(up);
         }
-        link.appendChild(document.createTextNode(tr(item.t)));
+        link.appendChild(named(item.t));
         list.appendChild(link);
       });
       row.appendChild(list);
@@ -2737,13 +2749,13 @@
     if (at < 0) at = pathAt;
     if (at < 0 || at >= chain.length - 1) return;
     var next = chain[at + 1];
-    var label = tr("view.next") + " · " + tr(next[1]);
+    function label(link) { link.append(tr("view.next") + " · ", named(next[1])); }
     var nav = document.querySelector(".sheet-nav");
     if (nav && !nav.querySelector(".sheet-next")) {
       var jump = document.createElement("a");
       jump.className = "sheet-next";
       jump.href = next[0];
-      jump.textContent = label;
+      label(jump);
       nav.appendChild(jump);
     }
     var main = document.querySelector("main");
@@ -2752,7 +2764,7 @@
     line.className = "sheet-follow";
     var link = document.createElement("a");
     link.href = next[0];
-    link.textContent = label;
+    label(link);
     line.appendChild(link);
     main.appendChild(line);
   }
@@ -2784,7 +2796,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261225b";
+    tag.src = "/js/begriffe.js?v=20261225c";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

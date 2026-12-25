@@ -106,7 +106,10 @@
   }
 
   function addCard(card) {
-    card.scope = scopeOf(card.href.split(/[?#]/)[0]);
+    var path = card.href.split(/[?#]/)[0];
+    card.scope = scopeOf(path);
+    // Класс или уровень: у слова свой, у листа — из структуры.
+    if (!card.lv && root.STRUKTUR) card.lv = STRUKTUR.level(path);
     cards.push(card);
   }
 
@@ -129,6 +132,8 @@
       (row.keys || []).forEach(function (key) {
         allPacks(key).forEach(function (item) { lines.push(item); });
       });
+      var topic = own === "eng" && root.STRUKTUR ? STRUKTUR.topic(row.href) : "";
+      if (topic) allPacks(topic).forEach(function (item) { lines.push(item); });
       (row.gloss || []).forEach(function (id) {
         glossLines(id).forEach(function (item) { lines.push(item); });
       });
@@ -176,6 +181,7 @@
         titleKey: "",
         titleText: row.de,
         page: "lx.h",
+        lv: String(row.lv || "").toLowerCase(),
         lines: lines,
         field: row.field || ""
       });
@@ -244,16 +250,18 @@
   // Слова и неправильные глаголы раздела «Английский язык».
   function buildEnglisch() {
     var L = ["ru", "uk", "de", "ar", "sy", "ku", "tr"];
-    function put(id, title, forms, mean, href, page) {
+    function put(id, title, forms, mean, href, page, lv) {
       var lines = [line(title, "title", "eng")];
       forms.forEach(function (f) { lines.push(line(f, "body", "eng")); });
       L.forEach(function (code, i) { var item = line(mean[i], "body", code); if (item) lines.push(item); });
-      addCard({ id: id, href: href, kind: "lex", titleKey: "", titleText: title, page: page, lines: lines, field: "" });
+      addCard({ id: id, href: href, kind: "lex", titleKey: "", titleText: title, page: page, lv: lv, lines: lines, field: "" });
     }
-    [["ENGLISCH_WOERTER", "words"], ["ENGLISCH_WOERTER_6", "words-6"], ["ENGLISCH_WOERTER_7", "words-7"], ["ENGLISCH_WOERTER_8", "words-8"], ["ENGLISCH_WOERTER_9", "words-9"]].forEach(function (set) {
-      (root[set[0]] || []).forEach(function (group) {
+    var grade = {};
+    if (root.STRUKTUR) STRUKTUR.fields().forEach(function (f) { grade[f[0]] = f[1]; });
+    ["", "_6", "_7", "_8", "_9", "_10"].forEach(function (x) {
+      (root["ENGLISCH_WOERTER" + x] || []).forEach(function (group) {
         group[1].forEach(function (row) {
-          put("ew-" + row[0], row[0], [], row.slice(1), ENG + set[1] + ".html#" + encodeURIComponent("w-" + row[0]), "eng.f." + group[0]);
+          put("ew-" + row[0], row[0], [], row.slice(1), ENG + "words.html#" + encodeURIComponent("w-" + row[0]), "eng.f." + group[0], grade[group[0]]);
         });
       });
     });
@@ -655,21 +663,25 @@
     ensure();
     var mine = scope || here();
     function own(card) { return card.scope.indexOf(mine) === 0; }
-    var out = find(raw, own);
+    // Выбранный класс или уровень раздела. На общих страницах и при «Весь язык» не учитывается.
+    var dir = root.STRUKTUR ? STRUKTUR.branch(mine) : "", step = dir ? STRUKTUR.focus(dir) : "";
+    var out = find(raw, own, step);
     var far = mine === "/" ? [] : find(raw, function (card) { return !own(card); }).filter(function (hit) { return hit.via !== "graph"; });
     out.scope = mine;
+    out.restKey = dir === ENG ? "st.rest.g" : "st.rest.lv";
     out.rest = 0;
     if (findOpt().side) far.slice(0, 10).forEach(function (hit) { hit.far = true; out.push(hit); });
     else out.rest = far.length;
     // Откуда находка — если она не из самого открытого раздела.
     out.forEach(function (hit) {
       var name = hit.scope === mine ? "" : sideName(hit.scope);
+      if (hit.lv) hit.page = (hit.page ? hit.page + " · " : "") + STRUKTUR.lvName(hit.lv);
       if (name && name !== hit.title && name !== hit.page) hit.page = hit.page ? name + " · " + hit.page : name;
     });
     return out;
   }
 
-  function find(raw, mine) {
+  function find(raw, mine, step) {
     var opt = findOpt();
     var tokens = words(raw).filter(function (token) { return token.length >= 2; });
     var content = tokens.filter(function (token) { return !SKIP[token]; });
@@ -727,7 +739,10 @@
       var code = hit.line && hit.line.lang;
       return !code || code === "de" || code === "eng" || code === lang() ? 1 : 0;
     }
+    // Похожее слово (опечатка) из своего класса не важнее точного из чужого.
+    direct.forEach(function (hit) { hit.step = !!step && hit.card.lv === step && hit.grade < 4; });
     direct.sort(function (a, b) {
+      if (a.step !== b.step) return a.step ? -1 : 1;
       if (opt.order === "mentions" && b.hits !== a.hits) return b.hits - a.hits;
       if (opt.order !== "mentions" && a.grade !== b.grade) return a.grade - b.grade;
       // Совпадение на выбранном языке или по-немецки выше, чем на чужом.
@@ -742,6 +757,7 @@
     direct.slice(0, 20).forEach(function (hit) {
       shown[hit.card.id] = 1;
       out.push(packHit(hit.card, hit.line, hit.score, "", need, hit.grade));
+      out[out.length - 1].step = hit.step;
     });
     if (direct.length) {
       var near = [];
@@ -798,6 +814,7 @@
       snippet: snippet,
       page: pageOf(card),
       scope: card.scope,
+      lv: card.lv || "",
       via: via,
       from: from || "",
       score: score,
