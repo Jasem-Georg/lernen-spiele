@@ -307,7 +307,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261225a";
+    tag.src = "/js/ue.js?v=20261225b";
     document.head.appendChild(tag);
   }
 
@@ -494,13 +494,13 @@
         (file === "struktur.js" && window.STRUKTUR) ||
         (file === "ki.js" && window.KI) ||
         (file === "suche.js" && window.SUCHE) || (file === "rus.js" && window.UI && UI.ru && UI.ru["rs.h"]) ||
-        (file === "englisch-woerter.js" && window.ENGLISCH_WOERTER) || (file === "englisch-woerter-6.js" && window.ENGLISCH_WOERTER_6) || (file === "englisch-woerter-7.js" && window.ENGLISCH_WOERTER_7) || (file === "englisch-woerter-8.js" && window.ENGLISCH_WOERTER_8);
+        (file === "englisch-woerter.js" && window.ENGLISCH_WOERTER) || (file === "englisch-woerter-6.js" && window.ENGLISCH_WOERTER_6) || (file === "englisch-woerter-7.js" && window.ENGLISCH_WOERTER_7) || (file === "englisch-woerter-8.js" && window.ENGLISCH_WOERTER_8) || (file === "englisch-woerter-9.js" && window.ENGLISCH_WOERTER_9);
     }
     function loadOne(file) {
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261225a";
+        tag.src = "/js/" + file + "?v=20261225b";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -511,7 +511,7 @@
       searchWait = loadOne("gloss.js").then(function () {
         return loadOne("gloss-sheets.js");
       }).then(function () {
-        return Promise.all(["lex.js", "rede.js", "verben.js", "karten.js", "dialekt.js", "begriffe.js", "englisch-woerter.js", "englisch-woerter-6.js", "englisch-woerter-7.js", "englisch-woerter-8.js", "struktur.js", "rus.js", "suche.js"].map(loadOne));
+        return Promise.all(["lex.js", "rede.js", "verben.js", "karten.js", "dialekt.js", "begriffe.js", "englisch-woerter.js", "englisch-woerter-6.js", "englisch-woerter-7.js", "englisch-woerter-8.js", "englisch-woerter-9.js", "struktur.js", "rus.js", "suche.js"].map(loadOne));
       });
       return searchWait;
     }
@@ -2784,7 +2784,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261225a";
+    tag.src = "/js/begriffe.js?v=20261225b";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

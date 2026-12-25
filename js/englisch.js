@@ -45,10 +45,23 @@
     ["linking-2", "moreover, frankly, all in all", "w"],
     ["british-american", "British and American English", "w"],
     ["formal-informal", "Formal and informal English", "w"],
-    ["words-8", "Word trainer 8", "a"]] }];
+    ["words-8", "Word trainer 8", "a"]] },
+    { g: 9, s: [
+    ["reported-speech", "She said she was tired", "g"],
+    ["reported-questions", "She asked if I was ready", "g"],
+    ["relative-2", "My uncle, who lives in York", "g"],
+    ["participles", "Walking home, I met Tom", "g"],
+    ["used-to", "used to, would", "g"],
+    ["tenses", "All tenses: overview", "g"],
+    ["future-2", "Talking about the future", "g"],
+    ["ing-or-to", "-ing or to: overview", "g"],
+    ["emphasis", "I do like it!", "g"],
+    ["australian-english", "Australian English", "w"],
+    ["work-phrases", "Applying for a job", "w"],
+    ["text-talk", "Talking about stories and poems", "w"],
+    ["words-9", "Word trainer 9", "a"]] }];
   // Что ещё впереди по программе. Готовый лист отсюда убирается.
   var NEXT = [
-    [9, ["Reported speech", "Non-defining relative clauses", "Participle constructions", "used to, would", "Tenses: overview", "Emphasis with do"]],
     [10, ["Tenses, passive, if-clauses, reported speech: revision"]],
     [11, ["Gerund and participle constructions", "Aspect", "Cleft sentences, emphatic pronouns"]]];
   var ORDER = ["ru", "uk", "de", "ar", "sy", "ku", "tr", "en"], KEY = "jasem-english", DAYS = [0, 1, 3, 7, 16, 35], SIZE = 10;

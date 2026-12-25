@@ -2037,6 +2037,71 @@ window.KARTEN = [
     near: [], keys: ["en.d.words-8", "eng.h"], bits: [["vocabulary Vokabeln London politics Canada digital chart words 8"]]
   },
   {
+    id: "eng.reported-speech", kind: "rule", titleText: "She said she was tired", title: "", page: "eng.h",
+    href: "/lernen/englisch/reported-speech.html",
+    near: [], keys: ["en.d.reported-speech", "eng.h"], bits: [["reported speech indirekte Rede backshift said told"]]
+  },
+  {
+    id: "eng.reported-questions", kind: "rule", titleText: "She asked if I was ready", title: "", page: "eng.h",
+    href: "/lernen/englisch/reported-questions.html",
+    near: [], keys: ["en.d.reported-questions", "eng.h"], bits: [["reported questions indirekte Frage asked if whether told to"]]
+  },
+  {
+    id: "eng.relative-2", kind: "rule", titleText: "My uncle, who lives in York", title: "", page: "eng.h",
+    href: "/lernen/englisch/relative-2.html",
+    near: [], keys: ["en.d.relative-2", "eng.h"], bits: [["non-defining relative clause Relativsatz which whose comma Komma"]]
+  },
+  {
+    id: "eng.participles", kind: "rule", titleText: "Walking home, I met Tom", title: "", page: "eng.h",
+    href: "/lernen/englisch/participles.html",
+    near: [], keys: ["en.d.participles", "eng.h"], bits: [["participle construction Partizip Partizipialkonstruktion having done"]]
+  },
+  {
+    id: "eng.used-to", kind: "rule", titleText: "used to, would", title: "", page: "eng.h",
+    href: "/lernen/englisch/used-to.html",
+    near: [], keys: ["en.d.used-to", "eng.h"], bits: [["used to would be used to get used to früher gewohnt"]]
+  },
+  {
+    id: "eng.tenses", kind: "rule", titleText: "All tenses: overview", title: "", page: "eng.h",
+    href: "/lernen/englisch/tenses.html",
+    near: [], keys: ["en.d.tenses", "eng.h"], bits: [["tenses Zeitformen Zeiten overview signal words simple progressive perfect"]]
+  },
+  {
+    id: "eng.future-2", kind: "rule", titleText: "Talking about the future", title: "", page: "eng.h",
+    href: "/lernen/englisch/future-2.html",
+    near: [], keys: ["en.d.future-2", "eng.h"], bits: [["future Zukunft Futur will be doing will have done going to"]]
+  },
+  {
+    id: "eng.ing-or-to", kind: "rule", titleText: "-ing or to: overview", title: "", page: "eng.h",
+    href: "/lernen/englisch/ing-or-to.html",
+    near: [], keys: ["en.d.ing-or-to", "eng.h"], bits: [["gerund infinitive Gerundium Infinitiv worth no use can't help"]]
+  },
+  {
+    id: "eng.emphasis", kind: "rule", titleText: "I do like it!", title: "", page: "eng.h",
+    href: "/lernen/englisch/emphasis.html",
+    near: [], keys: ["en.d.emphasis", "eng.h"], bits: [["emphasis Betonung Hervorhebung do does did myself"]]
+  },
+  {
+    id: "eng.australian-english", kind: "rule", titleText: "Australian English", title: "", page: "eng.h",
+    href: "/lernen/englisch/australian-english.html",
+    near: [], keys: ["en.d.australian-english", "eng.h"], bits: [["Australia New Zealand G'day mate arvo Kiwi Aussie outback Australien"]]
+  },
+  {
+    id: "eng.work-phrases", kind: "rule", titleText: "Applying for a job", title: "", page: "eng.h",
+    href: "/lernen/englisch/work-phrases.html",
+    near: [], keys: ["en.d.work-phrases", "eng.h"], bits: [["job application interview Bewerbung Praktikum Vorstellungsgespräch work placement"]]
+  },
+  {
+    id: "eng.text-talk", kind: "rule", titleText: "Talking about stories and poems", title: "", page: "eng.h",
+    href: "/lernen/englisch/text-talk.html",
+    near: [], keys: ["en.d.text-talk", "eng.h"], bits: [["author narrator setting plot poem short story Textanalyse Gedicht"]]
+  },
+  {
+    id: "eng.words-9", kind: "rule", titleText: "Word trainer 9", title: "", page: "eng.h",
+    href: "/lernen/englisch/words-9.html",
+    near: [], keys: ["en.d.words-9", "eng.h"], bits: [["vocabulary Vokabeln Australia job climate education literature words 9"]]
+  },
+  {
     id: "eng.irregular-6", kind: "rule", titleText: "Irregular verbs: go, went, gone", title: "", page: "eng.h",
     href: "/lernen/englisch/irregular-6.html",
     near: [], keys: ["en.d.irregular-6", "eng.h"], bits: [["irregular verbs past participle third form done gone seen unregelm\u00e4\u00dfige Verben dritte Form"]]
