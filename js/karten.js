@@ -2170,5 +2170,50 @@ window.KARTEN = [
     id: "eng.irregular-6", kind: "rule", titleText: "Irregular verbs: go, went, gone", title: "", page: "eng.h",
     href: "/lernen/englisch/irregular-6.html",
     near: [], keys: ["en.d.irregular-6", "eng.h"], bits: [["irregular verbs past participle third form done gone seen unregelm\u00e4\u00dfige Verben dritte Form"]]
+  },
+  {
+    id: "eng.gerund-2", kind: "rule", titleText: "I don’t mind you singing", title: "", page: "eng.h",
+    href: "/lernen/englisch/gerund-2.html",
+    near: [], keys: ["en.d.gerund-2", "eng.h"], bits: [["gerund own subject possessive Gerundium eigenes Subjekt insist on"]]
+  },
+  {
+    id: "eng.participles-2", kind: "rule", titleText: "With his eyes closed", title: "", page: "eng.h",
+    href: "/lernen/englisch/participles-2.html",
+    near: [], keys: ["en.d.participles-2", "eng.h"], bits: [["participle clause having with Partizipialkonstruktion Partizip"]]
+  },
+  {
+    id: "eng.aspect", kind: "rule", titleText: "Simple or progressive: aspect", title: "", page: "eng.h",
+    href: "/lernen/englisch/aspect.html",
+    near: [], keys: ["en.d.aspect", "eng.h"], bits: [["aspect simple progressive state verbs Aspekt Zustandsverben always"]]
+  },
+  {
+    id: "eng.relative-3", kind: "rule", titleText: "He was late, which annoyed us", title: "", page: "eng.h",
+    href: "/lernen/englisch/relative-3.html",
+    near: [], keys: ["en.d.relative-3", "eng.h"], bits: [["relative clause which what whose whom Relativsatz"]]
+  },
+  {
+    id: "eng.cleft", kind: "rule", titleText: "It was Tom who called", title: "", page: "eng.h",
+    href: "/lernen/englisch/cleft.html",
+    near: [], keys: ["en.d.cleft", "eng.h"], bits: [["cleft sentence emphasis emphatic pronoun himself Hervorhebung Emphase"]]
+  },
+  {
+    id: "eng.world-englishes", kind: "rule", titleText: "World Englishes", title: "", page: "eng.h",
+    href: "/lernen/englisch/world-englishes.html",
+    near: [], keys: ["en.d.world-englishes", "eng.h"], bits: [["World Englishes Globish India Singapore Nigeria South Africa Weltsprache"]]
+  },
+  {
+    id: "eng.small-talk", kind: "rule", titleText: "Small talk and online meetings", title: "", page: "eng.h",
+    href: "/lernen/englisch/small-talk.html",
+    near: [], keys: ["en.d.small-talk", "eng.h"], bits: [["small talk online meeting mute conflict Konflikt vermitteln Videokonferenz"]]
+  },
+  {
+    id: "eng.mediation", kind: "rule", titleText: "Mediation: from German into English", title: "", page: "eng.h",
+    href: "/lernen/englisch/mediation.html",
+    near: [], keys: ["en.d.mediation", "eng.h"], bits: [["mediation Sprachmittlung Mediation übertragen"]]
+  },
+  {
+    id: "eng.analysis", kind: "rule", titleText: "Analysing a text, writing a comment", title: "", page: "eng.h",
+    href: "/lernen/englisch/analysis.html",
+    near: [], keys: ["en.d.analysis", "eng.h"], bits: [["analysis comment metaphor simile irony quotation Analyse Stilmittel Kommentar"]]
   }
 ];

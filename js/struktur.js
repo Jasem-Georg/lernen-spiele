@@ -239,6 +239,7 @@
           en("tenses", "All tenses: overview", 9, null, [
             en("tenses-2", "Tenses in a story", 10)
           ]),
+          en("aspect", "Simple or progressive: aspect", 11),
           en("irregular", "Irregular verbs", 5, { act: 1 }, [
             en("irregular-6", "Irregular verbs: go, went, gone", 6, { act: 1 })
           ])
@@ -253,12 +254,16 @@
             en("passive-2", "Passive: all tenses", 8),
             en("passive-3", "He is said to be rich", 10)
           ]),
-          en("gerund", "Gerund: Swimming is fun", 8),
+          en("gerund", "Gerund: Swimming is fun", 8, null, [
+            en("gerund-2", "I don’t mind you singing", 11)
+          ]),
           en("infinitive", "Infinitive: to, in order to", 8),
           en("gerund-infinitive", "stop doing or stop to do?", 8, null, [
             en("ing-or-to", "-ing or to: overview", 9)
           ]),
-          en("participles", "Walking home, I met Tom", 9)
+          en("participles", "Walking home, I met Tom", 9, null, [
+            en("participles-2", "With his eyes closed", 11)
+          ])
         ] }
       ] },
       { id: "e-satz", t: "lang.g.satz", sub: [
@@ -267,12 +272,15 @@
           en("questions", "Questions and short answers", 5),
           en("question-tags", "Question tags: isn’t it?", 6),
           en("question-prepositions", "Who are you waiting for?", 6),
-          en("emphasis", "I do like it!", 9)
+          en("emphasis", "I do like it!", 9, null, [
+            en("cleft", "It was Tom who called", 11)
+          ])
         ] },
         { id: "e-clause", t: "eng.t.clause", sub: [
           en("conjunctions", "although, so that, while", 6),
           en("relative", "Relative clauses: who, which, that", 6, null, [
-            en("relative-2", "My uncle, who lives in York", 9)
+            en("relative-2", "My uncle, who lives in York", 9),
+            en("relative-3", "He was late, which annoyed us", 11)
           ])
         ] },
         { id: "e-if", t: "eng.t.if", sub: [
@@ -295,12 +303,12 @@
       { h: ENG + "words.html", id: "words", t: "en:Word trainer", d: "eng.s.trainer", act: 1, sub: [] },
       { id: "e-me", t: "eng.w.me", sub: [field("family", 5), field("home", 5), field("food", 5), field("body", 5), field("clothes", 5), field("time", 5), field("hobbies", 5), field("sport", 6), field("health", 6), field("feelings", 7), field("youth", 10), field("consumer", 9)] },
       { id: "e-school", t: "eng.w.school", sub: [field("school", 5), field("usschool", 7), field("education", 9), field("job", 9), field("chart", 8)] },
-      { id: "e-town", t: "eng.w.town", sub: [field("town", 5), field("way", 6), field("travel", 6), field("country", 6), field("london", 8)] },
+      { id: "e-town", t: "eng.w.town", sub: [field("town", 5), field("way", 6), field("travel", 6), field("country", 6), field("london", 8), field("metropolis", 11)] },
       { id: "e-nature", t: "eng.w.nature", sub: [field("weather", 5), field("animals", 5), field("desert", 7), field("green", 9)] },
-      { id: "e-lands", t: "eng.w.lands", sub: [field("land", 6), field("usa", 7), field("canada", 8), field("australia", 9), field("scotland", 10)] },
-      { id: "e-soc", t: "eng.w.soc", sub: [field("history", 6), field("past", 7), field("west2", 8), field("politics", 8), field("identity", 9), field("civilrights", 10), field("values", 10)] },
-      { id: "e-media", t: "eng.w.media", sub: [field("culture", 6), field("feast", 6), field("media", 7), field("digital", 8), field("literature", 9), field("musicians", 10), field("filming", 10)] },
-      { id: "e-lang", t: "eng.w.lang", sub: [field("verbs", 5), field("describe", 5), field("phrasal", 6), field("phrasal2", 7), field("how", 7), field("strong", 8), field("preps", 8), field("report", 9), field("phrasal3", 10), field("trap", 10)] },
+      { id: "e-lands", t: "eng.w.lands", sub: [field("land", 6), field("usa", 7), field("canada", 8), field("australia", 9), field("scotland", 10), field("colonial", 11)] },
+      { id: "e-soc", t: "eng.w.soc", sub: [field("history", 6), field("past", 7), field("west2", 8), field("politics", 8), field("identity", 9), field("civilrights", 10), field("values", 10), field("globalisation", 11), field("news-politics", 11), field("future", 11)] },
+      { id: "e-media", t: "eng.w.media", sub: [field("culture", 6), field("feast", 6), field("media", 7), field("digital", 8), field("literature", 9), field("musicians", 10), field("filming", 10), field("text-analysis", 11)] },
+      { id: "e-lang", t: "eng.w.lang", sub: [field("verbs", 5), field("describe", 5), field("phrasal", 6), field("phrasal2", 7), field("how", 7), field("strong", 8), field("preps", 8), field("report", 9), field("phrasal3", 10), field("trap", 10), field("language", 11), field("linking", 11)] },
       { id: "e-trap", t: "eng.t.trap", sub: [
         en("phrasal-verbs", "call off, put up with", 10),
         en("false-friends", "False friends", 5),
@@ -309,7 +317,8 @@
       { id: "e-var", t: "eng.t.var", sub: [
         en("british-american", "British and American English", 8),
         en("australian-english", "Australian English", 9),
-        en("scottish-english", "Scottish English", 10)
+        en("scottish-english", "Scottish English", 10),
+        en("world-englishes", "World Englishes", 11)
       ] }
     ] }),
     box("sprechen", "eng.s.speak.t", "eng.s.speak", { hub: 1, sub: [
@@ -317,7 +326,8 @@
       en("travel-phrases", "On the move: useful phrases", 6),
       en("pictures", "Describing a picture", 6),
       en("work-phrases", "Applying for a job", 9),
-      en("discussion", "Discussing and arguing", 10)
+      en("discussion", "Discussing and arguing", 10),
+      en("small-talk", "Small talk and online meetings", 11)
     ] }),
     box("texte", "eng.s.text.t", "eng.s.text", { hub: 1, sub: [
       en("linking", "however, therefore: linking ideas", 7, null, [
@@ -327,7 +337,9 @@
         en("register", "Formal or informal?", 10)
       ]),
       en("text-talk", "Talking about stories and poems", 9),
-      en("novel-film", "Talking about novels and films", 10)
+      en("novel-film", "Talking about novels and films", 10),
+      en("analysis", "Analysing a text, writing a comment", 11),
+      en("mediation", "Mediation: from German into English", 11)
     ] }),
     box("praxis", "px.h", "eng.s.px", { hub: 1, sub: [
       { h: ENG + "words.html", ref: 1, t: "en:Word trainer", d: "eng.s.trainer" },
@@ -379,7 +391,7 @@
   // ступень только отбирает из него: своё сверху, остальное ниже. Без ступени (lv нет) — общее, видно всегда.
   var STUFEN = {};
   STUFEN[BASE] = { tree: COURSE, all: ["a1", "a2", "b1"], by: "st.by.lv", rest: "st.rest.lv" };
-  STUFEN[ENG] = { tree: ENGLISH, all: ["5", "6", "7", "8", "9", "10"], by: "st.by.g", rest: "st.rest.g" };
+  STUFEN[ENG] = { tree: ENGLISH, all: ["5", "6", "7", "8", "9", "10", "11"], by: "st.by.g", rest: "st.rest.g" };
   function branchOf(path) {
     path = path.replace(/^\/[a-z]{2}(?=\/lernen\/integration(\/|$))/, "");
     return Object.keys(STUFEN).filter(function (d) { return (path + "/").indexOf(d) === 0; })[0] || "";

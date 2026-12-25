@@ -6,8 +6,14 @@
   var api = (location.hostname === "192.168.1.21" ? "https://jasem.tastevault.online" : "") + "/api/feedback";
   var opened = Date.now();
   var from = new URLSearchParams(location.hash.slice(1));
-  var page = from.get("von") || "";
-  if (!/^\/[\w./-]*$/.test(page) || page === "/feedback.html") page = "";
+  // Открытая и предыдущая страница: адрес и название. «@ключ» — надпись сайта, владельцу она уходит по-русски.
+  function place(path, name) {
+    path = from.get(path) || "";
+    if (!/^\/[\w./?=&-]*$/.test(path) || path.length > 200 || path === "/feedback.html") return { p: "", t: "" };
+    return { p: path, t: (from.get(name) || "").slice(0, 120) };
+  }
+  function named(t, ru) { return t[0] === "@" ? (ru ? (window.UI && UI.ru && UI.ru[t.slice(1)]) : tr(t.slice(1))) || "" : t; }
+  var page = place("von", "vont"), prev = place("vor", "vort");
 
   function left() { $("fb-left").textContent = text.value.length + " / 1000"; }
   function say(key) {
@@ -15,10 +21,17 @@
     if (key) msg.setAttribute("data-i18n", key); else msg.removeAttribute("data-i18n");
   }
 
-  if (page) {
-    $("fb-page").textContent = page;
-    $("fb-from").hidden = false;
+  function show(id, x) {
+    if (!x.p) return;
+    var name = named(x.t);
+    $(id + "-name").textContent = name ? name + " · " : "";
+    $(id).textContent = x.p;
+    $(id).parentNode.hidden = false;
   }
+  function places() { show("fb-page", page); show("fb-prev", prev); }
+  places();
+  document.addEventListener("DOMContentLoaded", places);
+  new MutationObserver(places).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   if (from.get("wort")) text.value = from.get("wort").slice(0, 200);
   left();
   text.addEventListener("input", function () { left(); say(""); });
@@ -48,7 +61,10 @@
           text: text.value.trim(),
           contact: $("fb-contact").value.trim(),
           website: $("fb-website").value,
-          page: page,
+          page: page.p,
+          title: named(page.t, true),
+          prev: prev.p,
+          ptitle: named(prev.t, true),
           lang: document.documentElement.lang,
           ver: window.SITE_VERSION || "",
           spent: Math.round((Date.now() - opened) / 1000)

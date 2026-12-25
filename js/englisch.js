@@ -8,8 +8,9 @@
   // Какие листы есть, где они лежат и с какого класса идут — js/struktur.js (ENGLISH).
   var BASE = "/lernen/englisch/";
   // Что ещё впереди по программе. Готовый лист отсюда убирается.
+  // Классы, которых ещё нет: [номер, [темы]]. Пустой список — блока «Что будет дальше» на странице нет.
   var NEXT = [
-    [11, ["Gerund and participle constructions", "Aspect", "Cleft sentences, emphatic pronouns"]]];
+    [12, ["Sequence of tenses", "Aspect in all tenses", "Inversion: Never have I seen …", "Infinitive, gerund, participle", "Modal verbs", "Shakespeare and the Elizabethan age"]]];
   var ORDER = ["ru", "uk", "de", "ar", "sy", "ku", "tr", "en"], KEY = "jasem-english", DAYS = [0, 1, 3, 7, 16, 35], SIZE = 10;
 
   var lang = document.documentElement.lang || "ru", at = Math.max(0, ORDER.indexOf(lang));
@@ -270,6 +271,7 @@
 
   // Главная раздела: что ещё впереди по программе. Разделы и отбор по классу строит struktur.js.
   function hub(box) {
+    if (!NEXT.length) { box.innerHTML = ""; return; }
     box.innerHTML = "<h2 id=\"next\">" + esc(t("eng.next")) + "</h2><p class=\"prose en-p\">" + esc(t("eng.next.p")) + "</p>" + NEXT.map(function (c) {
       return "<details class=\"en-det\"><summary>" + esc(t("eng.class", { n: c[0] })) + "</summary><ul class=\"en-plan\" lang=\"en\" dir=\"ltr\">" + c[1].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></details>";
     }).join("");
@@ -297,7 +299,7 @@
   // Слова всех классов одним списком: [тема, строки, класс].
   function allWords() {
     var by = {};
-    ["", "_6", "_7", "_8", "_9", "_10"].forEach(function (x) { (window["ENGLISCH_WOERTER" + x] || []).forEach(function (g) { by[g[0]] = g[1]; }); });
+    ["", "_6", "_7", "_8", "_9", "_10", "_11"].forEach(function (x) { (window["ENGLISCH_WOERTER" + x] || []).forEach(function (g) { by[g[0]] = g[1]; }); });
     return STRUKTUR.fields().map(function (f) { return [f[0], by[f[0]] || [], f[1], f[2]]; });
   }
   function start() {

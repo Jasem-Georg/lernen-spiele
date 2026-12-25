@@ -15,7 +15,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g
 const SITE = "https://jasem.tastevault.online/lernen/englisch/";
 // Вид страницы: hub — главная раздела; key — раздел или инструмент с названием из надписей; остальное — лист.
 const LAT = { grammatik: "Grammar", wortschatz: "Vocabulary", sprechen: "Speaking", texte: "Writing", praxis: "Practice" };
-const WORDS = ["", "-6", "-7", "-8", "-9", "-10"].map((x) => "englisch-woerter" + x);
+const WORDS = ["", "-6", "-7", "-8", "-9", "-10", "-11"].map((x) => "englisch-woerter" + x);
 const card = (n) => { const id = n.h.split("/").pop(); return n.tool
   ? `\t\t\t<a class="card tool" href="${id}"><span class="title" data-i18n="${n.t}"></span><span class="text" data-i18n="${n.d}"></span></a>`
   : `\t\t\t<a class="card learn" href="${id}"><span class="kicker"><span lang="en">${LAT[id.slice(0, -5)]}</span></span><span class="title" data-i18n="${n.t}"></span><span class="text" data-i18n="${n.d}"></span></a>`; };
@@ -50,7 +50,7 @@ function page(id, name, data, node) {
   const hub = id === "hub", file = hub ? "index.html" : id + ".html", url = SITE + (hub ? "" : file);
   const key = node ? node.t : hub ? "eng.h" : "";
   if (node) name = ru(node.t);
-  const lead = hub ? "eng.lead" : node ? node.d : id === "words" ? "eng.s.trainer" : "en.d." + id, title = hub ? ru("eng.h") + ": 5–10 класс гимназии, Бавария" : name + " · " + ru("eng.h");
+  const lead = hub ? "eng.lead" : node ? node.d : id === "words" ? "eng.s.trainer" : "en.d." + id, title = hub ? ru("eng.h") + ": 5–11 класс гимназии, Бавария" : name + " · " + ru("eng.h");
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -70,7 +70,7 @@ function page(id, name, data, node) {
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Ach so, Jasem!">
 	<meta property="og:url" content="${url}">
-	<meta property="og:title" content="${esc(hub ? "Englisch, Klassen 5–10, Gymnasium" : name)}">
+	<meta property="og:title" content="${esc(hub ? "Englisch, Klassen 5–11, Gymnasium" : name)}">
 	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
 ${boot}
 ${["ui", "ui-lang", "ui-more", "ui-en", "struktur", "i18n"].map((f) => `<script src="/js/${f}.js?v=${tag}"></script>`).join("\n")}
@@ -94,7 +94,7 @@ const dir = path.join(root, "lernen/englisch");
 const put = (file, text) => { fs.writeFileSync(path.join(dir, file + ".html"), text); n++; };
 let n = 0;
 put("index", page("hub", "", []));
-for (const node of parts) { const id = node.h.split("/").pop().slice(0, -5); put(id, page(id, "", id === "tabellen" ? [5, 6, 7, 8, 9, 10].map((g) => "englisch-" + g) : [], node)); }
+for (const node of parts) { const id = node.h.split("/").pop().slice(0, -5); put(id, page(id, "", id === "tabellen" ? [5, 6, 7, 8, 9, 10, 11].map((g) => "englisch-" + g) : [], node)); }
 put("words", page("words", "Word trainer", WORDS));
 for (const c of STRUKTUR.plan()) for (const [id, name] of c.s) put(id, page(id, name, /^irregular/.test(id) ? ["englisch-woerter"] : ["englisch-" + c.g]));
 // Прежние тренажёры по классам: старые ссылки ведут в общий, слово из адреса сохраняется.

@@ -950,4 +950,4 @@ html[data-theme="light"] .z-genau { --z: #6f6658; }
 html[data-theme="light"] .st-star { color: #23803a; }
 .st-at { margin: 0 0 4px; font-size: 0.85rem; }
 .card.st-off { opacity: 0.6; }
-@media (max-width: 480px) { .st-bar { gap: 4px; } .st-bar button { min-width: 32px; padding: 4px 8px; } .st-bar span { margin-inline-start: 2px; } }
+@media (max-width: 480px) { .st-bar { gap: 4px; } .st-bar button { min-width: 32px; padding: 4px 7px; } .st-bar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

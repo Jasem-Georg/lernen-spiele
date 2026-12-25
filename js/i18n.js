@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.25.0";
+  var VERSION = "1.26.0";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -223,10 +223,43 @@
     return el ? tr(el.getAttribute("data-i18n")) : document.title;
   }
 
-  // Страница и слово идут после «#», поэтому в журнал сервера не попадают.
-  function feedbackHref(word) {
-    return "/feedback.html#von=" + encodeURIComponent(location.pathname) + (word ? "&wort=" + encodeURIComponent(word) : "");
+  // Открытая страница: адрес и название. Название — ключ надписи («@int.h») или сам заголовок.
+  // Из запроса остаётся только выбор на странице (класс, тема, число), искомые слова не берём.
+  function herePage() {
+    var h = document.querySelector("main h1, h1"), key = h && h.getAttribute("data-i18n"), keep = [];
+    new URLSearchParams(location.search).forEach(function (v, k) { if (/^[kfn]$/.test(k) && /^[\w-]{1,30}$/.test(v)) keep.push(k + "=" + v); });
+    // Выбранный класс или уровень страница прячет из адреса и помнит сама.
+    var dir = window.STRUKTUR && STRUKTUR.branch(location.pathname), step = dir && STRUKTUR.focus(dir);
+    if (step && !keep.some(function (x) { return x[0] === "k"; })) keep.push("k=" + step);
+    return { p: location.pathname + (keep.length ? "?" + keep.join("&") : ""), t: key ? "@" + key : (h ? h.textContent : document.title).replace(/\s+/g, " ").trim().slice(0, 120) };
   }
+  // Две последние страницы для обратной связи. Помнит их только эта вкладка, до закрытия.
+  function bare(p) { return plain(p.split("?")[0]).replace(/index\.html$/, ""); }
+  function trail() {
+    var now = herePage(), was = {};
+    try { was = JSON.parse(sessionStorage.getItem("jasem-weg") || "{}") || {}; } catch (e) {}
+    var prev = was.now && bare(was.now.p) !== bare(now.p) ? was.now : was.prev;
+    return { now: now, prev: prev && bare(prev.p) !== bare(now.p) ? prev : null };
+  }
+  function keepTrail() {
+    if (location.pathname === "/feedback.html") return;
+    try { sessionStorage.setItem("jasem-weg", JSON.stringify(trail())); } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", keepTrail); else keepTrail();
+  window.addEventListener("pageshow", function (e) { if (e.persisted) keepTrail(); });
+  // Страницы и слово идут после «#», поэтому в журнал сервера не попадают.
+  function feedbackHref(word) {
+    if (location.pathname === "/feedback.html") return "/feedback.html" + location.hash;
+    var way = trail(), q = [["von", way.now.p], ["vont", way.now.t]];
+    if (way.prev) q.push(["vor", way.prev.p], ["vort", way.prev.t]);
+    if (word) q.push(["wort", word]);
+    return "/feedback.html#" + q.map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
+  }
+  // Класс или тему могли выбрать уже после загрузки: ссылку обновляем в момент нажатия.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="/feedback.html#"]');
+    if (a) a.href = feedbackHref(new URLSearchParams(a.hash.slice(1)).get("wort") || "");
+  }, true);
   // Раздел, в котором открыта страница: [адрес, ключ названия, папка раздела, если она другая]. На главной раздела нет.
   function sitePart() {
     return [
@@ -307,7 +340,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261225c";
+    tag.src = "/js/ue.js?v=20261225d";
     document.head.appendChild(tag);
   }
 
@@ -494,13 +527,13 @@
         (file === "struktur.js" && window.STRUKTUR) ||
         (file === "ki.js" && window.KI) ||
         (file === "suche.js" && window.SUCHE) || (file === "rus.js" && window.UI && UI.ru && UI.ru["rs.h"]) ||
-        (file === "englisch-woerter.js" && window.ENGLISCH_WOERTER) || (file === "englisch-woerter-6.js" && window.ENGLISCH_WOERTER_6) || (file === "englisch-woerter-7.js" && window.ENGLISCH_WOERTER_7) || (file === "englisch-woerter-8.js" && window.ENGLISCH_WOERTER_8) || (file === "englisch-woerter-9.js" && window.ENGLISCH_WOERTER_9) || (file === "englisch-woerter-10.js" && window.ENGLISCH_WOERTER_10);
+        (file === "englisch-woerter.js" && window.ENGLISCH_WOERTER) || (file === "englisch-woerter-6.js" && window.ENGLISCH_WOERTER_6) || (file === "englisch-woerter-7.js" && window.ENGLISCH_WOERTER_7) || (file === "englisch-woerter-8.js" && window.ENGLISCH_WOERTER_8) || (file === "englisch-woerter-9.js" && window.ENGLISCH_WOERTER_9) || (file === "englisch-woerter-10.js" && window.ENGLISCH_WOERTER_10) || (file === "englisch-woerter-11.js" && window.ENGLISCH_WOERTER_11);
     }
     function loadOne(file) {
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261225c";
+        tag.src = "/js/" + file + "?v=20261225d";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -511,7 +544,7 @@
       searchWait = loadOne("gloss.js").then(function () {
         return loadOne("gloss-sheets.js");
       }).then(function () {
-        return Promise.all(["lex.js", "rede.js", "verben.js", "karten.js", "dialekt.js", "begriffe.js", "englisch-woerter.js", "englisch-woerter-6.js", "englisch-woerter-7.js", "englisch-woerter-8.js", "englisch-woerter-9.js", "englisch-woerter-10.js", "struktur.js", "rus.js", "suche.js"].map(loadOne));
+        return Promise.all(["lex.js", "rede.js", "verben.js", "karten.js", "dialekt.js", "begriffe.js", "englisch-woerter.js", "englisch-woerter-6.js", "englisch-woerter-7.js", "englisch-woerter-8.js", "englisch-woerter-9.js", "englisch-woerter-10.js", "englisch-woerter-11.js", "struktur.js", "rus.js", "suche.js"].map(loadOne));
       });
       return searchWait;
     }
@@ -2796,7 +2829,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261225c";
+    tag.src = "/js/begriffe.js?v=20261225d";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

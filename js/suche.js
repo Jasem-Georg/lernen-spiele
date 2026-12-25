@@ -258,7 +258,7 @@
     }
     var grade = {};
     if (root.STRUKTUR) STRUKTUR.fields().forEach(function (f) { grade[f[0]] = f[1]; });
-    ["", "_6", "_7", "_8", "_9", "_10"].forEach(function (x) {
+    ["", "_6", "_7", "_8", "_9", "_10", "_11"].forEach(function (x) {
       (root["ENGLISCH_WOERTER" + x] || []).forEach(function (group) {
         group[1].forEach(function (row) {
           put("ew-" + row[0], row[0], [], row.slice(1), ENG + "words.html#" + encodeURIComponent("w-" + row[0]), "eng.f." + group[0], grade[group[0]]);

@@ -62,7 +62,7 @@ const eng = (() => {
     for (const b of ENGLISCH[id].b) { if (b.t) n.tables++; n.examples += (b.ex || []).length; }
   }
   const size = {}, by = {};
-  for (const x of ["", "_6", "_7", "_8", "_9", "_10"]) for (const g of global["ENGLISCH_WOERTER" + x]) size[g[0]] = g[1].length;
+  for (const x of ["", "_6", "_7", "_8", "_9", "_10", "_11"]) for (const g of global["ENGLISCH_WOERTER" + x]) size[g[0]] = g[1].length;
   const list = STRUKTUR.fields().map(([id, lv]) => { by[lv] = (by[lv] || 0) + size[id]; n.words += size[id]; return [id, size[id]]; });
   const lost = Object.keys(size).filter((id) => !list.some((x) => x[0] === id));
   if (lost.length) throw new Error("Темы слов не внесены в структуру: " + lost.join(", "));
