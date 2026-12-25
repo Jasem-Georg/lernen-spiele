@@ -8,10 +8,9 @@
 	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../../css/portal.css?v=20261225f">
-	<title data-i18n="sol.h">Солнечная система: планеты в движении</title>
-	<meta name="robots" content="noindex">
-	<meta name="description" content="Живая модель Солнечной системы для начальной школы: настоящие орбиты планет, светящийся след, размеры и расстояния.">
+	<link rel="stylesheet" href="../../css/portal.css?v=20261225g">
+	<title data-i18n="sol.h">Солнечная система: интерактивная 3D-модель для детей · Ach so, Jasem!</title>
+	<meta name="description" content="Движение планет вокруг Солнца в 3D: крути космос пальцем и лети к любой планете. Планеты по порядку, настоящие орбиты, размеры и расстояния. Бесплатно, в браузере.">
 	<link rel="canonical" href="https://jasem.tastevault.online/lernen/grundschule/sonnensystem.html">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://jasem.tastevault.online/lernen/grundschule/sonnensystem.html">
@@ -46,14 +45,14 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261225f"></script>
-<script src="/js/ui-lang.js?v=20261225f"></script>
-<script src="/js/ui-more.js?v=20261225f"></script>
-<script src="/js/ui-en.js?v=20261225f"></script>
-<script src="/js/gloss.js?v=20261225f"></script>
-<script src="/js/letters.js?v=20261225f"></script>
-<script src="/js/i18n.js?v=20261225f"></script>
-<script src="/js/stimme.js?v=20261225f"></script>
+<script src="/js/ui.js?v=20261225g"></script>
+<script src="/js/ui-lang.js?v=20261225g"></script>
+<script src="/js/ui-more.js?v=20261225g"></script>
+<script src="/js/ui-en.js?v=20261225g"></script>
+<script src="/js/gloss.js?v=20261225g"></script>
+<script src="/js/letters.js?v=20261225g"></script>
+<script src="/js/i18n.js?v=20261225g"></script>
+<script src="/js/stimme.js?v=20261225g"></script>
 <style>
 html.sol-lock,html.sol-lock body{overflow:hidden}
 #sol button{font:600 1rem/1.25 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;touch-action:manipulation;min-height:44px;padding:6px 12px}
@@ -88,6 +87,7 @@ html.sol-lock,html.sol-lock body{overflow:hidden}
 #sol-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:0}
 #sol-rows dt{color:var(--muted);font-size:.88rem}
 #sol-rows dd{margin:0;font-weight:600}
+.sol-list{max-width:46rem;padding-inline-start:1.6em}.sol-list li{margin:6px 0}
 .sol-q{margin:8px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .sol-q summary{cursor:pointer;font-weight:600}
 .sol-q p{margin:8px 0 0}
@@ -105,7 +105,7 @@ html.sol-lock,html.sol-lock body{overflow:hidden}
 <body>
 
 	<main class="wrap wide">
-		<p class="crumb"><a href="../../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../index.html" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="learn.gs.k">Грундшуле</a><span aria-hidden="true">/</span><span data-i18n="sol.card">Солнечная система</span></p>
+		<p class="crumb"><a href="../../" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="../" data-i18n="crumb.learn">Обучение</a><span aria-hidden="true">/</span><a href="./" data-i18n="learn.gs.k">Грундшуле</a><span aria-hidden="true">/</span><span data-i18n="sol.card">Солнечная система</span></p>
 		<h1 data-i18n="sol.h">Солнечная система: планеты в движении</h1>
 		<p class="lead"><b data-i18n="sol.age">2–4 класс</b>. <span data-i18n="sol.lead">Крути космос пальцем, нажми на планету и лети к ней.</span></p>
 		<div id="sol">
@@ -120,29 +120,41 @@ html.sol-lock,html.sol-lock body{overflow:hidden}
 					<button type="button" id="sol-out">−</button>
 					<button type="button" id="sol-home">⌂</button>
 				</div>
-				<p id="sol-no" data-i18n="sol.no" hidden></p>
+				<p id="sol-no" data-i18n="sol.no" hidden>Этот браузер не умеет показывать объёмную графику. Попробуй открыть страницу на другом устройстве.</p>
 			</div>
 			<div id="sol-time">
 				<div class="sol-row"><button type="button" id="sol-play"></button><button type="button" id="sol-zero" data-i18n="sol.zero"></button></div>
-				<div class="sol-row" id="sol-speed"><span data-i18n="sol.sec"></span><button type="button" data-v="1/365.25" aria-pressed="false" data-i18n="sol.s1"></button><button type="button" data-v="7/365.25" aria-pressed="false" data-i18n="sol.s2"></button><button type="button" data-v="1/12" aria-pressed="false" data-i18n="sol.s3"></button><button type="button" data-v="0.5" aria-pressed="false" data-i18n="sol.s4"></button><button type="button" data-v="2" aria-pressed="false" data-i18n="sol.s5"></button></div>
+				<div class="sol-row" id="sol-speed"><span data-i18n="sol.sec">Одна секунда — это</span><button type="button" data-v="1/365.25" aria-pressed="false" data-i18n="sol.s1"></button><button type="button" data-v="7/365.25" aria-pressed="false" data-i18n="sol.s2"></button><button type="button" data-v="1/12" aria-pressed="false" data-i18n="sol.s3"></button><button type="button" data-v="0.5" aria-pressed="false" data-i18n="sol.s4"></button><button type="button" data-v="2" aria-pressed="false" data-i18n="sol.s5"></button></div>
 			</div>
 			<p id="sol-text" aria-live="polite"></p>
 			<div class="sol-row" id="sol-chips" role="group"></div>
-			<p class="sol-note" data-i18n="sol.laps"></p>
+			<p class="sol-note" data-i18n="sol.laps">Число рядом с планетой — сколько кругов вокруг Солнца она пролетела, пока ты смотришь.</p>
 			<section id="sol-card" hidden>
 				<div class="sol-top"><h2 id="sol-name"></h2><span id="sol-de"></span><button type="button" id="sol-say" hidden>🔊</button></div>
 				<p id="sol-fact"></p>
 				<dl id="sol-rows"></dl>
 			</section>
 		</div>
+		<h2 data-i18n="sol.list">Планеты по порядку от Солнца</h2>
+		<ol class="sol-list">
+			<li><b data-i18n="sol.n.mercury">Меркурий</b>. <span data-i18n="sol.f.mercury">Самая маленькая и самая быстрая планета. Днём там жарче, чем в духовке, а ночью страшный мороз.</span></li>
+			<li><b data-i18n="sol.n.venus">Венера</b>. <span data-i18n="sol.f.venus">Самая горячая планета: около 460 градусов. Густые облака держат тепло, как одеяло. Вращается она в обратную сторону.</span></li>
+			<li><b data-i18n="sol.n.earth">Земля</b>. <span data-i18n="sol.f.earth">Наш дом. Это единственная планета, где мы точно знаем о жизни. Вокруг Земли летает Луна.</span></li>
+			<li><b data-i18n="sol.n.mars">Марс</b>. <span data-i18n="sol.f.mars">Марс красный, потому что его пыль ржавая. Там стоит огромный вулкан Олимп: он в два с половиной раза выше Эвереста.</span></li>
+			<li><b data-i18n="sol.n.jupiter">Юпитер</b>. <span data-i18n="sol.f.jupiter">Самая большая планета. Красное пятно на ней — это буря, и она шире всей Земли.</span></li>
+			<li><b data-i18n="sol.n.saturn">Сатурн</b>. <span data-i18n="sol.f.saturn">Кольца Сатурна — это кусочки льда и камней. Одни мелкие, как песчинки, другие большие, как дом.</span></li>
+			<li><b data-i18n="sol.n.uranus">Уран</b>. <span data-i18n="sol.f.uranus">Уран лежит на боку и будто катится вокруг Солнца, как мяч.</span></li>
+			<li><b data-i18n="sol.n.neptune">Нептун</b>. <span data-i18n="sol.f.neptune">Самая далёкая планета. Там дуют самые быстрые ветры. Один год на Нептуне длится 165 наших лет.</span></li>
+		</ol>
 		<h2 data-i18n="sol.q">Посмотри и ответь</h2>
-		<details class="sol-q"><summary data-i18n="sol.q1"></summary><p data-i18n="sol.a1"></p></details>
-		<details class="sol-q"><summary data-i18n="sol.q2"></summary><p data-i18n="sol.a2"></p></details>
-		<details class="sol-q"><summary data-i18n="sol.q3"></summary><p data-i18n="sol.a3"></p></details>
+		<details class="sol-q"><summary data-i18n="sol.q1">Сколько кругов пролетит Меркурий, пока Земля сделает один?</summary><p data-i18n="sol.a1">Чуть больше четырёх. Меркурию хватает 88 дней на круг.</p></details>
+		<details class="sol-q"><summary data-i18n="sol.q2">Почему у ближних планет след длинный, а у дальних короткий?</summary><p data-i18n="sol.a2">Ближние летят быстрее: Солнце притягивает их сильнее.</p></details>
+		<details class="sol-q"><summary data-i18n="sol.q3">Могут ли планеты столкнуться?</summary><p data-i18n="sol.a3">Нет: у каждой своя дорога, и дороги планет не пересекаются.</p></details>
 		<h2 data-i18n="sol.true">Что здесь по-настоящему</h2>
-		<p data-i18n="sol.true1"></p>
-		<p data-i18n="sol.true2"></p>
+		<p data-i18n="sol.true1">Настоящие: форма и наклон орбит, скорость планет и их места на сегодняшний день. Данные NASA и JPL.</p>
+		<p data-i18n="sol.true2">Изменено, чтобы было видно: в «Все планеты» планеты намного крупнее, а дальние орбиты придвинуты. Цвета и рисунок планет нарисованы, это не фотографии.</p>
+		<nav class="st-langs"><a lang="ru" hreflang="ru" href="/lernen/grundschule/sonnensystem.html">Русский</a> <a lang="uk" hreflang="uk" href="/uk/lernen/grundschule/sonnensystem.html">Українська</a> <a lang="de" hreflang="de" href="/de/lernen/grundschule/sonnensystem.html">Deutsch</a> <a lang="en" hreflang="en" href="/en/lernen/grundschule/sonnensystem.html">English</a> <a lang="tr" hreflang="tr" href="/tr/lernen/grundschule/sonnensystem.html">Türkçe</a> <a lang="ar" hreflang="ar" href="/ar/lernen/grundschule/sonnensystem.html">العربية</a></nav>
 	</main>
-<script src="/js/sonne.js?v=20261225f"></script>
+<script src="/js/sonne.js?v=20261225g"></script>
 </body>
 </html>

@@ -60,3 +60,4 @@ trennbare/index.html | Trennbare Verben im Deutschen: Regel und Beispiele | Verb
 uhr/index.html | Uhrzeit auf Deutsch: Warum halb drei 2:30 Uhr ist | Halb drei gesagt, um 3:30 Uhr gekommen? Nach der Uhrzeit fragen und sie nennen: halb, Viertel, offiziell und im Gespräch.
 uhr/trainer.html | Uhrzeit üben: interaktive Uhr auf Deutsch | Stell die Zeiger oder gib die Zeit in Ziffern ein und sieh, wie die Uhrzeit auf Deutsch heißt.
 zahlen-zeit/index.html | Zahlen und Uhrzeit auf Deutsch: zählen, Uhr, Wochentage | Zahlen, Uhrzeit, Wochentage und Tageszeiten auf Deutsch: Regeln, Tabellen und Übungen mit Ton für Niveau A1.
+lernen/grundschule/sonnensystem.html | Sonnensystem interaktiv für Kinder: 3D-Animation der Planeten | Sonnensystem als 3D-Simulation im Browser: Weltall drehen und zu jedem Planeten fliegen. Reihenfolge der Planeten, echte Umlaufbahnen, Größenvergleich. Für die Grundschule, kostenlos.

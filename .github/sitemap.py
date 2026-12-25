@@ -21,7 +21,8 @@ subprocess.run(["node", str(root / ".github/struktur.js")], check=True)
 PART = "lernen/integration/"
 ENG = "lernen/englisch/"
 # Русская и украинская ветки языковых копий не имеют: в Google идут как есть, без hreflang.
-OPEN = (PART, ENG, "lernen/russisch/", "lernen/ukrainisch/")
+SOL = "lernen/grundschule/sonnensystem.html"
+OPEN = (PART, ENG, SOL, "lernen/russisch/", "lernen/ukrainisch/")
 # Собраны sprachen.js: /uk/lernen/integration/… Связь языков (hreflang) идёт через карту сайта.
 LANGS = sorted(p.stem for p in (root / ".github/sprachen").glob("*.txt"))
 SITE = "https://jasem.tastevault.online/"
@@ -64,12 +65,12 @@ if bad:
 def links(url):
     """Все языковые версии страницы. Список у каждой версии один и тот же, иначе Google его не примет."""
     ru = re.sub(rf"^{SITE}({'|'.join(LANGS)})/", SITE, url)
-    if not ru.startswith((SITE + PART, SITE + ENG)):
+    if not ru.startswith((SITE + PART, SITE + ENG, SITE + SOL)):
         return ""
     # Английский для школы есть по-русски и по-немецки; остальным показываем немецкую страницу.
     eng = ru.startswith(SITE + ENG)
     pairs = [("ru", ru)] + [(g, ru.replace(SITE, f"{SITE}{g}/")) for g in (["de"] if eng else LANGS)]
-    pairs.append(("x-default", pairs[1][1] if eng else ru))
+    pairs.append(("x-default", pairs[1][1] if eng else SITE + "en/" + SOL if ru == SITE + SOL else ru))
     lost = [u for _, u in pairs if u not in urls]
     if lost:
         sys.exit("Нет языковой версии:\n" + "\n".join(lost))

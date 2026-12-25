@@ -60,3 +60,4 @@ trennbare/index.html | Separable verbs in German: the rule and examples | Verbs 
 uhr/index.html | Telling the time in German: why halb drei is 2:30 | They said halb drei and you turned up at 3:30? How to ask and tell the time in German: halb, Viertel, official and everyday.
 uhr/trainer.html | Clock trainer: telling the time in German online | Set the time with the hands or type it in digits and see what it is called in German.
 zahlen-zeit/index.html | Numbers and time in German: counting, the clock, days of the week | Numbers, telling the time, days of the week and times of day in German: rules, tables and trainers with audio for level A1.
+lernen/grundschule/sonnensystem.html | Interactive solar system for kids: 3D model of the planets | A 3D solar system in your browser: turn space with your finger and fly to any planet. Planets in order, real orbits, sizes and distances. Free, no sign-up.

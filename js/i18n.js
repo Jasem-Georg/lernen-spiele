@@ -1,6 +1,6 @@
 (function () {
   // Версия сайта в строке статуса. Как её менять: .cursor/rules/version.mdc
-  var VERSION = "1.28.0";
+  var VERSION = "1.29.0";
 
   var CODES = ["uk", "ru", "de", "en", "ar", "sy", "ku", "tr"];
   // Языки, у которых раздел «Интеграция» лежит на своих адресах: /uk/lernen/integration/…
@@ -8,11 +8,11 @@
   var OWN = ["uk", "de", "en", "tr", "ar"];
   var PART = "/lernen/integration/";
   // Английский для школы: по-немецки на своём адресе /de/lernen/englisch/, остальные языки — выбором.
-  var OWN_ENG = ["de"], ENG = "/lernen/englisch/";
-  function ownIn(path) { return path.indexOf(PART) === 0 ? OWN : path.indexOf(ENG) === 0 ? OWN_ENG : []; }
+  var OWN_ENG = ["de"], ENG = "/lernen/englisch/", SOL = "/lernen/grundschule/sonnensystem.html";
+  function ownIn(path) { return path.indexOf(PART) === 0 ? OWN : path.indexOf(ENG) === 0 ? OWN_ENG : path === SOL ? OWN : []; }
   var FIXED = document.documentElement.getAttribute("data-page-lang") || "";
   // Адрес без языка: по нему сверяются меню, «Дальше», избранное.
-  function plain(path) { return path.replace(/^\/[a-z]{2}(?=\/lernen\/(integration|englisch)(\/|$))/, ""); }
+  function plain(path) { return path.replace(/^\/[a-z]{2}(?=\/lernen\/((integration|englisch)(\/|$)|grundschule\/sonnensystem\.html))/, ""); }
   function inLang(path, lang) {
     path = plain(path);
     return ownIn(path).indexOf(lang) >= 0 ? "/" + lang + path : path;
@@ -60,7 +60,7 @@
       // На английском разделе — только если человек уже пришёл сюда с нашей английской страницы.
       var here = location.pathname, came = false;
       try { came = sessionStorage.getItem("jasem-en") === "1"; } catch (err) {}
-      if (!want && english && here.indexOf(PART) !== 0 && (here.indexOf(ENG) !== 0 || came)) {
+      if (!want && english && ownIn(here).indexOf("en") < 0 && (here.indexOf(ENG) !== 0 || came)) {
         want = "en";
         try { sessionStorage.setItem("jasem-en", "1"); } catch (err) {}
       }
@@ -349,7 +349,7 @@
     if (!/\/lernen\/integration\//.test(location.pathname)) return;
     if (document.querySelector('script[src*="/js/ue.js"]')) return;
     var tag = document.createElement("script");
-    tag.src = "/js/ue.js?v=20261225f";
+    tag.src = "/js/ue.js?v=20261225g";
     document.head.appendChild(tag);
   }
 
@@ -544,7 +544,7 @@
       if (knownFile(file) || document.querySelector('script[src*="/js/' + file + '"]')) return Promise.resolve();
       return new Promise(function (ok) {
         var tag = document.createElement("script");
-        tag.src = "/js/" + file + "?v=20261225f";
+        tag.src = "/js/" + file + "?v=20261225g";
         tag.onload = function () { ok(); };
         tag.onerror = function () { ok(); };
         document.head.appendChild(tag);
@@ -2840,7 +2840,7 @@
     }
     if (window.BEGRIFFE && window.linkBegriffe) { show(); return; }
     var tag = document.createElement("script");
-    tag.src = "/js/begriffe.js?v=20261225f";
+    tag.src = "/js/begriffe.js?v=20261225g";
     tag.onload = show;
     tag.onerror = show;
     document.head.appendChild(tag);

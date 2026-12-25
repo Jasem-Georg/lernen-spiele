@@ -10,9 +10,11 @@ const PART = "lernen/integration/", SITE = "https://jasem.tastevault.online/";
 // Имя сайта в конце каждого заголовка. На русских страницах оно стоит прямо в <title>.
 const NAME = "Ach so, Jasem!";
 
+// Отдельная страница на всех языках: Солнечная система. Её строка в <язык>.txt начинается с полного адреса.
+const SOL = "lernen/grundschule/sonnensystem.html";
 const ENG = "lernen/englisch/", seoEng = require("./englisch-seo.js");
 // Какие разделы есть на своём адресе у этого языка; тот же список — OWN и OWN_ENG в js/i18n.js.
-const partsOf = (lang) => lang === "de" ? [PART, ENG] : [PART];
+const partsOf = (lang) => lang === "de" ? [PART, ENG, SOL] : [PART, SOL];
 
 function build(lang) {
   const rtl = RTL.includes(lang), pack = box.UI[lang], ru = box.UI.ru, say = k => pack[k] != null ? pack[k] : ru[k];
@@ -29,6 +31,8 @@ function build(lang) {
   const lost = files.filter(f => !seo[f]);
   if (lost.length) throw new Error(`Нет заголовка и описания в .github/sprachen/${lang}.txt:\n` + lost.join("\n"));
   const all = files.map(f => [PART, f, seo[f]]);
+  if (!seo[SOL]) throw new Error(`Нет строки ${SOL} в ${lang}.txt`);
+  all.push(["lernen/grundschule/", "sonnensystem.html", seo[SOL]]);
   if (partsOf(lang).includes(ENG)) {
     const w = require("./baum.js").kit(lang), info = {};
     for (const c of w.STRUKTUR.plan()) for (const [id, name, kind] of c.s) info[id] = [name, c.g, kind, say("en.d." + id), ((w.ENGLISCH[id] || {}).q || []).length, ((w.ENGLISCH[id] || {}).b || []).some(b => b.t)];
@@ -64,7 +68,7 @@ function build(lang) {
             continue;
           }
           const u = new URL(v.replace(/&amp;/g, "&"), here);
-          if (!u.pathname.startsWith("/" + part)) set(n, a, u.pathname + u.search + u.hash);
+          if (!partsOf(lang).some(p => u.pathname.startsWith("/" + p))) set(n, a, u.pathname + u.search + u.hash);
         }
         if (attr(n, "data-i18n-alt") !== null) set(n, "alt", say(attr(n, "data-i18n-alt")));
         for (const a of ["src", "href"]) if (attr(n, "data-lang-" + a) !== null) set(n, a, attr(n, "data-lang-" + a).replace("{}", lang));

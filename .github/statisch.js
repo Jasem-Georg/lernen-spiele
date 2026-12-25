@@ -4,8 +4,8 @@
 const fs = require("fs"), path = require("path");
 const { ROOT, parse, text, attr, set, has, fill } = require("./baum.js");
 const NAMES = { ru: "Русский", uk: "Українська", de: "Deutsch", en: "English", tr: "Türkçe", ar: "العربية" };
-const LANGS = { "lernen/integration/": ["ru", "uk", "de", "en", "tr", "ar"], "lernen/englisch/": ["ru", "de"] };
-const files = ["index.html", "lernen/index.html"];
+const LANGS = { "lernen/integration/": ["ru", "uk", "de", "en", "tr", "ar"], "lernen/englisch/": ["ru", "de"], "lernen/grundschule/sonnensystem.html": ["ru", "uk", "de", "en", "tr", "ar"] };
+const files = ["index.html", "lernen/index.html", "lernen/grundschule/sonnensystem.html"];
 for (const d of ["lernen/integration/", "lernen/englisch/", "lernen/russisch/", "lernen/ukrainisch/"])
   for (const f of fs.readdirSync(path.join(ROOT, d), { recursive: true })) if (/\.html$/.test(f)) files.push(d + f.replace(/\\/g, "/"));
 let n = 0;

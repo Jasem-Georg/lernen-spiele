@@ -60,3 +60,4 @@ trennbare/index.html | Almancada ayrılabilen fiiller: kural ve örnekler | Alma
 uhr/index.html | Almanca saatler: halb drei neden 2:30? | halb drei dediler, sen 3:30'da mı geldin? Almancada saat nasıl sorulur ve söylenir: halb, Viertel, resmî ve günlük dilde.
 uhr/trainer.html | Saat alıştırması: Almanca saatler çevrim içi | Saati ibrelerle ayarla ya da rakamla gir, Almanca nasıl söylendiğini gör.
 zahlen-zeit/index.html | Almancada sayılar ve zaman: saymak, saat, haftanın günleri | Almanca sayılar, saat, haftanın günleri ve günün bölümleri: A1 seviyesi için kurallar, tablolar ve sesli alıştırmalar.
+lernen/grundschule/sonnensystem.html | Çocuklar için Güneş sistemi: 3D animasyon | Gezegenlerin Güneş çevresindeki hareketi 3D olarak: uzayı parmağınla çevir, istediğin gezegene uç. Gezegenlerin sıralaması, gerçek yörüngeler ve büyüklükler. Ücretsiz.

@@ -472,7 +472,7 @@
   function section(dir) { return SECTIONS.filter(function (n) { return n.dir === dir; })[0] || null; }
   // Раздел, в котором лежит страница: самый глубокий подходящий.
   function scope(path) {
-    path = path.replace(/^\/[a-z]{2}(?=\/lernen\/(integration|englisch)(\/|$))/, "");
+    path = path.replace(/^\/[a-z]{2}(?=\/lernen\/((integration|englisch)(\/|$)|grundschule\/))/, "");
     var best = "/";
     SECTIONS.forEach(function (n) {
       if ([n.dir].concat(n.more || []).some(function (p) { return (path + "/").indexOf(p) === 0; }) && n.dir.length > best.length) best = n.dir;

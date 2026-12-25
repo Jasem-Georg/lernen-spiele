@@ -86,7 +86,7 @@ function fill(tree, file, lang) {
       } else if (kind && kind !== "site") put(n, w.STRUKTUR.html(kind, "/" + file));
       if (attr(n, "id") === "englisch") put(n, w.ENGLISCH_HTML(attr(n, "data-id")));
       if (n.tag === "a") inLink = true;
-      if ((inLink || kind || n.tag === "summary") && key && !n.kids.length && attr(n, "data-i18n-aria") === null && say(lang, key) != null) n.kids = [esc(say(lang, key))];
+      if ((inLink || kind || /^(summary|p|li|b|span|h2)$/.test(n.tag)) && key && !n.kids.length && attr(n, "data-i18n-aria") === null && attr(n, "data-i18n-html") === null && !has(n, "say-none") && say(lang, key) != null) n.kids = [esc(say(lang, key))];
     }
     n.kids.forEach((k) => walk(k, inLink));
   })(tree, false);

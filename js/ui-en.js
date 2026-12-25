@@ -234,6 +234,7 @@ UI.en = {
   "lx.lead": "The words we work with. The search covers German and the translation, typos included.",
   "lx.find": "Word or translation, for example Pflege",
   "rd.find": "Sentence or translation, for example Termin",
+  "sol.list": "The planets in order from the Sun",
   "en.num.main": "In English",
   "en.d.places": "Watch the scene and guess the preposition: in, under, behind, through",
   "en.d.directions": "Walk around the map, take trams and the underground, and explain the way",
