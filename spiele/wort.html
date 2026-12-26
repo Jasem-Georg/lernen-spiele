@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../css/portal.css?v=20261227a">
+	<title data-i18n="wt.h">Угадай слово</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="«Угадай слово»: немецкое слово из пяти букв, шесть попыток, слова уровней A1–B1 с переводом. Бесплатно, без регистрации и рекламы.">
+	<link rel="canonical" href="https://jasem.tastevault.online/spiele/wort.html">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jasem.tastevault.online/spiele/wort.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Errate das Wort">
+	<meta property="og:description" content="Ein deutsches Wort mit fünf Buchstaben, sechs Versuche: ohne Anmeldung, ohne Werbung.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261227a"></script>
+<script src="/js/ui-lang.js?v=20261227a"></script>
+<script src="/js/ui-more.js?v=20261227a"></script>
+<script src="/js/ui-en.js?v=20261227a"></script>
+<script src="/js/gloss.js?v=20261227a"></script>
+<script src="/js/letters.js?v=20261227a"></script>
+<script src="/js/i18n.js?v=20261227a"></script>
+<style>
+.gm{max-width:480px;margin:0 auto}
+.gm-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:8px 0}
+.gm-row p{margin:0}
+.gm-row b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.gm-btn{font:600 .92rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+.gm-btn:hover{border-color:var(--link)}
+.gm-btn:disabled{opacity:.45;cursor:default}
+.gm-btn[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 22%,var(--card))}
+.gm :focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.gm-say{min-height:1.5em;margin:6px 0;text-align:center;font-weight:600}
+.gm-end{text-align:center;padding:14px;margin:8px 0;border:1px solid var(--stripe,#7dcea0);border-radius:14px;background:var(--card)}
+.gm-end[hidden]{display:none}
+.gm-end p{margin:0 0 10px;font-size:1.15rem;font-weight:600}
+.gm{max-width:560px}
+.gm-row .gm-btn{min-height:36px;font-size:.85rem;padding:4px 10px}
+#wt{max-width:480px}
+#wt-board,#wt-kb{direction:ltr;-webkit-user-select:none;user-select:none}
+#wt-board{--t:min(46px,14vw);display:grid;gap:5px;justify-content:center;margin:10px 0}
+#wt-board div{display:grid;grid-template-columns:repeat(5,var(--t));gap:5px}
+#wt-board span{height:var(--t);display:grid;place-items:center;font:700 1.4rem/1 var(--sans);border:2px solid var(--line);border-radius:8px;color:var(--ink)}
+#wt-board span.typed{border-color:var(--muted)}
+#wt .s2{background:#2e8b4f;border-color:#2e8b4f;color:#fff}
+#wt .s1{background:#b7791f;border-color:#b7791f;color:#fff;box-shadow:inset 0 -5px 0 rgba(255,255,255,.55)}
+#wt .s0{background:#5c5a57;border-color:#5c5a57;color:#fff}
+#wt-kb .s0{opacity:.45}
+#wt-board .turn{animation:wtt .3s ease-out}
+#wt-board .shake{animation:wts .3s}
+@keyframes wtt{0%{transform:scaleY(.1)}100%{transform:none}}
+@keyframes wts{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){#wt-board .turn,#wt-board .shake{animation:none}}
+#wt-kb[hidden]{display:none}
+#wt-kb div{display:flex;gap:4px;margin:5px 0}
+#wt-kb button{flex:1 1 0;min-width:0;height:48px;padding:0;font:600 1.05rem/1 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;cursor:pointer;touch-action:manipulation}
+#wt-kb [data-k="ok"],#wt-kb [data-k="del"]{flex-grow:1.6}
+#wt-kb [data-k="ok"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 25%,var(--card))}
+#wt-word p{margin:0 0 10px;font-weight:400}
+#wt-word b{font-size:1.4rem}
+</style>
+</head>
+<body>
+
+	<main class="wrap">
+		<p class="crumb"><a href="../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.game">Игры</a><span aria-hidden="true">/</span><span data-i18n="wt.h">Угадай слово</span></p>
+		<h1 data-i18n="wt.h">Угадай слово</h1>
+		<p class="lead" data-i18n="wt.lead">Отгадай немецкое слово из пяти букв. У тебя шесть попыток.</p>
+		<div class="gm" id="wt">
+			<div class="gm-row"><div class="gm-row" id="wt-lv" role="group" data-i18n-aria="wt.lv" aria-label="Уровень слов" style="gap:6px;margin:0"></div><div class="gm-row" style="gap:6px;margin:0"><button class="gm-btn" type="button" id="wt-hint" data-i18n="mj.hint">Подсказка</button><button class="gm-btn" type="button" data-ton></button></div></div>
+			<div id="wt-board" role="group" data-i18n-aria="wt.board" aria-label="Попытки"></div>
+			<p class="gm-say" id="wt-say" role="status"></p>
+			<div class="gm-end" id="wt-end" role="status" hidden><p id="wt-res"></p><div id="wt-word"></div><button class="gm-btn" type="button" id="wt-next" data-i18n="wt.next">Новое слово</button></div>
+			<div id="wt-kb" role="group" data-i18n-aria="wt.kb" aria-label="Буквы"></div>
+			<p style="text-align:center;color:var(--muted)"><span data-i18n="wt.won">Отгадано</span>: <span id="wt-won">0</span></p>
+		</div>
+		<h2 data-i18n="gm.how">Как играть</h2>
+		<ul><li data-i18n="wt.r1">Зелёная буква стоит на своём месте. Жёлтая с полоской есть в слове, но на другом месте. Серой буквы в слове нет.</li><li data-i18n="wt.r2">Можно вводить любые пять букв. Загаданные слова взяты из словаря курса, существительные без артикля.</li><li data-i18n="wt.r3">Ä, Ö, Ü и ß — отдельные буквы. После игры видно слово с артиклем и переводом.</li><li data-i18n="gm.save"></li></ul>
+	</main>
+<script src="/js/spiel-ton.js?v=20261227a"></script>
+<script src="/js/lex.js?v=20261227a"></script>
+<script src="/js/wort.js?v=20261227a"></script>
+</body>
+</html>

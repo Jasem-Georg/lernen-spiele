@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/favicon.ico" sizes="32x32">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<meta name="referrer" content="no-referrer">
+	<link rel="stylesheet" href="../css/portal.css?v=20261227a">
+	<title data-i18n="bw.h">Искра в шахте</title>
+	<meta name="robots" content="noindex">
+	<meta name="description" content="«Искра в шахте»: копай ходы, собирай кристаллы и берегись камней. В браузере, бесплатно, без регистрации и рекламы.">
+	<link rel="canonical" href="https://jasem.tastevault.online/spiele/bergwerk.html">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://jasem.tastevault.online/spiele/bergwerk.html">
+	<meta property="og:image" content="https://jasem.tastevault.online/img/share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="og:title" content="Funke im Bergwerk">
+	<meta property="og:description" content="Grabe Gänge und sammle Kristalle: ohne Anmeldung, ohne Werbung.">
+	<meta property="og:locale" content="de_DE">
+<script>
+(function(){
+  var k='jasem-lang',l=null;
+  try{l=localStorage.getItem(k)}catch(e){}
+  if(l!=='uk'&&l!=='ru'&&l!=='de'&&l!=='ar'&&l!=='sy'&&l!=='ku'){
+    var list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+    l='ru';
+    for(var i=0;i<list.length;i++){
+      var x=String(list[i]||'').toLowerCase();
+      if(x.indexOf('uk')===0||x.indexOf('ua')===0){l='uk';break}
+      if(x.indexOf('ru')===0){l='ru';break}
+      if(x.indexOf('de')===0){l='de';break}
+      if(x.indexOf('ar-sy')===0||x==='apc'){l='sy';break}
+      if(x.indexOf('ar')===0){l='ar';break}
+      if(x.indexOf('ku')===0||x.indexOf('kmr')===0||x.indexOf('ckb')===0){l='ku';break}
+    }
+  }
+  var h=document.documentElement;try{if(localStorage.getItem('jasem-theme')==='light')h.setAttribute('data-theme','light')}catch(e){}
+  h.lang=l;h.dir=(l==='ar'||l==='sy'||l==='ku')?'rtl':'ltr';
+  var s=document.createElement('style');
+  s.textContent='html:not(.i18n-ready) body{visibility:hidden}html[lang="ar"] body,html[lang="sy"] body,html[lang="ku"] body{font-family:"Segoe UI",Tahoma,sans-serif!important}';
+  document.head.appendChild(s);
+})();
+</script>
+<script src="/js/ui.js?v=20261227a"></script>
+<script src="/js/ui-lang.js?v=20261227a"></script>
+<script src="/js/ui-more.js?v=20261227a"></script>
+<script src="/js/ui-en.js?v=20261227a"></script>
+<script src="/js/gloss.js?v=20261227a"></script>
+<script src="/js/letters.js?v=20261227a"></script>
+<script src="/js/i18n.js?v=20261227a"></script>
+<style>
+.gm{max-width:480px;margin:0 auto}
+.gm-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:8px 0}
+.gm-row p{margin:0}
+.gm-row b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.gm-btn{font:600 .92rem/1.2 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:42px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+.gm-btn:hover{border-color:var(--link)}
+.gm-btn:disabled{opacity:.45;cursor:default}
+.gm-btn[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 22%,var(--card))}
+.gm :focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.gm-say{min-height:1.5em;margin:6px 0;text-align:center;font-weight:600}
+.gm-end{text-align:center;padding:14px;margin:8px 0;border:1px solid var(--stripe,#7dcea0);border-radius:14px;background:var(--card)}
+.gm-end[hidden]{display:none}
+.gm-end p{margin:0 0 10px;font-size:1.15rem;font-weight:600}
+.gm{max-width:560px}
+#bw .gm-row{margin:5px 0}
+.gm-row .gm-btn{min-height:36px;font-size:.85rem;padding:4px 10px}
+.bw-field{position:relative}
+#bw-board{direction:ltr;display:block;width:100%;aspect-ratio:11/9;border:2px solid var(--line);border-radius:12px;background:#17120e;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bw-field .gm-end{position:absolute;inset-inline:12%;top:50%;transform:translateY(-50%);margin:0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#bw-act[hidden]{display:none}
+#bw-pad{direction:ltr;display:none;position:relative;width:198px;height:120px;margin:8px auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (any-pointer:coarse){#bw-pad{display:block}.gm-row p.deep{display:none}}
+#bw-pad span{position:absolute;width:62px;height:57px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+#bw-pad span.on{border-color:var(--link);background:color-mix(in srgb,var(--link) 30%,var(--card))}
+#bw-pad svg{width:26px;height:26px}
+#bw-put{position:absolute;right:0;top:0;width:62px;height:57px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-style:normal}
+#bw-put[hidden],.gm .deep[hidden]{display:none}
+#bw-put.off{opacity:.4}
+#bw-pad [data-d="1"]{left:68px;top:0}#bw-pad [data-d="2"]{right:0;bottom:0}#bw-pad [data-d="3"]{left:68px;bottom:0}#bw-pad [data-d="4"]{left:0;bottom:0}
+#bw-pad [data-d="2"] svg{transform:rotate(90deg)}#bw-pad [data-d="3"] svg{transform:rotate(180deg)}#bw-pad [data-d="4"] svg{transform:rotate(-90deg)}
+@media (min-width:700px){#bw{max-width:min(560px,max(340px,(100vh - 330px)*1.2))}}
+</style>
+</head>
+<body>
+
+	<main class="wrap">
+		<p class="crumb"><a href="../index.html" data-i18n="crumb.home">Главная</a><span aria-hidden="true">/</span><a href="index.html" data-i18n="crumb.game">Игры</a><span aria-hidden="true">/</span><span data-i18n="bw.h">Искра в шахте</span></p>
+		<h1 data-i18n="bw.h">Искра в шахте</h1>
+		<p class="lead" data-i18n="bw.lead">Собери кристаллы и дойди до двери. Времени сколько угодно.</p>
+		<div class="gm" id="bw">
+			<div class="gm-row"><div class="gm-row" id="bw-mode" role="group" data-i18n-aria="bw.mode" aria-label="Шахта" style="gap:6px;margin:0"><button class="gm-btn" type="button" data-m="0" data-i18n="bw.m.a">Обычная шахта</button><button class="gm-btn" type="button" data-m="1" data-i18n="bw.m.b">Глубокая шахта</button></div><button class="gm-btn" type="button" data-ton></button></div>
+			<div class="gm-row"><div class="gm-row" id="bw-levels" role="group" data-i18n-aria="bw.levels" aria-label="Уровни" style="gap:6px;margin:0"></div><div class="gm-row" style="gap:6px;margin:0"><button class="gm-btn" type="button" id="bw-pause" data-i18n="bw.pause">Пауза</button><button class="gm-btn" type="button" id="bw-again" data-i18n="bw.again">Заново</button></div></div>
+			<div class="gm-row"><p><span data-i18n="bw.left">Осталось кристаллов</span>: <b id="bw-left">0</b></p><p class="deep" hidden><span data-i18n="bw.tnt">Зарядов</span>: <b id="bw-tnt">0</b></p><p><span data-i18n="bw.steps">Шагов</span>: <b id="bw-steps">0</b></p></div>
+			<div class="bw-field"><canvas id="bw-board" role="application" tabindex="0" data-i18n-aria="bw.board" aria-label="Поле игры: шахта"></canvas><div class="gm-end" id="bw-pop" role="status" hidden><p id="bw-text"></p><button class="gm-btn" type="button" id="bw-act"></button></div></div>
+			<p class="gm-say" id="bw-say" role="status"></p>
+			<div id="bw-pad" aria-hidden="true"><i class="deep" id="bw-put" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12v10H6zM8 8h8v2H8z" fill="#d93a48"/><path d="M12 8c0-4 3-5 6-4" stroke="currentColor" stroke-width="2" fill="none"/></svg><b>0</b></i><span data-d="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 12H4z" fill="currentColor"/></svg></span><span data-d="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 12H4z" fill="currentColor"/></svg></span><span data-d="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 12H4z" fill="currentColor"/></svg></span><span data-d="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 12H4z" fill="currentColor"/></svg></span></div>
+			<p style="text-align:center;color:var(--muted)"><span data-i18n="bw.best">Лучший результат</span>: <span id="bw-best">–</span></p>
+		</div>
+		<h2 data-i18n="gm.how">Как играть</h2>
+		<ul><li data-i18n="bw.r1">Искра копает землю и берёт кристаллы. Когда их хватает, дверь открывается.</li><li data-i18n="bw.r2">Под камнем нет опоры — он упадёт. Лежащий камень не опасен, падающий гасит Искру. Кристаллы тоже падают.</li><li data-i18n="bw.r3">Камень можно толкнуть вбок, если за ним пусто.</li><li data-i18n="bw.r4">Летучих мышей не трогай. Если уронить на мышь камень, будет взрыв: он ломает кирпич.</li><li data-i18n="bw.r5">На телефоне веди пальцем по полю и не отпускай, чтобы идти дальше. Короткое касание — один шаг. Или нажимай кнопки-стрелки.</li><li data-i18n="bw.r7">Глубокая шахта быстрее и труднее. Калитка пускает только туда, куда показывают стрелки, поэтому важно, в какую комнату идти сначала.</li><li data-i18n="bw.r8">Заряд подбери, поставь и отойди на две клетки: взрыв ломает кирпич. Поставить: кнопка с зарядом, касание самой Искры или пробел.</li><li data-i18n="bw.r9">Кристального жука не трогай. Урони на него камень, и вокруг появятся кристаллы.</li><li data-i18n="bw.r6">На клавиатуре: стрелки, R — заново, P — пауза.</li><li data-i18n="bw.save">Пройденные уровни сохраняются в этом браузере.</li></ul>
+	</main>
+<script src="/js/spiel-ton.js?v=20261227a"></script>
+<script src="/js/bergwerk.js?v=20261227a"></script>
+</body>
+</html>

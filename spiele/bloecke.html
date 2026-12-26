@@ -8,7 +8,7 @@
 	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../css/portal.css?v=20261225h">
+	<link rel="stylesheet" href="../css/portal.css?v=20261227a">
 	<title data-i18n="bk.h">Блоки</title>
 	<meta name="robots" content="noindex">
 	<meta name="description" content="Игра «Блоки» в браузере: ставь фигуры на поле 8 на 8 и собирай полные ряды. Бесплатно, без регистрации и рекламы.">
@@ -46,13 +46,13 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261225h"></script>
-<script src="/js/ui-lang.js?v=20261225h"></script>
-<script src="/js/ui-more.js?v=20261225h"></script>
-<script src="/js/ui-en.js?v=20261225h"></script>
-<script src="/js/gloss.js?v=20261225h"></script>
-<script src="/js/letters.js?v=20261225h"></script>
-<script src="/js/i18n.js?v=20261225h"></script>
+<script src="/js/ui.js?v=20261227a"></script>
+<script src="/js/ui-lang.js?v=20261227a"></script>
+<script src="/js/ui-more.js?v=20261227a"></script>
+<script src="/js/ui-en.js?v=20261227a"></script>
+<script src="/js/gloss.js?v=20261227a"></script>
+<script src="/js/letters.js?v=20261227a"></script>
+<script src="/js/i18n.js?v=20261227a"></script>
 <style>
 .gm{max-width:480px;margin:0 auto}
 .gm-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:8px 0}
@@ -96,7 +96,7 @@
 		<h1 data-i18n="bk.h">Блоки</h1>
 		<p class="lead" data-i18n="bk.lead">Перетащи фигуру на поле.</p>
 		<div class="gm" id="bk">
-			<div class="gm-row"><p><span data-i18n="bk.score">Очки</span>: <b id="bk-score">0</b></p><p><span data-i18n="bk.best">Рекорд</span>: <b id="bk-best">0</b></p><button class="gm-btn" type="button" id="bk-new" data-i18n="bk.new">Новая игра</button></div>
+			<div class="gm-row"><p><span data-i18n="bk.score">Очки</span>: <b id="bk-score">0</b></p><p><span data-i18n="bk.best">Рекорд</span>: <b id="bk-best">0</b></p><span class="gm-row" style="gap:6px;margin:0"><button class="gm-btn" type="button" data-ton></button><button class="gm-btn" type="button" id="bk-new" data-i18n="bk.new">Новая игра</button></span></div>
 			<div id="bk-board" role="application" tabindex="0" data-i18n-aria="bk.board" aria-label="Поле 8 на 8"></div>
 			<p class="gm-say" id="bk-say" role="status"></p>
 			<div class="gm-end" id="bk-over" hidden><p id="bk-end"></p><button class="gm-btn" type="button" id="bk-again" data-i18n="bk.new">Новая игра</button></div>
@@ -105,6 +105,7 @@
 		<h2 data-i18n="gm.how">Как играть</h2>
 		<ul><li data-i18n="bk.r1"></li><li data-i18n="bk.r2"></li><li data-i18n="bk.r3"></li><li data-i18n="gm.save"></li></ul>
 	</main>
-<script src="/js/bloecke.js?v=20261225h"></script>
+<script src="/js/spiel-ton.js?v=20261227a"></script>
+<script src="/js/bloecke.js?v=20261227a"></script>
 </body>
 </html>

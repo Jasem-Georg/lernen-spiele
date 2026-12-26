@@ -336,18 +336,19 @@ select:focus, input:focus { border-color: var(--green); box-shadow: 0 0 0 1px va
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261225h"></script>
-<script src="/js/ui-lang.js?v=20261225h"></script>
-<script src="/js/ui-more.js?v=20261225h"></script>
-<script src="/js/ui-en.js?v=20261225h"></script>
-<script src="/js/gloss.js?v=20261225h"></script>
-<script src="/js/letters.js?v=20261225h"></script>
-<script src="/js/i18n.js?v=20261225h"></script>
+<script src="/js/ui.js?v=20261227a"></script>
+<script src="/js/ui-lang.js?v=20261227a"></script>
+<script src="/js/ui-more.js?v=20261227a"></script>
+<script src="/js/ui-en.js?v=20261227a"></script>
+<script src="/js/gloss.js?v=20261227a"></script>
+<script src="/js/letters.js?v=20261227a"></script>
+<script src="/js/i18n.js?v=20261227a"></script>
 </head>
 <body>
 <div class="container">
 
-  <div class="header">
+  <div class="header" style="position:relative">
+    <button class="btn btn-ghost" type="button" data-ton style="position:absolute;top:0;right:0;padding:8px 10px"></button>
     <div class="header-badge">// CODEBREAKER v3.0 //</div>
     <h1 data-i18n="g.title">БЫКИ И КОРОВЫ</h1>
     <div class="header-sub" data-i18n="g.sub">Стратегический советник · Теория информации · Психология</div>
@@ -640,7 +641,9 @@ select:focus, input:focus { border-color: var(--green); box-shadow: 0 0 0 1px va
 
 </div><!-- /container -->
 
+<script src="/js/spiel-ton.js?v=20261227a"></script>
 <script>
+function ton(n) { if (window.TON) TON.play(n); }
 // ============================================================
 // CORE ENGINE
 // ============================================================
@@ -921,6 +924,7 @@ function submitAI() {
 
   aiState.history.push({num: currentGuess, bulls, cows, cands: aiState.cands.length});
   renderAIHistory();
+  ton(bulls === n ? "won" : "put");
 
   if (bulls === n) {
     document.getElementById('ai-main').classList.add('hidden');
@@ -1030,6 +1034,7 @@ function submitYou() {
 
   youHistory.push({num, bulls, cows});
   renderYouHistory(n);
+  ton(bulls === n ? "won" : "put");
 
   // Update advice
   document.getElementById('you-advice').innerHTML = getAdviceForYou(youHistory, n);
@@ -1079,6 +1084,7 @@ function renderYouHistory(n) {
 // TABS
 // ============================================================
 function switchMode(m) {
+  ton("tap");
   document.querySelectorAll('.tab').forEach((t,i) => {
     t.classList.toggle('active', (m==='ai'&&i===0)||(m==='you'&&i===1)||(m==='duel'&&i===2));
   });
@@ -1217,6 +1223,7 @@ function submitDuelGuess() {
   const s = score(guess, duelState.secret);
   duelState.history.push({guess, bulls: s.bulls, cows: s.cows});
   renderDuelCurrentHistory();
+  ton(s.bulls === n ? "won" : "put");
 
   // Clear inputs
   for (let i=0; i<n; i++) { document.getElementById('dg'+i).value=''; document.getElementById('dg'+i).classList.remove('filled'); }

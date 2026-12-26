@@ -14,6 +14,8 @@
     return s;
   }
 
+  function ton(n) { if (window.TON) TON.play(n); }
+
   // Фигуры строками: «x» — клетка. Повороты записаны отдельно.
   var SH = ["x", "xx", "x/x", "xxx", "x/x/x", "xxxx", "x/x/x/x", "xxxxx", "x/x/x/x/x", "xx/xx", "xx/xx", "xxx/xxx", "xx/xx/xx", "xxx/xxx/xxx",
     "x./xx", ".x/xx", "xx/x.", "xx/.x", "x../xxx", "..x/xxx", "xxx/x..", "xxx/..x", "xx/x./x.", "xx/.x/.x", "x./x./xx", ".x/.x/xx",
@@ -136,6 +138,7 @@
     if (!S.p.some(Boolean)) deal();
     clearGhost(); draw(); save();
     for (var n in gone) (function (c) { c.classList.add("pop"); setTimeout(function () { c.classList.remove("pop"); }, 380); })(cells[n]);
+    ton(dead() ? "lose" : f.length ? "clear" : "put");
     $("bk-say").textContent = f.length ? tr(S.k > 1 ? "bk.combo" : "bk.plus", { n: gain, k: S.k }) : "";
     return true;
   }
@@ -169,7 +172,7 @@
   function aim(n) { var sh = SH[S.p[sel][0]]; return [Math.floor(n / N) - ((sh.h - 1) >> 1), n % N - ((sh.w - 1) >> 1)]; }
   function pick(i) {
     if (!S.p[i]) return;
-    sel = sel === i ? -1 : i; draw(); clearGhost();
+    sel = sel === i ? -1 : i; ton("tap"); draw(); clearGhost();
     if (sel >= 0) $("bk-say").textContent = tr("bk.now");
   }
 
@@ -183,13 +186,13 @@
   addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   board.addEventListener("pointermove", function (e) { if (sel >= 0 && !drag && e.target.dataset.n) { var a = aim(+e.target.dataset.n); ghost(sel, a[0], a[1], true); } });
   board.addEventListener("pointerleave", function () { if (!drag) clearGhost(); });
-  board.addEventListener("click", function (e) { if (sel >= 0 && e.target.dataset.n) { var a = aim(+e.target.dataset.n); if (!place(sel, a[0], a[1])) $("bk-say").textContent = tr("bk.nofit"); } });
+  board.addEventListener("click", function (e) { if (sel >= 0 && e.target.dataset.n) { var a = aim(+e.target.dataset.n); if (!place(sel, a[0], a[1])) { $("bk-say").textContent = tr("bk.nofit"); ton("wrong"); } } });
   $("bk").addEventListener("keydown", function (e) {
     if (/^[123]$/.test(e.key)) { pick(+e.key - 1); if (sel >= 0) { board.focus(); cur = [3, 3]; keyGhost(); } e.preventDefault(); return; }
     if (e.target !== board || sel < 0) return;
     var d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
     if (d) { cur[0] += d[0]; cur[1] += d[1]; keyGhost(); e.preventDefault(); }
-    else if (e.key === "Enter" || e.key === " ") { if (!place(sel, cur[0], cur[1])) $("bk-say").textContent = tr("bk.nofit"); e.preventDefault(); }
+    else if (e.key === "Enter" || e.key === " ") { if (!place(sel, cur[0], cur[1])) { $("bk-say").textContent = tr("bk.nofit"); ton("wrong"); } e.preventDefault(); }
     else if (e.key === "Escape") pick(sel);
   });
   function keyGhost() {

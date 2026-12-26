@@ -5,7 +5,6 @@
 (function () {
   "use strict";
   var box = document.getElementById("mj-board");
-  if (!box) return;
   var $ = function (id) { return document.getElementById(id); };
   var KEY = "jasem-mahjong", lang = document.documentElement.lang;
   function tr(k, v) {
@@ -13,6 +12,8 @@
     for (var x in v || {}) s = s.replace("{" + x + "}", v[x]);
     return s;
   }
+
+  function ton(n) { if (window.TON) TON.play(n); }
 
   // Слои: столбцов, рядов, сдвиг x, сдвиг y.
   var LAY = { s: [[6, 5, 0, 0], [4, 3, 2, 2], [2, 1, 4, 4]], m: [[7, 6, 0, 0], [5, 4, 2, 2], [3, 2, 4, 4], [2, 1, 5, 5]], l: [[8, 8, 0, 0], [6, 6, 2, 2], [4, 4, 4, 4], [2, 2, 6, 6]] };
@@ -47,7 +48,6 @@
   }
   function name(f) { return DRAW[f] ? tr("mj.p." + f) : tr("mj.s." + f[0]) + " " + f[1]; }
 
-  var S = null, sel = -1, els = [];
   function free(T, on, i) {
     var a = T[i], l = false, r = false;
     for (var j = 0; j < T.length; j++) {
@@ -59,6 +59,9 @@
     }
     return !(l && r);
   }
+  window.MJ = { face: face, free: free }; // для миниатюры на карточке игры
+  if (!box) return;
+  var S = null, sel = -1, els = [];
   function frees(T, on) { var o = []; for (var i = 0; i < T.length; i++) if (on[i] && free(T, on, i)) o.push(i); return o; }
   function mix(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   // Раздать пары (faces) на оставшиеся места так, чтобы всё снималось. null — такое расположение не снять.
@@ -143,12 +146,13 @@
     if (left && !pairs().length) say(tr("mj.stuck"));
   }
   function tap(i) {
-    if (!free(S.T, S.on, i)) { say(tr("mj.shut")); return; }
+    if (!free(S.T, S.on, i)) { say(tr("mj.shut")); ton("wrong"); return; }
     say("");
     if (sel === i) sel = -1;
     else if (sel >= 0 && S.f[sel] === S.f[i]) {
       var a = sel; S.on[a] = S.on[i] = 0; S.h.push([a, i]); sel = -1; save();
-    } else sel = i;
+      ton(S.on.some(Boolean) ? "pair" : "won");
+    } else { sel = i; ton("tap"); }
     draw();
   }
   box.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) tap(+b.dataset.n); });
@@ -158,6 +162,7 @@
     sel = -1; draw(); say(""); p = p[Math.floor(Math.random() * p.length)]; els[p[0]].classList.add("hint"); els[p[1]].classList.add("hint");
   });
   $("mj-mix").addEventListener("click", function () {
+    ton("mix");
     var c = {}, fs = [];
     S.f.forEach(function (f, i) { if (S.on[i]) { c[f] = (c[f] || 0) + 1; if (c[f] % 2 === 0) fs.push(f); } });
     var d = deal(S.T, S.on, fs);
