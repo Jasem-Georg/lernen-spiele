@@ -336,7 +336,7 @@ UI.en = {
   "wt.r1": "A green letter is in the right place. A yellow one with a stripe is in the word, but somewhere else. A grey one is not in the word.",
   "wt.r2": "You can enter any five letters. The hidden words come from the course dictionary, nouns without their article.",
   "wt.r3": "Ä, Ö, Ü and ß are separate letters. After the game you see the word with its article and translation.",
-  "wt.r4": "The blinking bar shows where the next letter goes. Tap an earlier word or press the up arrow: it moves into the new row and you can change it. Tap a box to move the cursor there.",
+  "wt.r4": "The blinking bar shows where the next letter goes. You can change an earlier word right in its own row: tap a letter, type another one and press OK. This also uses up a try, so one row disappears at the bottom.",
   "wt.again": "You have already tried this word. Change at least one letter.",
   "sol.list": "The planets in order from the Sun",
   "en.num.main": "In English",
