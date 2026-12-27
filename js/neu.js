@@ -2,6 +2,9 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr, en. */
 window.NEU = [
+  { v: "1.34.0", d: "2026-12-27", items: [
+    { u: "/spiele/bloecke.html#kran", t: ["В «Блоках» теперь выбор игр. Новая игра «Кран»: опускай контейнеры в трюм и собирай полные ряды", "У «Блоках» тепер вибір ігор. Нова гра «Кран»: опускай контейнери в трюм і збирай повні ряди", "Bei „Blöcke“ kannst du jetzt ein Spiel auswählen. Neu ist „Kran“: Lass Container in den Laderaum hinab und fülle ganze Reihen", "في «المكعّبات» يمكنك الآن اختيار اللعبة. لعبة جديدة «الرافعة»: أنزل الحاويات إلى عنبر السفينة واملأ صفوفًا كاملة", "بـ«المكعّبات» صار فيك تختار اللعبة. لعبة جديدة «الرافعة»: نزّل الحاويات على عنبر السفينة وعبّي صفوف كاملة", "لە یارییەکانی بلۆکدا ئێستا دەتوانیت یاری هەڵبژێریت. یاریی نوێ «کرێن»: کۆنتێنەرەکان دابەزێنە ناو کەشتییەکە و ڕیزی تەواو پڕ بکەرەوە", "Blok oyunlarında artık oyun seçebilirsin. Yeni oyun “Vinç”: konteynerleri ambara indir ve tam sıralar oluştur", "The blocks page now lets you choose a game. New game “Crane”: lower containers into the ship's hold and fill whole rows"] }
+  ] },
   { v: "1.33.0", d: "2026-12-27", items: [
     { u: "/spiele/bergwerk.html", t: ["В шахте спрятан секрет: внутри ещё десять уровней. Найдёшь вход?", "У шахті сховано секрет: усередині ще десять рівнів. Знайдеш вхід?", "Im Bergwerk ist ein Geheimnis versteckt: zehn weitere Level. Findest du den Eingang?", "في المنجم سر مخفي: عشرة مستويات أخرى. هل تجد المدخل؟", "بالمنجم في سر مخبّى: عشر مستويات زيادة. بتلاقي المدخل؟", "لە کانگاکەدا نهێنییەک شاراوەتەوە: دە ئاستی تر. دەروازەکەی دەدۆزیتەوە؟", "Madende bir sır saklı: on seviye daha. Girişi bulabilecek misin?", "There is a secret hidden in the mine: ten more levels. Can you find the way in?"] }
   ] },

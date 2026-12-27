@@ -395,7 +395,7 @@
     { h: "/spiele/index.html", t: "sp.h", d: "sp.lead", dir: "/spiele/", more: ["/bulls_cows"], open: 1, sub: [
       { h: "/spiele/bergwerk.html", game: 1, t: "bw.h", d: "bw.d", keys: ["bw.lead"], bits: ["Bergwerk Kristalle Steine Fledermaus Labyrinth"] },
       { h: "/spiele/wort.html", game: 1, t: "wt.h", d: "wt.d", keys: ["wt.lead"], bits: ["Wort Wörter erraten Buchstaben Rätsel"] },
-      { h: "/spiele/bloecke.html", game: 1, t: "bk.h", d: "bk.d", keys: ["bk.lead"], bits: ["Blöcke Blocks Block Puzzle"] },
+      { h: "/spiele/bloecke.html", game: 1, t: "bk.h", d: "bk.d", keys: ["bk.lead", "bk.m.a", "kr.h", "kr.lead"], bits: ["Blöcke Blocks Block Puzzle Kran Container fallende Blöcke"] },
       { h: "/spiele/mahjong.html", game: 1, t: "mj.h", d: "mj.d", keys: ["mj.lead"], bits: ["Mahjong Mahjongg Solitaire"] },
       { h: "/bulls_cows_strategic.html", game: 1, t: "sp.t", d: "sp.d", bits: ["Bulls and Cows"] }
     ] },

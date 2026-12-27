@@ -147,7 +147,30 @@
     });
   }
 
-  var SCENE = { wort: { f: wort, len: 8, still: 7 }, bergwerk: { f: mine, len: 5.6, still: 1.2 }, bloecke: { f: blocks, len: 6.1, still: 1.1 }, mahjong: { f: tiles, len: 7.6, still: 1.05 }, kuehe: { f: bulls, len: 7.4, still: 6 } };
+  /* «Кран»: настоящие правила из kran.js. Два груза закрывают ряд, ряд увозят, остаток падает. */
+  var HOLD = null;
+  function kran(c, t) {
+    if (!window.KRAN) return;
+    var K = KRAN, u = W / K.W;
+    if (!HOLD) { // кадры: [состояние, что рисовать, секунд]
+      HOLD = []; var S = K.make(function () { return 0; });
+      var rows = ["11..24.55", "11.224455"]; rows.forEach(function (r, y) { r.split("").forEach(function (k, x) { if (k !== ".") S.g[(y + 11) * K.W + x] = (+k + 20) * 8 + +k; }); });
+      S.id = 60;
+      var shot = function (o, s) { HOLD.push([Object.assign({}, S, { g: S.g.slice(), p: S.p && Object.assign({}, S.p) }), o, s]); };
+      [[[[0, 0], [0, 1], [1, 0]], 3, 2], [[[0, 0], [1, 0]], 7, 6]].forEach(function (q) {
+        S.p = { c: q[0], y: 6, x: 4, col: q[1] }; shot({}, 0.25);
+        while (S.p.x !== q[2]) { S.p.x += Math.sign(q[2] - S.p.x); shot({}, 0.16); }
+        for (var f = K.floor(S); S.p.y < f;) { S.p.y++; shot({}, 0.09); }
+        K.lock(S); shot({}, 0.3);
+        for (;;) { var d = K.fall(S); if (d.length) { shot({ drop: d, part: 0.5 }, 0.08); continue; } var r = K.rows(S); if (!r.length) break; shot({ flash: r, part: 0.6 }, 0.35); K.clear(S); shot({}, 0.2); }
+      });
+      shot({}, 1);
+    }
+    var i = 0; while (i < HOLD.length - 1 && t > HOLD[i][2]) t -= HOLD[i++][2];
+    c.save(); c.translate(0, -(K.H + 1) * u + W); K.draw(c, HOLD[i][0], u, HOLD[i][1]); c.restore();
+  }
+
+  var SCENE = { kran: { f: kran, len: 6, still: 1 }, wort: { f: wort, len: 8, still: 7 }, bergwerk: { f: mine, len: 5.6, still: 1.2 }, bloecke: { f: blocks, len: 6.1, still: 1.1 }, mahjong: { f: tiles, len: 7.6, still: 1.05 }, kuehe: { f: bulls, len: 7.4, still: 6 } };
   var seen = new Set(), raf = 0, last = 0, t0 = performance.now();
   function paint(el, now) {
     var s = SCENE[el.dataset.mini]; if (!s) return;
