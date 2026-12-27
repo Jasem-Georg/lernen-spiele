@@ -8,7 +8,7 @@
 	<link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="referrer" content="no-referrer">
-	<link rel="stylesheet" href="../css/portal.css?v=20261227c">
+	<link rel="stylesheet" href="../css/portal.css?v=20261227d">
 	<title data-i18n="bw.h">Искра в шахте</title>
 	<meta name="robots" content="noindex">
 	<meta name="description" content="«Искра в шахте»: копай ходы, собирай кристаллы и берегись камней. В браузере, бесплатно, без регистрации и рекламы.">
@@ -46,13 +46,13 @@
   document.head.appendChild(s);
 })();
 </script>
-<script src="/js/ui.js?v=20261227c"></script>
-<script src="/js/ui-lang.js?v=20261227c"></script>
-<script src="/js/ui-more.js?v=20261227c"></script>
-<script src="/js/ui-en.js?v=20261227c"></script>
-<script src="/js/gloss.js?v=20261227c"></script>
-<script src="/js/letters.js?v=20261227c"></script>
-<script src="/js/i18n.js?v=20261227c"></script>
+<script src="/js/ui.js?v=20261227d"></script>
+<script src="/js/ui-lang.js?v=20261227d"></script>
+<script src="/js/ui-more.js?v=20261227d"></script>
+<script src="/js/ui-en.js?v=20261227d"></script>
+<script src="/js/gloss.js?v=20261227d"></script>
+<script src="/js/letters.js?v=20261227d"></script>
+<script src="/js/i18n.js?v=20261227d"></script>
 <style>
 .gm{max-width:480px;margin:0 auto}
 .gm-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin:8px 0}
@@ -73,7 +73,8 @@
 .bw-field{position:relative}
 #bw-board{direction:ltr;display:block;width:100%;aspect-ratio:11/9;border:2px solid var(--line);border-radius:12px;background:#17120e;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .bw-field .gm-end{position:absolute;inset-inline:12%;top:50%;transform:translateY(-50%);margin:0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-#bw-act[hidden]{display:none}
+#bw-act[hidden],.x286[hidden]{display:none}
+#bw-undo[hidden]{display:none}#bw-board.old{background:#0c1a36}
 #bw-pad{direction:ltr;display:none;position:relative;width:198px;height:120px;margin:8px auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media (any-pointer:coarse){#bw-pad{display:block}.gm-row p.deep{display:none}}
 #bw-pad span{position:absolute;width:62px;height:57px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
@@ -94,8 +95,8 @@
 		<h1 data-i18n="bw.h">Искра в шахте</h1>
 		<p class="lead" data-i18n="bw.lead">Собери кристаллы и дойди до двери. Времени сколько угодно.</p>
 		<div class="gm" id="bw">
-			<div class="gm-row"><div class="gm-row" id="bw-mode" role="group" data-i18n-aria="bw.mode" aria-label="Шахта" style="gap:6px;margin:0"><button class="gm-btn" type="button" data-m="0" data-i18n="bw.m.a">Обычная шахта</button><button class="gm-btn" type="button" data-m="1" data-i18n="bw.m.b">Глубокая шахта</button></div><button class="gm-btn" type="button" data-ton></button></div>
-			<div class="gm-row"><div class="gm-row" id="bw-levels" role="group" data-i18n-aria="bw.levels" aria-label="Уровни"></div><div class="gm-row" style="gap:6px;margin:0"><button class="gm-btn" type="button" id="bw-pause" data-i18n="bw.pause">Пауза</button><button class="gm-btn" type="button" id="bw-again" data-i18n="bw.again">Заново</button></div></div>
+			<div class="gm-row"><div class="gm-row" id="bw-mode" role="group" data-i18n-aria="bw.mode" aria-label="Шахта" style="gap:6px;margin:0"><button class="gm-btn" type="button" data-m="0" data-i18n="bw.m.a">Обычная шахта</button><button class="gm-btn" type="button" data-m="1" data-i18n="bw.m.b">Глубокая шахта</button><button class="gm-btn x286" type="button" data-m="2" hidden>Jasem 286</button></div><button class="gm-btn" type="button" data-ton></button></div>
+			<div class="gm-row"><div class="gm-row" id="bw-levels" role="group" data-i18n-aria="bw.levels" aria-label="Уровни"></div><div class="gm-row" style="gap:6px;margin:0"><button class="gm-btn" type="button" id="bw-undo" data-i18n="bw.undo" hidden>Шаг назад</button><button class="gm-btn" type="button" id="bw-pause" data-i18n="bw.pause">Пауза</button><button class="gm-btn" type="button" id="bw-again" data-i18n="bw.again">Заново</button></div></div>
 			<div class="gm-row"><p><span data-i18n="bw.left">Осталось кристаллов</span>: <b id="bw-left">0</b></p><p class="deep" hidden><span data-i18n="bw.tnt">Зарядов</span>: <b id="bw-tnt">0</b></p><p><span data-i18n="bw.steps">Шагов</span>: <b id="bw-steps">0</b></p></div>
 			<div class="bw-field"><canvas id="bw-board" role="application" tabindex="0" data-i18n-aria="bw.board" aria-label="Поле игры: шахта"></canvas><div class="gm-end" id="bw-pop" role="status" hidden><p id="bw-text"></p><button class="gm-btn" type="button" id="bw-act"></button></div></div>
 			<p class="gm-say" id="bw-say" role="status"></p>
@@ -103,9 +104,9 @@
 			<p style="text-align:center;color:var(--muted)"><span data-i18n="bw.best">Лучший результат</span>: <span id="bw-best">–</span></p>
 		</div>
 		<h2 data-i18n="gm.how">Как играть</h2>
-		<ul><li data-i18n="bw.r1">Искра копает землю и берёт кристаллы. Когда их хватает, дверь открывается.</li><li data-i18n="bw.r2">Под камнем нет опоры — он упадёт. Лежащий камень не опасен, падающий гасит Искру. Кристаллы тоже падают.</li><li data-i18n="bw.r3">Камень можно толкнуть вбок, если за ним пусто.</li><li data-i18n="bw.r4">Летучих мышей не трогай. Если уронить на мышь камень, будет взрыв: он ломает кирпич.</li><li data-i18n="bw.r5">На телефоне веди пальцем по полю и не отпускай, чтобы идти дальше. Короткое касание — один шаг. Или нажимай кнопки-стрелки.</li><li data-i18n="bw.r7">Глубокая шахта быстрее и труднее. Калитка пускает только туда, куда показывают стрелки, поэтому важно, в какую комнату идти сначала.</li><li data-i18n="bw.r8">Заряд подбери, поставь и отойди на две клетки: взрыв ломает кирпич. Поставить: кнопка с зарядом, касание самой Искры или пробел.</li><li data-i18n="bw.r9">Кристального жука не трогай. Урони на него камень, и вокруг появятся кристаллы.</li><li data-i18n="bw.r6">На клавиатуре: стрелки, R — заново, P — пауза.</li><li data-i18n="bw.save">Пройденные уровни сохраняются в этом браузере.</li></ul>
+		<ul><li data-i18n="bw.r1">Искра копает землю и берёт кристаллы. Когда их хватает, дверь открывается.</li><li data-i18n="bw.r2">Под камнем нет опоры — он упадёт. Лежащий камень не опасен, падающий гасит Искру. Кристаллы тоже падают.</li><li data-i18n="bw.r3">Камень можно толкнуть вбок, если за ним пусто.</li><li data-i18n="bw.r4">Летучих мышей не трогай. Если уронить на мышь камень, будет взрыв: он ломает кирпич.</li><li data-i18n="bw.r5">На телефоне веди пальцем по полю и не отпускай, чтобы идти дальше. Короткое касание — один шаг. Или нажимай кнопки-стрелки.</li><li data-i18n="bw.r7">Глубокая шахта быстрее и труднее. Калитка пускает только туда, куда показывают стрелки, поэтому важно, в какую комнату идти сначала.</li><li data-i18n="bw.r8">Заряд подбери, поставь и отойди на две клетки: взрыв ломает кирпич. Поставить: кнопка с зарядом, касание самой Искры или пробел.</li><li data-i18n="bw.r9">Кристального жука не трогай. Урони на него камень, и вокруг появятся кристаллы.</li><li class="x286" data-i18n="bw.r10" hidden>Jasem 286. Войди в терминал, и сигнал побежит по плате: все красные припаянные заряды взорвутся. Отойди от них заранее.</li><li class="x286" data-i18n="bw.r11" hidden>Jasem 286. Голубой ток бежит вдоль стен так же быстро, как Искра. Не касайся его, но на него можно уронить гайку.</li><li class="x286" data-i18n="bw.r12" hidden>Jasem 286, уровни 6–10. Модуль можно толкать во все стороны, если за ним пусто, но нельзя тянуть. Он не падает. Поставь модули во все гнёзда одного цвета, и замок этого цвета откроется.</li><li class="x286" data-i18n="bw.r13" hidden>Jasem 286. Застрял или погас — нажми «Шаг назад» или клавишу Z. Можно вернуться на много шагов.</li><li data-i18n="bw.r6">На клавиатуре: стрелки, R — заново, P — пауза.</li><li data-i18n="bw.save">Пройденные уровни сохраняются в этом браузере.</li></ul>
 	</main>
-<script src="/js/spiel-ton.js?v=20261227c"></script>
-<script src="/js/bergwerk.js?v=20261227c"></script>
+<script src="/js/spiel-ton.js?v=20261227d"></script>
+<script src="/js/bergwerk.js?v=20261227d"></script>
 </body>
 </html>

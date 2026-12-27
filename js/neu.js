@@ -2,6 +2,9 @@
    При каждой публикации с новым содержанием добавить запись в начало.
    t — тексты на ru, uk, de, ar, sy, ku, tr, en. */
 window.NEU = [
+  { v: "1.33.0", d: "2026-12-27", items: [
+    { u: "/spiele/bergwerk.html", t: ["В шахте спрятан секрет: внутри ещё десять уровней. Найдёшь вход?", "У шахті сховано секрет: усередині ще десять рівнів. Знайдеш вхід?", "Im Bergwerk ist ein Geheimnis versteckt: zehn weitere Level. Findest du den Eingang?", "في المنجم سر مخفي: عشرة مستويات أخرى. هل تجد المدخل؟", "بالمنجم في سر مخبّى: عشر مستويات زيادة. بتلاقي المدخل؟", "لە کانگاکەدا نهێنییەک شاراوەتەوە: دە ئاستی تر. دەروازەکەی دەدۆزیتەوە؟", "Madende bir sır saklı: on seviye daha. Girişi bulabilecek misin?", "There is a secret hidden in the mine: ten more levels. Can you find the way in?"] }
+  ] },
   { v: "1.32.1", d: "2026-12-27", items: [
     { u: "/spiele/wort.html", t: ["«Угадай слово»: прежнее слово можно исправить прямо в его строке", "«Вгадай слово»: попереднє слово можна виправити просто в його рядку", "„Errate das Wort“: Ein früheres Wort lässt sich direkt in seiner Zeile ändern", "«خمّن الكلمة»: يمكن تعديل كلمة سابقة في سطرها نفسه", "«احزر الكلمة»: فيك تعدّل كلمة قديمة بنفس سطرها", "«وشەکە بدۆزەرەوە»: دەتوانیت وشەیەکی پێشوو هەر لە دێڕی خۆیدا بگۆڕیت", "“Kelimeyi bul”: önceki bir kelimeyi kendi satırında değiştirebilirsin", "Guess the Word: you can change an earlier word right in its own row"] }
   ] },

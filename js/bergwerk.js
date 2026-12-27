@@ -3,6 +3,8 @@
    Эти три функции нужны и миниатюре на карточке (js/spiel-mini.js), и проверке уровней (.github/bergwerk.js), поэтому от страницы не зависят.
    Клетки: пробел — пусто, «.» земля, «#» стена, «+» кирпич (ломается взрывом), «o» камень, «*» кристалл, «@» Искра, «X» выход, «M» летучая мышь, «!» взрыв.
    Только в «Глубокой шахте»: «>», «<», «^», «v» калитка в одну сторону, «d» заряд, «D» горящий заряд, «B» кристальный жук (после взрыва вокруг него кристаллы), «%» такой взрыв.
+   Секретный режим «Jasem 286» (уровни и рисунки — js/bergwerk286.js): «T» терминал, «b» припаянный заряд, «W» ток, бегущий вдоль стен,
+   «k» модуль (двигается во все стороны и не падает), «1» «2» «3» гнёзда для модулей, «7» «8» «9» замки: замок открывается, когда заняты все гнёзда его группы. Вход: пять быстрых касаний заголовка или 286 на клавиатуре.
    Пройденные уровни и лучшие результаты лежат в localStorage: jasem-bergwerk. */
 (function () {
   "use strict";
@@ -208,28 +210,31 @@
   function make(lv) {
     var w = lv.m[0].length, h = lv.m.length, n = w * h;
     var L = { w: w, h: h, g: lv.m.join("").split(""), s: new Array(n).fill(0), ox: new Array(n).fill(0), oy: new Array(n).fill(0), eat: {},
-      hero: 0, look: 2, need: lv.need, left: lv.need, steps: 0, t: 0, st: "play", tnt: 0, fuse: null, ev: [] };
+      hero: 0, look: 2, need: lv.need, left: lv.need, steps: 0, t: 0, st: "play", tnt: 0, fuse: null, wave: null, ev: [], map: lv, f: null };
+    // Гнёзда лежат отдельным слоем f: на них может стоять модуль, Искра или упасть гайка.
+    if (/[123]/.test(lv.m.join(""))) L.f = L.g.map(function (c, i) { var k = "123".indexOf(c) + 1; if (k) L.g[i] = " "; return k; });
     L.hero = L.g.indexOf("@");
-    L.g.forEach(function (c, i) { if (c === "M" || c === "B") L.s[i] = 1; });
+    L.g.forEach(function (c, i) { if (mob(c)) L.s[i] = 1; });
     return L;
   }
   function copy(L) {
     var o = Object.assign({}, L);
-    o.g = L.g.slice(); o.s = L.s.slice(); o.ox = L.ox.slice(); o.oy = L.oy.slice(); o.eat = Object.assign({}, L.eat); o.fuse = L.fuse && { i: L.fuse.i, n: L.fuse.n };
+    o.g = L.g.slice(); o.s = L.s.slice(); o.ox = L.ox.slice(); o.oy = L.oy.slice(); o.eat = Object.assign({}, L.eat); o.fuse = L.fuse && { i: L.fuse.i, n: L.fuse.n }; o.wave = L.wave && { i: L.wave.i, r: L.wave.r };
     return o;
   }
-  function mob(c) { return c === "M" || c === "B"; }
+  function mob(c) { return c === "M" || c === "B" || c === "W"; }
   function gate(c) { return c === "^" ? 1 : c === ">" ? 2 : c === "v" ? 3 : c === "<" ? 4 : 0; }
+  function lock(c) { return c === "7" ? 1 : c === "8" ? 2 : c === "9" ? 3 : 0; }
   function boom(L, i, done) {
     var x0 = i % L.w, y0 = (i / L.w) | 0, more = [], fire = L.g[i] === "B" ? "%" : "!";
     L.ev.push("boom");
     for (var y = y0 - 1; y <= y0 + 1; y++) for (var x = x0 - 1; x <= x0 + 1; x++) {
       if (x < 0 || y < 0 || x >= L.w || y >= L.h) continue;
       var j = y * L.w + x, c = L.g[j];
-      if (c === "#" || c === "X" || gate(c)) continue;
+      if (c === "#" || c === "X" || c === "T" || c === "k" || lock(c) || gate(c)) continue;
       if (c === "@") L.st = "dead";
       if (c === "D") L.fuse = null;
-      if ((mob(c) || c === "D") && j !== i) { more.push([j, c]); continue; }
+      if ((mob(c) || c === "D" || c === "b") && j !== i) { more.push([j, c]); continue; }
       L.g[j] = fire; L.s[j] = 3; L.ox[j] = L.oy[j] = 0; done[j] = 1;
     }
     more.forEach(function (q) { if (L.g[q[0]] === q[1]) boom(L, q[0], done); });
@@ -239,7 +244,7 @@
   function step(L, dir) {
     var g = L.g, s = L.s, w = L.w, done = {}, i, j, d;
     L.t++; L.eat = {}; L.ev = [];
-    for (i = 0; i < g.length; i++) if (!mob(g[i])) L.ox[i] = L.oy[i] = 0;
+    for (i = 0; i < g.length; i++) if (!mob(g[i]) || g[i] === "W") L.ox[i] = L.oy[i] = 0;
     function go(a, b, st) {
       g[b] = g[a]; s[b] = st; g[a] = " "; s[a] = 0;
       L.ox[a] = L.oy[a] = 0;
@@ -252,7 +257,13 @@
       if (gate(g[j]) === dir) j += DX[dir] + DY[dir] * w; // калитка: Искра сразу оказывается за ней
       var c = g[j], ok = c === " " || c === "." || c === "*" || c === "d";
       if (c === "o" && j === i + DX[dir] && DX[dir] && s[j] < 2 && g[j + DX[dir]] === " ") { go(j, j + DX[dir], 0); ok = true; L.ev.push("push"); }
+      if (c === "k" && g[2 * j - i] === " ") {
+        go(j, 2 * j - i, 0); ok = true; L.ev.push(L.f[2 * j - i] ? "plug" : "push");
+        for (var q0 = 1; q0 < 4; q0++) if (g.indexOf(String(q0 + 6)) >= 0 && L.f.every(function (f, m) { return f !== q0 || g[m] === "k"; }))
+          for (var m0 = 0; m0 < g.length; m0++) if (lock(g[m0]) === q0) { g[m0] = " "; L.ev.push("open"); }
+      }
       if (c === "X" && L.left <= 0) { L.st = "won"; L.ev.push("won"); L.steps++; g[i] = " "; L.eat[j] = "@"; L.hero = j; return L; }
+      if (c === "T" && !s[j]) { s[j] = 1; L.wave = { i: j, r: 0 }; L.steps++; L.ev.push("term"); }
       if (mob(c)) { L.steps++; boom(L, j, done); L.st = "dead"; }
       else if (ok) {
         if (c === "." || c === "*" || c === "d") L.eat[j] = c;
@@ -264,6 +275,11 @@
       }
     }
     if (L.fuse && --L.fuse.n <= 0) { i = L.fuse.i; L.fuse = null; boom(L, i, done); }
+    if (L.wave) { // сигнал терминала расходится по плате на клетку за такт и по пути взрывает припаянные заряды
+      L.wave.r++;
+      for (i = 0; i < g.length; i++) if (g[i] === "b" && Math.abs(i % w - L.wave.i % w) + Math.abs(((i / w) | 0) - ((L.wave.i / w) | 0)) <= L.wave.r) boom(L, i, done);
+      if (g.indexOf("b") < 0) L.wave = null;
+    }
     for (var y = L.h - 1; y >= 0; y--) for (var x = 0; x < w; x++) {
       i = y * w + x;
       if (done[i]) continue;
@@ -281,7 +297,7 @@
         s[i] = 0;
         continue;
       }
-      if (mob(q) && L.t % 2 === 0) { // мышь держится левой стены, жук правой; оба вдвое медленнее Искры
+      if (mob(q) && (q === "W" || L.t % 2 === 0)) { // мышь держится левой стены, жук и ток правой; мышь и жук вдвое медленнее Искры, ток такой же быстрый
         L.ox[i] = L.oy[i] = 0;
         var l = q === "M" ? (s[i] + 2) % 4 + 1 : s[i] % 4 + 1, ways = [l, s[i]], moved = false;
         for (var k = 0; k < 2 && !moved; k++) {
@@ -423,22 +439,23 @@
   var cv = document.getElementById("bw-board");
   if (!cv) return;
   var $ = function (id) { return document.getElementById(id); };
-  var KEY = "jasem-bergwerk", lang = document.documentElement.lang, COLS = 11, ROWS = 9, TICK = 150, deep = false, SET = LEVELS;
+  var KEY = "jasem-bergwerk", lang = document.documentElement.lang, COLS = 11, ROWS = 9, TICK = 150, deep = false, old = false, SET = LEVELS, SELF = document.currentScript && document.currentScript.src, drawn = "", past = [];
   function tr(k, v) {
     var s = (UI[lang] && UI[lang][k]) || UI.ru[k] || k;
     for (var x in v || {}) s = s.replace("{" + x + "}", v[x]);
     return s;
   }
-  function ton(n) { if (window.TON) TON.play(n); }
+  function ton(n) { if (window.TON) TON.play(old ? "x." + n : n); }
   var ctx = cv.getContext("2d"), box = $("bw-pop"), pad = $("bw-pad");
-  var mem = { n: 0, best: {}, deep: { n: 0, best: {} }, m: 0 }, my = mem, L = null, n = 0, mode = "wait", held = 0, taps = [], acc = 0, last = 0, raf = 0, after = 0, camX = 0, camY = 0;
+  var mem = { n: 0, best: {}, deep: { n: 0, best: {} }, x: { on: 0, n: 0, best: {} }, m: 0 }, my = mem, L = null, n = 0, mode = "wait", held = 0, taps = [], acc = 0, last = 0, raf = 0, after = 0, camX = 0, camY = 0;
   try {
     var o = JSON.parse(localStorage.getItem(KEY));
     [[mem, o, LEVELS], [mem.deep, o && o.deep, DEEP]].forEach(function (q) {
       if (q[1] && q[2][q[1].n]) q[0].n = q[1].n;
       if (q[1] && q[1].best) q[2].forEach(function (_, i) { if (+q[1].best[i] > 0) q[0].best[i] = +q[1].best[i]; });
     });
-    mem.m = o && o.m ? 1 : 0;
+    mem.m = o && o.m === 1 ? 1 : 0;
+    if (o && o.x && o.x.on) { mem.x.on = 1; mem.x.n = +o.x.n || 0; for (var b in o.x.best || {}) if (+o.x.best[b] > 0) mem.x.best[b] = +o.x.best[b]; if (o.m === 2) mem.m = 2; }
   } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
 
@@ -448,6 +465,7 @@
     $("bw-best").textContent = my.best[n] || "–";
     $("bw-tnt").textContent = $("bw-put").lastChild.textContent = L.tnt; $("bw-put").classList.toggle("off", !L.tnt);
     $("bw-pause").disabled = mode !== "play" && mode !== "pause";
+    $("bw-undo").hidden = !old; $("bw-undo").disabled = !past.length || mode === "won" || mode === "pause";
     $("bw-pause").textContent = tr(mode === "pause" ? "bw.go" : "bw.pause");
   }
   function chips() {
@@ -459,16 +477,28 @@
   }
   // Переключатель шахты: свои уровни, свои результаты, своя скорость.
   function mine(m) {
-    deep = !!m; mem.m = m; SET = deep ? DEEP : LEVELS; my = deep ? mem.deep : mem; TICK = deep ? 125 : 150;
+    deep = !!m; old = m === 2; mem.m = m; SET = old ? BW286.LEVELS : deep ? DEEP : LEVELS; my = old ? mem.x : deep ? mem.deep : mem; if (!SET[my.n]) my.n = 0; cv.classList.toggle("old", old); TICK = deep ? 125 : 150;
     [].forEach.call($("bw-mode").querySelectorAll("[data-m]"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.m === m)); });
     [].forEach.call(document.querySelectorAll("#bw .deep"), function (e) { e.hidden = !deep; });
+    [].forEach.call(document.querySelectorAll(".x286"), function (e) { e.hidden = !mem.x.on; });
+    if (mem.x.on) $("bw-again").parentNode.appendChild(document.querySelector("#bw [data-ton]")); // с третьей кнопкой шахты звук не влезает в первый ряд
     $("bw-levels").textContent = ""; $("bw-levels").className = "gm-row" + (SET.length > 5 ? " many" : "");
     SET.forEach(function (_, i) { var b = document.createElement("button"); b.type = "button"; b.className = "gm-btn"; b.addEventListener("click", function () { start(i); }); $("bw-levels").appendChild(b); });
     start(my.n);
   }
+  // Секрет: файл с уровнями и рисунками грузится только тому, кто его нашёл.
+  function secret(first) {
+    function go() { mem.x.on = 1; mine(2); if (first) { ton("open"); $("bw-say").textContent = tr("bw.egg"); $("bw").scrollIntoView({ block: "nearest" }); } }
+    if (window.BW286) return go();
+    if (secret.busy || !SELF) return;
+    secret.busy = true;
+    var s = document.createElement("script"); s.src = SELF.replace("bergwerk.js", "bergwerk286.js");
+    s.onload = go; s.onerror = function () { secret.busy = false; s.remove(); };
+    document.head.appendChild(s);
+  }
   function start(i) {
     n = my.n = i; save();
-    L = make(SET[n]); mode = "wait"; held = acc = after = 0; taps = []; camX = NaN;
+    L = make(SET[n]); mode = "wait"; held = acc = after = 0; taps = []; camX = NaN; drawn = ""; past = [];
     $("bw-say").textContent = tr("bw.start"); pop(""); chips(); info(); kick();
   }
   function act() {
@@ -488,10 +518,18 @@
     if (mode === "wait") { mode = "play"; acc = TICK; $("bw-say").textContent = ""; info(); }
     kick();
   }
+  // «Jasem 286»: вернуть всё, как было до последнего шага, даже если Искра погасла.
+  function undo() {
+    if (!old || !past.length || mode === "won" || mode === "pause" || L.st === "won") return;
+    L = past.pop(); L.eat = {}; L.ox.fill(0); L.oy.fill(0); L.ev = [];
+    mode = "play"; held = acc = after = 0; taps = []; drawn = ""; $("bw-say").textContent = ""; pop(""); info(); kick();
+  }
   function charge() { if (deep && mode === "play" && L.tnt && !L.fuse) { if (taps.length > 1) taps.length = 1; taps.push(5); } }
   function tick() {
     var was = L.left, d = taps.shift() || held;
+    var prev = old ? copy(L) : null;
     step(L, d);
+    if (prev && L.steps !== prev.steps) { past.push(prev); if (past.length > 300) past.shift(); }
     L.ev.forEach(ton);
     if (was > 0 && L.left <= 0) $("bw-say").textContent = tr("bw.open");
     else if (L.st === "play" && L.left > 0 && crystals(L) < L.left) $("bw-say").textContent = tr("bw.few");
@@ -509,6 +547,7 @@
   }
   function frame(now) {
     raf = 0;
+    if (old) return frame286(now);
     var dt = Math.min(100, now - (last || now)); last = now;
     if (mode === "play") { acc += dt; while (acc >= TICK && mode === "play") { acc -= TICK; tick(); } }
     var p = mode === "wait" || mode === "dead" || mode === "won" ? 1 : Math.min(1, acc / TICK);
@@ -521,15 +560,34 @@
     draw(ctx, L, p, u, camX, camY, COLS, ROWS, now / 1000);
     if (!document.hidden && (mode === "play" || mode === "wait")) raf = requestAnimationFrame(frame);
   }
+  // «Jasem 286»: рисуем, только если на экране что-то изменилось.
+  function frame286(now) {
+    var dt = Math.min(100, now - (last || now)); last = now;
+    if (mode === "play") { acc += dt; while (acc >= TICK && mode === "play") { acc -= TICK; tick(); } }
+    var p = mode === "wait" || mode === "dead" || mode === "won" ? 1 : Math.min(1, acc / TICK);
+    var u = Math.max(16, Math.round(cv.clientWidth * Math.min(window.devicePixelRatio || 1, 3) / COLS));
+    if (cv.width !== u * COLS || cv.height !== u * ROWS) { cv.width = u * COLS; cv.height = u * ROWS; drawn = ""; }
+    var hx = L.hero % L.w + L.ox[L.hero] * (1 - p), hy = ((L.hero / L.w) | 0) + L.oy[L.hero] * (1 - p);
+    var tx = Math.max(0, Math.min(L.w - COLS, hx - (COLS - 1) / 2)), ty = Math.max(0, Math.min(L.h - ROWS, hy - (ROWS - 1) / 2));
+    if (isNaN(camX)) { camX = tx; camY = ty; }
+    camX += (tx - camX) * Math.min(1, dt / 90); camY += (ty - camY) * Math.min(1, dt / 90);
+    var x = Math.round(camX * u), y = Math.round(camY * u), beat = Math.floor(now / 125);
+    var moves = mode === "play" && (L.wave || L.fuse || L.g.some(function (c, i) { return L.ox[i] || L.oy[i] || L.eat[i] || mob(c) || c === "!" || c === "%" || L.s[i] === 1 && (c === "o" || c === "*"); }));
+    var id = [L.t, L.steps, moves ? p : 0, x, y, beat, mode].join();
+    if (id !== drawn) { drawn = id; BW286.draw(ctx, L, p, u, x, y, beat, Math.floor(now / 60)); }
+    if (!document.hidden && (mode === "play" || mode === "wait")) raf = requestAnimationFrame(frame);
+  }
   function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
 
   // Клавиатура: держать можно несколько стрелок, действует последняя.
-  var keys = [], MAP = { ArrowUp: 1, ArrowRight: 2, ArrowDown: 3, ArrowLeft: 4, KeyW: 1, KeyD: 2, KeyS: 3, KeyA: 4 };
+  var typed = "", knock = [], keys = [], MAP = { ArrowUp: 1, ArrowRight: 2, ArrowDown: 3, ArrowLeft: 4, KeyW: 1, KeyD: 2, KeyS: 3, KeyA: 4 };
   addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector("dialog[open]")) return;
     var d = MAP[e.code];
     if (d) { e.preventDefault(); if (!e.repeat && mode !== "pause") { keys = keys.filter(function (k) { return k !== d; }); keys.push(d); steer(d, true); } return; }
+    if (old && (e.code === "KeyZ" || e.code === "Backspace")) { e.preventDefault(); undo(); return; }
     if (e.repeat) return;
+    if (/^[0-9]$/.test(e.key)) { typed = (typed + e.key).slice(-3); if (typed === "286") { typed = ""; if (!old) secret(true); } }
     if (e.code === "KeyR") start(n);
     else if (e.code === "KeyP" || e.code === "Escape") pause();
     else if ((e.key === " " || e.code === "KeyE") && box.hidden && deep && !e.target.closest("button,a")) { e.preventDefault(); charge(); }
@@ -580,12 +638,15 @@
   pad.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
   $("bw-put").addEventListener("pointerdown", function (e) { e.stopPropagation(); e.preventDefault(); charge(); });
-  $("bw-mode").addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (b && +b.dataset.m !== mem.m) mine(+b.dataset.m); });
+  $("bw-mode").addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (!b || +b.dataset.m === mem.m) return; if (+b.dataset.m === 2) secret(); else mine(+b.dataset.m); });
+  var head = document.querySelector("h1");
+  if (head) { head.style.touchAction = "manipulation"; head.addEventListener("click", function () { var t = Date.now(); knock = knock.filter(function (k) { return t - k < 2000; }); knock.push(t); if (knock.length >= 5) { knock = []; getSelection().removeAllRanges(); if (!old) secret(true); } }); }
+  $("bw-undo").addEventListener("click", undo);
   $("bw-again").addEventListener("click", function () { start(n); });
   $("bw-pause").addEventListener("click", pause);
   $("bw-act").addEventListener("click", act);
   document.addEventListener("visibilitychange", function () { keys = []; held = 0; if (document.hidden) { if (mode === "play") pause(); } else kick(); });
   addEventListener("blur", function () { keys = []; held = 0; });
   addEventListener("resize", kick);
-  mine(mem.m);
+  if (mem.m === 2) { mine(0); secret(); } else mine(mem.m);
 })();
