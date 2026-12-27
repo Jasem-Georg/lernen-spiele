@@ -32,7 +32,7 @@
   function level(w) { return Math.min.apply(null, ALL[w].map(function (x) { return LV.indexOf(x.lv); })); }
   function pool(l) { return Object.keys(ALL).filter(function (w) { return level(w) <= l; }); }
 
-  var M = { l: 0, seen: [], won: 0, all: 0, w: "", g: [], hint: 0 }, cur = "", busy = false, rows = [], keys = {};
+  var M = { l: 0, seen: [], won: 0, all: 0, w: "", g: [], hint: 0 }, cur = ["", "", "", "", ""], pos = 0, sel = -1, mine = null, busy = false, rows = [], keys = {};
   try {
     var o = JSON.parse(localStorage.getItem(KEY));
     if (o && LV[o.l] && ALL[o.w] && Array.isArray(o.g) && o.g.length <= MAX && o.g.every(function (g) { return /^[A-ZÄÖÜß]{5}$/.test(g); }))
@@ -41,10 +41,28 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) {} }
   function over() { return M.g.length === MAX || M.g[M.g.length - 1] === M.w; }
 
+  // cur — буквы в открытой строке, pos — клетка с курсором (5 — слово дописано), sel — прежнее слово, взятое за образец, mine — что было набрано до этого.
+  function clear() { cur = ["", "", "", "", ""]; pos = 0; sel = -1; mine = null; }
+  function line() {
+    var r = M.g.length, on = !busy && !over();
+    if (on) for (var c = 0; c < 5; c++) paint(r, c, cur[c], -1);
+    rows.forEach(function (a, i) {
+      a[0].parentNode.classList.toggle("sel", on && i === sel);
+      a.forEach(function (b, c) { b.classList.toggle("cur", on && i === r && c === pos); });
+    });
+  }
+  // К прежним словам и обратно: выбранное слово встаёт в открытую строку, его можно поправить. Ниже последнего — снова своё.
+  function pick(i, c) {
+    if (busy || over() || i < 0 || i > M.g.length) return;
+    if (sel < 0) { if (i === M.g.length) return; mine = cur.slice(); }
+    if (i === M.g.length) { cur = mine; sel = -1; mine = null; pos = cur.indexOf(""); if (pos < 0) pos = 5; }
+    else { sel = i; cur = M.g[i].split(""); pos = c || 0; }
+    topic(); line(); ton("tap");
+  }
   function next() {
     var p = pool(M.l), f = p.filter(function (w) { return M.seen.indexOf(w) < 0; });
     if (!f.length) { M.seen = M.seen.filter(function (w) { return p.indexOf(w) < 0; }); f = p.filter(function (w) { return w !== M.w; }); }
-    M.w = f[Math.floor(Math.random() * f.length)]; M.seen.push(M.w); M.g = []; M.hint = 0; cur = ""; busy = false;
+    M.w = f[Math.floor(Math.random() * f.length)]; M.seen.push(M.w); M.g = []; M.hint = 0; clear(); busy = false;
     save(); draw();
   }
   var STATE = ["wt.no", "wt.in", "wt.ok"];
@@ -56,9 +74,9 @@
   function draw() {
     for (var r = 0; r < MAX; r++) {
       var g = M.g[r], s = g && score(g, M.w);
-      for (var c = 0; c < 5; c++) paint(r, c, g ? g[c] : r === M.g.length ? cur[c] || "" : "", g ? s[c] : -1);
+      for (var c = 0; c < 5; c++) paint(r, c, g ? g[c] : "", g ? s[c] : -1);
     }
-    letters(); foot();
+    letters(); foot(); line();
     [].forEach.call($("wt-lv").children, function (b, i) { b.setAttribute("aria-pressed", String(i === M.l)); });
   }
   function letters() {
@@ -66,11 +84,12 @@
     M.g.forEach(function (g) { score(g, M.w).forEach(function (s, i) { k[g[i]] = Math.max(s, k[g[i]] === undefined ? -1 : k[g[i]]); }); });
     for (var ch in keys) if (ch.length === 1) { keys[ch].className = k[ch] >= 0 ? "s" + k[ch] : ""; keys[ch].setAttribute("aria-label", ch + (k[ch] >= 0 ? ": " + tr(STATE[k[ch]]) : "")); }
   }
+  function topic() { $("wt-say").textContent = !over() && M.hint ? tr("wt.topic", { t: tr("lx.f." + ALL[M.w][0].field) }) : ""; }
   function foot() {
     var end = over(), won = M.g[M.g.length - 1] === M.w;
     $("wt-won").textContent = M.won + " / " + M.all;
     $("wt-hint").disabled = end;
-    $("wt-say").textContent = !end && M.hint ? tr("wt.topic", { t: tr("lx.f." + ALL[M.w][0].field) }) : "";
+    topic();
     $("wt-end").hidden = !end; $("wt-kb").hidden = end;
     if (!end) return;
     $("wt-res").textContent = won ? tr("wt.win", { n: M.g.length }) : tr("wt.lose");
@@ -87,28 +106,33 @@
   function press(k) {
     if (busy || over()) return;
     var r = M.g.length;
-    if (k === "del") { if (cur) { cur = cur.slice(0, -1); paint(r, cur.length, "", -1); ton("key"); } return; }
+    if (k === "del") {
+      if (!cur[pos] && pos) pos--; // стираем букву под курсором, а если там пусто, то слева
+      if (cur[pos]) { cur[pos] = ""; ton("key"); }
+      sel = -1; topic(); line(); return;
+    }
     if (k === "ok") {
-      if (cur.length < 5) { $("wt-say").textContent = tr("wt.short"); shake(r); return; }
-      var g = cur, s = score(g, M.w), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, w = M.w;
-      M.g.push(g); cur = "";
+      var g = cur.join("");
+      if (g.length < 5 || M.g.indexOf(g) >= 0) { $("wt-say").textContent = tr(g.length < 5 ? "wt.short" : "wt.again"); if (g.length < 5) { pos = cur.indexOf(""); line(); } shake(r); return; }
+      var s = score(g, M.w), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, w = M.w;
+      M.g.push(g); clear();
       if (over()) { M.all++; if (g === M.w) M.won++; }
-      save(); busy = true; $("wt-say").textContent = "";
+      save(); busy = true; line(); $("wt-say").textContent = "";
       s.forEach(function (st, i) { setTimeout(function () { if (M.w !== w || !busy) return; paint(r, i, g[i], st); rows[r][i].classList.add("turn"); ton("flip"); }, calm ? 0 : i * 170); });
       setTimeout(function () {
         if (M.w !== w || !busy) return;
-        busy = false; letters(); foot();
+        busy = false; letters(); foot(); line();
         if (over()) { ton(g === M.w ? "won" : "lose"); $("wt-next").focus({ preventScroll: true }); }
       }, calm ? 0 : 1050);
       return;
     }
-    if (cur.length < 5) { paint(r, cur.length, k, -1); cur += k; ton("key"); }
+    if (pos < 5) { cur[pos++] = k; sel = -1; topic(); line(); ton("key"); }
   }
 
   for (var r = 0; r < MAX; r++) {
-    var line = document.createElement("div"), a = [];
-    for (var c = 0; c < 5; c++) { var s = document.createElement("span"); s.setAttribute("role", "img"); line.appendChild(s); a.push(s); }
-    box.appendChild(line); rows.push(a);
+    var row = document.createElement("div"), a = [];
+    for (var c = 0; c < 5; c++) { var s = document.createElement("span"); s.setAttribute("role", "img"); row.appendChild(s); a.push(s); }
+    box.appendChild(row); rows.push(a);
   }
   [["Q", "W", "E", "R", "T", "Z", "U", "I", "O", "P", "Ü"], ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"], ["del", "Y", "X", "C", "V", "B", "N", "M", "ß", "ok"]].forEach(function (l) {
     var d = document.createElement("div");
@@ -121,6 +145,13 @@
   });
   $("wt-kb").addEventListener("pointerdown", function (e) { if (e.target.closest("button")) e.preventDefault(); }); // фокус не уходит на букву, иначе Enter нажмёт её снова
   $("wt-kb").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) press(b.dataset.k); });
+  box.addEventListener("click", function (e) { // касание: прежнее слово берём за образец, в открытой строке ставим курсор
+    rows.forEach(function (a, i) {
+      var c = a.indexOf(e.target);
+      if (c < 0 || busy || over()) return;
+      if (i < M.g.length) pick(i, c); else if (i === M.g.length) { pos = c; line(); }
+    });
+  });
   LV.forEach(function (l, i) {
     var b = document.createElement("button"); b.type = "button"; b.className = "gm-btn"; b.textContent = i ? "A1–" + l : l;
     b.addEventListener("click", function () { if (i !== M.l) { M.l = i; next(); } });
@@ -132,6 +163,13 @@
     if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector("dialog[open]")) return;
     if (e.key === "Enter") { if (e.target.closest("a,button")) return; if (over() && !busy) next(); else press("ok"); }
     else if (e.key === "Backspace") { press("del"); e.preventDefault(); }
+    else if (/^Arrow/.test(e.key)) {
+      if (busy || over()) return;
+      e.preventDefault();
+      if (e.key === "ArrowLeft") { pos = Math.max(0, pos - 1); line(); }
+      else if (e.key === "ArrowRight") { pos = Math.min(4, pos + 1); line(); }
+      else pick((sel < 0 ? M.g.length : sel) + (e.key === "ArrowUp" ? -1 : 1));
+    }
     else {
       var k = up(e.key), m = /^Key([A-Z])$/.exec(e.code);
       if (/^[A-ZÄÖÜß]$/.test(k)) press(k);
